@@ -5,7 +5,8 @@ choix en français et en anglais :
 
 | Pages | Fonctionnalités supplémentaires | Styles supplémentaires |
 | --- | --- | --- |
-| Accueil, gestion complète | Scène de gestion, calculateur, ouverture des prestations par ancre | management, management-art, pricing |
+| Accueil | Scène de gestion, calculateur | home, management, management-art, pricing |
+| Gestion complète | Scène de gestion, calculateur et ouverture des prestations par ancre | management, management-art, pricing |
 | Contact | Formulaire et validations | Aucun |
 | Première mise en location | Checklist | first-rental |
 | Partenaires | Ouverture des questions par ancre | partners |
@@ -21,7 +22,7 @@ entre pages. Vite traite les entrées HTML et leurs modules dans son
 
 Les entrées utilisent désormais les [animations natives du navigateur](https://developer.mozilla.org/en-US/docs/Web/API/Element/animate)
 et [IntersectionObserver](https://developer.mozilla.org/en-US/docs/Web/API/Intersection_Observer_API).
-Elles gardent un mouvement de 12 px sur 220 ms, toujours lisible, annulé au focus
+Elles gardent un mouvement de 10 px sur 250 ms, toujours lisible, annulé au focus
 ou à la pause. Les mouvements CSS de l'illustration et leur suspension sont
 conservés. Les styles du formulaire restent dans la base commune, y compris les
 champs spécifiques à l'intendance.

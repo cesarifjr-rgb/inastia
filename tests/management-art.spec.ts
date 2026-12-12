@@ -36,10 +36,12 @@ async function paused(welcome: Locator, page: Page) {
 
 
 async function pausedScene(page: Page) {
-  for (const element of await page.locator(".management-art-welcome, .management-diagram-motion").all()) await paused(element, page);
+  await expect(page.locator(".management-art-welcome")).toHaveCSS("transform", "none");
+  for (const element of await page.locator(".management-diagram-motion").all()) await paused(element, page);
 }
 async function movingScene(page: Page) {
-  await moving(page.locator(".management-art-welcome"));
+  // The painting stays still. Only the active, independently drawn indicator moves.
+  await expect(page.locator(".management-art-welcome")).toHaveCSS("animation-name", "none");
   const value = await page.locator('[data-management-art] input:checked').inputValue();
   await moving(page.locator(`[data-management-motion="${value}"]`));
 }

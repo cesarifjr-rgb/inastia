@@ -1,10 +1,10 @@
 export function initFirstRental(): void {
   const checklist = document.querySelector<HTMLElement>("[data-first-checklist]");
   if (!checklist) return;
-  const inputs = Array.from(checklist.querySelectorAll<HTMLInputElement>('input[type="checkbox"]'));
+  const inputs = [...checklist.querySelectorAll<HTMLInputElement>("input")];
   const progress = checklist.querySelector<HTMLProgressElement>("progress");
   const status = checklist.querySelector<HTMLElement>('[role="status"]');
-  const panel = checklist.querySelector<HTMLElement>(".first-checklist-progress");
+  const panel = progress?.parentElement;
   if (!progress || !status || !panel) return;
   const update = (): void => {
     const count = inputs.filter(input => input.checked).length;

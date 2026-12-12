@@ -143,6 +143,8 @@ test("home and service pricing are accessible on mobile and the keyboard CTA sel
       await page.goto(`${prefix}${route}`);
       const calculator = page.locator("[data-pricing-calculator]");
       await expect(calculator).toHaveCount(1);
+      await expect(calculator).toHaveRole("group");
+      await expect(calculator).toHaveAccessibleName(prefix ? "Calculate my fees" : "Calculer mes honoraires");
       const revenue = calculator.getByLabel(prefix ? "Accommodation amount" : "Montant des nuitées", { exact: true });
       const rate = calculator.getByLabel(prefix ? "Platform fee for this example" : "Frais de plateforme pour cet exemple", { exact: true });
       await expect(revenue).toBeEnabled();

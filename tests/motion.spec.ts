@@ -304,7 +304,7 @@ test("entrance motion yields to keyboard focus and the pause control", async ({ 
   await block.evaluate(element => element.scrollIntoView({ block: "center", behavior: "instant" }));
   await expect.poll(() => block.evaluate(element => element.getAnimations().length)).toBe(1);
   await expect(block).toHaveCSS("opacity", "1");
-  await block.locator("a").focus();
+  await block.locator('a[href="/about"]').focus();
   await expect.poll(() => block.evaluate(element => element.getAnimations().length)).toBe(0);
   await expect(block).toHaveCSS("transform", "none");
 
@@ -328,7 +328,7 @@ test("content remains usable when the optional Web Animations API is unavailable
   await block.scrollIntoViewIfNeeded();
   await expect(block).toHaveClass(/\bis-visible\b/);
   await expect(block).toHaveCSS("opacity", "1");
-  await block.locator("a").click();
+  await block.locator('a[href="/about"]').click();
   await expect(page).toHaveURL(/\/about$/);
   expect(errors).toEqual([]);
 });

@@ -1,3 +1,4 @@
+import { horizon } from "./art.ts";
 import type { Locale } from "./content/pages.ts";
 import { arrow, contactPath, escape, path, t } from "./lib.ts";
 import { googleProfileUrl } from "./reviews.ts";
@@ -32,17 +33,25 @@ export function header(locale: Locale, slug: string): string {
       : "";
   return `<a class="skip-link" href="#main">${t(locale, "Aller au contenu", "Skip to content")}</a>
   <header class="site-header"><div class="header-inner">
-    <a class="wordmark" href="${path(locale)}">INASTIA <span class="brand-detail">CONCIERGERIE · CORSE</span></a>
+    <a class="wordmark" href="${path(locale)}">${horizon}INASTIA</a>
     <nav class="desktop-nav" aria-label="${t(locale, "Navigation principale", "Main navigation")}">
-      <a href="${path(locale)}#services">${t(locale, "Gestion complète", "Full management")}</a>
-      <a href="${path(locale, intendanceSlug)}" ${slug === intendanceSlug ? 'aria-current="page"' : ""}>${t(locale, "Intendance", "Home care")}</a>
+      <details class="service-menu">
+        <summary>${t(locale, "Nos services", "Services")}<svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="m3 6 5 5 5-5" stroke="currentColor" stroke-width="1.4"/></svg></summary>
+        <div>
+          <a href="${path(locale)}#services">${t(locale, "Gestion complète", "Full management")}</a>
+          <a href="${path(locale, firstRentalSlug)}">${t(locale, "Première mise en location", "Your first rental")}</a>
+          <a href="${path(locale, intendanceSlug)}" ${care ? 'aria-current="page"' : ""}>${t(locale, "Intendance", "Home care")}</a>
+          <a href="${path(locale, privateConciergeSlug)}" ${privateConcierge ? 'aria-current="page"' : ""}>${t(locale, "Conciergerie privée", "Private concierge")}</a>
+          <a href="${path(locale, "audit-gratuit-potentiel-locatif")}" ${audit ? 'aria-current="page"' : ""}>${t(locale, "Audit gratuit", "Free property review")}</a>
+          <a href="${path(locale)}#tarifs">${t(locale, "Honoraires", "Fees")}</a>
+        </div>
+      </details>
       <a href="${path(locale)}#portfolio">${t(locale, "Nos maisons", "Our homes")}</a>
       <a href="${path(locale)}#zone">${t(locale, "Le territoire", "Our region")}</a>
-      <a href="${path(locale, privateConciergeSlug)}" ${privateConcierge ? 'aria-current="page"' : ""}>${t(locale, "Conciergerie privée", "Private concierge")}</a>
       <a href="${path(locale, "about")}" ${slug === "about" ? 'aria-current="page"' : ""}>${t(locale, "L’esprit Inastia", "About Inastia")}</a>
       <a href="${path(locale, partnersSlug)}" ${partnership ? 'aria-current="page"' : ""}>${t(locale, "Partenaires", "Partners")}</a>
     </nav>
-    <div class="header-actions">${motionButton}<a class="language-link" href="${alternate}" lang="${locale === "fr" ? "en" : "fr"}" aria-label="${locale === "fr" ? (["privacy", "cgv", "mentions-legales", "404"].includes(slug) ? "EN — Go to the English website" : "EN — View this page in English") : "FR — Voir cette page en français"}">${locale === "fr" ? "EN" : "FR"}</a>
+    <div class="header-actions">${motionButton}<a class="language-link" href="${alternate}" lang="${locale === "fr" ? "en" : "fr"}" aria-label="${locale === "fr" ? (["privacy", "cgv", "mentions-legales", "404"].includes(slug) ? "EN — Go to the English website" : "EN — View this page in English") : "FR — Voir cette page en français"}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4.6" ry="9.5"/><path d="M3 12h18"/></svg>${locale === "fr" ? "EN" : "FR"}</a>
       <a class="button button-small header-cta" href="${ctaHref}">${cta}${arrow}</a>
       <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="${t(locale, "Ouvrir le menu", "Open menu")}" data-open-label="${t(locale, "Ouvrir le menu", "Open menu")}" data-close-label="${t(locale, "Fermer le menu", "Close menu")}"><span></span><span></span></button>
     </div>
@@ -50,6 +59,9 @@ export function header(locale: Locale, slug: string): string {
   <nav id="mobile-menu" class="mobile-menu" aria-label="${t(locale, "Navigation mobile", "Mobile navigation")}" hidden>
     <span class="eyebrow">${t(locale, "Votre maison, notre attention", "Your home, our care")}</span>
     <a href="${path(locale)}#services">${t(locale, "Gestion complète", "Full management")}</a>
+    <a href="${path(locale, firstRentalSlug)}">${t(locale, "Première mise en location", "Your first rental")}</a>
+    <a href="${path(locale)}#tarifs">${t(locale, "Honoraires", "Fees")}</a>
+    <a href="${path(locale, "audit-gratuit-potentiel-locatif")}">${t(locale, "Audit gratuit", "Free property review")}</a>
     <a href="${path(locale, intendanceSlug)}" ${slug === intendanceSlug ? 'aria-current="page"' : ""}>${t(locale, "Intendance", "Home care")}</a>
     <a href="${path(locale)}#portfolio">${t(locale, "Nos maisons", "Our homes")}</a>
     <a href="${path(locale)}#zone">${t(locale, "Le territoire", "Our region")}</a>
@@ -63,7 +75,7 @@ export function header(locale: Locale, slug: string): string {
 
 export function footer(locale: Locale): string {
   return `<footer class="site-footer"><div class="container footer-grid">
-    <div class="footer-intro"><a class="wordmark" href="${path(locale)}">INASTIA</a><p>${t(locale, "L’hospitalité corse.<br>Le soin de votre maison.", "Corsican hospitality.<br>A home in good hands.")}</p><a class="text-link" href="mailto:contact@inastia.fr">contact@inastia.fr</a><a class="text-link" href="tel:+33613812550">+33 6 13 81 25 50</a></div>
+    <div class="footer-intro"><a class="wordmark" href="${path(locale)}">${horizon}INASTIA</a><p>${t(locale, "L’hospitalité corse.<br>Le soin de votre maison.", "Corsican hospitality.<br>A home in good hands.")}</p><a class="text-link" href="mailto:contact@inastia.fr">contact@inastia.fr</a><a class="text-link" href="tel:+33613812550">+33 6 13 81 25 50</a></div>
     <div><h2 class="footer-heading">${t(locale, "Votre projet", "Your plans")}</h2><ul>
       <li><a href="${path(locale, "gestion-airbnb-corse-du-sud")}">${t(locale, "Gestion complète", "Full management")}</a></li>
       <li><a href="${path(locale, firstRentalSlug)}">${t(locale, "Première mise en location", "Your first rental")}</a></li>
@@ -78,11 +90,11 @@ export function footer(locale: Locale): string {
 
 function measurementConsent(locale: Locale): string {
   return `<section id="ads-consent" class="ads-consent" role="region" aria-labelledby="ads-consent-title" tabindex="-1" hidden>
-    <h2 id="ads-consent-title">${t(locale, "Vos choix de cookies", "Your cookie choices")}</h2>
-    <p>${t(locale, "Avec votre accord, Google Analytics mesure les visites et Google Ads l’efficacité des annonces. Le site reste utilisable si vous refusez.", "With your consent, Google Analytics measures visits and Google Ads measures ad performance. You can still use the site if you decline.")}</p>
+    <h2 class="sr-only" id="ads-consent-title">${t(locale, "Vos choix de cookies", "Your cookie choices")}</h2>
+    <p>${t(locale, "Avec votre accord, nos cookies mesurent les visites et l’efficacité de nos annonces.", "With your permission, cookies measure visits and the performance of our ads.")}</p>
     <div class="ads-consent-actions"><button type="button" data-ads-choice="reject">${t(locale, "Tout refuser", "Reject all")}</button><button type="button" data-ads-choice="accept">${t(locale, "Tout accepter", "Accept all")}</button></div>
-    <details class="consent-preferences"><summary>${t(locale, "Détails et personnalisation", "Details and preferences")}</summary>
-      <p>${t(locale, "Google Analytics mesure les pages consultées et l’utilisation du formulaire ; Google Ads relie les demandes et leurs suites à nos annonces. Google reçoit des données de navigation et des identifiants, jamais les coordonnées ni le message de votre formulaire. Vous pouvez choisir séparément ces deux usages, ou tout refuser.", "Google Analytics measures page visits and form usage; Google Ads links enquiries and their outcomes to our ads. Google receives browsing data and identifiers, never contact details or the message from your form. You can choose each purpose separately or reject both.")} <a href="/privacy#mesure" lang="fr">${t(locale, "En savoir plus", "Learn more (French)")}</a>.</p>
+    <details class="consent-preferences"><summary>${t(locale, "Personnaliser", "Customise")}</summary>
+      <p>${t(locale, "Vous pouvez refuser les cookies et continuer votre visite. Google Analytics mesure les pages consultées et l’utilisation du formulaire. Google Ads relie les demandes et leurs suites à nos annonces. Google reçoit des données de navigation et des identifiants, jamais les coordonnées ni le message de votre formulaire. Vous pouvez choisir séparément ces deux usages, ou tout refuser.", "You can still use the site if you decline. Google Analytics measures page visits and form usage. Google Ads links enquiries and their outcomes to our ads. Google receives browsing data and identifiers, never contact details or the message from your form. You can choose each purpose separately or reject both.")} <a href="/privacy#mesure" lang="fr">${t(locale, "En savoir plus", "Learn more (French)")}</a>.</p>
       <label><input id="consent-analytics" type="checkbox"><span>${t(locale, "Statistiques de visite — Google Analytics", "Visit statistics — Google Analytics")}</span></label>
       <label><input id="consent-advertising" type="checkbox"><span>${t(locale, "Mesure des annonces — Google Ads", "Advertising measurement — Google Ads")}</span></label>
       <div class="ads-consent-actions"><button type="button" data-ads-choice="save">${t(locale, "Enregistrer mes choix", "Save my choices")}</button></div>

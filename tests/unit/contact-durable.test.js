@@ -65,6 +65,57 @@ afterEach(async () => {
 });
 
 describe('durable contact pipeline, real PostgreSQL engine and fake providers', () => {
+    it('does not open a database in preview or when processing is disabled', async () => {
+        vi.stubEnv('VERCEL_ENV', 'preview');
+        expect(await processContactJobs()).toEqual({ processed: 0 });
+        vi.stubEnv('VERCEL_ENV', 'production');
+        vi.stubEnv('CONTACT_DURABLE_ENABLED', 'false');
+        expect(await processContactJobs()).toEqual({ processed: 0 });
+        expect(storage.getContactStore).not.toHaveBeenCalled();
+    });
+
+    it('keeps CRM processing independent even for a provider rejection without an Error', async () => {
+        const id = await register();
+        await run({ send: vi.fn().mockRejectedValue(null) });
+        const [crm, email] = await jobs(id);
+        expect(crm.status).toBe('succeeded');
+        expect(email).toMatchObject({ status: 'pending', last_error: 'email_unavailable' });
+    });
+
+    it('retries a temporary HTTP timeout using the same provider key', async () => {
+        const id = await register();
+        fetch.mockResolvedValueOnce(new Response(null, { status: 408 }))
+             .mockResolvedValueOnce(Response.json({ id: providerId }));
+        await run({ send: undefined });
+        expect((await jobs(id))[1].status).toBe('pending');
+        await due();
+        await run({ send: undefined });
+        expect((await jobs(id))[1].status).toBe('succeeded');
+        expect(fetch.mock.calls.map(([, options]) => options.headers['Idempotency-Key']))
+            .toEqual(['contact/' + id, 'contact/' + id]);
+    });
+
+    it('distinguishes the email attempt limit from the time limit', async () => {
+        const id = await register();
+        await db.exec("UPDATE contact_jobs SET attempts = 20 WHERE kind = 'email'");
+        const send = vi.fn();
+        await run({ send });
+        expect(send).not.toHaveBeenCalled();
+        expect((await jobs(id))[1]).toMatchObject({ status: 'attention', last_error: 'email_retry_limit' });
+    });
+
+    it('keeps a delay visible when more sent notifications arrive without delivery', async () => {
+        const requestId = await register();
+        await run();
+        await db.exec("UPDATE contact_jobs SET updated_at = now() - interval '31 minutes'");
+        const event = { requestId, providerId, at: new Date().toISOString() };
+        await store.recordEvent({ ...event, eventId: 'delay', type: 'email.delivery_delayed' });
+        await store.recordEvent({ ...event, eventId: 'sent', type: 'email.sent' });
+        expect((await store.status()).attention).toMatchObject([{ request_id: requestId, email_event: 'email.delivery_delayed' }]);
+        await store.recordEvent({ ...event, eventId: 'done', type: 'email.delivered' });
+        expect((await store.status()).attention).toHaveLength(0);
+    });
+
     it('can reapply the grants but rejects an elevated or owning contact role', async () => {
         const migration = await readFile(new URL('../../db/contact-access.sql', import.meta.url), 'utf8');
         await db.exec(migration);

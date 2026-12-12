@@ -63,13 +63,16 @@ for (const locale of ["fr", "en"] as const) {
     await expect(page.locator(".pricing-card-included li")).toHaveCount(9);
   });
 
-  test(`original hospitality hero, property identities and contact facts remain (${locale})`, async ({ page }) => {
+  test(`illustrated hospitality hero, property identities and contact facts remain (${locale})`, async ({ page }) => {
     await page.setViewportSize({ width: 1440, height: 1000 });
     await page.goto(`${prefix}/`);
     await expect(page.locator(".home-hero")).toBeVisible();
     await expect(page.locator(".hero-main")).toHaveCSS("display", "grid");
-    await expect(page.locator(".hero-copy h1")).toHaveCSS("font-size", "72px");
-    await expect(page.locator(".hero-accent")).toHaveCSS("color", "rgb(39, 127, 168)");
+    await page.evaluate(() => document.fonts.ready);
+    await expect(page.locator(".hero-copy h1")).toHaveCSS("font-family", /Newsreader/);
+    await expect(page.locator(".rivage img")).toBeVisible();
+    expect(await page.locator(".rivage img").evaluate(image => (image as HTMLImageElement).naturalWidth)).toBeGreaterThanOrEqual(1320);
+    await expect(page.locator(".hero-accent")).toHaveCSS("color", "rgb(23, 83, 96)");
     await expect(page.locator(".home-hero")).toHaveCSS("background-color", "rgb(248, 243, 233)");
     await expect(page.locator("[data-hospitality-scene] svg.hospitality-illustration")).toBeVisible();
     await expect(page.locator(".hero-actions .button")).toHaveAttribute("href", `${prefix}/contact?intent=gestion`);
