@@ -297,7 +297,7 @@ for (const locale of ["fr", "en"] as const) {
           email: "local-test@example.com",
           marketingEmail: false,
           marketingPhone: false,
-          consentVersion: "commercial-2026-09-06-v1",
+          consentVersion: "commercial-2026-12-12-v2",
           consentLocale: locale,
           consentCollectedAt: expect.any(String),
         });
@@ -525,7 +525,7 @@ for (const locale of ["fr", "en"] as const) {
       await page.evaluate(() => window.__solveChallenge());
       await page.locator("#submit-contact").click();
       await expect(page.locator("#form-status")).toHaveAttribute("data-state", "success");
-      expect(payload).toMatchObject({ marketingEmail: true, marketingPhone: false, phone: "", consentVersion: "commercial-2026-09-06-v1", consentLocale: locale });
+      expect(payload).toMatchObject({ marketingEmail: true, marketingPhone: false, phone: "", consentVersion: "commercial-2026-12-12-v2", consentLocale: locale });
       expect(payload?.consentCollectedAt).toMatch(/^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d\.\d{3}Z$/);
     });
 

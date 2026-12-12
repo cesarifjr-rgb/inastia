@@ -121,6 +121,8 @@ const minimal = intent === "gestion" && !lostResponse;
     const presentedEmail = await page.locator('label[for="marketingEmail"]').innerText();
     const presentedPhone = await page.locator('label[for="marketingPhone"]').innerText();
     const presentedHelp = await page.locator("#commercial-consent-help").innerText();
+    expect(presentedHelp).not.toContain(";");
+    await expect(page.locator("#contact-lead")).not.toContainText(";");
     await page.evaluate("window.__integrationSolve()");
     await page.locator("#submit-contact").click();
 
@@ -156,7 +158,7 @@ const minimal = intent === "gestion" && !lostResponse;
         expect(mail.html).not.toContain(text);
       expect(clientPayloads[0]?.message).toBe("");
     }
-    expect(clientPayloads[0]).toMatchObject({ intent, contactPreference: lostResponse || audit ? "phone" : "email", lastName: "Test", phone: lostResponse || audit ? "+33 6 00 00 00 00" : "", marketingEmail: lostResponse, marketingPhone: lostResponse, consentVersion: "commercial-2026-09-06-v1", consentLocale: locale });
+    expect(clientPayloads[0]).toMatchObject({ intent, contactPreference: lostResponse || audit ? "phone" : "email", lastName: "Test", phone: lostResponse || audit ? "+33 6 00 00 00 00" : "", marketingEmail: lostResponse, marketingPhone: lostResponse, consentVersion: "commercial-2026-12-12-v2", consentLocale: locale });
     if (audit) {
       expect(mail.subject).toContain("demande d’audit gratuit");
       expect(mail.html).toContain("Audit gratuit");

@@ -69,7 +69,7 @@ export const pages: Record<Locale, PageContent[]> = {
       heading:
         "Votre conciergerie pour la location saisonnière à Porto-Vecchio.",
       intro:
-        "Annonce, réservations, messages voyageurs, passages sur place : la location demande un suivi régulier, même quand vous êtes loin. Notre équipe familiale en assure la gestion complète à Porto-Vecchio. Vous choisissez vos périodes personnelles et validez les interventions supplémentaires ; nous coordonnons le quotidien.",
+        "Annonce, réservations, messages voyageurs, passages sur place : la location demande un suivi régulier, même quand vous êtes loin. Notre équipe familiale en assure la gestion complète à Porto-Vecchio. Vous choisissez vos périodes personnelles et validez les interventions supplémentaires. Nous coordonnons le quotidien.",
       image: "villa_amichi",
       imageAlt: "Villa d’Amichi, une maison du portfolio Inastia à Pinarello",
       sections: [
@@ -84,7 +84,7 @@ export const pages: Record<Locale, PageContent[]> = {
         },
         {
           title: "Une saison qui se prépare",
-          text: "Avant les premières réservations, nous faisons le point sur votre annonce, vos prix et vos disponibilités. Vous définissez vos périodes personnelles ; nous organisons les prestations nécessaires au logement.",
+          text: "Avant les premières réservations, nous faisons le point sur votre annonce, vos prix et vos disponibilités. Vous définissez vos périodes personnelles. Nous organisons les prestations nécessaires au logement.",
           items: [
             "Présentation de l’annonce",
             "Tarification et calendrier",
@@ -93,7 +93,7 @@ export const pages: Record<Locale, PageContent[]> = {
         },
         {
           title: "Un relais entre chaque séjour",
-          text: "Des clés au linge propre, chaque rotation demande de la coordination. Nous organisons les arrivées, le ménage et la vérification de la préparation du logement. Les photos après intervention documentent cette préparation ; les anomalies vous sont signalées.",
+          text: "Des clés au linge propre, chaque rotation demande de la coordination. Nous organisons les arrivées, le ménage et la vérification de la préparation du logement. Les photos après intervention documentent cette préparation. Les anomalies vous sont signalées.",
           items: [
             "Coordination des arrivées et départs",
             "Contrôle du ménage",
@@ -154,7 +154,7 @@ export const pages: Record<Locale, PageContent[]> = {
         },
         {
           title: "Organiser les rotations",
-          text: "Quand un départ précède une arrivée, le ménage et le linge doivent suivre le même planning. Les contrôles et les photos documentent la préparation ; les besoins de maintenance vous sont signalés.",
+          text: "Quand un départ précède une arrivée, le ménage et le linge doivent suivre le même planning. Les contrôles et les photos documentent la préparation. Les besoins de maintenance vous sont signalés.",
           items: [
             "Ménage et préparation du linge",
             "Organisation de l’accueil",
@@ -211,7 +211,7 @@ export const pages: Record<Locale, PageContent[]> = {
       sections: [
         {
           title: "Préciser où se trouve votre maison",
-          text: "La commune de Zonza comprend le village en montagne et un secteur littoral autour de Sainte-Lucie-de-Porto-Vecchio et Pinarello. Pour votre demande, précisez le secteur, l’adresse et les conditions d’accès à la maison. Ces informations nous permettent de confirmer la prise en charge et d’organiser les passages prévus ; le nom de la commune seul ne suffit pas.",
+          text: "La commune de Zonza comprend le village en montagne et un secteur littoral autour de Sainte-Lucie-de-Porto-Vecchio et Pinarello. Pour votre demande, précisez le secteur, l’adresse et les conditions d’accès à la maison. Ces informations nous permettent de confirmer la prise en charge et d’organiser les passages prévus. Le nom de la commune seul ne suffit pas.",
         },
         {
           title: "Une préparation à sa mesure",
@@ -269,7 +269,7 @@ export const pages: Record<Locale, PageContent[]> = {
       eyebrow: "Lecci · Saint-Cyprien · Corse-du-Sud",
       heading: "Votre conciergerie à Lecci et Saint-Cyprien, en Corse.",
       intro:
-        "Préparer l’annonce, répondre aux voyageurs et organiser la maison entre deux séjours : nous réunissons ces tâches dans notre gestion complète à Lecci et Saint-Cyprien. Vous n’avez plus à en coordonner chaque étape ; les prestations et leurs coûts sont définis ensemble.",
+        "Préparer l’annonce, répondre aux voyageurs et organiser la maison entre deux séjours : nous réunissons ces tâches dans notre gestion complète à Lecci et Saint-Cyprien. Vous n’avez plus à en coordonner chaque étape. Les prestations et leurs coûts sont définis ensemble.",
       image: "villa_amichi",
       imageAlt: "Villa d’Amichi, une maison du portfolio Inastia à Pinarello",
       sections: [
@@ -297,7 +297,7 @@ export const pages: Record<Locale, PageContent[]> = {
         },
         {
           title: "Votre calendrier, vos choix",
-          text: "Vos périodes personnelles sont définies et bloquées dans le calendrier en tenant compte des réservations déjà confirmées et des modalités convenues ensemble. Nous coordonnons les réservations et les séjours ; vous conservez les décisions qui vous reviennent concernant votre maison. Prestations, coûts et modalités sont précisés avant le démarrage.",
+          text: "Vos périodes personnelles sont définies et bloquées dans le calendrier en tenant compte des réservations déjà confirmées et des modalités convenues ensemble. Nous coordonnons les réservations et les séjours. Vous conservez les décisions qui vous reviennent concernant votre maison. Prestations, coûts et modalités sont précisés avant le démarrage.",
         },
       ],
       faq: [
@@ -324,7 +324,7 @@ export const pages: Record<Locale, PageContent[]> = {
         {
           question: "Que gardez-vous en main avec la gestion complète ?",
           answer:
-            "Vous gardez vos séjours personnels et les décisions qui vous reviennent. Nous suivons l’annonce, les réservations et la coordination locale dans le périmètre convenu ; les prestations, le linge et les frais sont détaillés dans la proposition.",
+            "Vous gardez vos séjours personnels et les décisions qui vous reviennent. Nous suivons l’annonce, les réservations et la coordination locale dans le périmètre convenu. Les prestations, le linge et les frais sont détaillés dans la proposition.",
         },
         {
           question:
@@ -374,7 +374,7 @@ export const pages: Record<Locale, PageContent[]> = {
         {
           question: "Travaillez-vous avec Airbnb, Booking et Abritel ?",
           answer:
-            "Nous créons ou améliorons vos annonces sur Airbnb, Booking et Abritel, puis suivons leur mise à jour et les réservations. Cette diffusion fait partie de la gestion complète ; Inastia n’est pas affiliée à ces plateformes.",
+            "Nous créons ou améliorons vos annonces sur Airbnb, Booking et Abritel, puis suivons leur mise à jour et les réservations. Cette diffusion fait partie de la gestion complète. Inastia n’est pas affiliée à ces plateformes.",
         },
         {
           question: "Quels renseignements envoyer pour commencer ?",
@@ -424,8 +424,8 @@ export const pages: Record<Locale, PageContent[]> = {
         },
         {
           title: "Ménage, linge et consommables",
-          summary: "Des rotations coordonnées ; ménage, linge et consommables facturés séparément aux voyageurs.",
-          text: "Nous prenons en charge le ménage entre les séjours, la fourniture du linge et le réassort des consommables. Nous organisons chaque passage autour du calendrier des arrivées, puis vérifions la préparation avec une checklist et des photos de fin d’intervention. La coordination fait partie de la gestion ; le ménage, le linge et les consommables sont facturés séparément aux voyageurs selon le devis.",
+          summary: "Nous coordonnons les rotations. Le ménage, le linge et les consommables sont facturés séparément aux voyageurs.",
+          text: "Nous prenons en charge le ménage entre les séjours, la fourniture du linge et le réassort des consommables. Nous organisons chaque passage autour du calendrier des arrivées, puis vérifions la préparation avec une checklist et des photos de fin d’intervention. La coordination fait partie de la gestion. Le ménage, le linge et les consommables sont facturés séparément aux voyageurs selon le devis.",
           items: [
             "Ménage entre les séjours et fourniture du linge",
             "Réassort des consommables",
@@ -435,7 +435,7 @@ export const pages: Record<Locale, PageContent[]> = {
         {
           title: "Tarification et calendrier",
           summary: "Des prix ajustés au marché et vos périodes personnelles intégrées au calendrier.",
-          text: "Nous analysons le marché local, la saison et la demande pour ajuster les prix de vos nuitées et favoriser les réservations. Nous tenons à jour les disponibilités et organisons le calendrier. Vous choisissez vos séjours personnels ; nous bloquons ces dates en tenant compte des réservations déjà confirmées.",
+          text: "Nous analysons le marché local, la saison et la demande pour ajuster les prix de vos nuitées et favoriser les réservations. Nous tenons à jour les disponibilités et organisons le calendrier. Vous choisissez vos séjours personnels. Nous bloquons ces dates en tenant compte des réservations déjà confirmées.",
           items: [
             "Prix ajustés selon la saison, la demande et le marché",
             "Suivi des disponibilités et des réservations",
@@ -454,8 +454,8 @@ export const pages: Record<Locale, PageContent[]> = {
         },
         {
           title: "Assistance et maintenance",
-          summary: "Une assistance voyageurs 24 h/24, 7 j/7 ; réparations et achats soumis à votre accord.",
-          text: "Notre équipe est joignable par les voyageurs 24 h/24 et 7 j/7. Nous évaluons le problème avec eux, apportons les premières indications et organisons les intervenants nécessaires. Vous êtes informé des anomalies et validez les réparations et achats à votre charge. L’assistance est continue ; le délai d’une intervention sur place dépend du problème, des accès et de la disponibilité de l’intervenant.",
+          summary: "Assistance voyageurs 24 h/24, 7 j/7. Les réparations et les achats nécessitent votre accord.",
+          text: "Notre équipe est joignable par les voyageurs 24 h/24 et 7 j/7. Nous évaluons le problème avec eux, apportons les premières indications et organisons les intervenants nécessaires. Vous êtes informé des anomalies et validez les réparations et achats à votre charge. L’assistance est continue. Le délai d’une intervention sur place dépend du problème, des accès et de la disponibilité de l’intervenant.",
           items: [
             "Une équipe joignable 24 h/24 et 7 j/7",
             "Évaluation du problème et organisation des intervenants",
@@ -477,7 +477,7 @@ export const pages: Record<Locale, PageContent[]> = {
         {
           question: "Que signifie une gestion à 100 % ?",
           answer:
-            "Nous prenons en charge toutes les étapes : annonces, réservations, voyageurs, ménage et linge, prix et calendrier, clés, assistance 24 h/24 et 7 j/7, puis suivi des cautions et dommages. La commission reste de 20 % TTC des nuitées avant frais de plateforme. Le ménage, le linge et les consommables sont facturés séparément aux voyageurs ; les réparations et achats supplémentaires restent à votre charge après accord. Gestion complète ne signifie donc pas tous frais compris.",
+            "Nous prenons en charge toutes les étapes : annonces, réservations, voyageurs, ménage et linge, prix et calendrier, clés, assistance 24 h/24 et 7 j/7, puis suivi des cautions et dommages. La commission reste de 20 % TTC des nuitées avant frais de plateforme. Le ménage, le linge et les consommables sont facturés séparément aux voyageurs. Les réparations et achats supplémentaires restent à votre charge après accord. Gestion complète ne signifie donc pas tous frais compris.",
         },
         {
           question: "Quels logements pouvez-vous prendre en charge ?",
@@ -492,7 +492,7 @@ export const pages: Record<Locale, PageContent[]> = {
         {
           question: "Que se passe-t-il en cas de problème pendant un séjour ?",
           answer:
-            "Notre équipe est joignable par les voyageurs 24 h/24 et 7 j/7. Nous évaluons le problème, donnons les premières indications et organisons les intervenants nécessaires. Vous validez les réparations et achats à votre charge. La disponibilité de l’assistance est continue ; une intervention sur place est organisée selon le problème, les accès et la disponibilité de l’intervenant.",
+            "Notre équipe est joignable par les voyageurs 24 h/24 et 7 j/7. Nous évaluons le problème, donnons les premières indications et organisons les intervenants nécessaires. Vous validez les réparations et achats à votre charge. La disponibilité de l’assistance est continue. Une intervention sur place est organisée selon le problème, les accès et la disponibilité de l’intervenant.",
         },
         {
           question: "Pouvez-vous reprendre une location déjà en cours ?",
@@ -550,7 +550,7 @@ export const pages: Record<Locale, PageContent[]> = {
         },
         {
           title: "Vous échangez directement avec notre équipe",
-          text: "Basés à Travo, nous restons votre lien avec le suivi de la maison. Vous échangez directement avec notre équipe et décidez des interventions supplémentaires. Vous encaissez les loyers sur votre compte ; nos factures mensuelles distinguent les honoraires et les frais convenus. Avant le démarrage, vous examinez les prestations, les coûts et les conditions dans la proposition.",
+          text: "Basés à Travo, nous restons votre lien avec le suivi de la maison. Vous échangez directement avec notre équipe et décidez des interventions supplémentaires. Vous encaissez les loyers sur votre compte. Nos factures mensuelles distinguent les honoraires et les frais convenus. Avant le démarrage, vous examinez les prestations, les coûts et les conditions dans la proposition.",
         },
       ],
       faq: [
@@ -605,7 +605,7 @@ export const pages: Record<Locale, PageContent[]> = {
         },
         {
           title: "3. Examinez la suite avant de décider",
-          text: "L’audit vous aide à décider si vous souhaitez poursuivre vers la gestion complète. Dans ce cas, une proposition distincte précise les prestations, la commission, les frais et les conditions. Vous l’examinez avant de vous engager. L’audit reste gratuit et qualitatif ; il ne garantit ni revenus ni résultats locatifs.",
+          text: "L’audit vous aide à décider si vous souhaitez poursuivre vers la gestion complète. Dans ce cas, une proposition distincte précise les prestations, la commission, les frais et les conditions. Vous l’examinez avant de vous engager. L’audit reste gratuit et qualitatif. Il ne garantit ni revenus ni résultats locatifs.",
         },
       ],
       faq: [
@@ -622,7 +622,7 @@ export const pages: Record<Locale, PageContent[]> = {
         {
           question: "L’audit est-il terminé sous 24 h ?",
           answer:
-            "Le délai de 24 h concerne notre rappel, selon vos disponibilités. Il sert à commencer l’échange et à préciser votre situation ; il ne s’agit pas d’un engagement de réaliser l’audit complet dans ce délai.",
+            "Le délai de 24 h concerne notre rappel, selon vos disponibilités. Il sert à commencer l’échange et à préciser votre situation. Il ne s’agit pas d’un engagement de réaliser l’audit complet dans ce délai.",
         },
         {
           question: "Donnez-vous un montant de revenus garanti ?",
@@ -654,7 +654,7 @@ export const pages: Record<Locale, PageContent[]> = {
       eyebrow: "Porto-Vecchio",
       heading: "Holiday rental management for your Porto-Vecchio home.",
       intro:
-        "Listings, bookings, guest messages and property visits need regular attention, even when you are away. Our family team provides full management in Porto-Vecchio. You choose your own stays and approve additional work; we coordinate the day-to-day tasks.",
+        "Listings, bookings, guest messages and property visits need regular attention, even when you are away. Our family team provides full management in Porto-Vecchio. You choose your own stays and approve additional work. We coordinate the day-to-day tasks.",
       image: "villa_amichi",
       imageAlt: "Villa d’Amichi, an Inastia portfolio home in Pinarello",
       sections: [
@@ -669,7 +669,7 @@ export const pages: Record<Locale, PageContent[]> = {
         },
         {
           title: "Prepare before the season",
-          text: "We review your listing, prices and availability before the first bookings. You set aside your own stays; we organise the services your property needs.",
+          text: "We review your listing, prices and availability before the first bookings. You set aside your own stays. We organise the services your property needs.",
           items: [
             "Listing presentation",
             "Pricing and availability",
@@ -678,7 +678,7 @@ export const pages: Record<Locale, PageContent[]> = {
         },
         {
           title: "A local hand between stays",
-          text: "From keys to clean linen, each changeover takes coordination. We organise arrivals, cleaning and checks of the home’s preparation. Photographs after each visit document that preparation; we report any issues to you.",
+          text: "From keys to clean linen, each changeover takes coordination. We organise arrivals, cleaning and checks of the home’s preparation. Photographs after each visit document that preparation. We report any issues to you.",
           items: [
             "Arrival and departure coordination",
             "Cleaning checks",
@@ -794,7 +794,7 @@ export const pages: Record<Locale, PageContent[]> = {
       sections: [
         {
           title: "Tell us exactly where your home is",
-          text: "The municipality of Zonza includes the mountain village and a coastal area around Sainte-Lucie-de-Porto-Vecchio and Pinarello. In your enquiry, specify the area, address and access arrangements for your home. These details let us confirm whether we can take on management and organise the agreed visits; the municipality name alone is not enough.",
+          text: "The municipality of Zonza includes the mountain village and a coastal area around Sainte-Lucie-de-Porto-Vecchio and Pinarello. In your enquiry, specify the area, address and access arrangements for your home. These details let us confirm whether we can take on management and organise the agreed visits. The municipality name alone is not enough.",
         },
         {
           title: "Preparation that fits your home",
@@ -852,7 +852,7 @@ export const pages: Record<Locale, PageContent[]> = {
       eyebrow: "Lecci · Saint-Cyprien · Southern Corsica",
       heading: "Rental management in Lecci and Saint-Cyprien, Corsica.",
       intro:
-        "Preparing the listing, responding to guests and arranging the home between stays: we bring these tasks together in full management in Lecci and Saint-Cyprien. You no longer have to coordinate each step; we agree the services and costs together.",
+        "Preparing the listing, responding to guests and arranging the home between stays: we bring these tasks together in full management in Lecci and Saint-Cyprien. You no longer have to coordinate each step. We agree the services and costs together.",
       image: "villa_amichi",
       imageAlt: "Villa d’Amichi, an Inastia portfolio home in Pinarello",
       sections: [
@@ -880,7 +880,7 @@ export const pages: Record<Locale, PageContent[]> = {
         },
         {
           title: "Your calendar, your choices",
-          text: "Your personal stays are agreed and blocked in the calendar, taking account of confirmed bookings and the arrangements agreed together. We coordinate bookings and stays; you keep the decisions that remain yours about the home. Services, costs and terms are specified before management begins.",
+          text: "Your personal stays are agreed and blocked in the calendar, taking account of confirmed bookings and the arrangements agreed together. We coordinate bookings and stays. You keep the decisions that remain yours about the home. Services, costs and terms are specified before management begins.",
         },
       ],
       faq: [
@@ -907,7 +907,7 @@ export const pages: Record<Locale, PageContent[]> = {
         {
           question: "What stays in your hands with full management?",
           answer:
-            "You keep your personal stays and the decisions that remain yours. We manage the listing, bookings and local coordination within the agreed scope; services, linen and costs are detailed in the proposal.",
+            "You keep your personal stays and the decisions that remain yours. We manage the listing, bookings and local coordination within the agreed scope. Services, linen and costs are detailed in the proposal.",
         },
         {
           question:
@@ -957,7 +957,7 @@ export const pages: Record<Locale, PageContent[]> = {
         {
           question: "Do you work with Airbnb, Booking and Abritel?",
           answer:
-            "We create or improve your listings on Airbnb, Booking and Abritel, then keep them up to date and follow bookings. Distribution is part of full management; Inastia is not affiliated with these platforms.",
+            "We create or improve your listings on Airbnb, Booking and Abritel, then keep them up to date and follow bookings. Distribution is part of full management. Inastia is not affiliated with these platforms.",
         },
         {
           question: "What should I send to get started?",
@@ -1007,8 +1007,8 @@ export const pages: Record<Locale, PageContent[]> = {
         },
         {
           title: "Cleaning, linen and supplies",
-          summary: "Coordinated changeovers; cleaning, linen and supplies charged separately to guests.",
-          text: "We take care of cleaning between stays, supplying linen and replenishing consumables. We schedule each visit around arrivals, then check preparation using a checklist and photographs at the end of the visit. Coordination is part of management; cleaning, linen and supplies are charged separately to guests as quoted.",
+          summary: "We coordinate changeovers. Cleaning, linen and supplies are charged separately to guests.",
+          text: "We take care of cleaning between stays, supplying linen and replenishing consumables. We schedule each visit around arrivals, then check preparation using a checklist and photographs at the end of the visit. Coordination is part of management. Cleaning, linen and supplies are charged separately to guests as quoted.",
           items: [
             "Cleaning between stays and linen provision",
             "Replenishing guest supplies",
@@ -1018,7 +1018,7 @@ export const pages: Record<Locale, PageContent[]> = {
         {
           title: "Pricing and calendar",
           summary: "Rates adjusted to the market, with your own stays included in the calendar.",
-          text: "We analyse the local market, season and demand to adjust your nightly prices and encourage bookings. We keep availability up to date and organise the calendar. You choose your own stays; we block those dates while taking confirmed bookings into account.",
+          text: "We analyse the local market, season and demand to adjust your nightly prices and encourage bookings. We keep availability up to date and organise the calendar. You choose your own stays. We block those dates while taking confirmed bookings into account.",
           items: [
             "Rates adjusted for the season, demand and local market",
             "Availability and booking management",
@@ -1037,8 +1037,8 @@ export const pages: Record<Locale, PageContent[]> = {
         },
         {
           title: "Assistance and maintenance",
-          summary: "24/7 guest assistance; repairs and purchases subject to your approval.",
-          text: "Our team can be reached by guests 24 hours a day, 7 days a week. We assess the problem with them, provide initial guidance and arrange the people needed to address it. We report issues to you, and you approve repairs and purchases at your expense. Assistance is available around the clock; the timing of an on-site visit depends on the problem, access and the contractor’s availability.",
+          summary: "24/7 guest assistance. Repairs and purchases require your approval.",
+          text: "Our team can be reached by guests 24 hours a day, 7 days a week. We assess the problem with them, provide initial guidance and arrange the people needed to address it. We report issues to you, and you approve repairs and purchases at your expense. Assistance is available around the clock. The timing of an on-site visit depends on the problem, access and the contractor’s availability.",
           items: [
             "A team guests can reach 24 hours a day, 7 days a week",
             "Problem assessment and contractor arrangements",
@@ -1060,7 +1060,7 @@ export const pages: Record<Locale, PageContent[]> = {
         {
           question: "What does 100% management mean?",
           answer:
-            "We handle every stage: listings, bookings, guests, cleaning and linen, pricing and availability, keys, 24/7 assistance, and deposit and damage follow-up. The commission remains 20% including VAT of accommodation before platform fees. Cleaning, linen and supplies are charged separately to guests; additional repairs and purchases remain at your expense after approval. Full management therefore does not mean every cost is included.",
+            "We handle every stage: listings, bookings, guests, cleaning and linen, pricing and availability, keys, 24/7 assistance, and deposit and damage follow-up. The commission remains 20% including VAT of accommodation before platform fees. Cleaning, linen and supplies are charged separately to guests. Additional repairs and purchases remain at your expense after approval. Full management therefore does not mean every cost is included.",
         },
         {
           question: "Which properties can you manage?",
@@ -1075,7 +1075,7 @@ export const pages: Record<Locale, PageContent[]> = {
         {
           question: "What happens if there is a problem during a stay?",
           answer:
-            "Our team can be reached by guests 24 hours a day, 7 days a week. We assess the problem, provide initial guidance and arrange the people needed to address it. You approve repairs and purchases at your expense. Assistance is available around the clock; on-site work is arranged according to the problem, access and the contractor’s availability.",
+            "Our team can be reached by guests 24 hours a day, 7 days a week. We assess the problem, provide initial guidance and arrange the people needed to address it. You approve repairs and purchases at your expense. Assistance is available around the clock. On-site work is arranged according to the problem, access and the contractor’s availability.",
         },
         {
           question: "Can you take over an existing rental?",
@@ -1133,7 +1133,7 @@ export const pages: Record<Locale, PageContent[]> = {
         },
         {
           title: "You speak directly with our team",
-          text: "Based in Travo, we keep you connected to the care of your home. You speak directly with our team and decide on additional work. Rental payments go to your account; our monthly invoices distinguish our fees from agreed costs. Before work begins, you review the services, costs and terms in the proposal.",
+          text: "Based in Travo, we keep you connected to the care of your home. You speak directly with our team and decide on additional work. Rental payments go to your account. Our monthly invoices distinguish our fees from agreed costs. Before work begins, you review the services, costs and terms in the proposal.",
         },
       ],
       faq: [
@@ -1165,7 +1165,7 @@ export const pages: Record<Locale, PageContent[]> = {
       kind: "audit",
       title: "Free holiday rental review in Corsica | Inastia",
       description:
-        "A free initial review to prepare full management of your Corsican rental. A call back within 24 hours, taking your availability into account; no income forecast.",
+        "A free review to prepare full management of your Corsican rental. We call back within 24 hours at a time that suits you. The review excludes income forecasts.",
       eyebrow: "Free rental review",
       heading: "Identify what to prepare before handing over your rental.",
       intro:
@@ -1188,7 +1188,7 @@ export const pages: Record<Locale, PageContent[]> = {
         },
         {
           title: "3. Consider the next steps before deciding",
-          text: "The review helps you decide whether to move towards full management. If you do, a separate proposal sets out services, commission, costs and terms. You consider it before committing. The review remains free and qualitative; it guarantees neither income nor rental results.",
+          text: "The review helps you decide whether to move towards full management. If you do, a separate proposal sets out services, commission, costs and terms. You consider it before committing. The review remains free and qualitative. It guarantees neither income nor rental results.",
         },
       ],
       faq: [
@@ -1205,7 +1205,7 @@ export const pages: Record<Locale, PageContent[]> = {
         {
           question: "Is the review completed within 24 hours?",
           answer:
-            "The 24-hour commitment is for our call back, taking your availability into account. It begins the conversation and helps clarify your situation; it is not a commitment to complete the whole review within that time.",
+            "The 24-hour commitment is for our call back, taking your availability into account. It begins the conversation and helps clarify your situation. It is not a commitment to complete the whole review within that time.",
         },
         {
           question: "Do you guarantee an income figure?",

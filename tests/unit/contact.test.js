@@ -21,7 +21,7 @@ function consentRecord(overrides = {}) {
   return {
     marketingEmail: false,
     marketingPhone: false,
-    consentVersion: "commercial-2026-09-06-v1",
+    consentVersion: "commercial-2026-12-12-v2",
     consentLocale: "fr",
     consentCollectedAt: new Date().toISOString(),
     ...overrides,
@@ -541,6 +541,21 @@ describe("contact API (all external requests mocked)", () => {
     expect(mail.html).toContain("offres et relances commerciales d’Inastia concernant la gestion complète de locations");
     expect(JSON.stringify(console.info.mock.calls)).not.toContain("marketingEmail");
     expect(JSON.stringify(console.info.mock.calls)).not.toContain("marketingPhone");
+  });
+
+  it.each([
+    ["fr", "commercial-2026-09-06-v1", "contact@inastia.fr ; pour les appels commerciaux"],
+    ["en", "commercial-2026-09-06-v1", "contact@inastia.fr; for marketing calls"],
+    ["fr", "commercial-2026-12-12-v2", "contact@inastia.fr. Pour les appels commerciaux"],
+    ["en", "commercial-2026-12-12-v2", "contact@inastia.fr. For marketing calls"],
+  ])("keeps the wording shown in %s for form version %s", async (consentLocale, consentVersion, wording) => {
+    fetch.mockResolvedValueOnce({ ok: true, json: async () => ({ success: true, hostname: "inastia.fr" }) });
+    fetch.mockResolvedValueOnce({ ok: true, json: async () => ({ id: "fa64e6ef-875e-4e75-b9a1-593bdedb2629" }) });
+    const res = await request({ ...valid, ...consentRecord({ consentLocale, consentVersion }) });
+    expect(res.status).toHaveBeenCalledWith(200);
+    const mail = JSON.parse(fetch.mock.calls[1][1].body);
+    expect(mail.html).toContain(consentVersion);
+    expect(mail.html).toContain(wording);
   });
 
   it("keeps legacy requests without checkboxes explicitly opted out", async () => {
