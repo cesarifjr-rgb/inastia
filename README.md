@@ -88,7 +88,9 @@ La page d’accueil associe le dessin du soleil et de la clé à deux paysages e
 
 L’équipe est présentée collectivement, conformément au choix actuel de ne pas publier de prénoms. Le suivi d’une rotation décrit le processus annoncé ; il ne constitue pas un cas client ni un document de mission réelle. Les extraits Google de `src/reviews.ts` sont des avis de voyageurs conservés dans leur langue d’origine, avec auteur, date de séjour et lien source. La note globale porte sa date de relevé, le 5 septembre 2026. Ces contenus sont statiques : vérifier manuellement les sources avant de les actualiser ; ne pas les présenter comme une synchronisation Google ni comme des témoignages propriétaires.
 
-La fonction `hospitalityArt(locale)` de `src/art.ts` génère le SVG intégré au HTML en français ou en anglais. Le site ne nécessite ni modèle 3D, ni WebGL, ni Blender. Les preuves des anciennes scènes restent hors dépôt.
+La fonction `hospitalityArt(locale)` de `src/art.ts` génère le SVG intégré au HTML en français ou en anglais. L’accueil présente également un film décoratif de 20 secondes, en boucle et sans piste audio. Les objets 3D et les reflets ont été calculés avant la publication. La compilation du site et la lecture du film ne nécessitent ni moteur 3D ni dépendance vidéo.
+
+Les quatre fichiers de `public/films` sont des variantes du même plan. La première image est disponible en AVIF et WebP dans `public/images/rivage-brise-*`. Conserver le cadrage et le premier plan synchronisés lors du remplacement du film. Le navigateur choisit la version mobile jusqu’à 760 px, puis le format compatible. Les détails et les conditions de lecture figurent dans [la documentation des ressources](docs/frontend-resources.md).
 
 Chrome doit être disponible pour produire la carte de partage en local. Depuis la racine, exécuter la commande suivante.
 
