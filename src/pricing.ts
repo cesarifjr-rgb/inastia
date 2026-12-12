@@ -39,7 +39,7 @@ export function pricing(locale: Locale, detailed = true): string {
         <p>${t(locale, "Vous encaissez directement les loyers. Vos honoraires de gestion et les autres prestations sont identifiés séparément, dans votre proposition puis sur vos factures.", "You receive rental income directly. Management fees and other services are itemised separately in your proposal and then on your invoices.")}</p>
         <a class="text-link" href="#detail-tarif">${t(locale, "Voir ce qui est inclus et ce qui ne l’est pas", "See what is included and what is separate")}${arrow}</a>
       </div>
-      <div class="pricing-calculator" data-pricing-calculator data-locale="${locale}" aria-labelledby="pricing-example-title">
+      <div class="pricing-calculator" role="group" data-pricing-calculator data-locale="${locale}" aria-labelledby="pricing-example-title">
         <div class="pricing-calculator-body"><h3 id="pricing-example-title">${t(locale, "Calculer mes honoraires", "Calculate my fees")}</h3>
           <div class="pricing-input-row"><label for="pricing-revenue">${t(locale, "Montant des nuitées", "Accommodation amount")}</label><div class="pricing-input"><input id="pricing-revenue" type="number" min="0" max="1000000" step="0.01" value="5000" inputmode="decimal" aria-describedby="pricing-example-note pricing-error" disabled><span>€</span></div></div>
           <div class="pricing-input-row"><label for="pricing-platform-rate">${t(locale, "Frais de plateforme pour cet exemple", "Platform fee for this example")}</label><div class="pricing-input"><input id="pricing-platform-rate" type="number" min="0" max="100" step="0.01" value="17" inputmode="decimal" aria-describedby="pricing-platform-note pricing-error" disabled><span>%</span></div></div>
