@@ -3,19 +3,23 @@ let disposeArt: (() => void) | undefined;
 export function initManagementArt(): () => void {
   if (disposeArt) return disposeArt;
   const scenes = Array.from(document.querySelectorAll<HTMLElement>("[data-management-art]"));
-  if (!scenes.length || typeof IntersectionObserver === "undefined") return () => {};
-  const preference = matchMedia("(prefers-reduced-motion: reduce)");
-  const visible = new Set<HTMLElement>();
+  const film = document.querySelector<HTMLVideoElement>(".rivage video");
+  if ((!scenes.length && !film) || typeof IntersectionObserver === "undefined") return () => {};
+  const visible = new Set<Element>();
   let suspended = false;
   const update = (): void => {
-    const motion = document.documentElement.dataset.motion;
-    const allowed = !suspended && !document.hidden && motion !== "paused" && (motion === "running" || !preference.matches);
+    const allowed = !suspended && !document.hidden && document.documentElement.dataset.motion === "running";
     scenes.forEach((scene) => { scene.dataset.artRunning = String(allowed && visible.has(scene)); });
+    if (!film) return;
+    if (!allowed || !visible.has(film)) film.pause();
+    else if (film.paused) {
+      // Low Power Mode can reject playback. The matching still remains available.
+      void film.play().catch(() => {});
+    }
   };
   const observer = new IntersectionObserver((entries) => {
     entries.forEach((entry) => {
-      const scene = entry.target.closest<HTMLElement>("[data-management-art]");
-      if (!scene) return;
+      const scene = entry.target.closest("[data-management-art]") ?? entry.target;
       if (entry.isIntersecting) visible.add(scene);
       else visible.delete(scene);
     });
@@ -25,8 +29,17 @@ export function initManagementArt(): () => void {
     const drawing = scene.querySelector(".management-art-scene");
     if (drawing) observer.observe(drawing);
   });
-  const mutation = new MutationObserver(update);
-  mutation.observe(document.documentElement, { attributes: true, attributeFilter: ["data-motion"] });
+  const observeFilm = (): void => {
+    if (!film) return;
+    const network = (navigator as Navigator & { connection?: { saveData?: boolean; effectiveType?: string } }).connection;
+    if (network?.saveData || network?.effectiveType?.endsWith("2g") || matchMedia("(prefers-reduced-data: reduce)").matches) return;
+    film.onplaying = () => film.classList.add("has-frame");
+    film.onerror = () => film.classList.remove("has-frame");
+    observer.observe(film);
+  };
+  // Give the illustration, typography and interactions priority over the film.
+  if (document.readyState === "complete") observeFilm();
+  else window.addEventListener("load", observeFilm, { once: true });
   const show = (): void => { suspended = false; update(); };
   const hide = (event: PageTransitionEvent): void => {
     suspended = true;
@@ -34,17 +47,18 @@ export function initManagementArt(): () => void {
     if (!event.persisted) disposeArt?.();
   };
   document.addEventListener("visibilitychange", update);
-  preference.addEventListener("change", update);
+  window.addEventListener("inastia:motion", update);
   window.addEventListener("pageshow", show);
   window.addEventListener("pagehide", hide);
   disposeArt = () => {
     observer.disconnect();
-    mutation.disconnect();
+    window.removeEventListener("load", observeFilm);
     document.removeEventListener("visibilitychange", update);
-    preference.removeEventListener("change", update);
+    window.removeEventListener("inastia:motion", update);
     window.removeEventListener("pageshow", show);
     window.removeEventListener("pagehide", hide);
     scenes.forEach((scene) => { scene.dataset.artRunning = "false"; });
+    film?.pause();
     disposeArt = undefined;
   };
   update();

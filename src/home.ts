@@ -66,10 +66,18 @@ export function home(locale: Locale): string {
   ];
   return `
   <section class="home-hero hero hero--photo" data-enter aria-labelledby="home-title">
-    <picture class="rivage" aria-hidden="true">
-      <source type="image/avif" srcset="/images/rivage-960.avif 960w, /images/rivage-1320.avif 1320w, /images/rivage-1672.avif 1672w" sizes="(max-width: 760px) 150vw, 95vw">
-      <img src="/images/rivage-1320.webp" srcset="/images/rivage-960.webp 960w, /images/rivage-1320.webp 1320w, /images/rivage-1672.webp 1672w" sizes="(max-width: 760px) 150vw, 95vw" fetchpriority="high" alt="" width="1672" height="941">
-    </picture>
+    <div class="rivage" aria-hidden="true">
+      <picture>
+        <source type="image/avif" srcset="/images/rivage-brise-960.avif 960w, /images/rivage-brise-1320.avif 1320w, /images/rivage-brise-1672.avif 1672w" sizes="(max-width: 760px) 150vw, 95vw">
+        <img src="/images/rivage-brise-1320.webp" srcset="/images/rivage-brise-960.webp 960w, /images/rivage-brise-1320.webp 1320w, /images/rivage-brise-1672.webp 1672w" sizes="(max-width: 760px) 150vw, 95vw" fetchpriority="high" alt="" width="1672" height="941">
+      </picture>
+      <video muted playsinline loop preload="none" disablepictureinpicture disableremoteplayback tabindex="-1">
+        <source media="(max-width: 760px)" src="/films/brise-mobile-av1.mp4" type='video/mp4; codecs="av01.0.04M.08"'>
+        <source media="(max-width: 760px)" src="/films/brise-mobile.mp4" type="video/mp4">
+        <source src="/films/brise-av1.mp4" type='video/mp4; codecs="av01.0.08M.08"'>
+        <source src="/films/brise.mp4" type="video/mp4">
+      </video>
+    </div>
     <div class="hero-main container">
       <div class="hero-copy">
         <p class="hero-signature"><span class="hero-visual" data-hospitality-scene data-illustration-active="false" aria-hidden="true">${hospitalityArt(locale)}</span>${t(locale, "Conciergerie familiale", "Family-run property care")}</p>

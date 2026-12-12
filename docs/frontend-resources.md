@@ -5,7 +5,7 @@ choix en français et en anglais :
 
 | Pages | Fonctionnalités supplémentaires | Styles supplémentaires |
 | --- | --- | --- |
-| Accueil | Scène de gestion, calculateur | home, management, management-art, pricing |
+| Accueil | Film du rivage, scène de gestion, calculateur | home, management, management-art, pricing |
 | Gestion complète | Scène de gestion, calculateur et ouverture des prestations par ancre | management, management-art, pricing |
 | Contact | Formulaire et validations | Aucun |
 | Première mise en location | Checklist | first-rental |
@@ -26,6 +26,30 @@ Elles gardent un mouvement de 10 px sur 250 ms, toujours lisible, annulé au foc
 ou à la pause. Les mouvements CSS de l'illustration et leur suspension sont
 conservés. Les styles du formulaire restent dans la base commune, y compris les
 champs spécifiques à l'intendance.
+
+## Film du rivage
+
+Les accueils français et anglais partagent une boucle muette de 20 secondes à
+30 images par seconde. Le texte, les liens et les commandes restent en HTML.
+Le premier plan, en AVIF ou WebP, bénéficie de la priorité haute. La vidéo
+intégrée utilise `preload="none"`. Son observation commence après le chargement
+de la page. Le navigateur privilégie AV1 et peut utiliser H.264.
+
+| Format | Largeur du film | AV1 | H.264 |
+| --- | --- | --- | --- |
+| Mobile jusqu’à 760 px | 960 px | 521 598 octets | 587 713 octets |
+| Autres écrans | 1 664 px en AV1, 1 440 px en H.264 | 1 293 052 octets | 1 300 897 octets |
+
+Le module `src/management-art-client.ts` utilise la préférence de mouvement
+partagée, le bouton de pause et la visibilité du film. La lecture s’arrête hors
+champ et lors d’un changement d’onglet. Le choix de réduire les animations
+permet de lancer le film à la demande. Les navigateurs qui signalent une
+économie de données ou un réseau 2G gardent l’affiche. Celle-ci reste aussi
+visible sans JavaScript et si le navigateur refuse la lecture.
+
+`tests/rivage-film.spec.ts` vérifie les conditions de lecture, la pause,
+la sélection d’un seul format et les limites de taille. Les budgets de scripts
+et de styles sont vérifiés séparément par `tests/page-resources.spec.ts`.
 
 ## Première étape : séparation des ressources, 23 septembre 2026
 
