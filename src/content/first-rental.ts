@@ -72,8 +72,8 @@ export const firstRentalChecklist: Record<Locale, { title: string; items: { titl
       title: "Préparer la maison",
       items: [
         { title: "Prévoir chaque couchage et le linge", detail: "Notez les dimensions des lits et contrôlez matelas, protections, oreillers et occultation. Préparez les draps, serviettes et un stock de remplacement adapté aux rotations, avec un rangement identifié." },
-        { title: "Équiper la cuisine pour tous les voyageurs", detail: "Comptez vaisselle, verres, couverts et places à table selon la capacité annoncée. Vérifiez ustensiles, casseroles, réfrigérateur, cuisson, poubelles et matériel de ménage ; complétez ce qui manque." },
-        { title: "Tester les équipements et les accès", detail: "Essayez l’eau chaude, les éclairages, les appareils, le Wi-Fi et la climatisation s’ils sont proposés. Testez volets, serrures et portail ; repérez les coupures d’eau et d’électricité et les réparations à effectuer." },
+        { title: "Équiper la cuisine pour tous les voyageurs", detail: "Comptez vaisselle, verres, couverts et places à table selon la capacité annoncée. Vérifiez ustensiles, casseroles, réfrigérateur, cuisson, poubelles et matériel de ménage. Complétez ce qui manque." },
+        { title: "Tester les équipements et les accès", detail: "Essayez l’eau chaude, les éclairages, les appareils, le Wi-Fi et la climatisation s’ils sont proposés. Testez volets, serrures et portail. Repérez les coupures d’eau et d’électricité et les réparations à effectuer." },
         { title: "Contrôler la sécurité et les extérieurs", detail: "Vérifiez le détecteur de fumée, les escaliers, garde-corps et éclairages d’accès. Pour une piscine, faites vérifier le dispositif de sécurité adapté. Prévoyez les consignes d’urgence et les restrictions locales d’usage du barbecue." },
       ],
     },
@@ -82,8 +82,8 @@ export const firstRentalChecklist: Record<Locale, { title: string; items: { titl
       items: [
         { title: "Faire un inventaire et libérer les rangements", detail: "Listez les équipements pièce par pièce et photographiez leur état. Mettez les objets personnels à l’abri et laissez de la place dans les placards pour les voyageurs." },
         { title: "Photographier une maison prête à accueillir", detail: "Préparez les lits, rangez les pièces et photographiez chambres, salles d’eau, cuisine et extérieurs. Montrez les espaces réellement accessibles et les particularités utiles, sans masquer les contraintes." },
-        { title: "Décrire le logement avec précision", detail: "Précisez couchages, salles d’eau, stationnement et équipements disponibles. Signalez escaliers, accès difficile ou espaces partagés ; fixez les règles concernant animaux, tabac, bruit et capacité d’accueil." },
-        { title: "Vérifier les prix et les calendriers", detail: "Définissez les prix par période, la durée minimale et les conditions de réservation. Distinguez nuitées, frais de plateforme, gestion, ménage, linge et taxe de séjour ; vérifiez la cohérence des disponibilités entre annonces." },
+        { title: "Décrire le logement avec précision", detail: "Précisez couchages, salles d’eau, stationnement et équipements disponibles. Signalez escaliers, accès difficile ou espaces partagés. Fixez les règles concernant animaux, tabac, bruit et capacité d’accueil." },
+        { title: "Vérifier les prix et les calendriers", detail: "Définissez les prix par période, la durée minimale et les conditions de réservation. Distinguez nuitées, frais de plateforme, gestion, ménage, linge et taxe de séjour. Vérifiez la cohérence des disponibilités entre annonces." },
       ],
     },
     {
@@ -110,8 +110,8 @@ export const firstRentalChecklist: Record<Locale, { title: string; items: { titl
       title: "Prepare the home",
       items: [
         { title: "Plan every bed and the linen", detail: "Record bed sizes and check mattresses, protectors, pillows and blackout curtains or shutters. Prepare sheets, towels and spare sets suited to changeovers, with a designated storage area." },
-        { title: "Equip the kitchen for every guest", detail: "Count dishes, glasses, cutlery and dining seats against the advertised capacity. Check utensils, pans, the fridge, cooking facilities, bins and cleaning equipment; replace anything missing." },
-        { title: "Test equipment and access", detail: "Try the hot water, lights, appliances, Wi-Fi and air conditioning where offered. Test shutters, locks and gates; locate water and electricity shut-offs and identify repairs to make." },
+        { title: "Equip the kitchen for every guest", detail: "Count dishes, glasses, cutlery and dining seats against the advertised capacity. Check utensils, pans, the fridge, cooking facilities, bins and cleaning equipment. Replace anything missing." },
+        { title: "Test equipment and access", detail: "Try the hot water, lights, appliances, Wi-Fi and air conditioning where offered. Test shutters, locks and gates. Locate water and electricity shut-offs and identify repairs to make." },
         { title: "Check safety and outdoor areas", detail: "Check the smoke detector, stairs, railings and entrance lighting. For a pool, have the appropriate safety system checked. Prepare emergency instructions and check local restrictions on barbecue use." },
       ],
     },
@@ -120,8 +120,8 @@ export const firstRentalChecklist: Record<Locale, { title: string; items: { titl
       items: [
         { title: "Make an inventory and clear storage space", detail: "List equipment room by room and photograph its condition. Put personal belongings away securely and leave cupboard space for guests." },
         { title: "Photograph a home ready for guests", detail: "Make the beds, tidy the rooms and photograph bedrooms, bathrooms, kitchen and outdoor areas. Show the spaces guests can actually use and helpful details without hiding limitations." },
-        { title: "Describe the home accurately", detail: "Specify beds, bathrooms, parking and available amenities. Mention stairs, difficult access or shared spaces; set rules for pets, smoking, noise and guest numbers." },
-        { title: "Check prices and calendars", detail: "Set seasonal prices, minimum stays and booking terms. Separate accommodation charges, platform fees, management, cleaning, linen and tourist tax; check availability is consistent across listings." },
+        { title: "Describe the home accurately", detail: "Specify beds, bathrooms, parking and available amenities. Mention stairs, difficult access or shared spaces. Set rules for pets, smoking, noise and guest numbers." },
+        { title: "Check prices and calendars", detail: "Set seasonal prices, minimum stays and booking terms. Separate accommodation charges, platform fees, management, cleaning, linen and tourist tax. Check availability is consistent across listings." },
       ],
     },
     {
@@ -140,14 +140,14 @@ export const firstRentalFaq: Record<Locale, { question: string; answer: string }
   fr: [
     { question: "Ma maison doit-elle être prête avant de vous contacter ?", answer: "Non. Vous pouvez nous présenter votre projet même sans annonce et avant la préparation du logement. Le premier échange permet d’identifier les priorités et d’examiner une prise en charge possible. Les prestations, les coûts et les modalités sont précisés avant le démarrage." },
     { question: "Puis-je garder des semaines pour ma famille ?", answer: "Oui. Vous choisissez vos périodes d’occupation et nous les intégrons au calendrier, en tenant compte des réservations déjà confirmées. Le mieux est de prévoir vos séjours personnels dès la préparation de la saison." },
-    { question: "Combien de temps faut-il pour commencer ?", answer: "Cela dépend de l’état du logement, des équipements, des démarches applicables et des interventions à organiser. Nous examinons ces points avant de convenir d’une date. Le rappel sous 24 h annoncé pour l’audit gratuit concerne le premier échange, selon vos disponibilités ; il ne correspond pas à un délai de mise en location." },
+    { question: "Combien de temps faut-il pour commencer ?", answer: "Cela dépend de l’état du logement, des équipements, des démarches applicables et des interventions à organiser. Nous examinons ces points avant de convenir d’une date. Le rappel sous 24 h annoncé pour l’audit gratuit concerne le premier échange, selon vos disponibilités. Il ne correspond pas à un délai de mise en location." },
     { question: "Que comprend l’audit gratuit si je n’ai pas encore d’annonce ?", answer: "Nous échangeons sur la maison, votre projet et les priorités de préparation. Cet audit est qualitatif : il aide à déterminer les prochaines étapes, sans prévision de revenus ni garantie de réservations. Vous pouvez ensuite examiner une proposition de gestion complète." },
     { question: "Pouvez-vous seulement créer mon annonce ?", answer: "La préparation de l’annonce et la mise en location s’inscrivent dans notre gestion complète. Nous ne proposons pas de création d’annonce ou de ménage isolés en dehors de nos offres. Si votre maison reste réservée à vos séjours personnels, notre offre d’intendance peut répondre à un autre besoin." },
   ],
   en: [
     { question: "Does my home need to be ready before I contact you?", answer: "No. You can tell us about your plans before the property is prepared and without an existing listing. The first conversation helps identify priorities and consider whether we can take it on. Services, costs and arrangements are specified before work starts." },
     { question: "Can I keep some weeks for my family?", answer: "Yes. You choose your own dates and we include them in the calendar, taking confirmed bookings into account. It is best to plan your personal stays as we prepare the season." },
-    { question: "How long does it take to get started?", answer: "That depends on the condition of the property, its equipment, applicable formalities and any work to arrange. We review these points before agreeing on a date. The callback within 24 hours offered with the free review concerns the first conversation, at a time that suits you; it is not a deadline for launching the rental." },
+    { question: "How long does it take to get started?", answer: "That depends on the condition of the property, its equipment, applicable formalities and any work to arrange. We review these points before agreeing on a date. The callback within 24 hours offered with the free review concerns the first conversation, at a time that suits you. It is not a deadline for launching the rental." },
     { question: "What does the free review cover if I have no listing yet?", answer: "We discuss the house, your plans and preparation priorities. This is a qualitative review to help identify next steps, without an income forecast or guaranteed bookings. You can then consider a full management proposal." },
     { question: "Can you just create my listing?", answer: "Listing preparation and getting the rental started are part of our full management service. We do not offer standalone listing creation or cleaning outside our services. If you keep the home for your own stays, our second-home care service may meet a different need." },
   ],

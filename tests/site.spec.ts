@@ -82,6 +82,19 @@ for (const route of routes) {
     expect(response?.status()).toBe(200);
     await expect(page.locator("h1")).toHaveCount(1);
     await expect(page.locator("h1")).toBeVisible();
+    // Check decoded copy, including closed panels, without matching code or HTML entities.
+    const punctuation = await page.evaluate(() => {
+      const body = document.body.cloneNode(true) as HTMLElement;
+      body.querySelectorAll("script, style").forEach(element => element.remove());
+      const copy = [document.title, body.textContent];
+      for (const element of document.querySelectorAll("meta[content], [aria-label], [alt], [placeholder], [title]")) {
+        for (const name of ["content", "aria-label", "alt", "placeholder", "title"]) {
+          copy.push(element.getAttribute(name) ?? "");
+        }
+      }
+      return copy.join("\n").match(/.{0,35}[;；﹔;].{0,35}/gu) ?? [];
+    });
+    expect(punctuation).toEqual([]);
     const title = await page.title();
     expect(title.length).toBeGreaterThan(15);
     await expect(page.locator('meta[name="description"]')).toHaveAttribute(

@@ -102,7 +102,7 @@ export const partnerFaq: Record<Locale, { id: string; question: string; answer: 
     {
       id: "role-partenaire",
       question: "Qui échange avec le propriétaire après une mise en relation ?",
-      answer: "Inastia prend en charge les échanges commerciaux, la proposition et l’éventuelle signature. Votre rôle dans cette démarche est la mise en relation ; son cadre est précisé avant de transmettre le contact. Nous convenons ensemble des modalités de présentation et des informations à partager avec vous, avec l’accord des personnes concernées.",
+      answer: "Inastia prend en charge les échanges commerciaux, la proposition et l’éventuelle signature. Votre rôle dans cette démarche est la mise en relation. Son cadre est précisé avant de transmettre le contact. Nous convenons ensemble des modalités de présentation et des informations à partager avec vous, avec l’accord des personnes concernées.",
     },
     {
       id: "conditions-recommandation",
@@ -129,7 +129,7 @@ export const partnerFaq: Record<Locale, { id: string; question: string; answer: 
     {
       id: "role-partenaire",
       question: "Who speaks with the owner after an introduction?",
-      answer: "Inastia handles the commercial discussions, proposal and any eventual contract. Your role is the introduction; we agree its terms before any contact details are shared. Together, we discuss how to make the introduction and which information to share with you, with the permission of those involved.",
+      answer: "Inastia handles the commercial discussions, proposal and any eventual contract. Your role is the introduction. We agree its terms before any contact details are shared. Together, we discuss how to make the introduction and which information to share with you, with the permission of those involved.",
     },
     {
       id: "conditions-recommandation",

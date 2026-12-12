@@ -15,7 +15,7 @@ export function privateConcierge(locale: Locale): string {
         <h1 id="private-title">${t(locale, "Vos vacances.<br><em>Les services<br>qui vont avec.</em>", "Your holiday.<br><em>The services<br>to go with it.</em>")}</h1>
         <p class="private-lead">${t(locale, "Un chef à la maison, une journée en bateau, un massage ou les courses livrées à votre arrivée. Choisissez les prestations qui feront partie de votre séjour en Corse.", "A chef at home, a day on a boat, a massage or groceries delivered for your arrival. Choose the services you would like during your stay in Corsica.")}</p>
         <a class="button" href="#prestations">${t(locale, "Découvrir les prestations", "Explore the services")}${arrow}</a>
-        <p class="private-season">${t(locale, "Notre conciergerie privée est disponible dès maintenant. Présentez-nous vos envies ; chaque prestation est proposée sur devis, selon les disponibilités.", "Our private concierge services are available now. Share your wishes; each service is offered by quotation, subject to availability.")}</p>
+        <p class="private-season">${t(locale, "Notre conciergerie privée est disponible dès maintenant. Présentez-nous vos envies. Chaque prestation est proposée sur devis, selon les disponibilités.", "Our private concierge services are available now. Share your wishes. Each service is offered by quotation, subject to availability.")}</p>
       </div>
       <figure class="private-hero-art">${illustration(locale)}</figure>
     </section>
