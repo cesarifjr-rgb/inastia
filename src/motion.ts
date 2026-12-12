@@ -2,7 +2,7 @@ export function initMotion(): void {
   const root = document.documentElement;
   const reduced = matchMedia("(prefers-reduced-motion: reduce)");
   const toggle = document.querySelector<HTMLButtonElement>("#motion-toggle");
-  const hero = document.querySelector(".hero-copy");
+  const hero = document.querySelector(".hero-copy h1");
   let paused = reduced.matches;
   let cleanup: (() => void) | undefined;
   const illustration = document.querySelector<HTMLElement>(
@@ -54,19 +54,18 @@ export function initMotion(): void {
       return;
     }
     if (!hero && targets.length === 0) return;
-    const animations = new Map<Element, Animation>();
-    function enter(element: Element, easing: string): void {
-      // Content is always readable, including when Web Animations is unavailable.
-      if (typeof element.animate !== "function") return;
-      const animation = element.animate(
-        [{ transform: "translateY(12px)" }, { transform: "translateY(0)" }],
-        { duration: 220, easing },
+    const entrances = new Map<Element, Animation>();
+    function enter(element: Element): void {
+      const animation = element.animate?.(
+        [{ transform: "translateY(10px)" }, { transform: "translateY(0)" }],
+        { duration: 250, easing: "ease-out" },
       );
-      animations.set(element, animation);
-      animation.addEventListener("finish", () => animations.delete(element), { once: true });
+      if (animation) {
+        entrances.set(element, animation);
+        animation.onfinish = () => entrances.delete(element);
+      }
     }
-    const visual = document.querySelector(".hero-visual");
-    if (hero && visual && window.scrollY < 30) enter(visual, "cubic-bezier(0.215, 0.61, 0.355, 1)");
+    if (hero && window.scrollY < 30) enter(hero);
     const observer = new IntersectionObserver(entries => {
       if (paused || suspended) return;
       for (const entry of entries) {
@@ -74,7 +73,7 @@ export function initMotion(): void {
         observer.unobserve(entry.target);
         if (entry.target.classList.contains("is-visible")) continue;
         entry.target.classList.add("is-visible");
-        enter(entry.target, "cubic-bezier(0.165, 0.84, 0.44, 1)");
+        enter(entry.target);
       }
     }, { rootMargin: "0px 0px -6% 0px" });
     targets.forEach(element => {
@@ -85,14 +84,14 @@ export function initMotion(): void {
       const block = event.target.closest<HTMLElement>("[data-reveal]");
       if (!block) return;
       observer.unobserve(block);
-      animations.get(block)?.cancel();
-      animations.delete(block);
+      entrances.get(block)?.cancel();
+      entrances.delete(block);
       block.classList.add("is-visible");
     };
     document.addEventListener("focusin", onFocus);
     cleanup = () => {
       observer.disconnect();
-      animations.forEach(animation => animation.cancel());
+      entrances.forEach(animation => animation.cancel());
       document.removeEventListener("focusin", onFocus);
     };
   }

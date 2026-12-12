@@ -55,9 +55,9 @@ export function home(locale: Locale): string {
     },
   ];
   const properties = [
-    { image: "villa_amichi", name: "Villa d’Amichi", location: "Pinarello · Zonza", type: t(locale, "Villa", "Villa") },
-    { image: "casa_verde", name: "Casa Verde", location: "Pinarello · Zonza", type: t(locale, "Maison", "House") },
-    { image: "villa_lova", name: "Cala Lova", location: "Cala d’Oro · Solenzara", type: t(locale, "Maison de caractère", "Character home") },
+    { image: "villa_amichi", sector: zones[2][1], name: "Villa d’Amichi", location: "Pinarello · Zonza", type: t(locale, "Villa", "Villa") },
+    { image: "casa_verde", sector: zones[2][1], name: "Casa Verde", location: "Pinarello · Zonza", type: t(locale, "Maison", "House") },
+    { image: "villa_lova", sector: zones[1][1], name: "Cala Lova", location: "Cala d’Oro · Solenzara", type: t(locale, "Maison de caractère", "Character home") },
   ];
   const steps = [
     [t(locale, "Présentez-nous votre maison.", "Tell us about your home."), t(locale, "Où se trouve votre logement ? Est-il déjà loué ? Quand souhaitez-vous déléguer sa gestion ? Quelques informations suffisent pour ouvrir la discussion.", "Where is your home? Is it already rented out? When would you like us to take over? A few details are enough to start the conversation.")],
@@ -65,20 +65,26 @@ export function home(locale: Locale): string {
     [t(locale, "Examinez votre proposition.", "Review your proposal."), t(locale, "Vous recevez une proposition précisant les prestations, la commission et les frais éventuels. Une fois le cadre convenu, nous organisons la prise en charge de votre location.", "You receive a proposal setting out services, commission and any additional costs. Once the terms are agreed, we arrange to take over management of your rental.")],
   ];
   return `
-  <section class="home-hero">
-    <div class="hero-aura" aria-hidden="true"></div>
-    <div class="hero-topline container"><p class="eyebrow"><span class="status-dot" aria-hidden="true"></span>${t(locale, "CONCIERGERIE FAMILIALE EN CORSE", "FAMILY-RUN PROPERTY CARE IN CORSICA")}</p><span class="hero-coordinate" aria-hidden="true">42° N · 09° E</span></div>
+  <section class="home-hero hero hero--photo" data-enter aria-labelledby="home-title">
+    <picture class="rivage" aria-hidden="true">
+      <source type="image/avif" srcset="/images/rivage-960.avif 960w, /images/rivage-1320.avif 1320w, /images/rivage-1672.avif 1672w" sizes="(max-width: 760px) 150vw, 95vw">
+      <img src="/images/rivage-1320.webp" srcset="/images/rivage-960.webp 960w, /images/rivage-1320.webp 1320w, /images/rivage-1672.webp 1672w" sizes="(max-width: 760px) 150vw, 95vw" fetchpriority="high" alt="" width="1672" height="941">
+    </picture>
     <div class="hero-main container">
-      <div class="hero-copy"><h1><span>${t(locale, "Votre location en Corse.", "Your holiday rental in Corsica.")}</span><span class="hero-accent">${t(locale, "On s’occupe de tout.", "We take care of everything.")}</span></h1>
-      <p class="hero-description">${t(locale, "Notre équipe familiale gère votre location de A à Z. Vous profitez de votre maison et encaissez directement les loyers ; nous prenons en charge l’organisation des séjours.", "Our family team manages your rental from start to finish. You enjoy your home and receive rental income directly; we take care of organising the stays.")}</p>
-      <p class="hero-assistance">${t(locale, "Assistance voyageurs 24 h/24, 7 j/7", "Guest assistance available 24/7")}</p>
-      <p class="hero-location">${t(locale, "Votre conciergerie familiale, de Ghisonaccia à Porto-Vecchio.", "Your family-run property management team, from Ghisonaccia to Porto-Vecchio.")}</p>
-      <div class="hero-actions"><a class="button" href="${contactPath(locale, "gestion")}">${t(locale, "Parlons de votre logement", "Let’s talk about your property")}${arrow}</a><a class="text-link" href="#tarifs">${t(locale, "Comprendre les honoraires", "Understand our fees")}</a></div>
-      <p class="hero-contact-note">${t(locale, "Présentez-nous votre logement et vos besoins pour préparer un premier échange avec notre équipe.", "Tell us about your property and your needs to prepare a first conversation with our team.")}</p>
-      <p class="hero-reassurance">${t(locale, "20 % TTC des nuitées, avant frais de plateforme. Hors ménage, linge et taxe de séjour.", "20% incl. VAT of accommodation charges, before platform fees. Excluding cleaning, linen and tourist tax.")}</p></div>
-      <div class="hero-visual" data-hospitality-scene data-illustration-active="false" aria-hidden="true">${hospitalityArt(locale)}</div>
+      <div class="hero-copy">
+        <p class="hero-signature"><span class="hero-visual" data-hospitality-scene data-illustration-active="false" aria-hidden="true">${hospitalityArt(locale)}</span>${t(locale, "Conciergerie familiale", "Family-run property care")}</p>
+        <h1 id="home-title">${t(locale, "Votre location", "Your home")} <span class="hero-accent">${t(locale, "en Corse.", "in Corsica.")}</span></h1>
+        <p class="hero-description"><span class="territory-note">${t(locale, "De Ghisonaccia à Porto-Vecchio, nous gérons votre location de A à Z et veillons sur vos voyageurs 24&nbsp;h/24, 7&nbsp;j/7.", "From Ghisonaccia to Porto-Vecchio, we manage your holiday rental from start to finish and look after guests 24/7.")}</span></p>
+        <div class="hero-actions">
+          <a class="button" href="${contactPath(locale, "gestion")}">${t(locale, "Parlons de votre logement", "Let’s talk about your property")}${arrow}</a>
+          <a class="hero-reassurance" href="#tarifs">${t(locale, "Honoraires de 20 % TTC", "Fees of 20% incl. VAT")}<svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 7l6 6 6-6" stroke="currentColor" stroke-width="1.3"/></svg></a>
+        </div>
+      </div>
     </div>
-    <div class="hero-bottom container"><a class="scroll-cue" href="#services"><span aria-hidden="true">↓</span>${t(locale, "Votre gestion, en un regard", "Your management, at a glance")}</a><p class="territory-note">${t(locale, "De Ghisonaccia à Porto-Vecchio", "From Ghisonaccia to Porto-Vecchio")}</p><button id="motion-toggle" type="button" aria-pressed="false" aria-label="${t(locale, "Mettre les animations en pause", "Pause animations")}" data-pause="${t(locale, "Mettre les animations en pause", "Pause animations")}" data-play="${t(locale, "Reprendre les animations", "Resume animations")}"><span class="motion-icon" aria-hidden="true">Ⅱ</span><span class="motion-label">${t(locale, "Animations", "Animations")}</span></button></div>
+    <div class="hero-bottom container">
+      <a class="scroll-cue" href="#services"><span aria-hidden="true">${arrow}</span>${t(locale, "Découvrir nos services", "Explore our services")}</a>
+      <button id="motion-toggle" type="button" aria-pressed="false" aria-label="${t(locale, "Mettre les animations en pause", "Pause animations")}" data-pause="${t(locale, "Mettre les animations en pause", "Pause animations")}" data-play="${t(locale, "Reprendre les animations", "Resume animations")}"><span class="motion-icon" aria-hidden="true">Ⅱ</span><span class="sr-only">${t(locale, "Animations", "Animations")}</span></button>
+    </div>
   </section>
   <nav class="container home-rental-paths" aria-label="${t(locale, "Votre projet de location", "Your rental plans")}">
     <a href="${path(locale, firstRentalSlug)}"><span><strong>${t(locale, "Première mise en location", "Your first holiday rental")}</strong><span>${t(locale, "Préparer votre première saison, étape par étape", "Prepare for your first season, step by step")}</span></span>${arrow}</a>
@@ -89,15 +95,35 @@ export function home(locale: Locale): string {
     <div class="container home-service-summary"><p>${t(locale, "Vous choisissez vos séjours personnels et validez les dépenses supplémentaires. Nous vous tenons informé du suivi de votre maison.", "You choose your own stays and approve extra expenses. We keep you informed about the care of your home.")}</p><a class="text-link" href="${path(locale, "gestion-airbnb-corse-du-sud")}#section-1">${t(locale, "Voir les sept prestations en détail", "Explore all seven services")}${arrow}</a></div>
   </div>
   ${pricing(locale, false)}
-  <section class="presence-section"><div class="container">
-    <div class="presence-grid"><div class="presence-heading" data-reveal><p class="eyebrow">${t(locale, "UNE ÉQUIPE FAMILIALE", "A FAMILY TEAM")}</p><h2>${t(locale, "Qui suit votre maison<br><em>sur place.</em>", "Who looks after<br><em>your home locally.</em>")}</h2></div><div class="presence-copy" data-reveal><p class="presence-lead">${t(locale, "Une équipe familiale, un lien direct pour votre maison.", "A family team based in Travo, a direct connection to your home.")}</p><p>${t(locale, "Propriétaires nous-mêmes, nous savons que votre maison compte au-delà des réservations. Vous échangez directement avec nous sur le suivi de votre location. Nous coordonnons le quotidien et vous signalons les points qui demandent votre décision, pour que vous restiez informé même à distance.", "As owners ourselves, we know your home matters beyond its bookings. You speak directly with us about your rental. We coordinate the day-to-day work and flag decisions for you, keeping you informed even when you are away.")}</p><a class="text-link" href="${path(locale, "about")}">${t(locale, "Découvrir notre façon de travailler", "Discover how we work")}${arrow}</a></div></div>
-    <div class="local-area" id="zone"><div><h3>${t(locale, "La côte orientale, au quotidien.", "Corsica’s east coast, every day.")}</h3><p>${t(locale, "De Ghisonaccia à Porto-Vecchio, en passant par Ventiseri, Solenzara, Sainte-Lucie de Porto-Vecchio et Lecci. Votre adresse permet de confirmer les prestations possibles.", "From Ghisonaccia to Porto-Vecchio, also covering Prunelli-di-Fiumorbo, Ventiseri, Solaro and Conca. Your address lets us confirm the services available.")}</p></div><div class="zone-list">${zones.map(([name, slug]) => `<a href="${path(locale, slug)}"><span>${name}</span>${arrow}</a>`).join("")}</div></div>
+  <section class="presence-section section" id="zone"><div class="container coast">
+    <div class="presence-copy" data-reveal>
+      <p class="eyebrow">${t(locale,"Une équipe familiale","Our family team")}</p>
+      <h2>${t(locale,"Chez nous, sur la côte orientale.","At home on the east coast.")}</h2>
+      <p>${t(locale,"Propriétaires nous-mêmes, nous suivons votre maison de près. Pour une arrivée tardive, une réparation ou vos propres vacances, vous échangez directement avec nous.", "We own homes here too. Whether you need to arrange a late arrival, a repair or your own holiday, you speak directly to the family looking after your home.")}</p>
+      <a href="${path(locale, "about")}" class="text-link">${t(locale,"Rencontrer l’équipe","Meet the family")}${arrow}</a>
+      <h3>${t(locale,"Nos secteurs en Corse","Where we work in Corsica")}</h3>
+      <div class="zone-list">${zones.map(([name, slug]) => `<a href="${path(locale, slug)}"><span>${name}</span>${arrow}</a>`).join("")}</div>
+      <p class="coast-note">${t(locale,"Votre adresse nous permet de confirmer les prestations possibles.", "We’ll confirm which services are available at your address.")}</p>
+    </div>
+    <picture class="coast-art" aria-hidden="true">
+      <source type="image/avif" srcset="/images/baie-480.avif 480w, /images/baie-800.avif 800w, /images/baie-1122.avif 1122w" sizes="(max-width: 760px) 100vw, (min-width: 1440px) 600px, 45vw">
+      <img width="1122" height="1402" alt="" loading="lazy" decoding="async" src="/images/baie-800.webp" srcset="/images/baie-480.webp 480w, /images/baie-800.webp 800w, /images/baie-1122.webp 1122w" sizes="(max-width: 760px) 100vw, (min-width: 1440px) 600px, 45vw">
+    </picture>
   </div></section>
   <section class="section portfolio-section" id="portfolio"><span id="resultats" class="anchor-target" aria-hidden="true"></span><div class="container">
-    <div class="section-heading" data-reveal><div><p class="eyebrow">${t(locale, "LES MAISONS ET LES SÉJOURS", "HOMES AND STAYS")}</p><h2>${t(locale, "Des maisons qui comptent.<br><em>Des clés qui nous sont confiées.</em>", "Homes that matter.<br><em>Keys entrusted to us.</em>")}</h2></div><p>${t(locale, "Quelques maisons de notre portfolio, sur la côte orientale. Leur configuration, leurs accès et les habitudes de leurs propriétaires guident l’organisation de notre gestion.", "A few homes from our east coast portfolio. Their layout, access and owners’ routines shape how we organise management.")}</p></div>
-    <div class="property-list">${properties.map((property, index) => `<figure class="property-row" data-reveal><span class="property-index">0${index + 1}</span>${picture(property.image, `${property.name} · ${property.location}`, "property-thumb")}<figcaption><span class="eyebrow">${property.type}</span><h3>${property.name}</h3><p>${property.location}</p></figcaption></figure>`).join("")}</div>
+    <div class="section-heading" data-reveal><div><p class="eyebrow">${t(locale, "Nos maisons", "Our homes")}</p>
+      <h2>${t(locale,"De Pinarello à Solenzara","From Pinarello to Solenzara")}</h2></div>
+      <p>${t(locale, "Trois maisons que nous suivons sur la côte orientale. Choisissez une maison pour découvrir son secteur.", "Three homes we care for on the east coast. Choose a home to see our services in the area.")}</p>
+    </div>
+    <div class="property-list">${properties.map(property => `<figure class="property-row" data-reveal>
+      <a href="${path(locale, property.sector)}" aria-label="${t(locale, "Voir les services à", "See services in")} ${property.location} — ${property.name}">
+        ${picture(property.image, `${property.name} · ${property.location}`, "property-thumb")}
+        <span aria-hidden="true">${arrow}</span>
+      </a>
+      <figcaption><span class="eyebrow">${property.type}</span><h3>${property.name}</h3><p>${property.location}</p></figcaption>
+    </figure>`).join("")}</div>
     ${reviews(locale)}
   </div></section>
-  <section class="section process-section" id="processus"><div class="container"><div class="section-heading" data-reveal><div><p class="eyebrow">${t(locale, "DU PREMIER ÉCHANGE AU DÉMARRAGE", "FROM FIRST CONTACT TO GETTING STARTED")}</p><h2>${t(locale, "Ce qui se passe<br><em>après votre demande.</em>", "What happens<br><em>after your enquiry.</em>")}</h2></div><a class="text-link" href="${path(locale, "audit-gratuit-potentiel-locatif")}">${t(locale, "Encore en réflexion ? Découvrez l’audit gratuit", "Still considering it? Explore the free review")}${arrow}</a></div><ol class="process-list">${steps.map(([title, text], index) => `<li data-reveal><span class="step-index">0${index + 1}</span><div><h3>${title}</h3><p>${text}</p></div></li>`).join("")}</ol><p class="process-note">${t(locale, "L’audit est une analyse qualitative, sans prévision de revenus. Le périmètre, le coût et les modalités de l’accompagnement sont précisés avant de commencer.", "The review is qualitative, not a rental income forecast. Scope, cost and arrangements are specified before work begins.")} <a href="/cgv" lang="fr">${t(locale, "Consulter les CGV", "Read the terms (French)")}</a>.</p></div></section>
+  <section class="section process-section" id="processus"><div class="container"><div class="section-heading" data-reveal><div><p class="eyebrow">${t(locale, "Les premières étapes", "First steps")}</p><h2>${t(locale, "Votre demande de gestion", "Your management enquiry")}</h2></div><a class="text-link" href="${path(locale, "audit-gratuit-potentiel-locatif")}">${t(locale, "Encore en réflexion ? Découvrez l’audit gratuit", "Still considering it? Explore the free review")}${arrow}</a></div><ol class="process-list">${steps.map(([title, text], index) => `<li data-reveal><span class="step-index">0${index + 1}</span><div><h3>${title}</h3><p>${text}</p></div></li>`).join("")}</ol><p class="process-note">${t(locale, "L’audit est une analyse qualitative, sans prévision de revenus. Le périmètre, le coût et les modalités de l’accompagnement sont précisés avant de commencer.", "The review is qualitative, not a rental income forecast. Scope, cost and arrangements are specified before work begins.")} <a href="/cgv" lang="fr">${t(locale, "Consulter les CGV", "Read the terms (French)")}</a>.</p></div></section>
   ${faq(locale, questions)}${contactCallout(locale)}`;
 }

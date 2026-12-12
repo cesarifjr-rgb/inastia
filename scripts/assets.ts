@@ -1,5 +1,5 @@
 import sharp from "sharp";
-import { mkdir, copyFile } from "node:fs/promises";
+import { mkdir, access } from "node:fs/promises";
 
 await mkdir("public/images", { recursive: true });
 for (const name of ["villa_amichi", "villa_lova", "casa_verde"]) {
@@ -20,21 +20,11 @@ for (const name of ["villa_amichi", "villa_lova", "casa_verde"]) {
     ]);
   }
 }
-// The social image is generated from the vector illustration by scripts/render-share.ts.
-await mkdir("public/fonts", { recursive: true });
-for (const [family, file] of [
-  ["space-grotesk", "space-grotesk-latin-wght-normal.woff2"],
-  ["manrope", "manrope-latin-wght-normal.woff2"],
+// The customised Latin subsets and their OFL notices are versioned in public/fonts.
+for (const file of [
+  "hanken.woff2", "hanken-grotesk-LICENSE.txt",
+  "newsreader-normal.woff2", "newsreader-italic.woff2", "newsreader-LICENSE.txt",
 ]) {
-  await copyFile(
-    `node_modules/@fontsource-variable/${family}/files/${file}`,
-    `public/fonts/${file}`,
-  );
+  await access(`public/fonts/${file}`);
 }
-for (const family of ["space-grotesk", "manrope"]) {
-  await copyFile(
-    `node_modules/@fontsource-variable/${family}/LICENSE`,
-    `public/fonts/${family}-LICENSE.txt`,
-  );
-}
-console.log("Responsive images and licensed local fonts prepared.");
+console.log("Property photos prepared and local type files verified.");

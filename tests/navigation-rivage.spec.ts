@@ -1,0 +1,47 @@
+import { test, expect } from "@playwright/test";
+
+for (const prefix of ["", "/en"]) {
+  test(`Service menu supports keyboard use and deep links (${prefix || "fr"})`, async ({ page }) => {
+    await page.setViewportSize({ width: 1280, height: 720 });
+    await page.goto(prefix + "/");
+    const menu = page.locator(".service-menu");
+    const trigger = menu.locator("summary");
+    await trigger.focus();
+    await page.keyboard.press("Enter");
+    await page.keyboard.press("Tab");
+    await expect(menu.locator("a").first()).toBeFocused();
+    await page.keyboard.press("Escape");
+    await expect(trigger).toBeFocused();
+    await expect(menu).not.toHaveAttribute("open");
+    await trigger.click();
+    await menu.locator('a[href$="#tarifs"]').click();
+    await expect(page).toHaveURL(/#tarifs$/);
+    await expect(menu).not.toHaveAttribute("open");
+    await expect(page.locator("#pricing-title")).toBeInViewport();
+  });
+
+  test(`First visit keeps both choices and the fee link in view (${prefix || "fr"})`, async ({ page }) => {
+    await page.goto(prefix + "/");
+    await page.evaluate(() => document.fonts.ready);
+    for (const [width, height] of [[320, 640], [390, 844], [1024, 768], [1280, 720], [1440, 900]] as const) {
+      await page.setViewportSize({ width, height });
+      const result = await page.evaluate(() => {
+        const choices = document.querySelector("#ads-consent")!;
+        const fees = document.querySelector(".hero-reassurance")!.getBoundingClientRect();
+        return {
+          clipped: choices.scrollWidth > choices.clientWidth,
+          obscured: fees.bottom > choices.getBoundingClientRect().top,
+          overflow: document.documentElement.scrollWidth > innerWidth,
+          controls: Array.from(choices.querySelectorAll(":scope > div > button"))
+            .filter(button => button.getBoundingClientRect().height >= 44).length,
+        };
+      });
+      expect(result, `${width}px`).toEqual({ clipped: false, obscured: false, overflow: false, controls: 2 });
+    }
+    await page.locator("[data-ads-choice=reject]").click();
+    await expect(page.locator("#ads-consent")).toBeHidden();
+    await page.locator("#ads-consent-settings").click();
+    await expect(page.locator("#consent-analytics")).toBeVisible();
+    await expect(page.locator("#consent-advertising")).toBeVisible();
+  });
+}

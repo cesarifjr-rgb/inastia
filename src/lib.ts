@@ -23,9 +23,9 @@ export function picture(
   className = "",
   priority = false,
 ): string {
-  const sizes =
-    className === "property-thumb"
-      ? "(min-width:1024px) 160px, (min-width:700px) 120px, 77px"
-      : "95px";
-  return `<picture class="${className}"><source type="image/avif" srcset="/images/${name}-240.avif 240w, /images/${name}-480.avif 480w, /images/${name}-800.avif 800w, /images/${name}-1200.avif 1200w" sizes="${sizes}"><img src="/images/${name}-240.webp" srcset="/images/${name}-240.webp 240w, /images/${name}-480.webp 480w, /images/${name}-800.webp 800w, /images/${name}-1200.webp 1200w" sizes="${sizes}" alt="${escape(alt)}" width="1200" height="805" ${priority ? 'fetchpriority="high" loading="eager"' : 'loading="lazy"'} decoding="async"></picture>`;
+  // Landscape photos need enough source height for the portrait crop.
+  const sizes = className === "property-thumb"
+    ? "(max-width:760px) 112vw, (min-width:1440px) 660px, 46vw"
+    : "(max-width:760px) 92vw, (min-width:1440px) 492px, 40vw";
+  return `<picture class="${className}" data-source="Inastia" data-subject="${name}"><source type="image/avif" srcset="/images/${name}-240.avif 240w, /images/${name}-480.avif 480w, /images/${name}-800.avif 800w, /images/${name}-1200.avif 1200w" sizes="${sizes}"><img src="/images/${name}-240.webp" srcset="/images/${name}-240.webp 240w, /images/${name}-480.webp 480w, /images/${name}-800.webp 800w, /images/${name}-1200.webp 1200w" sizes="${sizes}" alt="${escape(alt)}" width="1200" height="${name === "villa_amichi" ? 805 : 669}" ${priority ? 'fetchpriority="high" loading="eager"' : 'loading="lazy"'} decoding="async"></picture>`;
 }

@@ -1,7 +1,7 @@
 export function initMobileContact(): void {
   const main = document.querySelector("main");
   const primary = main?.querySelector<HTMLAnchorElement>(
-    '.home-hero .button[href*="/contact?"], .page-hero .button[href*="/contact?"], .intendance-hero .button[href*="/contact?"], .first-hero .button[href*="/contact?"]',
+    ':is(.home-hero,.page-hero,.intendance-hero,.first-hero) .button[href*="/contact?"]',
   );
   if (!main || !primary || !("IntersectionObserver" in window)) return;
 
@@ -9,10 +9,9 @@ export function initMobileContact(): void {
   const reminder = document.createElement("div");
   reminder.className = "mobile-contact";
   reminder.hidden = true;
-  const link = document.createElement("a");
+  const link = primary.cloneNode(true) as HTMLAnchorElement;
+  link.removeAttribute("id");
   link.className = "button";
-  link.href = primary.getAttribute("href") ?? primary.href;
-  link.innerHTML = primary.innerHTML;
   link.dataset.contactPlacement = "mobile_sticky";
   reminder.append(link);
   main.append(reminder);

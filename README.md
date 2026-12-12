@@ -48,7 +48,8 @@ src/client.ts              Navigation et comportements d'interface
 src/art.ts                 Illustrations SVG/CSS et hospitalityArt(locale) FR/EN
 src/motion.ts              Entrées natives, pause CSS et visibilité de l’illustration
 src/contact.ts             Vérification anti-spam et états du formulaire
-src/styles.css             Styles et tokens de la version sauvegardée
+src/styles.css             Typographie, navigation et styles communs
+src/home.css               Composition de l’accueil et cadrage du littoral
 src/management.css         Composition de l’offre unique
 src/management-art.ts      Illustration de maison et textes FR/EN
 src/management-art.css     Scène SVG/CSS en volume et sélection des volets
@@ -57,11 +58,11 @@ src/pricing.ts             Tarif FR/EN à 20 % TTC et détail des prestations
 src/pricing-client.ts      Exemple de calcul en centimes, taux en points de base
 src/pricing.css            Présentation des tarifs et calcul mobile
 api/contact.js             Fonction Vercel : validation, Turnstile, Resend
-scripts/render-share.ts    Carte sociale PNG depuis le SVG via Sharp
+scripts/render-share.ts    Carte sociale, favicon et icône mobile
 public/                    Images, polices locales, licences et PDF légal
 ```
 
-Les templates TypeScript génèrent du HTML statique ; Vite 8 compile 28 documents vers `dist/` : 27 pages indexables (12 FR, 12 EN et trois pages légales FR) et une 404. Les anciennes routes `/pack-lancement-airbnb` et `/menage-airbnb-corse-du-sud`, ainsi que leurs équivalents `/en/`, sont redirigées de façon permanente vers la page de gestion complète dans la même langue. Elles ne sont plus générées ni listées dans le sitemap ; `scripts/generate.ts` retire uniquement leurs anciens HTML intermédiaires. `vercel.json` fait autorité pour les redirections ; Vite dev/preview les reproduit localement. Leur contrôle final reste à effectuer sur l’hébergement. Les trois pages légales restent en français ; les liens anglais le précisent. Les URL sans extension reposent sur `cleanUrls` dans `vercel.json`.
+Les templates TypeScript produisent du HTML statique. Vite 8 compile 32 documents dans `dist/`, dont 31 pages indexables (14 FR, 14 EN et trois documents légaux FR) et une page 404. Les anciennes routes `/pack-lancement-airbnb` et `/menage-airbnb-corse-du-sud`, ainsi que leurs équivalents `/en/`, sont redirigées de façon permanente vers la page de gestion complète dans la même langue. Elles ne sont plus générées ni listées dans le sitemap ; `scripts/generate.ts` retire uniquement leurs anciens HTML intermédiaires. `vercel.json` fait autorité pour les redirections ; Vite dev/preview les reproduit localement. Leur contrôle final reste à effectuer sur l’hébergement. Les trois pages légales restent en français ; les liens anglais le précisent. Les URL sans extension reposent sur `cleanUrls` dans `vercel.json`.
 
 Ne pas modifier `.generated/` ou `dist/` directement. Les sources de contenu, les templates et les scripts de génération font autorité.
 
@@ -79,33 +80,33 @@ Les variantes AVIF/WebP à 240, 480, 800 et 1200 pixels sont versionnées dans `
 npm run assets
 ```
 
-Ce script régénère les variantes photographiques, les polices locales Space Grotesk/Manrope et leurs licences depuis les paquets Fontsource. Il ne tourne pas à chaque build. Conserver les licences de `public/fonts/`. L’image sociale est produite séparément par le script TypeScript décrit ci-dessous.
+Cette commande régénère les photographies et vérifie la présence des polices locales. Les sous-ensembles latins de Newsreader et de Hanken Grotesk sont versionnés dans `public/fonts/` avec leurs licences. Conserver ces fichiers dans chaque livraison.
 
 ## Illustration d’accueil et image sociale
 
-La palette claire sable, ciel et mer et l’illustration d’accueil sont conservées : porte-clés Inastia, clé et détails de soin devant une arche ciel/mer. L’accueil présente une seule offre de gestion complète, puis ses trois volets : annonce, voyageurs et maison. Les illustrations expliquent les composantes d’un même accompagnement ; elles ne proposent pas de services séparés. Une nouvelle scène SVG/CSS en volume complète le hero existant, avant l’équipe, le territoire, les maisons, le suivi, les avis, le premier échange et le contact. Les photographies des biens restent discrètes.
+La page d’accueil associe le dessin du soleil et de la clé à deux paysages en gouache créés pour Inastia. Ces vues imaginaires du littoral restent fixes. Les variantes légères AVIF et WebP de `rivage` et `baie` sont versionnées dans `public/images/`. Le portfolio utilise les photographies des trois logements. Une scène interactive présente les volets de la gestion complète avant le tarif et le calculateur.
 
 L’équipe est présentée collectivement, conformément au choix actuel de ne pas publier de prénoms. Le suivi d’une rotation décrit le processus annoncé ; il ne constitue pas un cas client ni un document de mission réelle. Les extraits Google de `src/reviews.ts` sont des avis de voyageurs conservés dans leur langue d’origine, avec auteur, date de séjour et lien source. La note globale porte sa date de relevé, le 5 septembre 2026. Ces contenus sont statiques : vérifier manuellement les sources avant de les actualiser ; ne pas les présenter comme une synchronisation Google ni comme des témoignages propriétaires.
 
 La fonction `hospitalityArt(locale)` de `src/art.ts` génère le SVG intégré au HTML en français ou en anglais. Le site ne nécessite ni modèle 3D, ni WebGL, ni Blender. Les preuves des anciennes scènes restent hors dépôt.
 
-Pour régénérer l’image sociale depuis la racine :
+Chrome doit être disponible pour produire la carte de partage en local. Depuis la racine, exécuter la commande suivante.
 
 ```sh
 npx tsx scripts/render-share.ts
 ```
 
-Ce script réutilise le SVG français, le compose avec le texte de la carte et produit `public/images/inastia-share.png` en 1200 × 630 avec Sharp. La génération est manuelle et ne fait pas partie du build Vercel.
+Ce script compose la carte dans Chrome avec les polices locales et la vue du littoral. Il génère `public/images/inastia-share.png` en 1200 × 630 avec Sharp ainsi que les icônes. Cette opération est indépendante de la compilation Vercel.
 
-`src/motion.ts` utilise Web Animations et IntersectionObserver pour les entrées et révélations, sans bibliothèque à télécharger. Les mouvements de la clé, du porte-clés et des vagues sont définis en CSS. Le bouton « Animations » permet la pause/reprise ; `prefers-reduced-motion` initialise la pause, avec reprise explicite possible. Un observateur de visibilité et les événements de page suspendent les mouvements de l’illustration hors écran, lorsque l’onglet est masqué et pendant une suspension BFCache. Ils reprennent selon l’état courant au retour. Les entrées restent lisibles et cessent dès que leur contenu reçoit le focus. Sans JavaScript ou sans Web Animations, le contenu reste disponible. L’illustration est décorative et ne porte aucune information indispensable.
+`src/motion.ts` coordonne Web Animations et IntersectionObserver. La clé pivote en CSS sur son anneau. La commande de pause, la préférence de réduction des mouvements, la visibilité de la page et la restauration de l’historique pilotent les mouvements. Les textes restent lisibles sans JavaScript.
 
 ## Formulaire et configuration
 
-`contactPath(locale, intent)` conserve le motif choisi dans l’URL de contact : `audit` ou `gestion`. Les principaux appels à l’action utilisent « Demander une proposition de gestion » ; l’audit reste une première étape possible. L’interface propose également un échange général. Les anciennes valeurs `annonce` et `rotation` reviennent à ce choix neutre côté client ; l’API continue à accepter ces anciens payloads pour compatibilité, sans proposer d’offres partielles. Le formulaire adapte le titre, les aides, le bouton et le message de réussite au motif choisi, puis le transmet avec la demande. Pour l’audit gratuit, Inastia rappelle sous 24 h selon la convenance du propriétaire : ce délai concerne le premier échange, pas la réalisation de l’analyse. Pour les autres demandes, le visiteur choisit une réponse par email ou téléphone. Le téléphone est obligatoire pour l’audit, une réponse demandée par téléphone ou les appels commerciaux, côté formulaire et API ; sinon il est masqué et exclu du payload. La préférence de réponse ne vaut pas consentement commercial. Le nom de famille et le projet sont facultatifs ; l’aide invite à préciser les disponibilités pour un rappel d’audit.
+`contactPath(locale, intent)` conserve le motif dans le lien de contact. Les trois intentions sont `gestion`, `audit` et `intendance`. Le bouton principal « Parlons de votre logement » ouvre la gestion. Le formulaire conserve les anciens liens annonce et rotation. La conciergerie privée adresse les voyageurs à l’équipe par courriel.
 
 La [matrice des responsabilités](docs/responsibility-matrix.md) rapproche le périmètre annoncé et les frais de la gestion complète. Le [suivi des demandes qualifiées](docs/copywriting-measurement.md) fournit une grille privée à remplir et une méthode de bilan manuel, sans connexion au Hub ni mesure d’audience automatique.
 
-L’offre détaille sept domaines sur l’accueil et la page gestion FR/EN : annonces, réservations et voyageurs, ménage/linge/consommables, tarification et calendrier, arrivées/départs/clés, assistance et maintenance, cautions et suivi des dommages. L’assistance voyageurs 24 h/24, 7 j/7 est confirmée par Inastia. Les trois illustrations restent une vue d’ensemble de cette gestion de A à Z ; les honoraires, prestations liées aux séjours et dépenses du logement sont identifiés séparément. La disponibilité de l’assistance n’est pas un délai de réparation sur place ni une garantie d’indemnisation.
+La page de gestion détaille les sept domaines en français et en anglais. L’assistance voyageurs est disponible 24 h/24, 7 j/7. Le délai d’intervention sur place dépend des circonstances. Les honoraires de gestion, les prestations liées au séjour et les dépenses du logement sont présentés séparément.
 
 Les choix commerciaux par email et téléphone sont facultatifs, distincts et non précochés. Le formulaire les transmet avec la version des libellés et une date déclarée par le navigateur ; l’événement d’acceptation fournisseur porte la date de réception serveur. Une horloge de visiteur décalée ne bloque pas le premier envoi. La reprise inchangée conserve son contenu et son identifiant ; le client compare les temps écoulés mesurés par les horloges monotone et civile de la page. Si l’une indique au moins 23 heures, il invite à vérifier la réception avant une nouvelle demande. Cette borne prudente couvre aussi les cas usuels de veille ; elle ne prolonge pas la garantie d’idempotence Resend de 24 heures et ne couvre pas un rechargement ou une requête manuelle. L’accord téléphone vaut au maximum un an, sans renouvellement automatique : la vérification des dates, des retraits et des preuves avant relance reste humaine, selon [la procédure](docs/lead-operations.md).
 

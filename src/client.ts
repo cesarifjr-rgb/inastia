@@ -72,6 +72,21 @@ document.addEventListener("keydown", (event) => {
 matchMedia("(min-width:1024px)").addEventListener("change", (event) => {
   if (event.matches) closeMenu();
 });
+const services = document.querySelector<HTMLDetailsElement>(".service-menu");
+if (services) {
+  document.addEventListener("click", event => {
+    if (!(event.target instanceof Element) || !event.target.closest(".service-menu summary")) services.open = false;
+  });
+  document.addEventListener("focusin", event => {
+    if (event.target instanceof Node && !services.contains(event.target)) services.open = false;
+  });
+  services.addEventListener("keydown", event => {
+    if (event.key === "Escape" && services.open) {
+      services.open = false;
+      services.querySelector("summary")?.focus();
+    }
+  });
+}
 initAdsConsent();
 initMotion();
 initMobileContact();
