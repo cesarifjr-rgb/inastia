@@ -33,7 +33,10 @@ Les accueils français et anglais partagent une boucle muette de 20 secondes à
 30 images par seconde. Le texte, les liens et les commandes restent en HTML.
 Le premier plan, en AVIF ou WebP, bénéficie de la priorité haute. La vidéo
 intégrée utilise `preload="none"`. Son observation commence après le chargement
-de la page. Le navigateur privilégie AV1 et peut utiliser H.264.
+de la page. La première lecture automatique attend 600 ms de visibilité continue
+pour laisser la priorité aux photos si le visiteur descend immédiatement dans la
+page. Le bouton de lecture et la reprise d’un film déjà chargé restent immédiats.
+Le navigateur privilégie AV1 et peut utiliser H.264.
 
 | Format | Largeur du film | AV1 | H.264 |
 | --- | --- | --- | --- |

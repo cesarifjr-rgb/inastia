@@ -17,11 +17,11 @@ async function playing(page: Page): Promise<void> {
   await expect.poll(() => film.evaluate((v: HTMLVideoElement) => v.currentTime)).not.toBe(start);
 }
 
-async function frozen(page: Page): Promise<void> {
+async function frozen(page: Page, observationMs = 240): Promise<void> {
   const film = page.locator(".rivage video");
   await expect(film).toHaveJSProperty("paused", true);
   const start = await film.evaluate((v: HTMLVideoElement) => v.currentTime);
-  await page.waitForTimeout(240);
+  await page.waitForTimeout(observationMs);
   expect(await film.evaluate((v: HTMLVideoElement) => v.currentTime)).toBe(start);
 }
 
@@ -85,10 +85,28 @@ test("reduced motion avoids the film request until explicit play", async ({ page
   const requests = filmRequests(page);
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto("/");
-  await frozen(page);
+  await frozen(page, 800);
   await expect(page.locator(".rivage img")).toBeVisible();
   expect(requests.size).toBe(0);
   await page.locator("#motion-toggle").click();
+  await playing(page);
+  expect(requests.size).toBe(1);
+});
+
+test("a visitor who immediately scrolls to the coast skips the film transfer", async ({ page }) => {
+  await page.setViewportSize({ width: 1920, height: 1000 });
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  const requests = filmRequests(page);
+  await page.goto("/");
+  const film = page.locator(".rivage video");
+  await expect(film).toBeInViewport();
+  await page.locator(".coast-art img").evaluate(image =>
+    image.scrollIntoView({ block: "center", behavior: "instant" }));
+  await expect(film).not.toBeInViewport();
+  // Wait beyond the initial playback delay, including the cancelled callback.
+  await frozen(page, 800);
+  expect(requests.size).toBe(0);
+  await page.evaluate(() => window.scrollTo({ top: 0, behavior: "instant" }));
   await playing(page);
   expect(requests.size).toBe(1);
 });
@@ -99,7 +117,7 @@ for (const network of [{ saveData: true, effectiveType: "4g" }, { saveData: fals
     const requests = filmRequests(page);
     await page.emulateMedia({ reducedMotion: "no-preference" });
     await page.goto("/en/");
-    await frozen(page);
+    await frozen(page, 800);
     await expect(page.locator(".rivage video")).toHaveCSS("opacity", "0");
     await expect(page.locator(".rivage img")).toBeVisible();
     expect(requests.size).toBe(0);

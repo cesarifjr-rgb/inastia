@@ -7,14 +7,25 @@ export function initManagementArt(): () => void {
   if ((!scenes.length && !film) || typeof IntersectionObserver === "undefined") return () => {};
   const visible = new Set<Element>();
   let suspended = false;
-  const update = (): void => {
+  let playTimer: number | undefined;
+  const play = (): void => {
+    playTimer = undefined;
+    // Low Power Mode can reject playback. The matching still remains available.
+    void film?.play().catch(() => {});
+  };
+  const update = (event?: Event): void => {
     const allowed = !suspended && !document.hidden && document.documentElement.dataset.motion === "running";
     scenes.forEach((scene) => { scene.dataset.artRunning = String(allowed && visible.has(scene)); });
     if (!film) return;
-    if (!allowed || !visible.has(film)) film.pause();
-    else if (film.paused) {
-      // Low Power Mode can reject playback. The matching still remains available.
-      void film.play().catch(() => {});
+    if (!allowed || !visible.has(film)) {
+      window.clearTimeout(playTimer);
+      playTimer = undefined;
+      film.pause();
+    } else if (film.paused && playTimer === undefined) {
+      // Avoid competing with lazy images when the visitor scrolls straight past
+      // the hero. A direct play request or a return to a loaded film is immediate.
+      if (event?.type === "inastia:motion" || film.readyState > 0) play();
+      else playTimer = window.setTimeout(play, 600);
     }
   };
   const observer = new IntersectionObserver((entries) => {
@@ -52,6 +63,7 @@ export function initManagementArt(): () => void {
   window.addEventListener("pagehide", hide);
   disposeArt = () => {
     observer.disconnect();
+    window.clearTimeout(playTimer);
     window.removeEventListener("load", observeFilm);
     document.removeEventListener("visibilitychange", update);
     window.removeEventListener("inastia:motion", update);
