@@ -83,8 +83,11 @@ for (const id of ["01", "02", "03", "04"]) {
   }
 }
 for (const suffix of ["","-mobile"]) {
-  const film = await stat(`public/films/le-livre${suffix}.mp4`);
-  if (!film.size || film.size > (suffix ? 5_500_000 : 9_000_000)) throw new Error("Unexpected short film size");
+  for (const codec of ["", "-av1"]) {
+    const film = await stat(`public/films/le-livre${suffix}${codec}.mp4`);
+    const limit = codec ? (suffix ? 3_000_000 : 4_600_000) : (suffix ? 5_500_000 : 9_000_000);
+    if (!film.size || film.size > limit) throw new Error("Unexpected short film size");
+  }
 }
 for (const lang of ["fr","en"]) {
   const cues = await readFile(`public/sous-titres/livre-${lang}.vtt`, "utf8");
