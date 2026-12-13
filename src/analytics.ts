@@ -1,18 +1,21 @@
+import { find } from "./dom.ts";
 import { CONTACT_PLACEMENTS, JOURNEY_LIFETIME, JOURNEY_VERSION, journeyAttribution, journeyPage } from "../lib/journey.js";
-import type { Journey } from "../lib/journey.js";
 import { GBP_PARAMETERS, isGbpCampaign } from "../lib/acquisition.js";
 import { updateAcquisitionConsent } from "./acquisition.ts";
 
 export const ANALYTICS_ID = "G-ZQWEB3WMM4";
-const JOURNEY_KEY = "inastia-contact-journey-v1";
+export const JOURNEY_KEY = "inastia-contact-journey-v1";
 
 let enabled = false;
 let configured = false;
 let expiresAt = 0;
-let formStarted = false;
 let journeyTimer: ReturnType<typeof setTimeout> | undefined;
 
-function clearJourney(): void {
+export function analyticsActive(): boolean {
+  return enabled && Date.now() < expiresAt;
+}
+
+export function clearJourney(): void {
   clearTimeout(journeyTimer);
   try { sessionStorage.removeItem(JOURNEY_KEY); } catch { /* Optional measurement storage. */ }
 }
@@ -24,34 +27,6 @@ function expireJourney(): void {
     if (journey) { journeyTimer = setTimeout(clearJourney, journey.at + JOURNEY_LIFETIME - Date.now()); return; }
   } catch { /* Optional measurement storage. */ }
   clearJourney();
-}
-
-export function enquiryJourney(): { journey?: Journey } {
-  if (!enabled || Date.now() >= expiresAt) { clearJourney(); return {}; }
-  try {
-    const journey = journeyAttribution(JSON.parse(sessionStorage.getItem(JOURNEY_KEY) || "null"));
-    const referrer = new URL(document.referrer);
-    // Keep only the CTA that led here, including a contact-page language change or reload.
-    if (journey && referrer.origin === location.origin && journeyPage(location.pathname) === "contact"
-      && (journeyPage(referrer.pathname) === "contact" || (journeyPage(referrer.pathname) === journey.page
-        && (referrer.pathname.startsWith("/en/") ? "en" : "fr") === journey.locale))) return { journey };
-  } catch { /* No referrer, unavailable storage or malformed data means no attributed CTA. */ }
-  clearJourney();
-  return {};
-}
-
-function originParameters(journey?: Journey): Record<string, string> {
-  return {
-    origin_page: journey?.page ?? journeyPage(location.pathname) ?? "other",
-    origin_locale: journey?.locale ?? (location.pathname.startsWith("/en/") ? "en" : "fr"),
-    contact_placement: journey?.placement ?? "direct",
-  };
-}
-
-export function formAnalyticsParameters(service?: string): Record<string, string> {
-  const selected = service ?? document.querySelector<HTMLSelectElement>("#contact-intent")?.value;
-  return { form_id: "contact-form", service: selected === "audit" || selected === "intendance" ? selected : "gestion",
-    ...originParameters(enquiryJourney().journey) };
 }
 
 function contactPlacement(link: HTMLAnchorElement): string {
@@ -114,26 +89,13 @@ export function updateAnalyticsConsent(accepted: boolean, advertising: boolean, 
 }
 
 export function trackAnalytics(name: "form_start" | "form_error" | "generate_lead" | "contact_click", parameters: Record<string, string> = {}): void {
-  if (!enabled || Date.now() >= expiresAt) return;
+  if (!analyticsActive()) return;
   window.gtag?.("event", name, { send_to: ANALYTICS_ID, ...parameters });
 }
 
-export type FormErrorCategory = "validation" | "spam_unavailable" | "spam_expired" | "spam_required" | "timeout" | "unconfirmed" | "server" | "retry_expired";
-
-export function trackFormError(category: FormErrorCategory): void {
-  // Measurement must never prevent validation or display of a useful error.
-  try { trackAnalytics("form_error", { ...formAnalyticsParameters(), error_category: category }); } catch { /* Optional measurement. */ }
-}
-
 export function initAnalyticsInteractions(): void {
-  document.querySelector("#contact-form")?.addEventListener("input", (event) => {
-    if (formStarted || !enabled || Date.now() >= expiresAt || !(event.target instanceof Element)
-      || !event.target.matches("input:not([type=hidden]):not([type=checkbox]), select, textarea")) return;
-    formStarted = true;
-    trackAnalytics("form_start", formAnalyticsParameters());
-  });
   document.addEventListener("click", (event) => {
-    if (!enabled || Date.now() >= expiresAt || !(event.target instanceof Element)) return;
+    if (!analyticsActive() || !(event.target instanceof Element)) return;
     const link = event.target.closest<HTMLAnchorElement>("a[href]");
     if (!link || link.classList.contains("language-link")) return;
     const url = new URL(link.href);
@@ -146,7 +108,7 @@ export function initAnalyticsInteractions(): void {
     const placement = contactPlacement(link);
     const page = journeyPage(location.pathname);
     const locale = location.pathname.startsWith("/en/") ? "en" : "fr";
-    const requested = method === "form" ? url.searchParams.get("intent") : document.querySelector<HTMLSelectElement>("#contact-intent")?.value;
+    const requested = method === "form" ? url.searchParams.get("intent") : find<HTMLSelectElement>("#contact-intent")?.value;
     const service = requested === "audit" || requested === "intendance" ? requested
       : page === "audit-gratuit-potentiel-locatif" && method !== "form" ? "audit"
       : page === "intendance-residence-secondaire-corse" && method !== "form" ? "intendance" : "gestion";

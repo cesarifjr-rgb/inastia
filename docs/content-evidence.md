@@ -1,6 +1,6 @@
 # Preuves éditoriales et éléments à recueillir
 
-Document interne au dépôt, non intégré aux pages générées. Mise à jour : 6 septembre 2026. Il accompagne les recommandations AUD-10, AUD-11 et AUD-12 de l’audit de cette date. Il ne contient ni témoignage fictif ni dossier client.
+Document interne au dépôt, non intégré aux pages générées. Mis à jour le 13 décembre 2026. Il accompagne les recommandations AUD-10, AUD-11 et AUD-12 de l’audit de cette date. Il ne contient ni témoignage fictif ni dossier client.
 
 ## Changements étayés
 
@@ -33,7 +33,7 @@ Pour chaque autre zone, recueillir une réponse utile aux décisions des propri�
 
 Pour Zonza, confirmer explicitement si le village en montagne fait partie du périmètre opérationnel, ou si celui-ci concerne seulement le littoral. En attendant, le site demande une adresse pour confirmation et ne promet pas une disponibilité déduite du nom communal.
 
-Les légendes du portfolio restent exactes : Villa d’Amichi et Casa Verde à Pinarello, Cala Lova à Cala d’Oro. Une maison située dans une autre commune ne devient pas une preuve de gestion sur la commune visée. Aucune nouvelle page ville n’est nécessaire à ce stade.
+Le 13 décembre 2026, la galerie de logements a été retirée du site à la demande de son propriétaire. Les trois scènes de la clé sont des exemples de service. Les gouaches qui accompagnent une commune évoquent son paysage et ne localisent aucun logement géré. Aucun exemple ne doit être cité comme une mission réalisée.
 
 ## Vérification du contenu avant livraison
 

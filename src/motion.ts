@@ -1,11 +1,12 @@
+import { find } from "./dom.ts";
 export function initMotion(): void {
   const root = document.documentElement;
   const reduced = matchMedia("(prefers-reduced-motion: reduce)");
-  const toggle = document.querySelector<HTMLButtonElement>("#motion-toggle");
-  const hero = document.querySelector(".hero-copy h1");
+  const toggle = find<HTMLButtonElement>("#motion-toggle");
+  const hero = find(".hero-copy h1");
   let paused = reduced.matches;
   let cleanup: (() => void) | undefined;
-  const illustration = document.querySelector<HTMLElement>(
+  const illustration = find<HTMLElement>(
     "[data-hospitality-scene]",
   );
   let illustrationVisible = false;

@@ -17,3 +17,32 @@
 @media(max-width:760px){.management-art{grid-template-columns:minmax(0,1fr);gap:22px}.management-art-scene{max-width:580px;margin:auto}.management-art-welcome img{aspect-ratio:1;object-fit:cover;object-position:60% center}.management-art-copy{gap:0}.management-art-controls span{min-width:85px;padding:10px 16px}.management-art-copy>div{padding-top:15px;padding-bottom:15px}.management-art-index{top:19px}}
 @media(max-width:360px){.management-art-controls{gap:6px}.management-art-controls span{min-width:76px;padding:10px 12px;font-size:13px}.management-art-copy h3{font-size:19px}.management-art-scene{margin-inline:-8px}}
 @media(prefers-reduced-motion:reduce){html:not([data-motion=running]) .management-art-zone{transition:none}}
+
+/* The focus marker, title and explanatory copy read in the same order on both pages. */
+.management-art-heading h2 { font-size: clamp(38px,4.8vw,74px); line-height: 1.03; letter-spacing: -.039em; }
+.management-art-heading .eyebrow { color: var(--sea); }
+.management-art-heading h2 em { white-space: nowrap; }
+.management-art-copy > div { color: var(--ink); padding: 16px 10px 16px 45px; }
+.management-art-copy p { line-height: 1.5; }
+.management-art-copy h3 { margin-bottom: 6px; }
+.management-art-controls input:checked + span { color: var(--surface); }
+@media (min-width: 980px) {
+  .management-art { grid-template-columns: minmax(0,1.25fr) minmax(0,1fr); gap: 27px 6%; }
+  .management-art-heading { grid-column: 1; grid-row: 1; }
+  .management-art-controls { grid-column: 2; grid-row: 1; align-self: end; padding-bottom: 6px; }
+  .management-art-controls input + span { padding: 8px 21px; font-size: 16px; }
+  .management-art-figure { align-self: center; }
+}
+@media (max-width: 760px) {
+  .management-art { gap: 20px; }
+  .management-art-heading h2 { font-size: clamp(36px,10.4vw,52px); text-wrap: pretty; }
+  .management-art-controls legend { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .management-art-controls { width: 100%; max-width: 480px; }
+  .management-art-controls label { flex: 1 0 auto; }
+  .management-art-controls span { padding: 8px 10px; min-width: 73px; }
+  .management-art .management-art-welcome img { aspect-ratio: 1402/1122; }
+  .management-art-copy > div { padding: 16px 10px 16px 40px; }
+  .management-art-index { left: 12px; }
+  .management-art-copy p { font-size: 15.5px; }
+  .management-art-copy h3 { font-size: 22px; }
+}

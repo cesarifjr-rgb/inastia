@@ -1,5 +1,6 @@
+import { find } from "./dom.ts";
 export function initFirstRental(): void {
-  const checklist = document.querySelector<HTMLElement>("[data-first-checklist]");
+  const checklist = find<HTMLElement>("[data-first-checklist]");
   if (!checklist) return;
   const inputs = [...checklist.querySelectorAll<HTMLInputElement>("input")];
   const progress = checklist.querySelector<HTMLProgressElement>("progress");

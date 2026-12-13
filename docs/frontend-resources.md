@@ -1,16 +1,18 @@
 # Ressources frontend par page
 
 La génération HTML sélectionne les entrées dans `src/templates.ts`, avec le même
-choix en français et en anglais :
+choix en français et en anglais.
 
 | Pages | Fonctionnalités supplémentaires | Styles supplémentaires |
 | --- | --- | --- |
-| Accueil | Film du rivage, scène de gestion, calculateur | home, management, management-art, pricing |
+| Accueil | Cap jour et nuit, clé à retourner, scène de gestion, tarif et livre d’or | home, key, management-art, pricing, passage |
 | Gestion complète | Scène de gestion, calculateur et ouverture des prestations par ancre | management, management-art, pricing |
-| Contact | Formulaire et validations | Aucun |
+| Contact | Formulaire, validations et mesure consentie des étapes | Aucun |
 | Première mise en location | Checklist | first-rental |
 | Partenaires | Ouverture des questions par ancre | partners |
 | Intendance | Aucune | intendance |
+| Conciergerie privée | Aucune | private-concierge |
+| Cinq pages du territoire | Transition native depuis la carte de la côte | passage |
 | Autres pages | Aucune | Aucun |
 
 Chaque entrée importe d'abord `src/client.ts`, qui conserve le menu, les
@@ -27,32 +29,26 @@ ou à la pause. Les mouvements CSS de l'illustration et leur suspension sont
 conservés. Les styles du formulaire restent dans la base commune, y compris les
 champs spécifiques à l'intendance.
 
-## Film du rivage
+## Le cap et la clé, le 13 décembre 2026
 
-Les accueils français et anglais partagent une boucle muette de 20 secondes à
-30 images par seconde. Le texte, les liens et les commandes restent en HTML.
-Le premier plan, en AVIF ou WebP, bénéficie de la priorité haute. La vidéo
-intégrée utilise `preload="none"`. Son observation commence après le chargement
-de la page. La première lecture automatique attend 600 ms de visibilité continue
-pour laisser la priorité aux photos si le visiteur descend immédiatement dans la
-page. Le bouton de lecture et la reprise d’un film déjà chargé restent immédiats.
-Le navigateur privilégie AV1 et peut utiliser H.264.
+Les deux boucles de vingt secondes à 30 images par seconde sont muettes. La balise picture et le préchargement AVIF de jour partagent exactement la même sélection de taille. Les deux lecteurs sont en préchargement désactivé. Une affiche CSS de nuit prend le relais dès la sélection de cette lumière. Chaque lecteur conserve son image fixe jusqu’à la première lecture effective.
 
-| Format | Largeur du film | AV1 | H.264 |
-| --- | --- | --- | --- |
-| Mobile jusqu’à 760 px | 960 px | 521 598 octets | 587 713 octets |
-| Autres écrans | 1 664 px en AV1, 1 440 px en H.264 | 1 293 052 octets | 1 300 897 octets |
+| Lumière | Écran | AV1 en octets | H.264 en octets |
+|---|---|---:|---:|
+| Jour | Jusqu’à 760 px | 419 413 | 524 209 |
+| Jour | Au-delà | 1 125 723 | 1 122 721 |
+| Nuit | Jusqu’à 760 px | 287 502 | 470 266 |
+| Nuit | Au-delà | 762 641 | 992 455 |
 
-Le module `src/management-art-client.ts` utilise la préférence de mouvement
-partagée, le bouton de pause et la visibilité du film. La lecture s’arrête hors
-champ et lors d’un changement d’onglet. Le choix de réduire les animations
-permet de lancer le film à la demande. Les navigateurs qui signalent une
-économie de données ou un réseau 2G gardent l’affiche. Celle-ci reste aussi
-visible sans JavaScript et si le navigateur refuse la lecture.
+`src/management-art-client.ts` attend le chargement de la page puis 600 ms de visibilité pour la première lecture automatique. Le bouton de reprise ou le retour à une vidéo déjà chargée n’ajoute aucun délai. Changer la lumière suspend le plan précédent. L’observation de la zone visible, la page masquée et la restauration depuis l’historique pilotent aussi les scènes de gestion.
 
-`tests/rivage-film.spec.ts` vérifie les conditions de lecture, la pause,
-la sélection d’un seul format et les limites de taille. Les budgets de scripts
-et de styles sont vérifiés séparément par `tests/page-resources.spec.ts`.
+Le premier rendu de la clé contient les deux faces réunies sur une seule image. Elles restent manipulables au clic, au toucher et à la barre d’espace. Quand la clé devient visible, les navigateurs compatibles décodent au plus une planche de 36 poses par visite de la page, de 590 224 octets sur mobile et 1 105 586 octets au-delà. Le glissement horizontal laisse le défilement vertical au navigateur. Si la planche est inaccessible, le changement de face conserve son sens et son texte.
+
+L’économie de données signalée par le navigateur et les connexions 2G détectées évitent les téléchargements de films et de planches animées. La réduction du mouvement suspend la lecture automatique et le chargement de la planche jusqu’à une reprise volontaire. Les deux contrôles de lumière et les exemples restent fonctionnels sans JavaScript. Les transitions de page sont réservées aux grands écrans compatibles sans préférence de mouvement réduit.
+
+`src/form-events.ts` regroupe les événements propres au formulaire sur les pages de contact. Les choix Analytics et Ads, l’attribution et les durées de conservation sont inchangés. Les autres pages continuent à enregistrer les parcours uniquement selon les choix du visiteur.
+
+`tests/key.spec.ts`, `tests/rivage-film.spec.ts`, `tests/motion.spec.ts` et `tests/page-resources.spec.ts` couvrent les interactions et les budgets. Les chiffres des étapes de septembre ci-dessous documentent l’historique de la séparation des ressources.
 
 ## Première étape : séparation des ressources, 23 septembre 2026
 

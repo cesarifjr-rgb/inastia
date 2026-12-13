@@ -64,3 +64,44 @@
   .pricing-results .pricing-balance dd { text-align: left; }
   .pricing-balance dd { font-size: 29px; }
 }
+
+.pricing-fold { margin-top: 46px; border-block: 1px solid #95a9a7; }
+.pricing-fold summary {
+  display: flex;
+  list-style: none;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  padding-block: 23px;
+  cursor: pointer;
+  font: 400 clamp(23px,2.2vw,34px)/1.17 var(--display);
+  letter-spacing: -.028em;
+}
+.pricing-fold summary::-webkit-details-marker { display: none; }
+.pricing-fold summary span {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  border: 1px solid #668883;
+  transition: rotate .3s;
+}
+.pricing-fold summary span:before, .pricing-fold summary span:after { content: ""; grid-area: 1 / 1; width: 17px; height: 1px; background: currentColor; }
+.pricing-fold summary span:after { rotate: 90deg; }
+.pricing-fold[open] summary span { rotate: 45deg; }
+.pricing-fold summary:is(:hover,:focus-visible) span { color: var(--surface); background: var(--sea); }
+.pricing-fold[open] { padding-bottom: 38px; }
+.pricing-fold .pricing-detail-heading { margin-top: 30px; }
+.pricing-fold .pricing-detail-heading > :is(.eyebrow,h3) { display: none; }
+@media (max-width: 699px) {
+  .pricing-section { padding-block: 46px; }
+  .pricing-top { gap: 24px; }
+  .pricing-rate { font-size: 111px; }
+  .pricing-tagline { margin: 15px 0; font-size: 31px; }
+  .pricing-copy > p:not(.eyebrow,.pricing-tagline,.pricing-basis) { margin: 12px 0 0; }
+  .pricing-fold { margin-top: 26px; }
+  .pricing-fold summary { font-size: 21px; padding-block: 15px; }
+  .pricing-fold .pricing-detail-heading { margin: 12px 0 22px; }
+}

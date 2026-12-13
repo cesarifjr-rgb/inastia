@@ -1,7 +1,7 @@
 .private-page { --private-ink: #263f45; --private-muted: #53656a; --private-sand: #ede5d8; --private-line: #d7d6cd; color: var(--private-ink); }
 .private-page em { font-family: var(--display); font-weight: 400; color: #657165; letter-spacing: -.045em; }
 .private-page .eyebrow { font-size: 12px; letter-spacing: .15em; color: var(--private-ink); }
-.private-hero { display: grid; grid-template-columns: .95fr 1.05fr; max-width: 1700px; margin: auto; min-height: 710px; }
+.private-hero { display: grid; grid-template-columns: .95fr 1.05fr; max-width: 1700px; margin: auto; min-height: clamp(710px,55vw,890px); }
 .private-hero-copy { padding: 24px clamp(28px, 4vw, 70px) 48px var(--gutter); }
 .private-hero .breadcrumb { margin-bottom: 55px; font-size: 12px; }
 .private-hero h1 { font-size: clamp(52px, 5.4vw, 82px); line-height: 1.03; letter-spacing: -.035em; margin: 28px 0; }
@@ -9,7 +9,7 @@
 .private-hero .button { margin-top: 28px; }
 .private-season { font-size: 13px; line-height: 1.8; max-width: 370px; color: var(--private-muted); margin-top: 20px; }
 .private-hero-art { position: relative; margin: 16px 16px 16px 0; background: #f7f3ea; min-width: 0; overflow: hidden; }
-.private-hero-art picture, .private-hero-art img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center; }
+.private-hero-art picture, .private-hero-art img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 37%; }
 .private-contents { display: grid; grid-template-columns: repeat(3, 1fr); border-bottom: 1px solid var(--private-line); padding-block: 26px; }
 .private-contents a { display: flex; gap: 16px; align-items: center; padding: 4px 28px; font-size: 14px; }
 .private-contents a:first-child { padding-left: 0; }

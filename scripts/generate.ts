@@ -136,7 +136,7 @@ await output(
   "404",
   "Page introuvable — Inastia",
   "Cette page n’existe pas ou a changé d’adresse.",
-  `<section class="not-found"><p class="eyebrow">ERREUR 404</p><h1>Un détour imprévu.</h1><p>Cette page n’existe pas ou a changé d’adresse.<br>Retrouvons le chemin de votre projet.</p><a class="button" href="/">Retour à l’accueil →</a></section>`,
+  `<section class="not-found container"><div><p class="eyebrow">Erreur 404</p><h1>La clé est là. <em>La page a filé.</em></h1><p>Cette page n’existe pas ou a changé d’adresse.</p><a class="button" href="/">Retour à l’accueil →</a></div><div class="keepsake" aria-hidden="true"></div></section>`,
   false,
   true,
 );

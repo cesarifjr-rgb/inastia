@@ -46,10 +46,12 @@ test("reminder yields to the menu, existing CTAs, footer, keyboard focus and des
   const readOn = () => page.locator(".presence-section").evaluate(element => element.scrollIntoView({ behavior: "instant", block: "start" }));
   await readOn();
   await expect(reminder).toBeVisible();
+  const position = await page.evaluate(() => window.scrollY);
   await page.locator(".menu-toggle").click();
   await expect(reminder).toBeHidden();
   await page.keyboard.press("Escape");
   await expect(reminder).toBeVisible();
+  expect(await page.evaluate(() => window.scrollY)).toBe(position);
   await page.locator("#pricing-revenue").fill("6000");
   await expect(reminder).toBeHidden();
   await page.locator("#pricing-revenue").blur();

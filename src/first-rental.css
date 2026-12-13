@@ -30,8 +30,6 @@
 .first-photo-card p { font-size: 14px; line-height: 1.9; }
 .first-photo-card em { font-size: 21px; letter-spacing: -.025em; }
 .first-sun { width: 59px; height: 59px; stroke: currentColor; stroke-width: 1; }
-.first-hero-photo figcaption { position: absolute; z-index: 1; left: 28px; bottom: 25px; color: white; font-size: 14px; font-weight: 600; }
-.first-hero-photo figcaption span { margin-left: 17px; font-size: 12px; font-weight: 400; }
 .first-chapters { display: grid; grid-template-columns: repeat(4, 1fr); border-bottom: 1px solid var(--first-line); padding-block: 28px; }
 .first-chapters a { display: flex; align-items: center; gap: 17px; padding-inline: 27px; font-size: 14px; }
 .first-chapters a:first-child { padding-left: 0; }
@@ -63,7 +61,6 @@
 .first-notebook-intro > p:not(.eyebrow) { max-width: 385px; color: #53645f; font-size: 14px; line-height: 1.9; }
 .first-notebook-photo { position: relative; margin: 0; }
 .first-notebook-photo img { width: 100%; aspect-ratio: 1.75; object-fit: cover; }
-.first-notebook-photo figcaption { font-size: 11px; margin-top: 9px; color: #53645f; }
 .first-checklist { grid-column: 1 / -1; background: var(--surface); padding: 30px 36px 24px; box-shadow: 0 10px 40px #29443808; border-top: 3px solid var(--first-green); }
 .first-checklist-heading { display: flex; align-items: center; justify-content: space-between; gap: 20px; padding-bottom: 12px; }
 .first-checklist-heading > span { font-size: 12px; font-weight: 600; letter-spacing: .12em; }
@@ -173,8 +170,6 @@
   .first-photo-card p { font-size: 12px; }
   .first-photo-card em { font-size: 17px; }
   .first-photo-card .first-sun { width: 39px; height: 39px; }
-  .first-hero-photo figcaption { left: 20px; bottom: 22px; font-size: 12px; }
-  .first-hero-photo figcaption span { font-size: 11px; margin-left: 8px; }
   .first-chapters { gap: 20px 0; padding-block: 25px; }
   .first-chapters a { font-size: 12px; padding-inline: 14px; gap: 9px; }
   .first-chapters svg { display: none; }

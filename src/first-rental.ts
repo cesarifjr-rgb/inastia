@@ -2,11 +2,7 @@ import type { Locale } from "./content/pages.ts";
 import { firstRentalChecklist, firstRentalFaq, firstRentalSteps } from "./content/first-rental.ts";
 import { arrow, contactPath, escape, path, t } from "./lib.ts";
 import { faq } from "./components.ts";
-
-function housePhoto(name: string, alt: string, priority = false): string {
-  const sizes = priority ? "(min-width: 900px) 1200px, 800px" : "(min-width: 1700px) 850px, (min-width: 900px) 55vw, 100vw";
-  return `<picture><source type="image/avif" srcset="/images/${name}-480.avif 480w, /images/${name}-800.avif 800w, /images/${name}-1200.avif 1200w" sizes="${sizes}"><img src="/images/${name}-800.webp" srcset="/images/${name}-480.webp 480w, /images/${name}-800.webp 800w, /images/${name}-1200.webp 1200w" sizes="${sizes}" width="1200" height="805" alt="${escape(alt)}" ${priority ? 'fetchpriority="high" loading="eager"' : 'loading="lazy"'} decoding="async"></picture>`;
-}
+import { print } from "./postcards.ts";
 
 const sun = `<svg class="first-sun" viewBox="0 0 100 100" fill="none" aria-hidden="true"><circle cx="50" cy="50" r="20"/><circle cx="50" cy="50" r="7"/><path d="M50 4v14m0 64v14M4 50h14m64 0h14M17.5 17.5l10 10m45 45 10 10M17.5 82.5l10-10m45-45 10-10M32.4 7.5l5.4 13m24.4 59 5.4 13M7.5 32.4l13 5.4m59 24.4 13 5.4M7.5 67.6l13-5.4m59-24.4 13-5.4M32.4 92.5l5.4-13m24.4-59 5.4-13"/></svg>`;
 
@@ -31,10 +27,9 @@ export function firstRental(locale: Locale): string {
         <p class="first-location">${t(locale, "UNE ÉQUIPE FAMILIALE, EN CORSE", "A FAMILY TEAM, IN CORSICA")}<span>Ghisonaccia — Porto-Vecchio</span></p>
       </div>
       <figure class="first-hero-photo">
-        ${housePhoto("villa_amichi", t(locale, "La terrasse et la piscine de la Villa d’Amichi, à Pinarello, Zonza", "The terrace and pool at Villa d’Amichi in Pinarello, Zonza"), true)}
+        ${print(locale, "volets", true)}
         <div class="first-photo-top"><span>INASTIA · CORSE</span><span>${t(locale, "L’ART D’ACCUEILLIR", "THE ART OF WELCOMING")}</span></div>
         <div class="first-photo-card">${sun}<p>${t(locale, "Une nouvelle histoire.<br> <em>Toujours votre maison.</em>", "A new chapter.<br> <em>Still your home.</em>")}</p></div>
-        <figcaption>Villa d’Amichi <span>Pinarello · Zonza</span></figcaption>
       </figure>
     </section>
 
@@ -49,7 +44,7 @@ export function firstRental(locale: Locale): string {
 
     <section class="first-notebook" id="les-reperes" aria-labelledby="first-notebook-title"><div class="container first-notebook-grid">
       <div class="first-notebook-intro"><p class="eyebrow">${t(locale, "02 / VOTRE CHECKLIST AVANT DE LOUER", "02 / YOUR CHECKLIST BEFORE RENTING")}</p><h2 id="first-notebook-title">${t(locale, "Préparer sa première<br> <em>location en Corse.</em>", "Prepare your first<br> <em>rental in Corsica.</em>")}</h2><p>${t(locale, "Du premier projet à l’arrivée des voyageurs, cochez les points préparés pour votre maison. Cette liste sert de fil conducteur : vous pouvez nous contacter à n’importe quelle étape.", "From the first idea to your guests’ arrival, tick the points you have prepared for your home. Use this list as a guide: you can contact us at any stage.")}</p></div>
-      <figure class="first-notebook-photo">${housePhoto("casa_verde", t(locale, "Casa Verde, une maison du portfolio Inastia à Pinarello, Zonza", "Casa Verde, a home in the Inastia portfolio in Pinarello, Zonza"))}<figcaption>Casa Verde · Pinarello · Zonza</figcaption></figure>
+      <figure class="first-notebook-photo">${print(locale, "carnet")}</figure>
       <div class="first-checklist" data-first-checklist>
         <div class="first-checklist-heading"><span>${checklistCount} ${t(locale, "POINTS POUR PRÉPARER MA LOCATION", "POINTS TO PREPARE MY RENTAL")}</span>${sun}</div>
         <div class="first-checklist-groups">${checklist.map((group, groupIndex) => `<fieldset><legend><span aria-hidden="true">0${groupIndex + 1}</span>${escape(group.title)}</legend>${group.items.map((item, itemIndex) => `<label class="first-check"><input type="checkbox" name="first-rental-${groupIndex + 1}-${itemIndex + 1}"><span class="first-check-box" aria-hidden="true"></span><span><strong>${escape(item.title)}</strong><span>${escape(item.detail)}</span></span></label>`).join("")}</fieldset>`).join("")}</div>

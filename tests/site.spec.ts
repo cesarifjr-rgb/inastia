@@ -95,6 +95,7 @@ for (const route of routes) {
       return copy.join("\n").match(/.{0,35}[;；﹔;].{0,35}/gu) ?? [];
     });
     expect(punctuation).toEqual([]);
+    expect(await page.content()).not.toMatch(/villa_amichi|villa_lova|casa_verde|Villa d.Amichi|Casa Verde|Cala Lova/i);
     const title = await page.title();
     expect(title.length).toBeGreaterThan(15);
     await expect(page.locator('meta[name="description"]')).toHaveAttribute(

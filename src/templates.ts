@@ -2,7 +2,9 @@ import { readFileSync } from "node:fs";
 import type { Locale, PageContent } from "./content/pages.ts";
 import { managementHandoverContent } from "./content/pages.ts";
 import { header, footer, contactCallout, faq, zones } from "./components.ts";
-import { arrow, contactPath, escape, path, picture, t } from "./lib.ts";
+import { arrow, contactPath, escape, path, t } from "./lib.ts";
+import { capePreload } from "./cape.ts";
+import { chapterArt } from "./postcards.ts";
 import { managementArt } from "./management-art.ts";
 import { pricing } from "./pricing.ts";
 import { intendancePlans } from "./content/intendance.ts";
@@ -28,19 +30,21 @@ export function document(options: DocumentOptions): string {
     translated = true,
   } = options;
   const url = `https://inastia.fr${path(locale, slug)}`;
+  const share = `https://inastia.fr/images/inastia-share${locale === "en" ? "-en" : ""}.png`;
   const pageStyles: Record<string, string[]> = {
-    "": ["home", "management", "management-art", "pricing"],
+    "": ["home", "key", "management-art", "pricing"],
     "gestion-airbnb-corse-du-sud": ["management", "management-art", "pricing"],
     "intendance-residence-secondaire-corse": ["intendance"],
     partenaires: ["partners"],
     "premiere-mise-en-location-corse": ["first-rental"],
     "conciergerie-privee-corse": ["private-concierge"],
   };
-  const styles = ["common", ...(pageStyles[slug] ?? [])]
+  const coastalPage = slug === "" || zones.some(([,area]) => area === slug);
+  const styles = ["common", ...(pageStyles[slug] ?? []), ...(coastalPage ? ["passage"] : [])]
     .map((name) => `<link rel="stylesheet" href="/src/${name}.css">`).join("");
   // Static module entries let Vite preload each page's dependencies without a runtime import waterfall.
   const pageScripts: Record<string, string> = {
-    "": "entries/management",
+    "": "entries/home",
     "gestion-airbnb-corse-du-sud": "entries/management",
     contact: "entries/contact",
     partenaires: "entries/partners",
@@ -59,7 +63,7 @@ export function document(options: DocumentOptions): string {
     description:
       "Conciergerie familiale : gestion de locations saisonnières et intendance de résidences secondaires sur la côte orientale de la Corse, de Ghisonaccia à Porto-Vecchio.",
   };
-  return `<!doctype html><html lang="${locale}" data-type="service"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="page-type" content="service"><meta name="site-kind" content="other"><meta name="theme-color" content="#f8f3e9"><meta name="google-site-verification" content="4E9Qh_lOcgiqFY61I8s-oKAleTuYG3o4sMJiYvTf8v4"><title>${escape(title)}</title><meta name="description" content="${escape(description)}"><meta name="robots" content="${noindex ? "noindex, follow" : "index, follow"}"><link rel="canonical" href="${url}">${translated && !noindex ? `<link rel="alternate" hreflang="fr" href="https://inastia.fr/${slug}"><link rel="alternate" hreflang="en" href="https://inastia.fr/en/${slug}"><link rel="alternate" hreflang="x-default" href="https://inastia.fr/${slug}">` : ""}<meta property="og:type" content="website"><meta property="og:site_name" content="Inastia"><meta property="og:title" content="${escape(title)}"><meta property="og:description" content="${escape(description)}"><meta property="og:url" content="${url}"><meta property="og:locale" content="${locale === "fr" ? "fr_FR" : "en_GB"}"><meta property="og:image" content="https://inastia.fr/images/inastia-share.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="${t(locale, "Inastia, conciergerie en Corse", "Inastia, property care in Corsica")}"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="${escape(title)}"><meta name="twitter:description" content="${escape(description)}"><meta name="twitter:image" content="https://inastia.fr/images/inastia-share.png"><link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="preload" href="/fonts/newsreader-normal.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/fonts/hanken.woff2" as="font" type="font/woff2" crossorigin><script type="application/ld+json">${JSON.stringify(schema).replace(/</g, "\\u003c")}</script>${styles}<script type="module" src="${script}"></script></head><body>${header(locale, slug)}<main id="main" tabindex="-1">${content}</main>${footer(locale)}</body></html>`;
+  return `<!doctype html><html lang="${locale}" data-type="service"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="page-type" content="service"><meta name="site-kind" content="other"><meta name="theme-color" content="#f8f3e9"><meta name="google-site-verification" content="4E9Qh_lOcgiqFY61I8s-oKAleTuYG3o4sMJiYvTf8v4"><title>${escape(title)}</title><meta name="description" content="${escape(description)}"><meta name="robots" content="${noindex ? "noindex, follow" : "index, follow"}"><link rel="canonical" href="${url}">${translated && !noindex ? `<link rel="alternate" hreflang="fr" href="https://inastia.fr/${slug}"><link rel="alternate" hreflang="en" href="https://inastia.fr/en/${slug}"><link rel="alternate" hreflang="x-default" href="https://inastia.fr/${slug}">` : ""}<meta property="og:type" content="website"><meta property="og:site_name" content="Inastia"><meta property="og:title" content="${escape(title)}"><meta property="og:description" content="${escape(description)}"><meta property="og:url" content="${url}"><meta property="og:locale" content="${locale === "fr" ? "fr_FR" : "en_GB"}"><meta property="og:image" content="${share}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="${t(locale, "Inastia, conciergerie en Corse", "Inastia, property care in Corsica")}"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="${escape(title)}"><meta name="twitter:description" content="${escape(description)}"><meta name="twitter:image" content="${share}"><link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="apple-touch-icon" href="/apple-touch-icon.png">${slug ? "" : capePreload}<link rel="preload" href="/fonts/newsreader-normal.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/fonts/hanken.woff2" as="font" type="font/woff2" crossorigin><script type="application/ld+json">${JSON.stringify(schema).replace(/</g, "\\u003c")}</script>${styles}<script type="module" src="${script}"></script></head><body>${header(locale, slug)}<main id="main" tabindex="-1">${content}</main>${footer(locale)}</body></html>`;
 }
 
 export function secondary(locale: Locale, page: PageContent): string {
@@ -78,8 +82,8 @@ export function secondary(locale: Locale, page: PageContent): string {
   const summaryTitle = page.kind === "audit"
     ? t(locale, "Un rappel sous 24 h, selon votre convenance.", "A callback within 24 hours, at a time that suits you.")
     : page.kind === "about"
-      ? t(locale, "Votre lien avec le terrain.", "Your connection to the ground.")
-      : t(locale, "Toute votre location, entre nos mains.", "Your entire rental, in our hands.");
+      ? t(locale, "En direct avec nous.", "Direct contact with our family.")
+      : t(locale, "La gestion complète.", "Full rental management.");
   const summaryItems = page.kind === "audit"
     ? [t(locale, "Une première analyse qualitative", "An initial qualitative review"), t(locale, "Les améliorations à prioriser", "The improvements to prioritise"), t(locale, "Les conditions d’une prise en charge possible", "Conditions for possible management")]
     : page.kind === "about"
@@ -92,12 +96,6 @@ export function secondary(locale: Locale, page: PageContent): string {
     : page.kind === "about"
       ? t(locale, "De Ghisonaccia à Porto-Vecchio. Votre adresse permet de confirmer les prestations possibles.", "From Ghisonaccia to Porto-Vecchio. Your address lets us confirm the services available.")
       : t(locale, "Le périmètre, la durée et les frais sont précisés avant le démarrage.", "Scope, duration and costs are specified before work begins.");
-  const propertyCaption =
-    page.image === "villa_lova"
-      ? "Cala Lova · Cala d’Oro"
-      : page.image === "casa_verde"
-        ? "Casa Verde · Pinarello"
-        : "Villa d’Amichi · Pinarello";
   const sectionIntro = page.kind === "service"
     ? `<div class="management-services-intro"><p class="eyebrow">${t(locale, "L’essentiel", "At a glance")}</p><h2>${t(locale, "Sept prestations.<br>Une gestion complète.", "Seven services.<br>Full management.")}</h2><p>${t(locale, "Votre accompagnement en un regard. Dépliez une prestation pour retrouver les précisions.", "Your service at a glance. Expand any item for the details.")}</p><a class="text-link" href="#tarifs">${t(locale, "Voir les honoraires", "See management fees")}${arrow}</a></div>`
     : `<nav class="page-aside" aria-label="${t(locale, "Dans cette page", "On this page")}"><p class="eyebrow">${t(locale, "L’essentiel", "At a glance")}</p>${page.sections.map((section, index) => `<a href="#section-${index + 1}">${escape(section.title)}</a>`).join("")}</nav>`;
@@ -107,7 +105,8 @@ export function secondary(locale: Locale, page: PageContent): string {
       ? `<details class="management-service" id="section-${index + 1}"><summary><span class="management-service-number" aria-hidden="true">0${index + 1}</span><span class="management-service-copy"><span class="management-service-title">${escape(section.title)}</span><span class="management-service-summary">${escape(section.summary ?? "")}</span></span><span class="management-service-toggle" aria-hidden="true"></span></summary><div class="management-service-content">${body}</div></details>`
       : `<section class="editorial-section" data-reveal id="section-${index + 1}"><h2>${escape(section.title)}</h2>${body}</section>`;
   }).join("");
-  return `<section class="page-hero"><div class="page-hero-copy"><nav class="breadcrumb" aria-label="${t(locale, "Fil d’Ariane", "Breadcrumb")}"><a href="${path(locale)}">${t(locale, "Accueil", "Home")}</a><span aria-hidden="true">/</span><span>${escape(page.eyebrow)}</span></nav><p class="eyebrow">${escape(page.eyebrow)}</p><h1>${escape(page.heading)}</h1><p class="lead">${escape(page.intro)}</p><a class="button" href="${contactPath(locale, intent)}">${intent === "audit" ? t(locale, "Demander mon audit gratuit", "Request my free review") : t(locale, "Parlons de votre logement", "Let’s talk about your property")}${arrow}</a>${feeNote}${handover ? `<p class="management-handover-jump"><a class="text-link" href="#reprise-gestion">${escape(handover.title)}${arrow}</a></p>` : ""}</div><aside class="page-summary"><p class="eyebrow">${t(locale, "POUR VOTRE BIEN", "FOR YOUR PROPERTY")}</p><h2>${summaryTitle}</h2><ul class="summary-list">${summaryItems.map((item) => `<li>${escape(item)}</li>`).join("")}</ul><p class="summary-note">${summaryNote}</p><figure class="page-property">${picture(page.image, page.imageAlt, "summary-photo", true)}<figcaption><span>${propertyCaption}</span><span>${t(locale, "Une maison de notre portfolio", "A home from our portfolio")}</span></figcaption></figure></aside></section>
+  return `<section class="page-hero"><div class="page-hero-copy"><nav class="breadcrumb" aria-label="${t(locale, "Fil d’Ariane", "Breadcrumb")}"><a href="${path(locale)}">${t(locale, "Accueil", "Home")}</a><span aria-hidden="true">/</span><span>${escape(page.eyebrow)}</span></nav><p class="eyebrow">${escape(page.eyebrow)}</p><h1>${escape(page.heading)} <em>${escape(page.accent)}</em></h1><p class="lead">${escape(page.intro)}</p><a class="button" href="${contactPath(locale, intent)}">${intent === "audit" ? t(locale, "Demander mon audit gratuit", "Request my free review") : t(locale, "Parlons de votre logement", "Let’s talk about your property")}${arrow}</a>${feeNote}${handover ? `<p class="management-handover-jump"><a class="text-link" href="#reprise-gestion">${escape(handover.title)}${arrow}</a></p>` : ""}</div>${chapterArt(locale, page)}</section>
+    <aside class="page-summary container"><h2>${summaryTitle}</h2><ul class="summary-list">${summaryItems.map((item) => `<li>${escape(item)}</li>`).join("")}</ul><p class="summary-note">${summaryNote}</p></aside>
   ${page.kind === "service" ? managementArt(locale) : ""}<section class="section"><div class="container page-sections${page.kind === "service" ? " management-services" : ""}">${sectionIntro}<div>${sections}<nav class="related-links" aria-label="${t(locale, "À découvrir aussi", "Explore more")}">${page.kind === "location" ? localJourneyLinks : zones.map(([name, slug]) => `<a href="${path(locale, slug)}">${name}</a>`).join("")}</nav></div></div></section>${handoverSection}${page.kind === "service" ? pricing(locale) : ""}${faq(locale, page.faq, intent)}${contactCallout(locale, intent)}`;
 }
 

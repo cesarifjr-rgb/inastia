@@ -4,7 +4,7 @@ import { arrow, escape, path, t } from "./lib.ts";
 import { privateServiceArt } from "./private-service-art.ts";
 
 function illustration(locale: Locale): string {
-  return `<picture><source type="image/avif" srcset="/images/inastia-private-concierge-480.avif 480w, /images/inastia-private-concierge-800.avif 800w, /images/inastia-private-concierge-1122.avif 1122w" sizes="(min-width: 761px) 52vw, calc(100vw - 48px)"><img src="/images/inastia-private-concierge-800.webp" srcset="/images/inastia-private-concierge-480.webp 480w, /images/inastia-private-concierge-800.webp 800w, /images/inastia-private-concierge-1122.webp 1122w" sizes="(min-width: 761px) 52vw, calc(100vw - 48px)" width="1122" height="1402" alt="${t(locale, "Illustration d’une terrasse corse : table dressée, panier de courses et voilier sur la mer", "Illustration of a Corsican terrace with a set table, a grocery basket and a sailboat at sea")}" fetchpriority="high" loading="eager" decoding="async"></picture>`;
+  return `<picture><source type="image/avif" srcset="/images/inastia-private-concierge-480.avif 480w, /images/inastia-private-concierge-800.avif 800w, /images/inastia-private-concierge-1122.avif 1122w" sizes="(min-width: 761px) 52vw, calc(100vw - 48px)"><img src="/images/inastia-private-concierge-800.webp" srcset="/images/inastia-private-concierge-480.webp 480w, /images/inastia-private-concierge-800.webp 800w, /images/inastia-private-concierge-1122.webp 1122w" sizes="(min-width: 761px) 52vw, calc(100vw - 48px)" width="1122" height="1402" alt="${t(locale, "Illustration d’un petit déjeuner sur la terrasse, sous un store rayé face à la baie", "An illustrated breakfast table under a striped awning overlooking the bay")}" fetchpriority="high" loading="eager" decoding="async"></picture>`;
 }
 
 export function privateConcierge(locale: Locale): string {
@@ -12,7 +12,7 @@ export function privateConcierge(locale: Locale): string {
     <section class="private-hero" aria-labelledby="private-title">
       <div class="private-hero-copy"><nav class="breadcrumb" aria-label="${t(locale, "Fil d’Ariane", "Breadcrumb")}"><a href="${path(locale)}">${t(locale, "Accueil", "Home")}</a><span aria-hidden="true">/</span><span>${t(locale, "Conciergerie privée", "Private concierge")}</span></nav>
         <p class="eyebrow">${t(locale, "CONCIERGERIE PRIVÉE POUR VOYAGEURS · CORSE", "PRIVATE CONCIERGE FOR GUESTS · CORSICA")}</p>
-        <h1 id="private-title">${t(locale, "Vos vacances.<br><em>Les services<br>qui vont avec.</em>", "Your holiday.<br><em>The services<br>to go with it.</em>")}</h1>
+        <h1 id="private-title">${t(locale, "Votre séjour,<br><em>à votre rythme.</em>", "Your holiday,<br><em>at your pace.</em>")}</h1>
         <p class="private-lead">${t(locale, "Un chef à la maison, une journée en bateau, un massage ou les courses livrées à votre arrivée. Choisissez les prestations qui feront partie de votre séjour en Corse.", "A chef at home, a day on a boat, a massage or groceries delivered for your arrival. Choose the services you would like during your stay in Corsica.")}</p>
         <a class="button" href="#prestations">${t(locale, "Découvrir les prestations", "Explore the services")}${arrow}</a>
         <p class="private-season">${t(locale, "Notre conciergerie privée est disponible dès maintenant. Présentez-nous vos envies. Chaque prestation est proposée sur devis, selon les disponibilités.", "Our private concierge services are available now. Share your wishes. Each service is offered by quotation, subject to availability.")}</p>

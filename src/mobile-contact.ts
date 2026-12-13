@@ -1,5 +1,6 @@
+import { find } from "./dom.ts";
 export function initMobileContact(): void {
-  const main = document.querySelector("main");
+  const main = find("main");
   const primary = main?.querySelector<HTMLAnchorElement>(
     ':is(.home-hero,.page-hero,.intendance-hero,.first-hero) .button[href*="/contact?"]',
   );
@@ -17,9 +18,9 @@ export function initMobileContact(): void {
   main.append(reminder);
 
   const mobile = matchMedia("(max-width: 699px)");
-  const consent = document.getElementById("ads-consent");
-  const footer = document.querySelector(".site-footer");
-  const alternatives = [...main.querySelectorAll<HTMLAnchorElement>('.button[href*="/contact?"]')]
+  const consent = find("#ads-consent");
+  const footer = find(".site-footer");
+  const alternatives = [...main.querySelectorAll<HTMLElement>('.button[href*="/contact?"], .key-story, .review-controls')]
     .filter(button => button !== link);
   const visible = new Set<Element>();
   const update = (): void => {
