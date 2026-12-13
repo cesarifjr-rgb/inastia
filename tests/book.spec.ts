@@ -21,7 +21,7 @@ for (const [prefix, width, height] of [["",1440,900], ["/en",390,844]] as const)
     await show(page,".binding");
     const control = page.locator("#unfold");
     await expect(page.locator(".binding")).toHaveClass(/\bready\b/);
-    expect([...frames]).toEqual([`/images/reliure${suffix}.webp`]);
+    expect([...frames]).toEqual([`/images/reliure${suffix}.avif`]);
     await expect(control).toHaveAccessibleName(prefix ? "Open the book" : "Ouvrir le livre");
     const leaves = page.locator(".binding .leaves");
     const pose = () => leaves.evaluate(e=>getComputedStyle(e).getPropertyValue("--folio").trim());
@@ -52,7 +52,7 @@ for (const [prefix, width, height] of [["",1440,900], ["/en",390,844]] as const)
     expect(sequences.size).toBe(0);
     await show(page,".key-object");
     const stage=page.locator(".key-object");
-    const src=(id:string)=>`/images/geste${id}${suffix}.webp`;
+    const src=(id:string)=>`/images/geste${id}${suffix}.avif`;
     for(const [moment, suffixName] of [[0,"-1"],[2,"-3"],[1,"-2"]] as const){
       if(moment)await page.locator(".moments label").nth(moment).click();
       await expect.poll(() => stage.evaluate(el=>getComputedStyle(el).getPropertyValue("--frames"))).toContain(src(suffixName));
@@ -137,3 +137,30 @@ for(const js of [false,true]){
     }finally{await ctx.close();}
   });
 }
+
+test("the first frame of the fold retains the starting face in both directions", async ({ page }) => {
+  await page.setViewportSize({ width: 1000, height: 760 });
+  await page.emulateMedia({ reducedMotion:"no-preference" });
+  await page.goto("/#contact");
+  await expect(page.locator(".binding")).toHaveClass(/\bready\b/);
+  const positions = await page.locator(".binding").evaluate(binding => {
+    const volume = binding.querySelector(".volume")!;
+    const still = volume.querySelector("img")!;
+    const x = () => Math.round(still.getBoundingClientRect().x - volume.getBoundingClientRect().x);
+    const turn = () => {
+      const before = x();
+      binding.querySelector("input")!.click();
+      const movement = volume.getAnimations().find(a => (a as CSSTransition).transitionProperty === "--folio")!;
+      movement.pause();
+      movement.currentTime = 0;
+      const first = x();
+      movement.finish();
+      return { before, first, after: x() };
+    };
+    return [turn(), turn()];
+  });
+  for (const turn of positions) {
+    expect(turn.first).toBe(turn.before);
+    expect(turn.after).not.toBe(turn.before);
+  }
+});

@@ -91,6 +91,9 @@ test("reload preserves the timestamp and the source expires after 30 minutes", a
   await page.reload();
   expect(await saved(page)).toEqual(initial);
   await page.locator(".header-cta").click();
+  // Install the destination's expiry timer before advancing its virtual clock.
+  await page.waitForURL(/\/contact\?intent=gestion$/, { waitUntil: "load" });
+  expect(await saved(page)).toEqual(initial);
   await page.clock.fastForward(30 * 60 * 1000);
   expect(await saved(page)).toBeNull();
 });
