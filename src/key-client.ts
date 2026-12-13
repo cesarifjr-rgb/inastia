@@ -35,8 +35,8 @@ export function syncKeyArt(key: HTMLElement): void {
   window.addEventListener("pageshow", update);
 }
 
-// A tap activates the native label. A horizontal drag scrubs actual camera
-// poses. Hand vertical movement back to the browser, including on cancellation.
+// A tap activates the native label. A horizontal drag turns the dial through its
+// engraved frames. Hand vertical movement back to the browser, including on cancellation.
 export function enableDrag(key: HTMLElement): void {
   const toggle = find<HTMLInputElement>("#turn-key")!;
   let dragged = false;

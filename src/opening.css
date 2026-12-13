@@ -1,4 +1,4 @@
-/* Each chapter has its own paper stock, ink and miniature. */
+/* Each chapter has its own paper stock, ink and painted window. */
 :root {
   --tint: #cfe6f7;
   --pigment: #102e80;
@@ -31,7 +31,7 @@ body:not(.menu-open) .site-header { background: var(--tint); color:var(--pigment
 .header-cta:hover { background: var(--pigment); color: var(--sand); }
 .opening {
   display: grid;
-  gap: 3.3vw;
+  gap:4.7vw;
   grid-template-columns:minmax(0,1fr) minmax(0,1fr);
   place-items:center;
   isolation: isolate;
@@ -39,7 +39,7 @@ body:not(.menu-open) .site-header { background: var(--tint); color:var(--pigment
   overflow: clip;
   padding: clamp(32px,4.5vw,96px) max(var(--gutter),(100% - 1430px)/2) clamp(42px,6vw,94px);
   min-height: min(calc(100svh - var(--header) - var(--notice)),935px);
-  background: linear-gradient(var(--tint) 11%,color-mix(in srgb,var(--tint) 34%,var(--surface)));
+  background:var(--tint);
   color:var(--pigment);
   --blue:var(--pigment);
   --muted:var(--pigment);
@@ -111,30 +111,33 @@ body:not(.menu-open) .site-header { background: var(--tint); color:var(--pigment
 }
 .first-discover { margin-left:20px; }
 .intendance-hero-actions, .partners-hero-actions { display:flex; flex-wrap:wrap; gap:6px 22px; align-items:center; }
-.ornament { width:96px; filter:drop-shadow(1px 8px 6px #38231321); }
-.ornament img { width:100%; }
-.sculpture { position:relative; margin:0; width:100%; isolation:isolate; }
-.sculpture picture { position:relative; }
-.sculpture img { width:100%; }
-.sculpture::before {
-  content:"";
-  z-index:-1;
-  position:absolute;
-  inset:73% 1% -2%;
-  background:radial-gradient(ellipse closest-side,#14284c66 2%,#28304640 47%,transparent);
-  filter:blur(13px);
+.vignette { margin:0; width:100%; }
+.opening .vignette {
+  position:relative;
+  color:var(--pigment);
+  padding:clamp(7px,.8vw,15px);
+  border:1.5px solid;
+  width:92%;
+  border-radius:51% 51% 0 0;
+  background:var(--sand);
 }
+.opening .vignette::before {
+  content:"";
+  position:absolute;
+  inset:-1.85%;
+  border:1px solid;
+  border-radius:inherit;
+}
+.vignette img { width:100%; }
+.opening .vignette picture { overflow:hidden; border-radius:inherit; }
+.opening .piece-audit, .opening .piece-voyage { border-radius:50%; }
+.opening .piece-saison, .opening .piece-metiers { border-radius:48% 48% 1% 1% / 27% 27% 1% 1%; }
 .opening .postcard { width:95%; max-width:620px; margin:0; }
 .opening .stamp figcaption { font-size:clamp(18px,1.8vw,30px); }
-.piece-table::before, .piece-saison::before { inset:73% 1% 6%; }
-.piece-cloche::before { inset:80% 5% -5%; }
-.piece-metiers::before { inset:71% 0 0; }
-.piece-lettre { width: min(78%,310px); margin-top: .7em; }
-.piece-lettre::before { bottom: -4%; }
-.piece-avion::before { opacity:.25; }
+.piece-lettre { width:min(78%,297px); margin-top:.7em; }
 .piece-avion { max-width:460px; }
 @media(min-width:1000px) {
-  :is(.partners-hero,.first-hero) .sculpture { grid-column:1; grid-row:1; }
+  :is(.partners-hero,.first-hero) .vignette { grid-column:1; grid-row:1; }
   .opening:has(.piece-audit) h1, .opening:has(.piece-table) h1 { font-size:clamp(80px,7.1vw,135px); }
   .piece-cloche { max-width: min(625px,72svh); }
   .first-hero h1 { font-size:clamp(62px,6vw,108px); }
@@ -166,11 +169,11 @@ body:not(.menu-open) .site-header { background: var(--tint); color:var(--pigment
   .opening h1 em { display:inline; }
   .first-hero h1 em { display:block; }
   .opening h1 br + em::before { content:" "; }
-  .opening .sculpture,.opening .postcard {
+  .opening .vignette,.opening .postcard {
     align-self:center;
     order:-1;
     width:min(71vw,33svh,370px);
-    margin-top:14px;
+    margin-top:22px;
   }
   .opening .postcard {width:min(71vw,36svh,370px);}
   .opening .stamp figcaption { font-size:clamp(13px,3.8vw,20px); }

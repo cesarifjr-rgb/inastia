@@ -1,5 +1,5 @@
 import { printedHeader, printButton } from "./takeaway.ts";
-import { sculpture } from "./objects.ts";
+import { vignette } from "./objects.ts";
 import type { Locale } from "./content/pages.ts";
 import { firstRentalChecklist, firstRentalFaq, firstRentalSteps } from "./content/first-rental.ts";
 import { arrow, contactPath, escape, path, t } from "./lib.ts";
@@ -28,7 +28,7 @@ export function firstRental(locale: Locale): string {
         <a class="first-discover" href="#le-parcours">${t(locale, "Découvrir les étapes", "Explore the journey")}<span aria-hidden="true">↓</span></a>
         <p class="first-location">${t(locale, "UNE ÉQUIPE FAMILIALE, EN CORSE", "A FAMILY TEAM, IN CORSICA")}<span>Ghisonaccia — Porto-Vecchio</span></p>
       </div>
-      ${sculpture(locale, "saison")}
+      ${vignette(locale, "saison")}
     </section>
 
     <nav class="first-chapters container" aria-label="${t(locale, "Dans ce carnet", "Inside this notebook")}">${chapters.map(([id, label], i) => `<a href="#${id}"><span>0${i + 1}</span>${label}${arrow}</a>`).join("")}</nav>

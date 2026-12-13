@@ -1,4 +1,4 @@
-import { sculpture } from "./objects.ts";
+import { vignette } from "./objects.ts";
 import type { Locale } from "./content/pages.ts";
 import { partnerFaq, partnerMail, partnerProfiles } from "./content/partners.ts";
 import { intendanceSlug } from "./content/intendance.ts";
@@ -6,7 +6,7 @@ import { arrow, escape, path, t } from "./lib.ts";
 
 
 function partnerIllustration(locale: Locale): string {
-  return `<picture><source type="image/avif" srcset="/images/inastia-partners-home-480.avif 480w, /images/inastia-partners-home-800.avif 800w, /images/inastia-partners-home-1122.avif 1122w" sizes="(min-width: 700px) 44vw, calc(100vw - 48px)"><img src="/images/inastia-partners-home-800.webp" srcset="/images/inastia-partners-home-480.webp 480w, /images/inastia-partners-home-800.webp 800w, /images/inastia-partners-home-1122.webp 1122w" sizes="(min-width: 700px) 44vw, calc(100vw - 48px)" width="1122" height="1402" alt="${t(locale, "Illustration d’une maison corse en pierre, entourée d’oliviers, avec une piscine et la mer en arrière-plan", "Illustration of a Corsican stone home among olive trees, with a swimming pool and the sea in the background")}" loading="lazy" decoding="async"></picture>`;
+  return `<picture><source type="image/avif" srcset="/images/inastia-partners-home-480.avif 480w, /images/inastia-partners-home-800.avif 800w, /images/inastia-partners-home-1122.avif 1122w" sizes="(min-width: 700px) 44vw, calc(100vw - 48px)"><img src="/images/inastia-partners-home-800.webp" srcset="/images/inastia-partners-home-480.webp 480w, /images/inastia-partners-home-800.webp 800w, /images/inastia-partners-home-1122.webp 1122w" sizes="(min-width: 700px) 44vw, calc(100vw - 48px)" width="1122" height="1402" alt="${t(locale, "Illustration d’une maison corse à l’ombre d’un olivier, avec une piscine et la mer en arrière-plan", "Illustration of a Corsican home in the shade of an olive tree, with a swimming pool and the sea in the background")}" loading="lazy" decoding="async"></picture>`;
 }
 
 const connectionMark = `<svg viewBox="0 0 80 80" fill="none" aria-hidden="true"><path d="M40 12v56M12 40h56M20 20l40 40M20 60l40-40" stroke="currentColor" stroke-width="1.2"/><circle cx="40" cy="40" r="20" stroke="currentColor" stroke-width="1.2"/><circle cx="40" cy="40" r="6" fill="currentColor"/></svg>`;
@@ -44,7 +44,7 @@ export function partners(locale: Locale): string {
         <p class="partners-hero-help">${t(locale, "Votre activité, votre secteur, la collaboration envisagée. Le bouton prépare un message à compléter puis à envoyer dans votre messagerie.", "Your work, relevant area and proposed collaboration. The button prepares an email for you to complete and send in your email app.")}</p>
         <p class="partners-hero-location">${t(locale, "UNE ÉQUIPE FAMILIALE, INSTALLÉE À TRAVO.", "A FAMILY TEAM, BASED IN TRAVO.")}<span>Ghisonaccia — Porto-Vecchio</span></p>
       </div>
-      ${sculpture(locale, "metiers")}
+      ${vignette(locale, "metiers")}
     </section>
 
     <div class="partners-values container" role="group" aria-label="${t(locale, "Notre façon de travailler", "Our approach")}"><p><span>01</span>${t(locale, "Un ancrage local", "Local knowledge")}</p><p><span>02</span>${t(locale, "Des rôles clairs", "Clear roles")}</p><p><span>03</span>${t(locale, "Une relation directe", "A direct relationship")}</p></div>

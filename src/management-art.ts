@@ -1,12 +1,13 @@
 import type { Locale } from "./content/pages.ts";
+import { ornament } from "./objects.ts";
 import { t } from "./lib.ts";
 
-export function managementArt(locale: Locale): string {
+export function managementArt(locale: Locale, details = false): string {
   const id = `management-art-${locale}`;
   const image = "/images/inastia-family-pool-welcome";
   const sizes = "(min-width: 1440px) 740px, (min-width: 761px) calc(60vw - 77px), (min-width: 640px) 580px, calc(100vw - 48px)";
   return `<section class="section management-art-section" id="gestion-au-quotidien"><div class="container"><div class="management-art" data-management-art>
-    <div class="management-art-heading"><h2>${t(locale, "Votre location, <em>de A à Z.</em>", "Your rental, <em>in our care.</em>")}</h2></div>
+    <div class="management-art-heading"><h2>${details ? t(locale, "Qui fait <em>quoi&nbsp;?</em>", "Who does <em>what?</em>") : t(locale, "Votre location, <em>de A à Z.</em>", "Your rental, <em>in our care.</em>")}</h2></div>
     <fieldset class="management-art-controls"><legend>${t(locale, "Les trois volets de la gestion complète", "Three parts of full management")}</legend>
       <label><input type="radio" name="${id}" value="listing" checked><span>${t(locale, "Annonce", "Listing")}</span></label>
       <label><input type="radio" name="${id}" value="guests"><span>${t(locale, "Voyageurs", "Guests")}</span></label>
@@ -36,9 +37,9 @@ export function managementArt(locale: Locale): string {
       </g>
     </svg></div></figure>
     <div class="management-art-copy">
-      <div data-management-copy="listing"><span class="management-art-index" aria-hidden="true">01</span><h3>${t(locale, "Avant la réservation", "Before a booking")}</h3><p>${t(locale, "Nous préparons les photos professionnelles et diffusons l’annonce. Nous ajustons les prix, tenons le calendrier et gérons les réservations.", "We arrange professional photography, publish your listing, adjust prices, update availability and handle bookings.")}</p></div>
-      <div data-management-copy="guests"><span class="management-art-index" aria-hidden="true">02</span><h3>${t(locale, "Du premier message au départ", "From first enquiry to check-out")}</h3><p>${t(locale, "Nous organisons les arrivées, les départs et la remise des clés. Les voyageurs peuvent nous joindre 24 h/24, 7 j/7.", "We handle messages, instructions, keys, arrivals and departures. Throughout their stay, guests have access to our 24/7 assistance.")}</p></div>
-      <div data-management-copy="home"><span class="management-art-index" aria-hidden="true">03</span><h3>${t(locale, "Entre deux séjours", "Between stays")}</h3><p>${t(locale, "Ménage, linge, réassort et contrôle de la maison. Nous suivons aussi les réparations, les cautions et les éventuels dommages.", "We arrange cleaning, fresh linen and restocking, then check the home. When needed, we follow up repairs, deposits and damage claims.")}</p></div>
+      <div data-management-copy="listing">${ornament("photo", "72px")}<h3>${t(locale, "Avant la réservation", "Before a booking")}</h3><p>${t(locale, "Nous préparons les photos professionnelles et diffusons l’annonce. Nous ajustons les prix, tenons le calendrier et gérons les réservations.", "We arrange professional photography, publish your listing, adjust prices, update availability and handle bookings.")}</p></div>
+      <div data-management-copy="guests">${ornament("cle", "72px")}<h3>${t(locale, "Du premier message au départ", "From first enquiry to check-out")}</h3><p>${t(locale, "Nous organisons les arrivées, les départs et la remise des clés. Les voyageurs peuvent nous joindre 24 h/24, 7 j/7.", "We handle messages, instructions, keys, arrivals and departures. Throughout their stay, guests have access to our 24/7 assistance.")}</p></div>
+      <div data-management-copy="home">${ornament("linge", "72px")}<h3>${t(locale, "Entre deux séjours", "Between stays")}</h3><p>${t(locale, "Ménage, linge, réassort et contrôle de la maison. Nous suivons aussi les réparations, les cautions et les éventuels dommages.", "We arrange cleaning, fresh linen and restocking, then check the home. When needed, we follow up repairs, deposits and damage claims.")}</p></div>
     </div>
   </div></div></section>`;
 }

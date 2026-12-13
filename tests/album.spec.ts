@@ -137,6 +137,25 @@ for (const [route, width, height] of [["/", 390, 844], ["/en/", 1440, 900]] as c
   });
 }
 
+test("a paused page restores its exact position after an older frame resurfaces", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion:"no-preference" });
+  await arrive(page);
+  const film = pages(page).first().locator("video");
+  await scene(film,6.25);
+  await expect.poll(() => film.evaluate((v: HTMLVideoElement) => v.currentTime)).toBeGreaterThan(.38);
+  await pages(page).first().locator(".print button").click();
+  await expect(film).toHaveJSProperty("paused",true);
+  const position = await film.evaluate((v: HTMLVideoElement) => v.currentTime);
+  // An off-screen decoder can restore a nonzero, stale timestamp on WebKit.
+  for (const stale of [.24, 0]) {
+    await film.evaluate((v: HTMLVideoElement, t) => { v.currentTime = t; }, stale);
+    await expect.poll(() => film.evaluate((v: HTMLVideoElement) => v.currentTime)).toBeCloseTo(position,2);
+    await expect(film).toHaveJSProperty("paused",true);
+  }
+  await pages(page).first().locator(".print button").click();
+  await expect.poll(() => film.evaluate((v: HTMLVideoElement) => v.currentTime)).toBeGreaterThan(position);
+});
+
 test("quick turns keep focus, discard old leaves and never start an intermediate film", async ({ page }) => {
   await page.emulateMedia({ reducedMotion:"no-preference" });
   const requests = clips(page);

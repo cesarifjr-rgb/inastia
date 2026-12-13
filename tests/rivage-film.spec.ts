@@ -41,7 +41,7 @@ for (const [route, width, height] of [["/", 390, 844], ["/en/", 1440, 900]] as c
         active: new URL(v.currentSrc).pathname,
         still: still.complete && still.naturalWidth > 0,
         framing: getComputedStyle(still).objectPosition === getComputedStyle(v).objectPosition,
-        // The sea and the boat occupy ten eighteenth-parts of the same print.
+        // Both art directions align the luminous layer with their own painted waterline.
         pixels: v.videoHeight / v.videoWidth,
         height: v.getBoundingClientRect().height / still.getBoundingClientRect().height,
         offset: (v.getBoundingClientRect().top - still.getBoundingClientRect().top) / still.getBoundingClientRect().height,
@@ -51,8 +51,10 @@ for (const [route, width, height] of [["/", 390, 844], ["/en/", 1440, 900]] as c
     });
     expect(info).toMatchObject({ silent: true, duration: 20, still: true, framing: true });
     expect(info.pixels).toBeCloseTo(5/16, 3);
-    expect(info.height).toBeCloseTo(10/18, 3);
-    expect(info.offset).toBeCloseTo(5/18, 3);
+    expect(info.height).toBeCloseTo(width <= 760 ? .2025 : .4775, 3);
+    expect(info.offset).toBeCloseTo(width <= 760 ? .530 : .455, 3);
+    const waterline = info.offset + info.height * 288 / 500;
+    expect(waterline).toBeCloseTo(width <= 760 ? .647 : .730, 3);
     expect(info.active.includes("-mobile")).toBe(width <= 760);
     expect([...requests]).toEqual([info.active]);
     expect(info.start).toBeGreaterThanOrEqual(info.poster);
