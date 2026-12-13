@@ -59,9 +59,20 @@ for (const prefix of ["", "/en"]) {
     await page.locator("#cinema button").click();
     await expect(page.locator(".rivage video")).toHaveJSProperty("paused", true);
     await page.locator(".book-spine").click();
-    await page.locator("#cinema a").click();
+    const synopsis = page.locator("#cinema details");
+    const summary = synopsis.locator("summary");
+    await summary.click();
+    await expect(synopsis.locator("p")).toHaveCount(4);
+    await expect(synopsis.locator("p").first()).toBeVisible();
+    await expect(page.locator("#cinema video")).toHaveJSProperty("paused",true);
+    await expect(page.locator("#cinema source")).toHaveCount(0);
+    await expect(page).toHaveURL(new RegExp(home+"$"));
+    const paragraphs = await synopsis.locator("p").allTextContents();
+    await expect(synopsis.locator("a")).toHaveAttribute("href",about+"#recit");
+    await synopsis.locator("a").click();
     await expect(page).toHaveURL(new RegExp(about + "#recit$"));
     await expect(page.locator("#recit")).toBeVisible();
+    expect(await page.locator("#film details p").allTextContents()).toEqual(paragraphs);
     await expect(page.locator("#film video")).toHaveJSProperty("paused", true);
   });
   test(`${lang}: film poster hands off to the native player only on request`, async ({page}) => {
@@ -134,4 +145,82 @@ test("the two captions are ready before play, closing releases the connection an
   await page.locator("#cinema button").click();
   await expect(link).toBeFocused();
   expect(links.size).toBe(1);
+});
+
+test("the printed title and the full transcript are available before the first frame", async ({ page, browserName }) => {
+  await page.setViewportSize({ width:375, height:667 });
+  await page.emulateMedia({ reducedMotion:"no-preference" });
+  let release!: () => void;
+  const pending = new Promise<void>(resolve => { release = resolve; });
+  const cover = page.waitForRequest(/\/films\/cap-jour.*\.mp4$/);
+  await page.route(/\/films\/(cap-jour|le-livre).*\.mp4$/, async route => {
+    await pending;
+    await route.continue();
+  });
+  const screen = page.locator("#cinema");
+  const reel = screen.locator("video");
+  const print = screen.locator(".leader svg");
+  const day = page.locator(".rivage video");
+  await page.goto("/");
+  await page.locator("[data-ads-choice=reject]").click();
+  await reel.evaluate((video: HTMLVideoElement) => { video.muted = true; });
+  try {
+    await cover;
+    await page.locator(".book-spine").click();
+    await expect(print).toBeVisible();
+    await expect(reel).toHaveJSProperty("readyState",0);
+    await expect(day).toHaveJSProperty("paused",true);
+    if (browserName === "chromium") {
+      await expect(day.locator("source")).toHaveCount(0);
+      await expect(day).toHaveJSProperty("networkState",0);
+    }
+    await screen.locator("summary").press("Enter");
+    await expect(screen.getByRole("region")).toBeVisible();
+    await expect(screen.locator("p").last()).toContainText("café en famille");
+    await expect(reel.locator("source")).toHaveCount(0);
+    await expect(page).toHaveURL(/\/$/);
+    await screen.locator("summary").press("Space");
+    await expect(print).toBeVisible();
+    await expect(reel.locator("source")).toHaveCount(4);
+  } finally { release(); }
+  await expect.poll(() => reel.evaluate((v: HTMLVideoElement) => v.currentTime)).toBeGreaterThan(0);
+  await expect(print).toBeHidden();
+  await page.keyboard.press("Escape");
+  await expect(day.locator("source")).toHaveCount(4);
+  await expect(day).toHaveCSS("opacity","1");
+  await expect(page.locator(".book-spine")).toBeFocused();
+});
+
+test("reading the transcript and closing the screening preserve the chosen moment", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion:"reduce" });
+  await page.setViewportSize({width: 360,height:740});
+  await page.goto("/en/");
+  await page.locator("[data-ads-choice=reject]").click();
+  const screen = page.locator("#cinema");
+  const reel = screen.locator("video");
+  const synopsis = screen.locator("summary");
+  await reel.evaluate((v: HTMLVideoElement) => { v.muted=true; });
+  for (const close of [false,true]) {
+    await page.locator(".book-spine").click();
+    await expect(reel).toHaveJSProperty("duration",30);
+    await reel.evaluate((v: HTMLVideoElement) => { v.pause(); v.currentTime=4.6; });
+    await expect.poll(() => reel.evaluate((v: HTMLVideoElement) => v.currentTime)).toBeCloseTo(4.6,1);
+    await synopsis.click();
+    await expect(screen.getByRole("region")).toBeVisible();
+    await expect(reel.locator("source")).toHaveCount(0);
+    await expect(screen.getByRole("region")).toContainText("red scarf");
+    if (close) {
+      await page.keyboard.press("Escape");
+      await expect(screen).toBeHidden();
+      await page.locator(".book-spine").click();
+    } else await synopsis.click();
+    await expect(screen.getByRole("region")).toHaveCount(0);
+    await expect(reel).toBeVisible();
+    await expect(reel).toHaveJSProperty("paused",false);
+    await expect.poll(() => reel.evaluate((v: HTMLVideoElement) => v.currentTime)).toBeGreaterThan(4.59);
+    await expect(screen.locator(".leader")).toBeHidden();
+    await page.keyboard.press("Escape");
+    await expect(screen).toBeHidden();
+    await expect(page.locator(".rivage video")).toHaveJSProperty("paused",true);
+  }
 });

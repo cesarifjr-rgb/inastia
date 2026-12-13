@@ -25,33 +25,63 @@ function illuminate(): void {
     moon.classList.remove("waiting");
   }).catch(() => { if (plate === url) plate = ""; });
 }
-daylight.addEventListener("load", illuminate);
+daylight.onload = illuminate;
 night.onchange = illuminate;
 illuminate();
 
-// The link also points to the inline film, including on JavaScript-free visits.
+// An explicit screening takes priority over a loop still arriving from the port.
+// Keep finished buffers. For a partial file, pause() alone still consumes data.
+function shelve(video: HTMLVideoElement): () => void {
+  const time = video.ended ? 0 : video.currentTime;
+  const sources = [...video.querySelectorAll("source")];
+  video.pause();
+  video.classList.remove("has-frame");
+  sources.forEach(node => node.remove());
+  video.load();
+  return () => {
+    video.prepend(...sources);
+    if (time) video.currentTime = time;
+  };
+}
+
 const screen = find<HTMLDialogElement>("#cinema")!;
 const reel = find<HTMLVideoElement>("video", screen)!;
-const sources = [...reel.querySelectorAll("source")];
-let bookmark = 0;
-// Load a few lines of text ahead of the much larger video response. Keep
-// the viewer's caption preferences, including tracks already showing.
-for (const track of reel.textTracks) if (track.mode === "disabled") track.mode = "hidden";
+const text = find<HTMLDetailsElement>("details", screen)!;
+const leader = find(".leader", screen)!;
 const trigger = find(".book-spine")!;
-trigger.onclick = (event) => {
+const harbour: (() => void)[] = [];
+let restore: (() => void) | undefined;
+// Fetch the short caption files as text, before the first video request.
+for (const track of reel.textTracks) if (track.mode === "disabled") track.mode = "hidden";
+function clearTitle(): void {
+  leader.hidden = true;
+}
+function project(): void {
+  restore?.();
+  restore = undefined;
+  leader.hidden = false;
+  void reel.play().catch(clearTitle);
+}
+reel.onplaying = reel.onerror = reel.onpause = clearTitle;
+trigger.onclick = event => {
   if (!screen.showModal || event.ctrlKey || event.metaKey || event.shiftKey) return;
   event.preventDefault();
   screen.showModal();
-  if (!sources[0]!.isConnected) reel.prepend(...sources);
-  if (bookmark) reel.currentTime = bookmark;
-  void reel.play().catch(() => {});
+  for (const sea of document.querySelectorAll<HTMLVideoElement>(".theatre video")) {
+    if (sea.networkState === sea.NETWORK_LOADING || !sea.paused && sea.readyState < 2) harbour.push(shelve(sea));
+  }
+  project();
+};
+// All of the text is already on the page. A second tap resumes the screening.
+text.ontoggle = () => {
+  if (!screen.open) return;
+  if (text.open) restore ??= shelve(reel);
+  else project();
 };
 screen.onclose = () => {
   if (screen.open) return;
-  bookmark = reel.ended ? 0 : reel.currentTime;
-  // Loading without sources also cancels the network request. A bare
-  // load() after play() can restart the download in Chromium.
-  sources.forEach(source => source.remove());
-  reel.load();
+  restore ??= shelve(reel);
+  text.open = false;
+  harbour.splice(0).forEach(resume => resume());
   trigger.focus({ preventScroll: true });
 };
