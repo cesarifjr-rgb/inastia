@@ -1,4 +1,4 @@
-/* A clockwork theatre on an open spread. The four rows are arrival, late
+/* A clockwork theatre. The four rows are arrival, late
    arrival, the stay and departure. The columns are the two sides of the set. */
 @property --pose {
   syntax: "<integer>";
@@ -12,7 +12,6 @@
   --print: #113079;
   --rubric: #a82d17;
   position: relative;
-  isolation: isolate;
   background: var(--leaf);
   color: var(--print);
   overflow: clip;
@@ -23,29 +22,6 @@
 #la-cle:has([value="1"]:checked) { --scene: 2; --leaf: #d4ebe8; --print: #0a4361; --rubric: #9b331c; }
 #la-cle:has([value="2"]:checked) { --scene: 3; --leaf: #fae4d4; --print: #462351; --rubric: #91251a; }
 #la-cle:has(#turn-key:checked) { --face: 1; --leaf: #17377a; --print: #fff6df; --rubric: #ffcb83; }
-.key-story::before, .key-story::after {
-  content: "";
-  position: absolute;
-  z-index: -1;
-  pointer-events: none;
-}
-.key-story::before {
-  inset: 0;
-  background: linear-gradient(90deg,transparent 42%,#61441c05 46%,#3e2c160e 48%,#27192b2e 49.95%,#19083733 50%,#5d431e0f 51.7%,transparent 57%),
-    url(/images/grain.webp);
-  opacity: .32;
-}
-.key-story::after {
-  top: 0;
-  left: 50%;
-  height: clamp(46px,7vw,116px);
-  width: clamp(25px,2.9vw,54px);
-  margin-left: 1%;
-  rotate: -5deg;
-  background: linear-gradient(90deg,#c52317 2%,#f38a58 5%,#ea341d 7%,#c12817 92%,#f68c63 95%,#cc2713 98%);
-  clip-path: polygon(0 0,100% 0,100% 100%,50% 81%,0 100%);
-  transform-origin: top;
-}
 .key-composition {
   display: grid;
   grid-template-columns: 46% 44%;
@@ -169,8 +145,6 @@ html[data-motion=running] .instant { transition: opacity .39s; }
 html[data-motion=running] .instant > p { animation: taking-place .44s ease-out both; }
 @keyframes taking-place { from { transform: translateY(9px); } }
 @media (max-width: 879px) {
-  .key-story::before { background: url(/images/grain.webp); opacity: .17; }
-  .key-story::after { left: auto; right: 20px; height: 45px; width: 19px; }
   .key-composition {
     grid-template-columns: minmax(0,1fr);
     grid-template-areas: "title" "choice" "stage" "story";
@@ -202,7 +176,6 @@ html[data-motion=running] .instant > p { animation: taking-place .44s ease-out b
 }
 @media (max-width: 389px) {
   .moments span { font-size: 14px; gap: 4px; }
-  .key-story::after { width: 14px; right: 12px; height: 34px; }
 }
 
 @media (max-width:879px) and (max-height:625px) {

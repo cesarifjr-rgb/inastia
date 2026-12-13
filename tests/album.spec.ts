@@ -1,0 +1,186 @@
+import { expect, test, type Locator, type Page } from "@playwright/test";
+
+function clips(page: Page): Set<string> {
+  const requests = new Set<string>();
+  page.on("request", request => {
+    const path = new URL(request.url()).pathname;
+    if (path.startsWith("/films/histoire-")) requests.add(path);
+  });
+  return requests;
+}
+
+const pages = (page: Page) => page.locator("#histoire fieldset > article");
+
+async function show(page: Page, selector = "#histoire"): Promise<void> {
+  await page.locator(selector).evaluate(element => element.scrollIntoView({ block: "start", behavior: "instant" }));
+}
+
+async function arrive(page: Page, route = "/"): Promise<void> {
+  await page.goto(route);
+  await page.locator("[data-ads-choice=reject]").click();
+  await show(page);
+  await expect(pages(page).first().locator(".print button")).toBeVisible();
+}
+
+async function scene(film: Locator, duration: number): Promise<void> {
+  await expect(film).toHaveCSS("opacity", "1");
+  // Gecko may round the reported duration by a fraction of a millisecond on replay.
+  await expect.poll(() => film.evaluate((v: HTMLVideoElement) => v.duration)).toBeCloseTo(duration,3);
+  await expect(film).toHaveJSProperty("paused", false);
+  expect(await film.evaluate((v: HTMLVideoElement) =>
+    v.muted && v.hasAttribute("playsinline") && v.playsInline !== false && !v.loop && v.videoWidth * 3 === v.videoHeight * 4)).toBe(true);
+}
+
+for (const [route, width, height] of [["/", 390, 844], ["/en/", 1440, 900]] as const) {
+  const mobile = width < 761;
+  const lang = route === "/" ? "fr" : "en";
+  const contact = route + "contact?intent=gestion";
+  test.describe(lang + " illustrated owner story", () => {
+    test.use({ viewport: { width, height }, reducedMotion: "no-preference" });
+
+    test("each page has one silent film, a local pause and an accessible path to management", async ({ page, browserName }) => {
+      const requests = clips(page);
+      await page.goto(route);
+      await page.locator("[data-ads-choice=reject]").click();
+      await expect(page.locator(".rivage video")).toHaveCSS("opacity", "1");
+      expect(requests.size).toBe(0);
+      await expect(page.locator(".scroll-cue")).toHaveAttribute("href", "#histoire");
+      await page.locator(".scroll-cue").click();
+      const stories = pages(page);
+      const first = stories.first().locator("video");
+      for (let i = 0; i < 4; i++) {
+        const story = stories.nth(i);
+        const film = story.locator("video");
+        const button = story.locator(".print button");
+        const choice = page.locator("#page-" + (i+1));
+        await expect(choice).toBeChecked();
+        await expect(choice).toHaveAccessibleDescription(/.{70,}/);
+        await scene(film, i === 0 || i === 3 ? 6.25 : 5);
+        await expect(button).toHaveAccessibleName("Pause");
+        await expect(page.locator("#histoire .leaf")).toHaveCount(0);
+        expect(await stories.locator("video").evaluateAll(all => all.filter(v => !(v as HTMLVideoElement).paused).length)).toBe(1);
+        expect(requests.size).toBe(i+1);
+        const name = "/films/histoire-0" + (i+1) + (mobile ? "-mobile" : "");
+        expect([...requests].some(x => x === name+".mp4" || x === name+"-av1.mp4")).toBe(true);
+        if (i === 0) {
+          await button.click();
+          await expect(first).toHaveJSProperty("paused", true);
+          const time = await first.evaluate((v: HTMLVideoElement) => v.currentTime);
+          await show(page, "#tarifs");
+          await expect(first).not.toBeInViewport();
+          await show(page);
+          await expect(first).toBeInViewport();
+          await expect(button).toHaveAccessibleName(lang === "fr" ? "Lire la scène" : "Play scene");
+          if (browserName === "webkit") {
+            await expect.poll(() => first.evaluate((v: HTMLVideoElement) => v.currentTime)).toBeCloseTo(time,2);
+          } else expect(await first.evaluate((v: HTMLVideoElement) => v.currentTime)).toBe(time);
+        }
+        if (i < 3) {
+          await story.getByRole("button", { name: lang === "fr" ? "Tourner la page" : "Turn the page" }).click();
+          await expect(page.locator("#page-" + (i+2))).toBeFocused();
+          await expect(film).toHaveJSProperty("paused", true);
+        }
+      }
+      await expect(page.locator(".home-hero video").first()).toHaveJSProperty("paused",true);
+      await expect(stories.last().getByRole("link")).toHaveAttribute("href", contact);
+      await stories.last().getByRole("link").click();
+      await expect(page.locator("#contact-intent")).toHaveValue("gestion");
+    });
+
+    test("reduced motion keeps all stills, keyboard choices and manual replay", async ({ page, browserName }) => {
+      await page.emulateMedia({ reducedMotion: "reduce" });
+      const requests = clips(page);
+      await arrive(page,route);
+      await page.locator("#page-1").focus();
+      for (let i = 0; i < 4; i++) {
+        if (i) await page.keyboard.press("ArrowRight");
+        await expect(page.locator("#page-" + (i+1))).toBeChecked();
+        const paper = pages(page).nth(i);
+        await expect(paper).toBeVisible();
+        await expect(paper.locator("img")).toHaveJSProperty("complete",true);
+        await expect.poll(() => paper.locator("img").evaluate((img: HTMLImageElement) => img.naturalWidth)).toBeGreaterThan(0);
+        await expect(page.locator(".leaf")).toHaveCount(0);
+      }
+      expect(requests.size).toBe(0);
+      // On macOS, Option-Tab includes buttons in WebKit’s keyboard order.
+      await page.keyboard.press(browserName === "webkit" && process.platform === "darwin" ? "Alt+Tab" : "Tab");
+      const button = pages(page).last().locator(".print button");
+      const video = pages(page).last().locator("video");
+      await expect(button).toBeFocused();
+      await button.press("Enter");
+      await scene(video,6.25);
+      await video.evaluate((v: HTMLVideoElement) => { v.currentTime = v.duration - .04; });
+      await expect(button).toHaveAccessibleName(lang === "fr" ? "Revoir" : "Replay");
+      await button.press("Space");
+      await scene(video,6.25);
+      expect(requests.size).toBe(1);
+      await expect(page.locator("html")).toHaveAttribute("data-motion","paused");
+    });
+
+    test.describe("without scripts", () => {
+      test.use({ javaScriptEnabled: false });
+      test("can turn every page and reach the intended contact link without video", async ({ page }) => {
+        const requests = clips(page);
+        await page.goto(route);
+        await show(page);
+        for (let i = 0; i < 4; i++) {
+          const paper = pages(page).nth(i);
+          await expect(paper).toBeVisible();
+          await expect(paper.locator(".print button")).toBeHidden();
+          await expect.poll(() => paper.locator("img").evaluate((img: HTMLImageElement) => img.naturalWidth)).toBeGreaterThan(0);
+          if (i < 3) await paper.locator(".text-link").click();
+        }
+        await expect(pages(page).last().getByRole("link")).toHaveAttribute("href",contact);
+        expect(requests.size).toBe(0);
+      });
+    });
+  });
+}
+
+test("quick turns keep focus, discard old leaves and never start an intermediate film", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion:"no-preference" });
+  const requests = clips(page);
+  await arrive(page);
+  await scene(pages(page).first().locator("video"),6.25);
+  await page.locator("#page-1").focus();
+  for (const key of ["ArrowRight","ArrowRight","ArrowLeft","ArrowRight","ArrowRight"]) {
+    await page.keyboard.press(key);
+  }
+  await expect(page.locator("#page-4")).toBeFocused();
+  await expect(page.locator(".leaf video,.leaf [id]")).toHaveCount(0);
+  await expect(page.locator(".leaf")).toHaveCount(0);
+  const active = pages(page).last().locator("video");
+  await scene(active,6.25);
+  expect([...requests].some(url=>/histoire-0[23]/.test(url))).toBe(false);
+  await show(page, "#tarifs");
+  await expect(active).toHaveJSProperty("paused",true);
+  await show(page);
+  await expect(active).toHaveJSProperty("paused",false);
+  await page.evaluate(() => window.dispatchEvent(new PageTransitionEvent("pagehide",{persisted:true})));
+  await expect(active).toHaveJSProperty("paused",true);
+  await page.evaluate(() => window.dispatchEvent(new PageTransitionEvent("pageshow",{persisted:true})));
+  await expect(active).toHaveJSProperty("paused",false);
+  await page.locator("#motion-toggle").evaluate((el: HTMLButtonElement) => el.click());
+  await expect(active).toHaveJSProperty("paused",true);
+});
+
+test("one horizontal swipe turns a single page and a vertical gesture stays with the browser", async ({ page }) => {
+  await page.setViewportSize({width:375,height:710});
+  await page.emulateMedia({ reducedMotion:"reduce" });
+  await arrive(page);
+  async function drag(x: number, y: number) {
+    const box = (await page.locator("article.spread:visible figure").boundingBox())!;
+    const startX = box.x + box.width / 2;
+    const startY = box.y + box.height / 2;
+    await page.mouse.move(startX,startY);
+    await page.mouse.down();
+    await page.mouse.move(startX+x,startY+y,{steps:5});
+    await page.mouse.up();
+  }
+  await drag(-112,16);
+  await expect(page.locator("#page-2")).toBeChecked();
+  await drag(-44,95);
+  await expect(page.locator("#page-2")).toBeChecked();
+  await drag(92,-6);
+  await expect(page.locator("#page-1")).toBeChecked();
+});

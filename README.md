@@ -40,6 +40,9 @@ src/content/legal/         Fragments juridiques français
 src/home.ts                Accueil bilingue et parcours propriétaire
 src/cape.ts                Couverture en relief et lumières jour et nuit
 src/film.ts                Court métrage, lecteur et récit accessible
+src/album.ts               De main en main, les quatre chapitres FR et EN
+src/album-client.ts        Lecture des scènes à la demande et changement de page
+src/page-turn.ts           Feuilletage et retour au repos après interruption
 src/closing.css            Reliure de la dernière page
 src/strips.ts              Chargement des planches de poses au format adapté
 src/objects.ts             Catalogue des miniatures de service
@@ -90,13 +93,15 @@ La version du 13 décembre 2026 retire la galerie et les photos des logements g�
 npm run assets
 ```
 
-Cette commande vérifie les polices, les dimensions des affiches et des planches, les huit variantes des boucles, le film et ses pistes de sous-titres et l’absence des anciennes variantes photographiques dans la galerie publique. Elle ne régénère aucune photo.
+Cette commande vérifie les polices, les dimensions des affiches et des planches, les huit variantes des boucles, les seize vidéos des quatre chapitres, le film et ses pistes de sous-titres et l’absence des anciennes variantes photographiques dans la galerie publique. Elle ne régénère aucune photo.
 
 ## Le livre des arrivées
 
 La couverture combine le logotype dessiné dans `src/brand.ts`, une maquette du littoral et un voilier. Deux boucles muettes de vingt secondes partagent chacune le cadrage de leur affiche. Le changement de lumière, le choix de la scène et le dernier feuillet fonctionnent aussi sans JavaScript. Les maquettes ont été construites dans Blender. Le navigateur lit des images et des vidéos sans moteur 3D supplémentaire.
 
-Le court métrage de trente secondes se lance uniquement sur demande. Le lien de la couverture ouvre une projection sur place ou mène au lecteur de `/about#film`. La page anglaise offre les mêmes possibilités. Les masters, les scripts Blender, la partition et la sauvegarde du déploiement précédent `aadf026` sont conservés en dehors du site.
+Le récit « De main en main » suit une maison de fiction au fil d’une rencontre, de la publication de l’annonce, du ménage et de l’accueil. Les radios et les illustrations fonctionnent sans script. Les quatre plans silencieux se jouent séparément quand la page est visible et que le visiteur autorise le mouvement. La dernière double page se déplie pour retrouver le propriétaire à sa table. Les personnages sont des illustrations, sans identité ou témoignage de client ni portrait de l’équipe.
+
+Le court métrage de trente secondes se lance uniquement sur demande. Le lien de la couverture ouvre une projection sur place ou mène au lecteur de `/about#film`. La page anglaise offre les mêmes possibilités. Les masters, les scripts Blender, la partition et les sauvegardes des déploiements `aadf026` et `22e3c86` sont conservés en dehors du site.
 
 Les trois situations de `src/key.ts` illustrent le service, sans les attribuer à un client. Les cartes du littoral sont des vues imaginaires. Le site n’identifie aucun logement géré. Les extraits Google de `src/reviews.ts` restent dans leur langue d’origine, avec auteur, date de séjour et lien source. La note globale porte sa date de relevé. Vérifier les sources avant toute mise à jour. Ces extraits concernent des séjours de voyageurs.
 

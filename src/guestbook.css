@@ -56,7 +56,7 @@
 }
 .review-card footer strong { color:var(--ink); font-weight:600; }
 .review-card footer a { width:fit-content; margin-right:auto; padding-block:6px; }
-.reviews-note,.process-note { font-size:14px; color:var(--muted); margin-top:22px; }
+.reviews-note { font-size:14px; color:var(--muted); margin-top:22px; }
 .review-controls { display:none; }
 @media(min-width:961px) {
   .review-card:nth-child(1) { rotate:-1.25deg; }
@@ -109,42 +109,4 @@
   .review-quote { font-size:clamp(20px,5.54vw,30px); line-height:1.29; }
   .reviews-note { margin-top:18px; }
   html:not([data-motion]) .reviews-grid { display:grid; grid-template-columns:1fr; gap:18px; }
-}
-.process-section { color:var(--ultramarine); }
-.process-section > .container {
-  display:grid;
-  grid-template-columns: .86fr 1.14fr;
-  align-items:start;
-  gap:0 7%;
-}
-.process-section .section-heading { display:block; }
-.process-section .section-heading h2 { font-size:clamp(47px,4.2vw,70px); line-height:1.02; letter-spacing:-.043em; }
-.process-section h2 em { display:block; color:#a42d18; }
-.process-section .text-link { margin-top:26px; color:var(--ultramarine); }
-.process-list { grid-area: 1/2/3; list-style:none; padding:0; }
-.process-list li {
-  display:grid;
-  grid-template-columns: 13% 1fr;
-  gap: 5%;
-  border-top:1px solid var(--line);
-  padding-block:23px;
-}
-.process-list li:first-child { border:none; padding-top:0; }
-.process-list li:last-child { padding-bottom:0; }
-.process-list h3 { font-size:clamp(25px,2.3vw,38px); margin-bottom:10px; }
-.process-list p { color:var(--muted); line-height:1.55; }
-.step-index { text-align:center; font:italic clamp(32px,3.85vw,59px)/1 var(--display); color:#a42d18; }
-.process-note { max-width:49ch; align-self:end; margin:0; }
-.process-note a { white-space:nowrap; color:var(--ink); text-decoration:underline; }
-@media(max-width:760px) {
-  .process-section > .container { display:block; }
-  .process-section { padding-block:45px; }
-  .process-section .section-heading { margin-bottom:25px; }
-  .process-section .section-heading h2 { font-size:clamp(34px,8.7vw,53px); }
-  .process-section .text-link { margin-top:14px; font-size:15px; }
-  .process-list li { padding-block:17px; }
-  .process-list h3 { margin:0 0 7px; font-size:23px; }
-  .process-section .process-list p { font-size:15.5px; line-height:1.44; }
-  .process-note { margin-top:22px; }
-  .step-index { font-size:27px; }
 }

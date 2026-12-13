@@ -16,13 +16,11 @@ export function initMobileContact(): void {
   link.title = primary.textContent ?? "";
   link.dataset.contactPlacement = "mobile_sticky";
   reminder.append(link);
-  main.append(reminder);
 
   const mobile = matchMedia("(max-width: 699px)");
   const consent = find("#ads-consent");
-  const footer = find(".site-footer");
-  const alternatives = [...main.querySelectorAll<HTMLElement>('.button[href*="/contact?"], .key-story, .review-controls')]
-    .filter(button => button !== link);
+  const alternatives = document.querySelectorAll<HTMLElement>('main .button[href*="/contact?"], .album, .key-story, .review-controls, .site-footer');
+  main.append(reminder);
   const visible = new Set<Element>();
   const update = (): void => {
     const editing = document.activeElement?.matches('input, textarea, select, [contenteditable="true"]');
@@ -37,8 +35,9 @@ export function initMobileContact(): void {
       else visible.delete(entry.target);
     }
     update();
-  });
-  for (const element of [...alternatives, ...(footer ? [footer] : [])]) observer.observe(element);
+  // Exclude the part of a previous section concealed by the fixed header.
+  }, { rootMargin: "-68px 0px 0px" });
+  for (const element of alternatives) observer.observe(element);
   const overlays = new MutationObserver(update);
   if (consent) overlays.observe(consent, { attributes: true, attributeFilter: ["hidden"] });
   overlays.observe(document.body, { attributes: true, attributeFilter: ["class"] });

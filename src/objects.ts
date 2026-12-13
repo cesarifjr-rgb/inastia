@@ -3,13 +3,13 @@ import { t } from "./lib.ts";
 
 // Small physical scenes. No image represents a client's home.
 const objects = {
-  cloche: ["Une maison miniature sur la sonnette de la conciergerie", "A miniature house perched on a reception bell"],
-  table: ["Deux cafés, une cruche bleue et des clémentines", "Two coffees, a blue jug and clementines"],
+  cloche: ["La concierge tend la clé au ruban rouge par-dessus le comptoir.", "The concierge holds out the key on its red ribbon across the counter."],
+  table: ["Le propriétaire et la concierge échangent autour d’un café, le contrat ouvert devant eux.", "The owner and concierge chat over coffee with the agreement open in front of them."],
   audit: ["Une maison de papier examinée à la loupe", "A small paper house under a magnifying glass"],
-  volets: ["Des persiennes ouvertes sur la mer et un citronnier", "Open shutters, a lemon tree and the sea"],
+  volets: ["Une femme a ouvert les volets bleus pour aérer la maison.", "A woman has opened the blue shutters to air the house."],
   metiers: ["Deux commerces voisins et une bicyclette sur un livre", "Two neighbouring shops and a bicycle on a book"],
   voyage: ["Une valise, un chapeau de paille et un panier de clémentines", "A suitcase, a straw hat and a basket of clementines"],
-  saison: ["Un calendrier à sa première page et une maison miniature", "A calendar open at day one and a miniature house"],
+  saison: ["Devant le calendrier, un homme prépare la première annonce sur son ordinateur.", "A man prepares the first listing on his computer with the calendar in view."],
   lettre: ["Une lettre cachetée au soleil d’Inastia", "A letter sealed with Inastia’s sun"],
   avion: ["Un avion en papier", "A paper plane"],
 } as const;

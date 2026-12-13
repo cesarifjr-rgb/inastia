@@ -2,7 +2,7 @@ import { find } from "./dom.ts";
 
 import { canTurn, lightData, turnSheet } from "./strips.ts";
 
-export function initManagementArt(activateKey?: (key: HTMLElement) => void): void {
+export function initManagementArt(): void {
   const scenes = Array.from(document.querySelectorAll<HTMLElement>("[data-management-art]"));
   const cinema = find<HTMLDialogElement>("#cinema");
   const day = find<HTMLVideoElement>(".rivage video");
@@ -10,6 +10,9 @@ export function initManagementArt(activateKey?: (key: HTMLElement) => void): voi
   const switcher = find<HTMLInputElement>("#night");
   const light = switcher?.closest("fieldset");
   const key = find<HTMLElement>(".key-object");
+  const album = find("#histoire");
+  const picture = find(".print figure");
+  let listening = false;
   let film = day;
   let requestedKey = "";
   if ((!scenes.length && !day) || typeof IntersectionObserver === "undefined") return;
@@ -35,11 +38,7 @@ export function initManagementArt(activateKey?: (key: HTMLElement) => void): voi
         requestedKey = "";
         if (allowed && visible.has(key)) {
           requestedKey = pose;
-          turnSheet(key, pose === "0" ? "geste" : "geste-" + pose, () => {
-            if (requestedKey !== pose) return false;
-            activateKey?.(key);
-            return true;
-          });
+          turnSheet(key, pose === "0" ? "geste" : "geste-" + pose, () => requestedKey === pose);
         }
       }
     }
@@ -63,6 +62,12 @@ export function initManagementArt(activateKey?: (key: HTMLElement) => void): voi
   };
   const observer = new IntersectionObserver((entries) => {
     entries.forEach((entry) => {
+      if (!listening && album && entry.isIntersecting && (entry.target === picture || entry.target === key)) {
+        listening = true;
+        void import(/* @vite-ignore */ album.dataset.album!)
+          .then(() => observer.unobserve(picture!))
+          .catch(() => { listening = false; });
+      }
       const scene = entry.target.closest("[data-management-art]") ?? entry.target;
       if (entry.isIntersecting) visible.add(scene);
       else visible.delete(scene);
@@ -77,6 +82,7 @@ export function initManagementArt(activateKey?: (key: HTMLElement) => void): voi
   });
   const observeFilm = (): void => {
     if (!day) return;
+    if (picture) observer.observe(picture);
     if (lightData) return;
     for (const movie of [day, night]) {
       if (movie) {

@@ -42,6 +42,9 @@ await Promise.all([
   checkImage("reliure.webp",3660,3904),
   checkImage("reliure-mobile.webp",2340,2496),
   checkImage("projection.webp",1040,585),
+  checkImage("carnet.webp",850,1291),
+  checkImage("feuillet.webp",1900,1013),
+  checkImage("souvenirs.webp",1664,416),
   checkImage("goeland.webp", 3936, 126),
   checkImage("ecume-jour.webp", 836, 471),
   checkImage("ecume-nuit.webp", 836, 471),
@@ -66,6 +69,19 @@ for (const light of ["jour", "nuit"]) {
     }
   }
 }
+for (const id of ["01", "02", "03", "04"]) {
+  const name = "histoire-" + id;
+  for (const width of [720,1280]) {
+    for (const ext of ["webp","avif"]) await checkImage(`${name}-${width}.${ext}`, width, width * 3/4);
+  }
+  for (const suffix of ["","-mobile"]) {
+    for (const codec of ["", "-av1"]) {
+      const file = `public/films/${name}${suffix}${codec}.mp4`;
+      const { size } = await stat(file);
+      if (!size || size > (suffix ? 600_000 : 1_100_000)) throw new Error("Unexpected scene size for " + file);
+    }
+  }
+}
 for (const suffix of ["","-mobile"]) {
   const film = await stat(`public/films/le-livre${suffix}.mp4`);
   if (!film.size || film.size > (suffix ? 5_500_000 : 9_000_000)) throw new Error("Unexpected short film size");
@@ -76,4 +92,4 @@ for (const lang of ["fr","en"]) {
     throw new Error("Check the short film captions for " + lang);
   }
 }
-console.log("Local fonts, prints, 3D poses, silent loops and captioned short film verified.");
+console.log("Local fonts, prints, 3D poses, silent scenes, loops and captioned short film verified.");

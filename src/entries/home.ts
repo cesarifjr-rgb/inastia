@@ -1,10 +1,9 @@
 import "./owners.ts";
 import { initManagementArt } from "../management-art-client.ts";
 import { find } from "../dom.ts";
-import { enableDrag } from "../key-client.ts";
 import { initPricing } from "../pricing-client.ts";
 
-initManagementArt(enableDrag);
+initManagementArt();
 initPricing();
 
 // One focusable list supports touch scrolling, with manual controls for readers

@@ -7,6 +7,7 @@ const root = resolve(import.meta.dirname, ".generated");
 const inputs = readdirSync(root, { recursive: true })
   .filter((path) => typeof path === "string" && path.endsWith(".html"))
   .map((path) => resolve(root, String(path)));
+const album = resolve(import.meta.dirname, "src/album-client.ts");
 const vercel = JSON.parse(
   readFileSync(resolve(import.meta.dirname, "vercel.json"), "utf8"),
 ) as {
@@ -30,6 +31,21 @@ function retiredOffers(req: IncomingMessage, res: ServerResponse, next: () => vo
 
 export default defineConfig({
   plugins: [{
+    // This optional, native module only runs when the reader reaches a spread.
+    // Its shared imports are already in the document. Keep the hashed URL in
+    // the HTML so there is no duplicate preloader on the initial page.
+    name: "album-entry",
+    apply: "build",
+    transformIndexHtml(html, { bundle }) {
+      const attribute = 'data-album="/src/album-client.ts"';
+      if (!html.includes(attribute)) return;
+      const entry = Object.values(bundle ?? {}).find(
+        file => file.type === "chunk" && file.facadeModuleId === album,
+      );
+      if (!entry) throw new Error("Missing album entry");
+      return html.replace(attribute, `data-album="/${entry.fileName}"`);
+    },
+  }, {
     name: "retired-offer-redirects",
     configureServer(server) { server.middlewares.use(retiredOffers); },
     configurePreviewServer(server) { server.middlewares.use(retiredOffers); },
@@ -57,6 +73,6 @@ export default defineConfig({
     // Static entries have native imports. A browser without the preload hint
     // can still load them without a second document-wide MutationObserver.
     modulePreload: { polyfill: false },
-    rollupOptions: { input: inputs },
+    rollupOptions: { input: [...inputs, album] },
   },
 });

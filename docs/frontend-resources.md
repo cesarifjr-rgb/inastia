@@ -5,7 +5,7 @@ choix en français et en anglais.
 
 | Pages | Fonctionnalités supplémentaires | Styles supplémentaires |
 | --- | --- | --- |
-| Accueil | Deux éclairages, trois décors, calcul et impression, relief de Corse, avis, film et dernière page | home, guestbook, key, management-art, pricing, takeaway, passage, closing |
+| Accueil | Deux éclairages, quatre pages illustrées, trois décors, calcul et impression, relief de Corse, avis, film et dernière page | home, album, guestbook, key, management-art, pricing, takeaway, passage, closing |
 | Gestion complète | Remise de clés, sept prestations, calcul et impression | opening, article, management, management-art, pricing, takeaway, closing |
 | Contact | Formulaire et validation, suivi des étapes sous réserve du consentement | opening, form |
 | Première location | Étapes et fiche de préparation imprimable | opening, first-rental, takeaway |
@@ -23,6 +23,10 @@ Le générateur déclare les entrées statiques de chaque page. Les styles globa
 La page d’accueil donne la priorité à l’affiche du port en AVIF, avec repli WebP. Chaque lumière dispose de deux résolutions de film et de deux encodages, AV1 et H.264. La boucle du ciel et de la mer dure vingt secondes à 30 images par seconde. Le vol de l’oiseau est décomposé en 24 poses. Le texte et les commandes restent dans le HTML.
 
 `src/management-art-client.ts` attend le chargement puis 600 ms de présence à l’écran avant de lancer la première boucle. L’onglet caché, la sortie du cadre, le mouvement réduit ou la pause mettent les décodeurs de la couverture au repos. Le mode économie de données et les connexions 2G conservent les affiches. Le film sonore de 30 secondes, avec pistes de sous-titres françaises et anglaises, attend une commande explicite. La fermeture de sa fenêtre suspend le film.
+
+Le récit « De main en main » utilise des illustrations 4:3 et des commandes HTML natives. Le navigateur choisit entre AV1 et H.264 et entre deux résolutions selon la largeur. Les pistes sont silencieuses et se jouent une seule fois. Chaque illustration reste lisible sans vidéo. La préférence de mouvement réduit, une liaison 2G ou le mode économie de données laissent l’initiative de lecture au visiteur.
+
+La première photo ou la clé à l’écran déclenchent l’import du module `album-client.ts` depuis `management-art-client.ts`. Vite renseigne son URL avec empreinte au moment de la compilation. Le module prépare les autres images et active le geste de la clé. Le lecteur conserve seulement la scène visible, attend 390 ms à la première visite et respecte les pauses locales et globales. Un passage rapide ne lance aucune scène intermédiaire. Les feuilles temporaires sont inertes, sans identifiant ni lecteur supplémentaire. La préférence de mouvement réduit remplace la rotation par une variation d’opacité de 105 ms.
 
 `src/strips.ts` vérifie les capacités de rendu du navigateur et prépare uniquement la planche demandée. La clé utilise 36 poses et la reliure 48. Chaque face reste disponible en image fixe. Les entrées de lecture utilisent Web Animations, sur 10 px pendant 250 ms, et cessent à la prise de focus. Les transitions côtières gardent leur style critique dans `src/passage.css`.
 
@@ -100,7 +104,7 @@ sont aussi contrôlées avec les animations actives, dans le même budget.
 Exécuter après `npm run build`.
 
 ```sh
-npx playwright test tests/page-resources.spec.ts tests/film.spec.ts tests/book.spec.ts
+npx playwright test tests/page-resources.spec.ts tests/film.spec.ts tests/album.spec.ts tests/book.spec.ts
 ```
 
 Les parcours existants couvrent les formulaires simulés, les trois intentions,

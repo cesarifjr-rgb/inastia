@@ -39,6 +39,7 @@ export function header(locale: Locale, slug: string): string {
         <summary>${t(locale, "Nos services", "Services")}<svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="m3 6 5 5 5-5" stroke="currentColor" stroke-width="1.4"/></svg></summary>
         <div>
           <a href="${path(locale)}#services">${t(locale, "Gestion complète", "Full management")}</a>
+          <a href="${path(locale)}#histoire">${t(locale, "Notre travail en images", "Our work in pictures")}</a>
           <a href="${path(locale, firstRentalSlug)}">${t(locale, "Première mise en location", "Your first rental")}</a>
           <a href="${path(locale, intendanceSlug)}" ${care ? 'aria-current="page"' : ""}>${t(locale, "Intendance", "Home care")}</a>
           <a href="${path(locale, privateConciergeSlug)}" ${privateConcierge ? 'aria-current="page"' : ""}>${t(locale, "Conciergerie privée", "Private concierge")}</a>
@@ -59,6 +60,7 @@ export function header(locale: Locale, slug: string): string {
   <nav id="mobile-menu" class="mobile-menu" aria-label="${t(locale, "Navigation mobile", "Mobile navigation")}" hidden>
     <span class="eyebrow">${t(locale, "Votre maison, notre attention", "Your home, our care")}</span>
     <a href="${path(locale)}#services">${t(locale, "Gestion complète", "Full management")}</a>
+    <a href="${path(locale)}#histoire">${t(locale, "Notre travail en images", "Our work in pictures")}</a>
     <a href="${path(locale, firstRentalSlug)}">${t(locale, "Première mise en location", "Your first rental")}</a>
     <a href="${path(locale)}#tarifs">${t(locale, "Honoraires", "Fees")}</a>
     <a href="${path(locale, "audit-gratuit-potentiel-locatif")}">${t(locale, "Audit gratuit", "Free property review")}</a>
@@ -103,7 +105,7 @@ function measurementConsent(locale: Locale): string {
   </section>`;
 }
 
-export function contactCallout(locale: Locale, intent: "audit" | "gestion" = "gestion"): string {
+export function contactCallout(locale: Locale, intent: "audit" | "gestion" = "gestion", epilogue = false): string {
   const audit = intent === "audit";
   const sizes = "(max-width: 760px) 180vw, (max-width:1440px) 97vw, 1390px";
   const files = (format: string) => [880,1440,2400].map(w => `/images/dernier-${w}.${format} ${w}w`).join(", ");
@@ -117,7 +119,9 @@ export function contactCallout(locale: Locale, intent: "audit" | "gestion" = "ge
       <div class="callout-action">
         <p>${audit
           ? t(locale, "Indiquez vos disponibilités. Nous vous rappelons sous 24 h, à un moment qui vous convient, pour un premier échange sur votre projet.", "Let us know when you’re free. We’ll call within 24 hours at a time that suits you for an initial conversation.")
-          : t(locale, "Où se trouve-t-elle ? Quand souhaitez-vous la louer ? Quelques mots suffisent pour faire connaissance.", "Where is it? When would you like to rent it out? A few words are all we need to start the conversation.")}</p>
+          : epilogue
+            ? t(locale, "Et chez vous, quelles dates comptent pour votre famille ? Dites-nous où se trouve la maison et quand vous aimeriez la louer.", "Which dates matter most to your family? Tell us where your home is and when you’d like to rent it out.")
+            : t(locale, "Où se trouve-t-elle ? Quand souhaitez-vous la louer ? Quelques mots suffisent pour faire connaissance.", "Where is it? When would you like to rent it out? A few words are all we need to start the conversation.")}</p>
         <a class="button button-cream" href="${contactPath(locale, intent)}">${audit ? t(locale, "Demander mon audit gratuit", "Request my free review") : t(locale, "Parlons de votre logement", "Let’s talk about your property")}${arrow}</a>
         <div class="direct-links">
           <a class="callout-phone" href="tel:+33613812550">+33 6 13 81 25 50</a>
@@ -125,7 +129,7 @@ export function contactCallout(locale: Locale, intent: "audit" | "gestion" = "ge
         </div>
       </div>
       <label class="binding">
-        <input id="unfold" type="checkbox">
+        <input id="unfold" type="checkbox" aria-describedby="epilogue">
         <span class="volume" aria-hidden="true">
           <picture><source type="image/avif" srcset="${files("avif")}" sizes="${sizes}">
             <img width="1440" height="576" src="/images/dernier-1440.webp" srcset="${files("webp")}" sizes="${sizes}" loading="lazy" decoding="async" alt="">
@@ -137,17 +141,18 @@ export function contactCallout(locale: Locale, intent: "audit" | "gestion" = "ge
           <span>${t(locale,"Ouvrir le livre","Open the book")}</span><span>${t(locale,"Fermer le livre","Close the book")}</span>
         </span>
       </label>
+      <span class="sr-only" id="epilogue">${t(locale,"Dans le livre ouvert, le propriétaire et une proche partagent un café sur la terrasse de la maison.", "Inside the open book, the owner shares a coffee with a family member on the terrace.")}</span>
     </div>
   </section>`;
 }
 
 export function faq(
   locale: Locale,
-  items: { question: string; answer: string }[],
+  items: { question: string; answer: string; id?: string }[],
   intent?: "audit" | "gestion" | "intendance",
 ): string {
-  const question = ({ question, answer }: typeof items[number]) =>
-    `<details><summary>${escape(locale === "fr" ? question.replace(/ (\?|%)/g, " $1") : question)}<span aria-hidden="true">+</span></summary><div class="faq-answer"><p>${escape(answer)}</p></div></details>`;
+  const question = ({ question, answer, id }: typeof items[number]) =>
+    `<details${id ? ` id="${escape(id)}"` : ""}><summary>${escape(locale === "fr" ? question.replace(/ (\?|%)/g, " $1") : question)}<span aria-hidden="true">+</span></summary><div class="faq-answer"><p>${escape(answer)}</p></div></details>`;
   const extra = items.length <= 7 ? "" : `<details class="more-faq"><summary>${t(locale, "Les autres questions", "More questions")}<span aria-hidden="true">+</span></summary>${items.slice(5).map(question).join("")}</details>`;
   return `<section class="section faq-section" id="faq"><div class="container faq-grid"><div><h2>${t(locale, "Vos questions, <em>nos réponses.</em>", "Your questions, <em>answered.</em>")}</h2><a class="text-link" href="${contactPath(locale, intent)}">${t(locale, "Une autre question ? Échangeons.", "Another question? Let’s talk.")}${arrow}</a><a class="text-link" href="/cgv" lang="fr">${t(locale, "Lire les conditions générales", "Read the terms (French)")}${arrow}</a></div><div class="faq-list">${(extra ? items.slice(0,5) : items).map(question).join("")}${extra}</div></div></section>`;
 }
