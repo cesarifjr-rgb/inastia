@@ -59,6 +59,9 @@
 .prop.coffee { background-position:33.333%; width:12%; }
 .prop.lemon { background-position:66.667%; width:13%; }
 .prop.ring { background-position:100%; width:15%; }
+@media (min-width:761px) and (max-width:860px) {
+  .prop { scale:.82; transform-origin:100% 100%; }
+}
 .chapter:has(:checked) + .spread { visibility: visible; }
 .print { margin: 0 8% 0 12%; }
 [data-album] .chapter:not(:has(:checked)) + .spread img { display:none; }

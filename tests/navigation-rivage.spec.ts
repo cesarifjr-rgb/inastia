@@ -29,8 +29,10 @@ for (const prefix of ["", "/en"]) {
     await page.goto(prefix + "/");
     await page.evaluate(() => document.fonts.ready);
     for (const [width, height] of [
-      [320, 568], [320, 640], [390, 844], [568, 320], [667, 375], [844, 390],
-      [740, 980], [768, 1024], [1024, 768], [1280, 720], [1440, 900], [2560, 1080],
+      [320, 568], [320, 640], [390, 568], [390, 844], [450, 568], [480, 868],
+      [535, 526], [568, 320], [640, 820], [667, 375], [740, 980], [760, 526],
+      [768, 1024], [844, 390], [900, 526], [1024, 768], [1280, 720], [1360, 590],
+      [1440, 900], [2560, 1080],
     ] as const) {
       await page.setViewportSize({ width, height });
       const result = await page.evaluate(() => {
@@ -41,6 +43,7 @@ for (const prefix of ["", "/en"]) {
             getComputedStyle(document.querySelector(".daylight")!).backgroundColor,
           clipped: choices.scrollWidth > choices.clientWidth,
           obscured: fees.bottom > choices.getBoundingClientRect().top ||
+            document.querySelector(".hero-accent")!.getBoundingClientRect().top < document.querySelector(".site-header")!.getBoundingClientRect().bottom ||
             [".hero-actions .button", ".book-spine", ".cape-controls", ".scroll-cue"].some(selector => {
               const rect = document.querySelector(selector)!.getBoundingClientRect();
               return rect.width < 1 || rect.top < 0 || rect.bottom > choices.getBoundingClientRect().top;
