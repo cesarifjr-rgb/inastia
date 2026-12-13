@@ -43,7 +43,7 @@ export function cape(locale: Locale): string {
         </div>
         <span class="flyway" aria-hidden="true"><i></i><i></i><i></i></span>
       </div>
-      <a class="book-spine" href="${path(locale, "about")}#film" aria-label="${t(locale, "Voir le film", "Play film")} · ${filmTitle(locale)} · 30 s">
+      <a class="book-spine" href="${path(locale, "about")}#film">
         <span class="hero-visual" data-hospitality-scene data-illustration-active="false" aria-hidden="true">${hospitalityArt(locale)}</span>
         <b>${filmTitle(locale)}</b>
         <svg aria-hidden="true" class="motion-icon" viewBox="0 0 40 40"><path d="M16 12v16l13-8z" fill="currentColor"/></svg>

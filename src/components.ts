@@ -33,7 +33,7 @@ export function header(locale: Locale, slug: string): string {
       : "";
   return `<a class="skip-link" href="#main">${t(locale, "Aller au contenu", "Skip to content")}</a>
   <header class="site-header"><div class="header-inner">
-    <a class="wordmark" href="${path(locale)}" aria-label="Inastia">${bookplate}<span>${slug ? lettering : t(locale, "Conciergerie familiale en Corse", "Family-run property care in Corsica")}</span></a>
+    <a class="wordmark" href="${path(locale)}" aria-label="${slug ? "Inastia" : t(locale, "Inastia · Conciergerie familiale en Corse", "Inastia · Family-run property care in Corsica")}">${bookplate}<span>${slug ? lettering : t(locale, "Conciergerie familiale en Corse", "Family-run property care in Corsica")}</span></a>
     <nav class="desktop-nav" aria-label="${t(locale, "Navigation principale", "Main navigation")}">
       <details class="service-menu">
         <summary>${t(locale, "Nos services", "Services")}<svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="m3 6 5 5 5-5" stroke="currentColor" stroke-width="1.4"/></svg></summary>

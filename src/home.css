@@ -74,8 +74,12 @@
 }
 .theatre :is(img, video) { object-fit: fill; }
 .moonlight, .theatre video, .home-hero:has(#night:checked) .rivage { opacity: 0; }
-.theatre .has-frame { opacity: 1; mask: url(/images/ecume-jour.webp) center / 100% 100% no-repeat; }
-.moonlight .has-frame { mask-image: url(/images/ecume-nuit.webp); }
+.theatre .has-frame { opacity: 1; }
+/* Only the part between 5/18 and 15/18 moves in daylight. Match the
+   source pixels to the full-size print, including its feathered mask. */
+.rivage video { height:55.55556%; top:27.77778%; }
+.rivage .has-frame { mask:url(/images/ecume-jour.webp) 50% 62.5% / 100% 180% no-repeat; }
+.moonlight .has-frame { mask:url(/images/ecume-nuit.webp) center / 100% 100% no-repeat; }
 .home-hero:has(#night:checked) {
   --night: image-set(url(/images/cap-nuit-1672.avif) type("image/avif"), url(/images/cap-nuit-1672.webp) type("image/webp"));
   --blue: var(--ink-light);
