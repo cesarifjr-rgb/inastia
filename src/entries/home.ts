@@ -1,4 +1,4 @@
-import "../client.ts";
+import "./owners.ts";
 import { initManagementArt } from "../management-art-client.ts";
 import { find } from "../dom.ts";
 import { enableDrag } from "../key-client.ts";
@@ -25,3 +25,14 @@ if (book && controls) {
     };
   });
 }
+
+// The link also points to the inline film, including on JavaScript-free visits.
+const screen = find<HTMLDialogElement>("#cinema")!;
+const reel = find<HTMLVideoElement>("video", screen)!;
+find(".book-spine")!.onclick = (event) => {
+  if (!screen.showModal || event.ctrlKey || event.metaKey || event.shiftKey) return;
+  event.preventDefault();
+  screen.showModal();
+  void reel.play().catch(() => {});
+};
+screen.onclose = () => reel.pause();

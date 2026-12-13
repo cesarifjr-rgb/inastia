@@ -13,6 +13,7 @@ export function initMobileContact(): void {
   const link = primary.cloneNode(true) as HTMLAnchorElement;
   link.removeAttribute("id");
   link.className = "button";
+  link.title = primary.textContent ?? "";
   link.dataset.contactPlacement = "mobile_sticky";
   reminder.append(link);
   main.append(reminder);

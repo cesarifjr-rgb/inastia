@@ -38,8 +38,13 @@ intégration, sans fusion automatique.
 src/content/pages.ts       Contenus des pages secondaires FR/EN
 src/content/legal/         Fragments juridiques français
 src/home.ts                Accueil bilingue et parcours propriétaire
-src/cape.ts                Ouverture du cap en version jour et nuit
-src/key.ts                 Les deux côtés de la clé, textes et commandes natives
+src/cape.ts                Couverture en relief et lumières jour et nuit
+src/film.ts                Court métrage, lecteur et récit accessible
+src/closing.css            Reliure de la dernière page
+src/strips.ts              Chargement des planches de poses au format adapté
+src/objects.ts             Catalogue des miniatures de service
+src/takeaway.ts            Fiches de calcul et de préparation à imprimer
+src/key.ts                 Trois décors réversibles, textes et commandes natives
 src/key-client.ts          Manipulation directe des poses sur l’accueil
 src/postcards.ts           Estampes communes au territoire et à ses cinq pages
 src/form-events.ts         Mesure consentie des étapes propres au contact
@@ -79,17 +84,19 @@ les limites du contrôle de conservation figurent dans `docs/data-retention.md`.
 
 ## Images, films et polices
 
-La version du 13 décembre 2026 retire la galerie et les photos des logements gérés du site public. Les fichiers historiques à la racine du dépôt ne sont pas des ressources à déployer. La compilation utilise uniquement les illustrations et rendus préparés dans `public/`. Les polices Newsreader et Hanken Grotesk et leurs licences sont conservées dans `public/fonts/`.
+La version du 13 décembre 2026 retire la galerie et les photos des logements gérés du site public. Les fichiers historiques à la racine du dépôt ne sont pas des ressources à déployer. La compilation utilise uniquement les illustrations et rendus préparés dans `public/`. Les polices Fraunces et Instrument Sans et leurs licences sont conservées dans `public/fonts/`.
 
 ```sh
 npm run assets
 ```
 
-Cette commande vérifie les polices, les dimensions des affiches et des planches de la clé, les huit fichiers vidéo et l’absence des anciennes variantes photographiques dans la galerie publique. Elle ne régénère aucune photo.
+Cette commande vérifie les polices, les dimensions des affiches et des planches, les huit variantes des boucles, le film et ses pistes de sous-titres et l’absence des anciennes variantes photographiques dans la galerie publique. Elle ne régénère aucune photo.
 
-## Les deux côtés de la clé
+## Le livre des arrivées
 
-Deux plans muets de vingt secondes montrent le cap de jour et de nuit. La sélection de lumière fonctionne avec des commandes HTML. Chaque plan dispose de deux formats et deux encodages. Les affiches restent disponibles lorsque la vidéo est suspendue ou indisponible. Les poses de la clé en laiton et émail sont calculées dans Blender, puis regroupées en planches WebP. Aucune scène 3D, bibliothèque vidéo ou compilation de shaders n’est requise sur le téléphone du visiteur. Les masters, les scripts de rendu et la sauvegarde de la version `1f1bd78` sont conservés hors du dépôt web.
+La couverture combine le logotype dessiné dans `src/brand.ts`, une maquette du littoral et un voilier. Deux boucles muettes de vingt secondes partagent chacune le cadrage de leur affiche. Le changement de lumière, le choix de la scène et le dernier feuillet fonctionnent aussi sans JavaScript. Les maquettes ont été construites dans Blender. Le navigateur lit des images et des vidéos sans moteur 3D supplémentaire.
+
+Le court métrage de trente secondes se lance uniquement sur demande. Le lien de la couverture ouvre une projection sur place ou mène au lecteur de `/about#film`. La page anglaise offre les mêmes possibilités. Les masters, les scripts Blender, la partition et la sauvegarde du déploiement précédent `aadf026` sont conservés en dehors du site.
 
 Les trois situations de `src/key.ts` illustrent le service, sans les attribuer à un client. Les cartes du littoral sont des vues imaginaires. Le site n’identifie aucun logement géré. Les extraits Google de `src/reviews.ts` restent dans leur langue d’origine, avec auteur, date de séjour et lien source. La note globale porte sa date de relevé. Vérifier les sources avant toute mise à jour. Ces extraits concernent des séjours de voyageurs.
 

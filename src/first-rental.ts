@@ -1,3 +1,5 @@
+import { printedHeader, printButton } from "./takeaway.ts";
+import { sculpture } from "./objects.ts";
 import type { Locale } from "./content/pages.ts";
 import { firstRentalChecklist, firstRentalFaq, firstRentalSteps } from "./content/first-rental.ts";
 import { arrow, contactPath, escape, path, t } from "./lib.ts";
@@ -16,21 +18,17 @@ export function firstRental(locale: Locale): string {
     ["faq", t(locale, "Vos questions", "Your questions")],
   ];
   return `<div class="first-rental-page">
-    <section class="first-hero" aria-labelledby="first-title">
+    <section class="first-hero opening" aria-labelledby="first-title">
       <div class="first-hero-copy">
         <nav class="breadcrumb" aria-label="${t(locale, "Fil d’Ariane", "Breadcrumb")}"><a href="${path(locale)}">${t(locale, "Accueil", "Home")}</a><span aria-hidden="true">/</span><span>${t(locale, "Première mise en location", "Your first rental")}</span></nav>
         <p class="eyebrow first-edition"><span aria-hidden="true"></span>${t(locale, "LE CARNET DE VOTRE PREMIÈRE LOCATION", "YOUR FIRST RENTAL NOTEBOOK")}</p>
-        <h1 id="first-title">${t(locale, "Votre maison.<br> <em>Sa première<br> saison.</em>", "Your home.<br> <em>Its very first<br> season.</em>")}</h1>
-        <p class="first-hero-lead">${t(locale, "Vous imaginez accueillir vos premiers voyageurs en Corse ? Faisons de cette idée un projet bien préparé, à votre rythme.", "Thinking of welcoming your first guests in Corsica? Let’s turn the idea into a well-prepared plan, at your own pace.")}</p>
+        <h1 id="first-title">${t(locale, "Votre maison.<br> <em>Sa première saison.</em>", "Your home.<br> <em>Its first season.</em>")}</h1>
+        <p class="first-hero-lead">${t(locale, "Vous imaginez accueillir vos premiers voyageurs en Corse ? De la préparation de l’annonce à la remise des clés, voici les décisions à prendre.", "Thinking of welcoming your first guests in Corsica? Let’s turn the idea into a well-prepared plan, at your own pace.")}</p>
         <a class="button first-primary" href="${contactPath(locale, "audit")}">${t(locale, "Demander mon audit gratuit", "Request my free review")}${arrow}</a>
         <a class="first-discover" href="#le-parcours">${t(locale, "Découvrir les étapes", "Explore the journey")}<span aria-hidden="true">↓</span></a>
         <p class="first-location">${t(locale, "UNE ÉQUIPE FAMILIALE, EN CORSE", "A FAMILY TEAM, IN CORSICA")}<span>Ghisonaccia — Porto-Vecchio</span></p>
       </div>
-      <figure class="first-hero-photo">
-        ${print(locale, "volets", true)}
-        <div class="first-photo-top"><span>INASTIA · CORSE</span><span>${t(locale, "L’ART D’ACCUEILLIR", "THE ART OF WELCOMING")}</span></div>
-        <div class="first-photo-card">${sun}<p>${t(locale, "Une nouvelle histoire.<br> <em>Toujours votre maison.</em>", "A new chapter.<br> <em>Still your home.</em>")}</p></div>
-      </figure>
+      ${sculpture(locale, "saison")}
     </section>
 
     <nav class="first-chapters container" aria-label="${t(locale, "Dans ce carnet", "Inside this notebook")}">${chapters.map(([id, label], i) => `<a href="#${id}"><span>0${i + 1}</span>${label}${arrow}</a>`).join("")}</nav>
@@ -43,12 +41,14 @@ export function firstRental(locale: Locale): string {
     </section>
 
     <section class="first-notebook" id="les-reperes" aria-labelledby="first-notebook-title"><div class="container first-notebook-grid">
-      <div class="first-notebook-intro"><p class="eyebrow">${t(locale, "02 / VOTRE CHECKLIST AVANT DE LOUER", "02 / YOUR CHECKLIST BEFORE RENTING")}</p><h2 id="first-notebook-title">${t(locale, "Préparer sa première<br> <em>location en Corse.</em>", "Prepare your first<br> <em>rental in Corsica.</em>")}</h2><p>${t(locale, "Du premier projet à l’arrivée des voyageurs, cochez les points préparés pour votre maison. Cette liste sert de fil conducteur : vous pouvez nous contacter à n’importe quelle étape.", "From the first idea to your guests’ arrival, tick the points you have prepared for your home. Use this list as a guide: you can contact us at any stage.")}</p></div>
+      <div class="first-notebook-intro"><p class="eyebrow">${t(locale, "02 / VOTRE CHECKLIST AVANT DE LOUER", "02 / YOUR CHECKLIST BEFORE RENTING")}</p><h2 id="first-notebook-title">${t(locale, "Préparer sa première<br> <em>location en Corse.</em>", "Prepare your first<br> <em>rental in Corsica.</em>")}</h2><p>${t(locale, "Du premier projet à l’arrivée des voyageurs, cochez les points préparés pour votre maison. Pour garder vos réponses, imprimez la liste ou enregistrez-la en PDF.", "From the first idea to your guests’ arrival, tick the points you have prepared for your home. Print the checklist or save it as a PDF to keep a copy of your answers.")}</p></div>
       <figure class="first-notebook-photo">${print(locale, "carnet")}</figure>
-      <div class="first-checklist" data-first-checklist>
+      <div class="first-checklist printable" data-first-checklist>
+        ${printedHeader(locale)}
         <div class="first-checklist-heading"><span>${checklistCount} ${t(locale, "POINTS POUR PRÉPARER MA LOCATION", "POINTS TO PREPARE MY RENTAL")}</span>${sun}</div>
         <div class="first-checklist-groups">${checklist.map((group, groupIndex) => `<fieldset><legend><span aria-hidden="true">0${groupIndex + 1}</span>${escape(group.title)}</legend>${group.items.map((item, itemIndex) => `<label class="first-check"><input type="checkbox" name="first-rental-${groupIndex + 1}-${itemIndex + 1}"><span class="first-check-box" aria-hidden="true"></span><span><strong>${escape(item.title)}</strong><span>${escape(item.detail)}</span></span></label>`).join("")}</fieldset>`).join("")}</div>
         <div class="first-checklist-progress" hidden><progress max="${checklistCount}" value="0" aria-label="${t(locale, "Points préparés", "Points prepared")}"></progress><p role="status" aria-live="polite" aria-atomic="true" data-count-label="${t(locale, "points préparés", "points prepared")}"></p></div>
+        ${printButton(locale,t(locale,"Imprimer ma liste","Print my checklist"))}
         <p class="first-checklist-note">${t(locale, "Un point encore en suspens ? C’est aussi le bon moment pour en parler.", "Something still undecided? That is a good time to talk, too.")}</p>
       </div>
     </div></section>

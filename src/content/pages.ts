@@ -581,11 +581,11 @@ export const pages: Record<Locale, PageContent[]> = {
         "Avant une première location ou une reprise de gestion, faisons le point sur votre maison. Nous vous rappelons sous 24 h, selon vos disponibilités, pour ce premier échange.",
       sections: [
         {
-          title: "1. Présentez votre bien et votre projet",
+          title: "Présentez votre bien et votre projet",
           text: "Indiquez la commune, le type de logement et votre situation : première mise en location ou annonce déjà publiée. La capacité d’accueil et le lien de l’annonce, s’il existe, complètent cette première base. Précisez aussi vos disponibilités pour le rappel. L’adresse du bien permet de confirmer les prestations possibles dans notre secteur, de Ghisonaccia à Porto-Vecchio.",
         },
         {
-          title: "2. Identifiez les points à préparer",
+          title: "Identifiez les points à préparer",
           text: "Le premier échange porte sur votre organisation et ce que vous souhaitez déléguer. Nous examinons les informations du logement et, si elle existe, votre annonce : présentation, équipements, prix et avis. Nous faisons le point avec vous sur les priorités, les informations à compléter et les conditions d’une éventuelle prise en charge. Le délai de 24 h concerne le rappel, pas la réalisation complète de l’audit.",
           items: [
             "Les priorités pour l’annonce et l’organisation des séjours",
@@ -594,7 +594,7 @@ export const pages: Record<Locale, PageContent[]> = {
           ],
         },
         {
-          title: "3. Examinez la suite avant de décider",
+          title: "Examinez la suite avant de décider",
           text: "L’audit vous aide à décider si vous souhaitez poursuivre vers la gestion complète. Dans ce cas, une proposition distincte précise les prestations, la commission, les frais et les conditions. Vous l’examinez avant de vous engager. L’audit reste gratuit et qualitatif. Il ne garantit ni revenus ni résultats locatifs.",
         },
       ],
@@ -1156,11 +1156,11 @@ export const pages: Record<Locale, PageContent[]> = {
         "Getting ready for your first booking or changing managers? We’ll call you within 24 hours at a time that suits you for an initial conversation about your property.",
       sections: [
         {
-          title: "1. Tell us about your home and plans",
+          title: "Tell us about your home and plans",
           text: "Share the town, property type and your situation: a first rental or an existing listing. Guest capacity and a listing link, if available, add useful context. Let us know when you are available for a call. The property’s address helps us confirm the services possible within our area, from Ghisonaccia to Porto-Vecchio.",
         },
         {
-          title: "2. Identify what needs preparation",
+          title: "Identify what needs preparation",
           text: "The first conversation covers your current arrangements and what you want to hand over. We examine the property information and, if you have one, your listing: presentation, amenities, pricing and reviews. Together, we consider priorities, information to complete and the conditions for possible management. The 24-hour commitment applies to the call back, not completion of the review.",
           items: [
             "Priorities for the listing and stay arrangements",
@@ -1169,7 +1169,7 @@ export const pages: Record<Locale, PageContent[]> = {
           ],
         },
         {
-          title: "3. Consider the next steps before deciding",
+          title: "Consider the next steps before deciding",
           text: "The review helps you decide whether to move towards full management. If you do, a separate proposal sets out services, commission, costs and terms. You consider it before committing. The review remains free and qualitative. It guarantees neither income nor rental results.",
         },
       ],

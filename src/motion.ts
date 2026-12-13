@@ -1,9 +1,11 @@
 import { find } from "./dom.ts";
+import { canTurn, turnSheet } from "./strips.ts";
+
 export function initMotion(): void {
   const root = document.documentElement;
   const reduced = matchMedia("(prefers-reduced-motion: reduce)");
   const toggle = find<HTMLButtonElement>("#motion-toggle");
-  const hero = find(".hero-copy h1");
+  const fold = canTurn && find(".binding");
   let paused = reduced.matches;
   let cleanup: (() => void) | undefined;
   const illustration = find<HTMLElement>(
@@ -22,8 +24,7 @@ export function initMotion(): void {
     ? new IntersectionObserver(
         (entries) => {
           const entry = entries[0];
-          illustrationVisible =
-            !!entry?.isIntersecting && entry.intersectionRatio > 0;
+          illustrationVisible = !!entry?.isIntersecting && entry.intersectionRatio > 0;
           updateIllustration();
         },
         { threshold: 0.001 },
@@ -44,8 +45,6 @@ export function initMotion(): void {
       "aria-label",
       (paused ? toggle.dataset.play : toggle.dataset.pause) ?? "Animations",
     );
-    const icon = toggle?.querySelector(".motion-icon");
-    if (icon) icon.textContent = paused ? "▷" : "Ⅱ";
     window.dispatchEvent(
       new CustomEvent("inastia:motion", { detail: { paused } }),
     );
@@ -54,7 +53,7 @@ export function initMotion(): void {
       targets.forEach((element) => element.classList.add("is-visible"));
       return;
     }
-    if (!hero && targets.length === 0) return;
+    if (!fold && !targets.length) return;
     const entrances = new Map<Element, Animation>();
     function enter(element: Element): void {
       const animation = element.animate?.(
@@ -66,13 +65,15 @@ export function initMotion(): void {
         animation.onfinish = () => entrances.delete(element);
       }
     }
-    if (hero && window.scrollY < 30) enter(hero);
     const observer = new IntersectionObserver(entries => {
       if (paused || suspended) return;
       for (const entry of entries) {
         if (!entry.isIntersecting) continue;
         observer.unobserve(entry.target);
-        if (entry.target.classList.contains("is-visible")) continue;
+        if (fold && entry.target === fold) {
+          turnSheet(fold, "reliure");
+          continue;
+        }
         entry.target.classList.add("is-visible");
         enter(entry.target);
       }
@@ -80,6 +81,7 @@ export function initMotion(): void {
     targets.forEach(element => {
       if (!element.classList.contains("is-visible")) observer.observe(element);
     });
+    if (fold && !fold.classList.contains("ready")) observer.observe(fold);
     const onFocus = (event: FocusEvent): void => {
       if (!(event.target instanceof HTMLElement)) return;
       const block = event.target.closest<HTMLElement>("[data-reveal]");

@@ -40,8 +40,8 @@ export function managementNotebook(locale: Locale): string {
           <path d="M184 299H250" stroke="#c7ad7f" stroke-width="1.5"/>
         </g>
         <g transform="rotate(-5 410 250)">
-          <text x="410" y="246" text-anchor="middle" fill="#52778a" font-family="Hanken Grotesk,Arial,sans-serif" font-size="12" font-weight="500">${t(locale, "Carnet de", "Concierge")}</text>
-          <text x="410" y="265" text-anchor="middle" fill="#17455b" font-family="Hanken Grotesk,Arial,sans-serif" font-size="13" font-weight="500">${t(locale, "conciergerie", "journal")}</text>
+          <text x="410" y="246" text-anchor="middle" fill="#52778a" font-family="Instrument Sans,Arial,sans-serif" font-size="12" font-weight="500">${t(locale, "Carnet de", "Concierge")}</text>
+          <text x="410" y="265" text-anchor="middle" fill="#17455b" font-family="Instrument Sans,Arial,sans-serif" font-size="13" font-weight="500">${t(locale, "conciergerie", "journal")}</text>
           <path d="M371 288H450M371 313H450M371 338H450" stroke="#c9d8d8" stroke-width="1.2"/>
           <circle cx="367" cy="288" r="2.5" fill="#d3bb8c"/><circle cx="367" cy="313" r="2.5" fill="#d3bb8c"/><circle cx="367" cy="338" r="2.5" fill="#d3bb8c"/>
         </g>

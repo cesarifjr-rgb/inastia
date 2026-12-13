@@ -1,3 +1,4 @@
+import { enableSheet } from "./takeaway-client.ts";
 import { find } from "./dom.ts";
 export function initPricing(): void {
   const calculator = find<HTMLElement>("[data-pricing-calculator]");
@@ -9,22 +10,31 @@ export function initPricing(): void {
   const balance = find<HTMLElement>("[data-pricing-balance]", calculator);
   const error = find<HTMLElement>("[data-pricing-error]", calculator);
   if (!revenue || !platformRate || !platformFees || !managementFees || !balance || !error) return;
+  const trigger = enableSheet();
+  const [gross, rate] = calculator.querySelectorAll<HTMLElement>(".print-value");
   const currency = new Intl.NumberFormat(calculator.dataset.locale === "en" ? "en-GB" : "fr-FR", {
     style: "currency",
     currency: "EUR",
     maximumFractionDigits: 2,
   });
   const update = (): void => {
-    const valid = revenue.value !== "" && platformRate.value !== "" && revenue.validity.valid && platformRate.validity.valid;
-    revenue.setAttribute("aria-invalid", String(revenue.value === "" || !revenue.validity.valid));
-    platformRate.setAttribute("aria-invalid", String(platformRate.value === "" || !platformRate.validity.valid));
+    const valid = [revenue, platformRate].map(input => {
+      const ok = input.value !== "" && input.validity.valid;
+      input.setAttribute("aria-invalid", String(!ok));
+      return ok;
+    }).every(Boolean);
     error.hidden = valid;
+    if (trigger) trigger.disabled = !valid;
     if (!valid) {
       platformFees.textContent = managementFees.textContent = balance.textContent = "—";
       return;
     }
     const amountCents = Math.round(revenue.valueAsNumber * 100);
     const platformBasisPoints = Math.round(platformRate.valueAsNumber * 100);
+    if (gross && rate) {
+      gross.textContent = currency.format(amountCents / 100);
+      rate.textContent = (platformBasisPoints / 100).toLocaleString(calculator.dataset.locale) + (calculator.dataset.locale === "fr" ? " %" : "%");
+    }
     const platformCents = Math.round(amountCents * platformBasisPoints / 10000);
     const managementCents = Math.round(amountCents * 20 / 100);
     platformFees.textContent = `− ${currency.format(platformCents / 100)}`;

@@ -1,7 +1,6 @@
 import { find } from "./dom.ts";
 import { initAdsConsent } from "./ads.ts";
 import { initMotion } from "./motion.ts";
-import { initMobileContact } from "./mobile-contact.ts";
 
 const toggle = find<HTMLButtonElement>(".menu-toggle");
 const menu = find<HTMLElement>("#mobile-menu");
@@ -100,4 +99,3 @@ window.addEventListener("pageswap", ({ viewTransition, activation }) => {
 });
 initAdsConsent();
 initMotion();
-initMobileContact();

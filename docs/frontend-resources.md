@@ -5,50 +5,30 @@ choix en français et en anglais.
 
 | Pages | Fonctionnalités supplémentaires | Styles supplémentaires |
 | --- | --- | --- |
-| Accueil | Cap jour et nuit, clé à retourner, scène de gestion, tarif et livre d’or | home, key, management-art, pricing, passage |
-| Gestion complète | Scène de gestion, calculateur et ouverture des prestations par ancre | management, management-art, pricing |
-| Contact | Formulaire, validations et mesure consentie des étapes | Aucun |
-| Première mise en location | Checklist | first-rental |
-| Partenaires | Ouverture des questions par ancre | partners |
-| Intendance | Aucune | intendance |
-| Conciergerie privée | Aucune | private-concierge |
-| Cinq pages du territoire | Transition native depuis la carte de la côte | passage |
-| Autres pages | Aucune | Aucun |
+| Accueil | Deux éclairages, trois décors, calcul et impression, relief de Corse, avis, film et dernière page | home, guestbook, key, management-art, pricing, takeaway, passage, closing |
+| Gestion complète | Remise de clés, sept prestations, calcul et impression | opening, article, management, management-art, pricing, takeaway, closing |
+| Contact | Formulaire et validation, suivi des étapes sous réserve du consentement | opening, form |
+| Première location | Étapes et fiche de préparation imprimable | opening, first-rental, takeaway |
+| Intendance | Trois formules et choix de la surface | opening, intendance |
+| Conciergerie privée | Services à la carte pour voyageurs | opening, private-concierge |
+| Partenaires | Propositions par courriel | opening, partners |
+| Esprit Inastia | Film, sous-titres et description | opening, article, film, closing |
+| Villes | Passage depuis la carte, liens entre villes | opening, article, passage, closing |
+| Audit | Détail et contact pour un premier échange | opening, article, closing |
 
-Chaque entrée importe d'abord `src/client.ts`, qui conserve le menu, les
-consentements, les animations et le CTA mobile. Les dépendances sont déclarées
-dans le HTML compilé : le formulaire n'attend pas un import déclenché après
-l'initialisation du client. Les fichiers partagés restent réutilisables en cache
-entre pages. Vite traite les entrées HTML et leurs modules dans son
-[build multipage](https://vite.dev/guide/features#html).
+Le générateur déclare les entrées statiques de chaque page. Les styles globaux restent dans `src/common.css`. La navigation, les préférences et le mouvement proviennent de `src/client.ts`. Le rappel de contact mobile ne s’active que sur le parcours propriétaire. Les ressources de formulaire ne sont requises que sur la page de contact.
 
-Les entrées utilisent désormais les [animations natives du navigateur](https://developer.mozilla.org/en-US/docs/Web/API/Element/animate)
-et [IntersectionObserver](https://developer.mozilla.org/en-US/docs/Web/API/Intersection_Observer_API).
-Elles gardent un mouvement de 10 px sur 250 ms, toujours lisible, annulé au focus
-ou à la pause. Les mouvements CSS de l'illustration et leur suspension sont
-conservés. Les styles du formulaire restent dans la base commune, y compris les
-champs spécifiques à l'intendance.
+## Le livre des arrivées, 13 décembre 2026
 
-## Le cap et la clé, le 13 décembre 2026
+La page d’accueil donne la priorité à l’affiche du port en AVIF, avec repli WebP. Chaque lumière dispose de deux résolutions de film et de deux encodages, AV1 et H.264. La boucle du ciel et de la mer dure vingt secondes à 30 images par seconde. Le vol de l’oiseau est décomposé en 24 poses. Le texte et les commandes restent dans le HTML.
 
-Les deux boucles de vingt secondes à 30 images par seconde sont muettes. La balise picture et le préchargement AVIF de jour partagent exactement la même sélection de taille. Les deux lecteurs sont en préchargement désactivé. Une affiche CSS de nuit prend le relais dès la sélection de cette lumière. Chaque lecteur conserve son image fixe jusqu’à la première lecture effective.
+`src/management-art-client.ts` attend le chargement puis 600 ms de présence à l’écran avant de lancer la première boucle. L’onglet caché, la sortie du cadre, le mouvement réduit ou la pause mettent les décodeurs de la couverture au repos. Le mode économie de données et les connexions 2G conservent les affiches. Le film sonore de 30 secondes, avec pistes de sous-titres françaises et anglaises, attend une commande explicite. La fermeture de sa fenêtre suspend le film.
 
-| Lumière | Écran | AV1 en octets | H.264 en octets |
-|---|---|---:|---:|
-| Jour | Jusqu’à 760 px | 419 413 | 524 209 |
-| Jour | Au-delà | 1 125 723 | 1 122 721 |
-| Nuit | Jusqu’à 760 px | 287 502 | 470 266 |
-| Nuit | Au-delà | 762 641 | 992 455 |
+`src/strips.ts` vérifie les capacités de rendu du navigateur et prépare uniquement la planche demandée. La clé utilise 36 poses et la reliure 48. Chaque face reste disponible en image fixe. Les entrées de lecture utilisent Web Animations, sur 10 px pendant 250 ms, et cessent à la prise de focus. Les transitions côtières gardent leur style critique dans `src/passage.css`.
 
-`src/management-art-client.ts` attend le chargement de la page puis 600 ms de visibilité pour la première lecture automatique. Le bouton de reprise ou le retour à une vidéo déjà chargée n’ajoute aucun délai. Changer la lumière suspend le plan précédent. L’observation de la zone visible, la page masquée et la restauration depuis l’historique pilotent aussi les scènes de gestion.
+Les fiches imprimables n’envoient ni le montant, ni la sélection de la liste de contrôle. Seul le bouton dédié passe temporairement en mode fiche. L’impression ordinaire reste une impression de la page.
 
-Le premier rendu de la clé contient les deux faces réunies sur une seule image. Elles restent manipulables au clic, au toucher et à la barre d’espace. Quand la clé devient visible, les navigateurs compatibles décodent au plus une planche de 36 poses par visite de la page, de 590 224 octets sur mobile et 1 105 586 octets au-delà. Le glissement horizontal laisse le défilement vertical au navigateur. Si la planche est inaccessible, le changement de face conserve son sens et son texte.
-
-L’économie de données signalée par le navigateur et les connexions 2G détectées évitent les téléchargements de films et de planches animées. La réduction du mouvement suspend la lecture automatique et le chargement de la planche jusqu’à une reprise volontaire. Les deux contrôles de lumière et les exemples restent fonctionnels sans JavaScript. Sur un grand écran compatible, le lien vers une commune peut animer la même estampe de l’accueil à la page locale. Le navigateur doit connaître ce choix dès le premier rendu. Les deux pages reçoivent les règles de `passage.css` directement dans leur en-tête HTML. Le budget CSS inclut ces octets. La préférence de mouvement réduit, la pause et la désactivation des scripts conservent les liens ordinaires.
-
-`src/form-events.ts` regroupe les événements propres au formulaire sur les pages de contact. Les choix Analytics et Ads, l’attribution et les durées de conservation sont inchangés. Les autres pages continuent à enregistrer les parcours uniquement selon les choix du visiteur.
-
-`tests/key.spec.ts`, `tests/rivage-film.spec.ts`, `tests/motion.spec.ts` et `tests/page-resources.spec.ts` couvrent les interactions et les budgets. Les chiffres des étapes de septembre ci-dessous documentent l’historique de la séparation des ressources.
+Les relevés suivants sont historiques et concernent les versions indiquées.
 
 ## Première étape : séparation des ressources, 23 septembre 2026
 
@@ -117,15 +97,15 @@ une régression et à comparer la modification ; elles ne mesurent pas le
 `tests/page-resources.spec.ts` impose des budgets de ressources réellement
 chargées sur les principales pages FR/EN et une page légale. Les pages animées
 sont aussi contrôlées avec les animations actives, dans le même budget.
-Exécuter après `npm run build` :
+Exécuter après `npm run build`.
 
 ```sh
-npx playwright test tests/page-resources.spec.ts
+npx playwright test tests/page-resources.spec.ts tests/film.spec.ts tests/book.spec.ts
 ```
 
 Les parcours existants couvrent les formulaires simulés, les trois intentions,
 les consentements, le calculateur, la checklist, les ancres, le menu et les
 animations. Les mesures de poids ne démontrent pas une amélioration du LCP,
 de l'INP ou du CLS au 75e percentile des visites. Les objectifs restent
-LCP ≤ 2,5 s, INP ≤ 200 ms et CLS ≤ 0,1 ; leur atteinte nécessite des mesures
+LCP ≤ 2,5 s, INP ≤ 200 ms et CLS ≤ 0,1. Leur atteinte nécessite des mesures
 de visites réelles.

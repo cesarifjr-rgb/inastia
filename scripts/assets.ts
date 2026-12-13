@@ -1,11 +1,12 @@
-import { access, readdir, stat } from "node:fs/promises";
+import { access, readFile, readdir, stat } from "node:fs/promises";
 import sharp from "sharp";
+import { guestObjects, serviceObjects } from "../src/objects.ts";
 
 // The render masters live outside the web root. Verify the release files
 // without ever regenerating a public copy of an owner's photo.
 const fonts = [
-  "hanken.woff2", "hanken-grotesk-LICENSE.txt",
-  "newsreader-normal.woff2", "newsreader-italic.woff2", "newsreader-LICENSE.txt",
+  "instrument.woff2", "instrument-LICENSE.txt",
+  "fraunces.woff2", "fraunces-italic.woff2", "fraunces-LICENSE.txt",
 ];
 await Promise.all(fonts.map(file => access(`public/fonts/${file}`)));
 const gallery = await readdir("public/images");
@@ -15,14 +16,18 @@ if (gallery.some(file => /^(?:villa_amichi|villa_lova|casa_verde)[.-]/.test(file
 
 const stills = new Map<string, number[]>([
   ["cap-jour", [960,1320,1672]],
+  ["relief-corse", [400,800]],
   ["cap-nuit", [960,1320,1672]],
-  ["lanterne", [800,1254,1672]],
+  ["dernier", [880,1440,2400]],
   ["inastia-family-pool-welcome", [480,720,960,1400]],
-  ["inastia-intendance-home", [480,800,1122]],
-  ["inastia-private-concierge", [480,800,1122]],
-  ["inastia-partners-hero", [480,800,1254]],
 ]);
-for (const print of ["aigrette","riviere","pin","sable","port","agrumes","volets","carnet"]) {
+for (const name of [...serviceObjects,...guestObjects]) {
+  stills.set("objet-" + name, [192,480]);
+}
+for (const object of ["cloche","table","audit","volets","metiers","voyage","saison","lettre","avion"]) {
+  stills.set("maison-" + object, [480,960]);
+}
+for (const print of ["aigrette","riviere","pin","sable","port","carnet"]) {
   stills.set("corse-" + print, [448,828]);
 }
 async function checkImage(file: string, width: number, height?: number): Promise<void> {
@@ -34,10 +39,21 @@ for (const [name,widths] of stills) {
     checkImage(`${name}-${width}.${type}`,width))));
 }
 await Promise.all([
-  checkImage("cle.webp",1680,840),
-  checkImage("cle-mobile.webp",800,400),
-  checkImage("geste.webp",3600,3600),
-  checkImage("geste-mobile.webp",2304,2304),
+  checkImage("reliure.webp",3660,3904),
+  checkImage("reliure-mobile.webp",2340,2496),
+  checkImage("projection.webp",1040,585),
+  checkImage("goeland.webp", 3936, 126),
+  checkImage("ecume-jour.webp", 836, 471),
+  checkImage("ecume-nuit.webp", 836, 471),
+  checkImage("grain.webp", 140, 140),
+  ...["avif","webp"].flatMap(ext => [
+    checkImage("cle." + ext,1680,3360),
+    checkImage("cle-mobile." + ext,800,1600),
+  ]),
+  ...["", "-1", "-2", "-3"].flatMap(scene => [
+    checkImage(`geste${scene}.webp`,3600,3600),
+    checkImage(`geste${scene}-mobile.webp`,2304,2304),
+  ]),
   checkImage("inastia-share.png",1200,630),
   checkImage("inastia-share-en.png",1200,630),
 ]);
@@ -50,4 +66,14 @@ for (const light of ["jour", "nuit"]) {
     }
   }
 }
-console.log("Local fonts, coastal prints, 3D poses and both film sets verified.");
+for (const suffix of ["","-mobile"]) {
+  const film = await stat(`public/films/le-livre${suffix}.mp4`);
+  if (!film.size || film.size > (suffix ? 5_500_000 : 9_000_000)) throw new Error("Unexpected short film size");
+}
+for (const lang of ["fr","en"]) {
+  const cues = await readFile(`public/sous-titres/livre-${lang}.vtt`, "utf8");
+  if (!cues.startsWith("WEBVTT") || !cues.includes("00:00:30.000") || cues.includes(";")) {
+    throw new Error("Check the short film captions for " + lang);
+  }
+}
+console.log("Local fonts, prints, 3D poses, silent loops and captioned short film verified.");

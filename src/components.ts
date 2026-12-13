@@ -1,6 +1,6 @@
-import { horizon } from "./art.ts";
+import { bookplate, lettering } from "./brand.ts";
 import type { Locale } from "./content/pages.ts";
-import { arrow, contactPath, escape, path, t } from "./lib.ts";
+import { arrow, contactPath, escape, external, motionIcon, path, t, upwards } from "./lib.ts";
 import { googleProfileUrl } from "./reviews.ts";
 import { intendanceSlug } from "./content/intendance.ts";
 import { partnerMail, partnersSlug } from "./content/partners.ts";
@@ -29,11 +29,11 @@ export function header(locale: Locale, slug: string): string {
   const motionButton =
     slug &&
     !["contact", "privacy", "cgv", "mentions-legales", "404", partnersSlug].includes(slug)
-      ? `<button id="motion-toggle" class="header-motion" type="button" aria-pressed="false" aria-label="${t(locale, "Mettre les animations en pause", "Pause animations")}" data-pause="${t(locale, "Mettre les animations en pause", "Pause animations")}" data-play="${t(locale, "Reprendre les animations", "Resume animations")}"><span class="motion-icon" aria-hidden="true">Ⅱ</span><span class="motion-label">${t(locale, "Animations", "Motion")}</span></button>`
+      ? `<button id="motion-toggle" class="header-motion" type="button" aria-pressed="false" aria-label="${t(locale, "Mettre les animations en pause", "Pause animations")}" data-pause="${t(locale, "Mettre les animations en pause", "Pause animations")}" data-play="${t(locale, "Reprendre les animations", "Resume animations")}">${motionIcon}<span class="motion-label">${t(locale, "Animations", "Motion")}</span></button>`
       : "";
   return `<a class="skip-link" href="#main">${t(locale, "Aller au contenu", "Skip to content")}</a>
   <header class="site-header"><div class="header-inner">
-    <a class="wordmark" href="${path(locale)}">${horizon}INASTIA</a>
+    <a class="wordmark" href="${path(locale)}" aria-label="${slug ? "Inastia" : t(locale, "Inastia · Conciergerie familiale en Corse", "Inastia · Family-run property care in Corsica")}">${bookplate}<span>${slug ? lettering : t(locale, "Conciergerie familiale en Corse", "Family-run property care in Corsica")}</span></a>
     <nav class="desktop-nav" aria-label="${t(locale, "Navigation principale", "Main navigation")}">
       <details class="service-menu">
         <summary>${t(locale, "Nos services", "Services")}<svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="m3 6 5 5 5-5" stroke="currentColor" stroke-width="1.4"/></svg></summary>
@@ -52,7 +52,7 @@ export function header(locale: Locale, slug: string): string {
       <a href="${path(locale, partnersSlug)}" ${partnership ? 'aria-current="page"' : ""}>${t(locale, "Partenaires", "Partners")}</a>
     </nav>
     <div class="header-actions">${motionButton}<a class="language-link" href="${alternate}" lang="${locale === "fr" ? "en" : "fr"}" aria-label="${locale === "fr" ? (["privacy", "cgv", "mentions-legales", "404"].includes(slug) ? "EN — Go to the English website" : "EN — View this page in English") : "FR — Voir cette page en français"}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4.6" ry="9.5"/><path d="M3 12h18"/></svg>${locale === "fr" ? "EN" : "FR"}</a>
-      <a class="button button-small header-cta" href="${ctaHref}">${cta}${arrow}</a>
+      <a class="button button-small header-cta" href="${ctaHref}" aria-label="${cta}">${slug ? cta + arrow : '<span class="sr-only">' + cta + '</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="m3 6 9 7 9-7"/></svg>'}</a>
       <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="${t(locale, "Ouvrir le menu", "Open menu")}" data-open-label="${t(locale, "Ouvrir le menu", "Open menu")}" data-close-label="${t(locale, "Fermer le menu", "Close menu")}"><span></span><span></span></button>
     </div>
   </div>
@@ -75,7 +75,7 @@ export function header(locale: Locale, slug: string): string {
 
 export function footer(locale: Locale): string {
   return `<footer class="site-footer"><div class="container footer-grid">
-    <div class="footer-intro"><a class="wordmark" href="${path(locale)}">${horizon}INASTIA</a><p>${t(locale, "L’hospitalité corse.<br>Le soin de votre maison.", "Corsican hospitality.<br>A home in good hands.")}</p><a class="text-link" href="mailto:contact@inastia.fr">contact@inastia.fr</a><a class="text-link" href="tel:+33613812550">+33 6 13 81 25 50</a></div>
+    <div class="footer-intro"><a class="wordmark" href="${path(locale)}"><span class="sr-only">Inastia</span>${lettering}</a><p>${t(locale, "L’hospitalité corse.<br>Le soin de votre maison.", "Corsican hospitality.<br>A home in good hands.")}</p><a class="text-link" href="mailto:contact@inastia.fr">contact@inastia.fr</a><a class="text-link" href="tel:+33613812550">+33 6 13 81 25 50</a></div>
     <div><h2 class="footer-heading">${t(locale, "Votre projet", "Your plans")}</h2><ul>
       <li><a href="${path(locale, "gestion-airbnb-corse-du-sud")}">${t(locale, "Gestion complète", "Full management")}</a></li>
       <li><a href="${path(locale, firstRentalSlug)}">${t(locale, "Première mise en location", "Your first rental")}</a></li>
@@ -84,8 +84,8 @@ export function footer(locale: Locale): string {
       <li><a href="${path(locale, "audit-gratuit-potentiel-locatif")}">${t(locale, "Audit gratuit", "Free property review")}</a></li>
     </ul></div>
     <div><h2 class="footer-heading">${t(locale, "Notre territoire", "Our region")}</h2><ul>${zones.map(([name, slug]) => `<li><a href="${path(locale, slug)}">${name}</a></li>`).join("")}</ul></div>
-    <div><h2 class="footer-heading">Inastia</h2><ul><li><a href="${path(locale, "about")}">${t(locale, "Notre histoire", "Our story")}</a></li><li><a href="${path(locale, partnersSlug)}">${t(locale, "Devenir partenaire", "Become a partner")}</a></li><li><a href="${path(locale, "contact")}">Contact</a></li><li><a href="${googleProfileUrl}" target="_blank" rel="noopener noreferrer">${t(locale, "Lire les avis Google", "Read our Google reviews")} <span class="sr-only">${t(locale, "(nouvel onglet)", "(new tab)")}</span>↗</a></li><li><a href="https://g.page/r/CZVJJeGqvKOtEBM/review" target="_blank" rel="noopener noreferrer">${t(locale, "Donner un avis Google", "Leave a Google review")} <span class="sr-only">${t(locale, "(nouvel onglet)", "(new tab)")}</span>↗</a></li></ul><p class="footer-location">${t(locale, "De Ghisonaccia<br>à Porto-Vecchio.", "From Ghisonaccia<br>to Porto-Vecchio.")}</p></div>
-  </div><div class="container footer-bottom"><span>© ${new Date().getFullYear()} Inastia</span><nav aria-label="${t(locale, "Informations légales", "Legal information in French")}"><a href="/mentions-legales" lang="fr">${t(locale, "Mentions légales", "Legal notice (FR)")}</a><a href="/privacy" lang="fr">${t(locale, "Confidentialité", "Privacy (FR)")}</a><a href="/cgv" lang="fr">${t(locale, "CGV", "Terms (FR)")}</a><button id="ads-consent-settings" type="button" hidden>${t(locale, "Gérer les cookies", "Cookie settings")}</button></nav><a href="#main">${t(locale, "Retour en haut", "Back to top")} ↑</a></div></footer>${measurementConsent(locale)}`;
+    <div><h2 class="footer-heading">Inastia</h2><ul><li><a href="${path(locale, "about")}">${t(locale, "Notre histoire", "Our story")}</a></li><li><a href="${path(locale, partnersSlug)}">${t(locale, "Devenir partenaire", "Become a partner")}</a></li><li><a href="${path(locale, "contact")}">Contact</a></li><li><a href="${googleProfileUrl}" target="_blank" rel="noopener noreferrer">${t(locale, "Lire les avis Google", "Read our Google reviews")} <span class="sr-only">${t(locale, "(nouvel onglet)", "(new tab)")}</span>${external}</a></li><li><a href="https://g.page/r/CZVJJeGqvKOtEBM/review" target="_blank" rel="noopener noreferrer">${t(locale, "Donner un avis Google", "Leave a Google review")} <span class="sr-only">${t(locale, "(nouvel onglet)", "(new tab)")}</span>${external}</a></li></ul></div>
+  </div><div class="container footer-bottom"><span>© ${new Date().getFullYear()} Inastia</span><nav aria-label="${t(locale, "Informations légales", "Legal information in French")}"><a href="/mentions-legales" lang="fr">${t(locale, "Mentions légales", "Legal notice (FR)")}</a><a href="/privacy" lang="fr">${t(locale, "Confidentialité", "Privacy (FR)")}</a><a href="/cgv" lang="fr">${t(locale, "CGV", "Terms (FR)")}</a><button id="ads-consent-settings" type="button" hidden>${t(locale, "Gérer les cookies", "Cookie settings")}</button></nav><a href="#main">${bookplate}${t(locale, "Retour en haut", "Back to top")} ${upwards}</a></div></footer>${measurementConsent(locale)}`;
 }
 
 function measurementConsent(locale: Locale): string {
@@ -105,12 +105,11 @@ function measurementConsent(locale: Locale): string {
 
 export function contactCallout(locale: Locale, intent: "audit" | "gestion" = "gestion"): string {
   const audit = intent === "audit";
-  const sizes = "(max-width: 760px) 160vw, 100vw";
-  const files = (format: string) => [800,1254,1672].map(w => `/images/lanterne-${w}.${format} ${w}w`).join(", ");
+  const sizes = "(max-width: 760px) 180vw, (max-width:1440px) 97vw, 1390px";
+  const files = (format: string) => [880,1440,2400].map(w => `/images/dernier-${w}.${format} ${w}w`).join(", ");
   return `<section class="contact-callout" id="contact">
     <div class="container callout-inner">
       <div>
-        <p class="eyebrow">${audit ? t(locale, "Votre audit gratuit", "Your free review") : t(locale, "Un premier échange", "Get in touch")}</p>
         <h2>${audit
           ? t(locale, "Par où <em>commencer ?</em>", "Where <em>to begin?</em>")
           : t(locale, "Et si on parlait <em>de votre maison ?</em>", "Let’s talk <em>about your home.</em>")}</h2>
@@ -125,11 +124,19 @@ export function contactCallout(locale: Locale, intent: "audit" | "gestion" = "ge
           ${audit ? "" : `<a class="callout-phone" href="${path(locale, "audit-gratuit-potentiel-locatif")}">${t(locale, "Découvrir l’audit gratuit", "Explore the free review")}</a>`}
         </div>
       </div>
-    </div>
-    <div class="lantern" aria-hidden="true">
-      <picture><source type="image/avif" srcset="${files("avif")}" sizes="${sizes}">
-        <img width="1672" height="941" src="/images/lanterne-1254.webp" srcset="${files("webp")}" sizes="${sizes}" loading="lazy" decoding="async" alt="">
-      </picture>
+      <label class="binding">
+        <input id="unfold" type="checkbox">
+        <span class="volume" aria-hidden="true">
+          <picture><source type="image/avif" srcset="${files("avif")}" sizes="${sizes}">
+            <img width="1440" height="576" src="/images/dernier-1440.webp" srcset="${files("webp")}" sizes="${sizes}" loading="lazy" decoding="async" alt="">
+          </picture>
+          <span class="leaves"></span>
+        </span>
+        <span class="book-action">
+          ${bookplate}
+          <span>${t(locale,"Ouvrir le livre","Open the book")}</span><span>${t(locale,"Fermer le livre","Close the book")}</span>
+        </span>
+      </label>
     </div>
   </section>`;
 }
@@ -137,10 +144,10 @@ export function contactCallout(locale: Locale, intent: "audit" | "gestion" = "ge
 export function faq(
   locale: Locale,
   items: { question: string; answer: string }[],
-  intent?: "audit" | "gestion",
+  intent?: "audit" | "gestion" | "intendance",
 ): string {
   const question = ({ question, answer }: typeof items[number]) =>
-    `<details><summary>${escape(question)}<span aria-hidden="true">+</span></summary><div class="faq-answer"><p>${escape(answer)}</p></div></details>`;
+    `<details><summary>${escape(locale === "fr" ? question.replace(/ (\?|%)/g, " $1") : question)}<span aria-hidden="true">+</span></summary><div class="faq-answer"><p>${escape(answer)}</p></div></details>`;
   const extra = items.length <= 7 ? "" : `<details class="more-faq"><summary>${t(locale, "Les autres questions", "More questions")}<span aria-hidden="true">+</span></summary>${items.slice(5).map(question).join("")}</details>`;
-  return `<section class="section faq-section" id="faq"><div class="container faq-grid"><div><p class="eyebrow">${t(locale, "Avant de vous lancer", "Before you get started")}</p><h2>${t(locale, "Vos questions, <em>nos réponses.</em>", "Your questions, <em>answered.</em>")}</h2><a class="text-link" href="${contactPath(locale, intent)}">${t(locale, "Une autre question ? Échangeons.", "Another question? Let’s talk.")}${arrow}</a><a class="text-link" href="/cgv" lang="fr">${t(locale, "Lire les conditions générales", "Read the terms (French)")}${arrow}</a></div><div class="faq-list">${(extra ? items.slice(0,5) : items).map(question).join("")}${extra}</div></div></section>`;
+  return `<section class="section faq-section" id="faq"><div class="container faq-grid"><div><h2>${t(locale, "Vos questions, <em>nos réponses.</em>", "Your questions, <em>answered.</em>")}</h2><a class="text-link" href="${contactPath(locale, intent)}">${t(locale, "Une autre question ? Échangeons.", "Another question? Let’s talk.")}${arrow}</a><a class="text-link" href="/cgv" lang="fr">${t(locale, "Lire les conditions générales", "Read the terms (French)")}${arrow}</a></div><div class="faq-list">${(extra ? items.slice(0,5) : items).map(question).join("")}${extra}</div></div></section>`;
 }
