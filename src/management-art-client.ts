@@ -1,24 +1,18 @@
 import { find } from "./dom.ts";
 
-import { canTurn, lightData, turnSheet } from "./strips.ts";
+import { lightData } from "./strips.ts";
 
 export function initManagementArt(): void {
-  const scenes = Array.from(document.querySelectorAll<HTMLElement>("[data-management-art]"));
+  const scenes = document.querySelectorAll<HTMLElement>("[data-management-art]");
   const cinema = find<HTMLDialogElement>("#cinema");
   const day = find<HTMLVideoElement>(".rivage video");
   const night = find<HTMLVideoElement>(".moonlight video");
   const switcher = find<HTMLInputElement>("#night");
-  const light = switcher?.closest("fieldset");
-  const key = find<HTMLElement>(".key-object");
   const album = find("#histoire");
-  const picture = find(".print figure");
-  const guestbook = find("#review-pages");
+  const story = [...document.querySelectorAll(".print figure,.key-object,#review-pages")];
   let listening = false;
   let film = day;
-  let requestedKey = "";
   if ((!scenes.length && !day) || typeof IntersectionObserver === "undefined") return;
-  const lifecycle = new AbortController();
-  const options = { signal: lifecycle.signal };
   const visible = new Set<Element>();
   let suspended = false;
   let playTimer: number | undefined;
@@ -31,18 +25,6 @@ export function initManagementArt(): void {
     if (suspended || document.hidden) cinema?.querySelector("video")?.pause();
     const allowed = !cinema?.open && !suspended && !document.hidden && document.documentElement.dataset.motion === "running";
     scenes.forEach((scene) => { scene.dataset.artRunning = String(allowed && visible.has(scene)); });
-    if (key) {
-      // The same CSS variable selects the two stills and their turn sequence.
-      const pose = getComputedStyle(key).getPropertyValue("--scene").trim();
-      if (requestedKey !== pose) {
-        key.classList.remove("ready");
-        requestedKey = "";
-        if (allowed && visible.has(key)) {
-          requestedKey = pose;
-          turnSheet(key, pose === "0" ? "geste" : "geste-" + pose, () => requestedKey === pose);
-        }
-      }
-    }
     if (!day) return;
     const current = switcher?.checked ? night : day;
     if (film !== current) {
@@ -51,7 +33,7 @@ export function initManagementArt(): void {
     }
     if (!film) return;
     if (!allowed || !visible.has(day)) {
-      window.clearTimeout(playTimer);
+      clearTimeout(playTimer);
       playTimer = undefined;
       film.pause();
     } else if (film.paused && playTimer === undefined) {
@@ -63,10 +45,10 @@ export function initManagementArt(): void {
   };
   const observer = new IntersectionObserver((entries) => {
     entries.forEach((entry) => {
-      if (!listening && album && entry.isIntersecting && (entry.target === picture || entry.target === key || entry.target === guestbook)) {
+      if (!listening && album && entry.isIntersecting && story.includes(entry.target)) {
         listening = true;
         void import(/* @vite-ignore */ album.dataset.album!)
-          .then(() => observer.unobserve(picture!))
+          .then(() => story.forEach(node => observer.unobserve(node)))
           .catch(() => { listening = false; });
       }
       const scene = entry.target.closest("[data-management-art]") ?? entry.target;
@@ -83,8 +65,7 @@ export function initManagementArt(): void {
   });
   const observeFilm = (): void => {
     if (!day) return;
-    if (picture) observer.observe(picture);
-    if (guestbook) observer.observe(guestbook);
+    story.forEach(node => observer.observe(node));
     if (lightData) return;
     for (const movie of [day, night]) {
       if (movie) {
@@ -92,27 +73,22 @@ export function initManagementArt(): void {
         movie.onerror = () => movie.classList.remove("has-frame");
       }
     }
-    light?.addEventListener("change", update, options);
-    find(".moments")?.addEventListener("change", update, options);
-    if (key && canTurn) observer.observe(key);
+    find(".daylight")?.addEventListener("change", update);
     observer.observe(day);
   };
   // Give the illustration, typography and interactions priority over the film.
   if (document.readyState === "complete") observeFilm();
-  else window.addEventListener("load", observeFilm, { ...options, once: true });
+  else addEventListener("load", observeFilm, { once:true });
   const show = (): void => { suspended = false; update(); };
   const hide = (event: PageTransitionEvent): void => {
     suspended = true;
     update();
-    if (!event.persisted) {
-      observer.disconnect();
-      lifecycle.abort();
-    }
+    if (!event.persisted) observer.disconnect();
   };
-  cinema?.addEventListener("toggle", update, options);
-  document.addEventListener("visibilitychange", update, options);
-  window.addEventListener("inastia:motion", update, options);
-  window.addEventListener("pageshow", show, options);
-  window.addEventListener("pagehide", hide, options);
+  cinema?.addEventListener("toggle", update);
+  document.addEventListener("visibilitychange", update);
+  addEventListener("inastia:motion", update);
+  addEventListener("pageshow", show);
+  addEventListener("pagehide", hide);
   update();
 }

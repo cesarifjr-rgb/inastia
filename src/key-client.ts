@@ -1,4 +1,31 @@
 import { find } from "./dom.ts";
+import { canTurn, turnSheet } from "./strips.ts";
+
+// The key and the book share a lazy entry. Nothing on the front cover
+// needs to read the scene's computed style when the reader changes the light.
+export function syncKeyArt(key: HTMLElement): void {
+  if (!canTurn) return;
+  let visible = false;
+  let print = "";
+  const update = (): void => {
+    const pose = getComputedStyle(key).getPropertyValue("--scene").trim();
+    if (print === pose) return;
+    key.classList.remove("ready");
+    print = "";
+    if (!visible || document.hidden || document.documentElement.dataset.motion !== "running") return;
+    print = pose;
+    turnSheet(key, pose === "0" ? "geste" : "geste-" + pose, () => print === pose);
+  };
+  const observe = new IntersectionObserver(entries => {
+    visible = entries.at(-1)!.isIntersecting;
+    update();
+  }, { rootMargin:"-120px 0px -85px" });
+  observe.observe(key);
+  for (const choice of document.querySelectorAll(".daylight,.moments")) choice.addEventListener("change", update);
+  document.addEventListener("visibilitychange", update);
+  window.addEventListener("inastia:motion", update);
+  window.addEventListener("pageshow", update);
+}
 
 // A tap activates the native label. A horizontal drag scrubs actual camera
 // poses. Hand vertical movement back to the browser, including on cancellation.

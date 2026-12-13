@@ -16,6 +16,17 @@
 [data-page=conciergerie-ghisonaccia] { --tint:#ffe8b7; --pigment:#103b40; }
 [data-page=contact], [data-page="404"] { --tint:#dcecf6; }
 body:not(.menu-open) .site-header { background: var(--tint); color:var(--pigment); }
+.header-motion .motion-label { display:none; }
+@media (max-width:1023px) {
+  .header-motion .motion-icon { width:30px; height:30px; }
+}
+@media (max-width:699px) {
+  .header-inner .header-motion { position:absolute; left:calc(var(--edge) + 80px); }
+}
+@media (max-width:469px) {
+  .header-inner:has(.header-motion) .menu-toggle::after { content:none; }
+  .header-inner .header-motion { left:calc(var(--edge) + 45px); }
+}
 .header-cta { color: inherit; border-color: currentColor; }
 .header-cta:hover { background: var(--pigment); color: var(--sand); }
 .opening {

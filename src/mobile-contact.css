@@ -22,12 +22,7 @@
     box-shadow: inset 0 0 0 3px var(--sand);
   }
   .mobile-contact .button svg { display:none; }
-  .header-inner .header-motion { position: absolute; left: calc(var(--edge) + 80px); }
   body:has(.mobile-contact:not([hidden])) .header-inner .wordmark .signature { width: 94px; }
-}
-@media (max-width: 469px) {
-  .header-inner:has(.header-motion) .menu-toggle::after { content:none; }
-  .header-inner .header-motion { left: calc(var(--edge) + 45px); }
 }
 @media (max-width: 359px) {
   body:has(.mobile-contact:not([hidden])) .header-inner .wordmark .signature { width: 84px; }

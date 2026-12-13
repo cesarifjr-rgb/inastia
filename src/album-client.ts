@@ -1,7 +1,7 @@
 // Enhance the book, key and reviews together on first approach.
 import { lightData } from "./strips.ts";
 import { find } from "./dom.ts";
-import { enableDrag } from "./key-client.ts";
+import { enableDrag, syncKeyArt } from "./key-client.ts";
 import { settleBook, turn } from "./page-turn.ts";
 
 // One focusable list supports touch scrolling, with manual controls for readers
@@ -24,7 +24,10 @@ if (book && controls) {
 }
 
 const key = find(".key-object");
-if (key) enableDrag(key);
+if (key) {
+  enableDrag(key);
+  syncKeyArt(key);
+}
 
 const root = find("#histoire")!;
 // Warm the other stills only as the reader approaches the illustrations.
