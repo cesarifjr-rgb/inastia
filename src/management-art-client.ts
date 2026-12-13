@@ -3,17 +3,19 @@ import { find } from "./dom.ts";
 import { lightData } from "./strips.ts";
 
 export function initManagementArt(): void {
-  const scenes = document.querySelectorAll<HTMLElement>("[data-management-art]");
+  const scene = find("[data-management-art]");
+  const drawing = find(".management-art-scene");
   const cinema = find<HTMLDialogElement>("#cinema");
   const day = find<HTMLVideoElement>(".rivage video");
   const night = find<HTMLVideoElement>(".moonlight video");
   const switcher = find<HTMLInputElement>("#night");
   const album = find("#histoire");
-  const story = [...document.querySelectorAll(".print figure,.key-object,#review-pages")];
+  const story = document.querySelectorAll(".print figure,.key-object,#review-pages");
   let listening = false;
   let film = day;
-  if ((!scenes.length && !day) || typeof IntersectionObserver === "undefined") return;
-  const visible = new Set<Element>();
+  if (typeof IntersectionObserver === "undefined") return;
+  let coverVisible = false;
+  let drawingVisible = false;
   let suspended = false;
   let playTimer: number | undefined;
   const play = (): void => {
@@ -22,9 +24,10 @@ export function initManagementArt(): void {
     void film?.play().catch(() => {});
   };
   const update = (event?: Event): void => {
-    if (suspended || document.hidden) cinema?.querySelector("video")?.pause();
-    const allowed = !cinema?.open && !suspended && !document.hidden && document.documentElement.dataset.motion === "running";
-    scenes.forEach((scene) => { scene.dataset.artRunning = String(allowed && visible.has(scene)); });
+    const away = suspended || document.hidden;
+    if (away) find<HTMLVideoElement>("#cinema video")?.pause();
+    const allowed = !cinema?.open && !away && document.documentElement.dataset.motion === "running";
+    if (scene) scene.dataset.artRunning = String(allowed && drawingVisible);
     if (!day) return;
     const current = switcher?.checked ? night : day;
     if (film !== current) {
@@ -32,7 +35,7 @@ export function initManagementArt(): void {
       film = current;
     }
     if (!film) return;
-    if (!allowed || !visible.has(day)) {
+    if (!allowed || !coverVisible) {
       clearTimeout(playTimer);
       playTimer = undefined;
       film.pause();
@@ -45,24 +48,20 @@ export function initManagementArt(): void {
   };
   const observer = new IntersectionObserver((entries) => {
     entries.forEach((entry) => {
-      if (!listening && album && entry.isIntersecting && story.includes(entry.target)) {
+      if (entry.target === day) coverVisible = entry.isIntersecting;
+      else if (entry.target === drawing) drawingVisible = entry.isIntersecting;
+      else if (!listening && album && entry.isIntersecting) {
         listening = true;
         void import(/* @vite-ignore */ album.dataset.album!)
           .then(() => story.forEach(node => observer.unobserve(node)))
           .catch(() => { listening = false; });
       }
-      const scene = entry.target.closest("[data-management-art]") ?? entry.target;
-      if (entry.isIntersecting) visible.add(scene);
-      else visible.delete(scene);
     });
     update();
   // An anchor leaves the sticky masthead and its breathing space above the target.
   // The sliver of film behind it should not keep the decoder running.
   }, { rootMargin: "-120px 0px -85px" });
-  scenes.forEach((scene) => {
-    const drawing = scene.querySelector(".management-art-scene");
-    if (drawing) observer.observe(drawing);
-  });
+  if (drawing) observer.observe(drawing);
   const observeFilm = (): void => {
     if (!day) return;
     story.forEach(node => observer.observe(node));

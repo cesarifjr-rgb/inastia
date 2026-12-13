@@ -65,7 +65,8 @@ for (const prefix of ["", "/en"]) {
     await expect(synopsis.locator("p")).toHaveCount(4);
     await expect(synopsis.locator("p").first()).toBeVisible();
     await expect(page.locator("#cinema video")).toHaveJSProperty("paused",true);
-    await expect(page.locator("#cinema source")).toHaveCount(0);
+    await expect.poll(() => page.locator("#cinema video").evaluate((v: HTMLVideoElement) =>
+      v.querySelectorAll("source").length === (v.readyState ? 4 : 0))).toBe(true);
     await expect(page).toHaveURL(new RegExp(home+"$"));
     const paragraphs = await synopsis.locator("p").allTextContents();
     await expect(synopsis.locator("a")).toHaveAttribute("href",about+"#recit");
@@ -112,7 +113,7 @@ for (const prefix of ["", "/en"]) {
   });
 }
 
-test("the two captions are ready before play, closing releases the connection and reopening preserves the time", async ({ page }) => {
+test("the two captions are ready before play, closing stops transfers and reopening preserves the time", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.setViewportSize({ width: 390, height:844 });
   const links = new Set<string>();
@@ -134,10 +135,16 @@ test("the two captions are ready before play, closing releases the connection an
   await expect.poll(() => video.evaluate((v: HTMLVideoElement) => v.currentTime)).toBeCloseTo(4.25,1);
   await page.keyboard.press("Escape");
   await expect(video).toHaveJSProperty("paused",true);
-  await expect(video).toHaveJSProperty("networkState",0);
-  // All three engines can retain the last URL in currentSrc after unload.
-  await expect(video).toHaveJSProperty("readyState",0);
-  await expect(video.locator("source")).toHaveCount(0);
+  await expect(link).toBeFocused();
+  await expect.poll(() => video.evaluate((v: HTMLVideoElement) => v.networkState)).toBeLessThan(2);
+  // An idle decoder can keep its buffer. A disconnected player keeps only the time.
+  if (await video.evaluate((v: HTMLVideoElement) => v.networkState === v.NETWORK_IDLE)) {
+    await expect(video.locator("source")).toHaveCount(4);
+    expect(await video.evaluate((v: HTMLVideoElement) => v.currentTime)).toBeCloseTo(4.25, 1);
+  } else {
+    await expect(video).toHaveJSProperty("readyState", 0);
+    await expect(video.locator("source")).toHaveCount(0);
+  }
   await link.click();
   await expect(video).toHaveJSProperty("duration",30);
   await expect(video).toHaveJSProperty("paused",false);
@@ -207,7 +214,9 @@ test("reading the transcript and closing the screening preserve the chosen momen
     await expect.poll(() => reel.evaluate((v: HTMLVideoElement) => v.currentTime)).toBeCloseTo(4.6,1);
     await synopsis.click();
     await expect(screen.getByRole("region")).toBeVisible();
-    await expect(reel.locator("source")).toHaveCount(0);
+    await expect(reel).toHaveJSProperty("paused", true);
+    await expect(reel.locator("source")).toHaveCount(4);
+    await expect.poll(() => reel.evaluate((v: HTMLVideoElement) => v.currentTime)).toBeCloseTo(4.6, 1);
     await expect(screen.getByRole("region")).toContainText("red scarf");
     if (close) {
       await page.keyboard.press("Escape");
@@ -223,4 +232,83 @@ test("reading the transcript and closing the screening preserve the chosen momen
     await expect(screen).toBeHidden();
     await expect(page.locator(".rivage video")).toHaveJSProperty("paused",true);
   }
+});
+
+test("an open transcript keeps a complete film playable at the right frame even offline", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  let transfers = 0;
+  page.on("request", request => {
+    if (/\/films\/le-livre.*\.mp4$/.test(request.url())) transfers++;
+  });
+  await page.goto("/en/");
+  await page.locator("[data-ads-choice=reject]").click();
+  const movie = page.locator("#cinema video");
+  const open = page.locator(".book-spine");
+  const summary = page.locator("#cinema summary");
+  const time = () => movie.evaluate((v: HTMLVideoElement) => v.currentTime);
+  await movie.evaluate((v: HTMLVideoElement) => { v.muted = true; });
+  await open.click();
+  await expect.poll(() => movie.evaluate((v: HTMLVideoElement) =>
+    v.networkState === v.NETWORK_IDLE && v.buffered.length === 1 &&
+    v.buffered.start(0) < 0.05 && v.buffered.end(0) > 29.95 && v.currentTime > 0.5
+  ), { timeout: 15000 }).toBe(true);
+  const count = transfers;
+  expect(count).toBeGreaterThan(0);
+  await summary.click();
+  await expect(movie).toHaveJSProperty("paused", true);
+  await expect(movie.locator("source")).toHaveCount(4);
+  const at = await time();
+  await page.context().setOffline(true);
+  try {
+    // Give WebKit time to discard a hidden decoder and its last frame.
+    await page.waitForTimeout(5250);
+    expect(await time()).toBeCloseTo(at, 2);
+    await summary.click();
+    await expect(movie).toHaveJSProperty("paused", false);
+    await expect(page.locator("#cinema .leader")).toBeHidden();
+    await expect.poll(time, { timeout: 900 }).toBeGreaterThan(at + 0.1);
+    expect(await time()).toBeLessThan(at + 1);
+    await page.keyboard.press("Escape");
+    await expect(open).toBeFocused();
+    await expect(movie).toHaveJSProperty("paused", true);
+    await expect(movie).toHaveJSProperty("networkState", 1);
+    await expect(movie.locator("source")).toHaveCount(4);
+    const saved = await time();
+    await open.click();
+    await expect.poll(time, { timeout: 900 }).toBeGreaterThan(saved + 0.1);
+    expect(await time()).toBeLessThan(saved + 1);
+    expect(transfers).toBe(count);
+  } finally {
+    await page.context().setOffline(false);
+  }
+});
+
+test("closing a screening while its first bytes are still in flight disconnects it", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  const film = /\/films\/le-livre.*\.mp4$/;
+  let release!: () => void;
+  const pending = new Promise<void>(resolve => { release = resolve; });
+  await page.route(film, async route => {
+    await pending;
+    await route.abort();
+  });
+  await page.goto("/");
+  await page.locator("[data-ads-choice=reject]").click();
+  const video = page.locator("#cinema video");
+  const open = page.locator(".book-spine");
+  await video.evaluate((v: HTMLVideoElement) => { v.muted = true; });
+  try {
+    await Promise.all([page.waitForRequest(film), open.click()]);
+    // WebKit reports NETWORK_IDLE even while its initial byte range is pending.
+    await expect(video).toHaveJSProperty("readyState", 0);
+    await expect(video.locator("source")).toHaveCount(4);
+    await expect(page.locator("#cinema .leader")).toBeVisible();
+    await page.locator("#cinema button").click();
+    await expect(open).toBeFocused();
+    await expect(video).toHaveJSProperty("paused", true);
+    await expect(video).toHaveJSProperty("networkState", 0);
+    await expect(video).toHaveJSProperty("readyState", 0);
+    await expect(video.locator("source")).toHaveCount(0);
+  } finally { release(); }
 });

@@ -1,4 +1,5 @@
 import "./owners.ts";
+import { lightData } from "../strips.ts";
 import { initManagementArt } from "../management-art-client.ts";
 import { find } from "../dom.ts";
 import { initPricing } from "../pricing-client.ts";
@@ -25,8 +26,7 @@ function illuminate(): void {
     moon.classList.remove("waiting");
   }).catch(() => { if (plate === url) plate = ""; });
 }
-daylight.onload = illuminate;
-night.onchange = illuminate;
+daylight.onload = night.onchange = illuminate;
 illuminate();
 
 // An explicit screening takes priority over a loop still arriving from the port.
@@ -56,10 +56,20 @@ for (const track of reel.textTracks) if (track.mode === "disabled") track.mode =
 function clearTitle(): void {
   leader.hidden = true;
 }
+// An open transcript is a pause in the same screening. Keep a player
+// that is already prepared. On close, disconnect any unfinished transfer.
+function stop(): void {
+  if (reel.readyState && (reel.networkState === reel.NETWORK_IDLE || screen.open && !lightData)) reel.pause();
+  else restore ??= shelve(reel);
+}
 function project(): void {
   restore?.();
   restore = undefined;
-  leader.hidden = false;
+  // A decoder can drop a hidden frame. Restore the exact time once buffered,
+  // without interrupting a seek that is still fetching its first frames.
+  leader.hidden = reel.readyState >= 2;
+  const time = reel.currentTime;
+  if (reel.readyState >= 3 && time && !reel.ended && !reel.seeking) reel.currentTime = time;
   void reel.play().catch(clearTitle);
 }
 reel.onplaying = reel.onerror = reel.onpause = clearTitle;
@@ -75,12 +85,12 @@ trigger.onclick = event => {
 // All of the text is already on the page. A second tap resumes the screening.
 text.ontoggle = () => {
   if (!screen.open) return;
-  if (text.open) restore ??= shelve(reel);
+  if (text.open) stop();
   else project();
 };
 screen.onclose = () => {
   if (screen.open) return;
-  restore ??= shelve(reel);
+  stop();
   text.open = false;
   harbour.splice(0).forEach(resume => resume());
   trigger.focus({ preventScroll: true });
