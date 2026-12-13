@@ -251,3 +251,40 @@ test("a missing exposure sheet falls back to the original two renders", async ({
   await expect(page.locator(".instant-0 .team")).toBeVisible();
   await expect(page.locator(".key-object")).not.toHaveClass(/ready/);
 });
+
+test("a slow night plate leaves the landscape visible and keeps foreground and background in sync", async ({ page }) => {
+  await page.setViewportSize({ width:1280,height:800 });
+  await page.emulateMedia({ reducedMotion:"no-preference" });
+  let release!: () => void;
+  const ready = new Promise<void>(resolve => { release = resolve; });
+  await page.route(/\/images\/cap-nuit-/, async route => {
+    await ready;
+    await route.continue();
+  });
+  await page.goto("/");
+  await page.locator("[data-ads-choice=reject]").click();
+  const labels = page.locator(".daylight label");
+  const day = page.locator(".rivage");
+  const night = page.locator(".moonlight");
+  const assertInk = async (text: string, sky: string) => {
+    await expect(page.locator(".hero-description")).toHaveCSS("color",text);
+    await expect(page.locator(".home-hero")).toHaveCSS("background-color",sky);
+    await expect(page.locator(".hero-actions .button")).toHaveCSS("background-color",text);
+  };
+  const requested = page.waitForRequest(/\/images\/cap-nuit-/);
+  try {
+    await labels.last().click();
+    await requested;
+    await assertInk("rgb(255, 243, 215)", "rgb(11, 24, 65)");
+    await expect(day).toHaveCSS("opacity","1");
+    await expect(night).toHaveCSS("opacity","0");
+    await labels.first().click();
+    await assertInk("rgb(16, 46, 128)", "rgb(198, 227, 249)");
+  } finally { release(); }
+  await expect(night).not.toHaveCSS("background-image","none");
+  await expect(day).toHaveCSS("opacity","1");
+  await expect(night).toHaveCSS("opacity","0");
+  await labels.last().click();
+  await expect(day).toHaveCSS("opacity","0");
+  await expect(night).toHaveCSS("opacity","1");
+});

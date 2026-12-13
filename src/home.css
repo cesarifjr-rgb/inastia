@@ -32,7 +32,6 @@
 .home-hero {
   --room: max(526px,100svh - var(--header) - var(--notice));
   --exhibit: min(77vw,(var(--room) - 102px) * 1.386);
-  --ink-light: #ffe088;
   position: relative;
   display: grid;
   isolation: isolate;
@@ -55,7 +54,7 @@
 .hero-copy { position: relative; width: var(--exhibit); }
 .hero-copy h1 { font: 440 20px/1.1 var(--display); text-align: center; letter-spacing: -.025em; }
 .hero-heading { display: none; }
-.hero-accent { display: block; margin: 0 auto; width: 91%; color: var(--type); rotate: -1.25deg; }
+.hero-accent { display: block; margin: 0 auto; width: 91%; rotate: -1.25deg; }
 .theatre { margin-top: -6.9%; position: relative; aspect-ratio: 1672 / 941; }
 .theatre::before {
   position: absolute;
@@ -72,20 +71,36 @@
   height: 100%;
   pointer-events: none;
 }
-.theatre :is(img, video) { object-fit: fill; }
-.moonlight, .theatre video, .home-hero:has(#night:checked) .rivage { opacity: 0; }
+.theatre video { object-fit:fill; opacity:0; }
 .theatre .has-frame { opacity: 1; }
 /* Only the part between 5/18 and 15/18 moves in daylight. Match the
    source pixels to the full-size print, including its feathered mask. */
 .rivage video { height:55.55556%; top:27.77778%; }
 .rivage .has-frame { mask:url(/images/ecume-jour.webp) 50% 62.5% / 100% 180% no-repeat; }
 .moonlight .has-frame { mask:url(/images/ecume-nuit.webp) center / 100% 100% no-repeat; }
-.home-hero:has(#night:checked) {
-  --night: image-set(url(/images/cap-nuit-1672.avif) type("image/avif"), url(/images/cap-nuit-1672.webp) type("image/webp"));
-  --blue: var(--ink-light);
+/* Opposite masks share one radius. The moon is smaller than the sun.
+   Never leave a ring of daylight behind the advancing night. */
+@property --iris {
+  syntax:"<number>";
+  inherits:true;
+  initial-value:0;
 }
-.home-hero:has(#night:checked) .moonlight { opacity: 1; background: var(--night) center / 100% 100% no-repeat; }
-.home-hero:has(#night:checked) .sol { fill: var(--ink-light); }
+.theatre { --iris:0; }
+.home-hero:has(#night:checked) .theatre:not(:has(.waiting)) { --iris:100; }
+.rivage {
+  opacity:calc(100 - var(--iris));
+  mask:radial-gradient(circle at 34% 20%, transparent calc(1% * var(--iris)), black 0);
+}
+.moonlight {
+  opacity:var(--iris);
+  mask:radial-gradient(circle at 34% 20%, black calc(1% * var(--iris)), transparent 0);
+  background: center / 100% 100% no-repeat;
+}
+.home-hero:has(#night:checked) { --blue:#ffe088; }
+.home-hero:has(#night:checked) .moonlight:not(.waiting) {
+  background-image:url(/images/cap-nuit-1320.webp);
+}
+.home-hero:has(#night:checked) .sol { fill: var(--blue); }
 .home-hero:has(#night:checked)::after {
   opacity: .354;
   background: radial-gradient(circle at 22% 61%,#ffecba 1px,transparent 1.5px) 0 0/179px 109px,
@@ -197,7 +212,10 @@
   82% { translate: -6vw -2vh; opacity: 1; }
 }
 html[data-motion=running] .home-hero:has([data-illustration-active=true]) :is(.hospitality-motion,.flyway i) { animation-play-state: running; }
-html[data-motion=running] :is(.moonlight,.rivage,.flyway,.home-hero,.hero-accent,.site-header) { transition: opacity .55s, color .55s, background-color .6s; }
+/* Swap the ink and paper together so the controls never fade into the sky. */
+.home-hero .button, .site-header .header-cta { transition-property:transform; }
+html[data-motion=running] .theatre { transition:--iris .6s cubic-bezier(.38,.08,.42,1); }
+html[data-motion=running] .flyway { transition:opacity .4s; }
 .home-hero:has(#night:checked) .flyway { opacity: 0; }
 html[data-motion=running] .scroll-cue:hover svg { translate: 0 3px; }
 
@@ -264,9 +282,6 @@ html[data-motion=running] .scroll-cue:hover svg { translate: 0 3px; }
   .daylight input:checked + span { border-bottom: 2px solid; }
   .daylight svg { width: 21px; }
   .motion-icon { width: 35px; height: 35px; }
-  .home-hero:has(#night:checked) {
-    --night: image-set(url(/images/cap-nuit-960.avif) type("image/avif"), url(/images/cap-nuit-960.webp) type("image/webp"));
-  }
 }
 @media (max-width:760px) and (max-height:710px) {
   .home-hero { gap: 3px 0; padding-block: 1px 4px; }
@@ -289,11 +304,6 @@ html[data-motion=running] .scroll-cue:hover svg { translate: 0 3px; }
   .hero-actions .button { font-size: 14px; padding-inline: 13px; gap: 11px; }
 }
 
-@media(min-width:761px) and (max-width:1359px) {
-  .home-hero:has(#night:checked) {
-    --night: image-set(url(/images/cap-nuit-1320.avif) type("image/avif"), url(/images/cap-nuit-1320.webp) type("image/webp"));
-  }
-}
 
 /* Owner journeys and the service spread */
 .home-rental-paths,.home-service-summary {

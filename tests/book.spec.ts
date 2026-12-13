@@ -121,7 +121,13 @@ for(const js of [false,true]){
       await show(page,".binding");
       const control=page.locator(".binding");
       const still=control.locator("img");
-      await still.evaluate(async img=>await (img as HTMLImageElement).decode());
+      if (js) await still.evaluate(img => (img as HTMLImageElement).decode());
+      else {
+        // A page-side decode promise can stay pending with scripting disabled
+        // in Firefox. Check the loaded pixels from the test runner.
+        await expect(still).toBeVisible();
+        await expect.poll(() => still.evaluate((img: HTMLImageElement) => img.complete && img.naturalWidth > 0)).toBe(true);
+      }
       await expect(still).toHaveCSS("translate","none");
       await control.click();
       await expect(control.locator("input")).toBeChecked();

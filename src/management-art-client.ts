@@ -12,6 +12,7 @@ export function initManagementArt(): void {
   const key = find<HTMLElement>(".key-object");
   const album = find("#histoire");
   const picture = find(".print figure");
+  const guestbook = find("#review-pages");
   let listening = false;
   let film = day;
   let requestedKey = "";
@@ -62,7 +63,7 @@ export function initManagementArt(): void {
   };
   const observer = new IntersectionObserver((entries) => {
     entries.forEach((entry) => {
-      if (!listening && album && entry.isIntersecting && (entry.target === picture || entry.target === key)) {
+      if (!listening && album && entry.isIntersecting && (entry.target === picture || entry.target === key || entry.target === guestbook)) {
         listening = true;
         void import(/* @vite-ignore */ album.dataset.album!)
           .then(() => observer.unobserve(picture!))
@@ -83,6 +84,7 @@ export function initManagementArt(): void {
   const observeFilm = (): void => {
     if (!day) return;
     if (picture) observer.observe(picture);
+    if (guestbook) observer.observe(guestbook);
     if (lightData) return;
     for (const movie of [day, night]) {
       if (movie) {

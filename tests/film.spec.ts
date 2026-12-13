@@ -30,7 +30,12 @@ for (const prefix of ["", "/en"]) {
     await expect.poll(() => film.evaluate((el: HTMLVideoElement) => el.currentTime)).toBeGreaterThan(0);
     await expect(film).toHaveJSProperty("duration", 30);
     await expect(sea).toHaveJSProperty("paused", true);
-    expect([...requests]).toEqual([prefix ? "/films/le-livre-mobile.mp4" : "/films/le-livre.mp4"]);
+    const variant = prefix ? "le-livre-mobile" : "le-livre";
+    const av1 = await film.evaluate((v: HTMLVideoElement) => {
+      const preferred = [...v.querySelectorAll("source")].find(source => !source.media || matchMedia(source.media).matches)!;
+      return Boolean(v.canPlayType(preferred.type));
+    });
+    expect([...requests]).toEqual([`/films/${variant}${av1 ? "-av1" : ""}.mp4`]);
     const languages = await film.evaluate((el: HTMLVideoElement) => {
       el.textTracks[0]!.mode = "showing";
       return Array.from(el.textTracks, track => track.language);
@@ -95,3 +100,38 @@ for (const prefix of ["", "/en"]) {
     });
   });
 }
+
+test("the two captions are ready before play, closing releases the connection and reopening preserves the time", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.setViewportSize({ width: 390, height:844 });
+  const links = new Set<string>();
+  page.on("request", r => {
+    const path = new URL(r.url()).pathname;
+    if (path.startsWith("/films/le-livre")) links.add(path);
+  });
+  await page.goto("/");
+  await page.locator("[data-ads-choice=reject]").click();
+  const video = page.locator("#cinema video");
+  const link = page.locator(".book-spine");
+  await expect.poll(() => video.evaluate((v: HTMLVideoElement) =>
+    [...v.textTracks].map(track => track.cues?.length))).toEqual([10,10]);
+  expect(links.size).toBe(0);
+  await video.evaluate((v: HTMLVideoElement) => { v.muted = true; });
+  await link.click();
+  await expect(video).toHaveJSProperty("duration",30);
+  await video.evaluate((v: HTMLVideoElement) => { v.pause(); v.currentTime = 4.25; });
+  await expect.poll(() => video.evaluate((v: HTMLVideoElement) => v.currentTime)).toBeCloseTo(4.25,1);
+  await page.keyboard.press("Escape");
+  await expect(video).toHaveJSProperty("paused",true);
+  await expect(video).toHaveJSProperty("networkState",0);
+  // All three engines can retain the last URL in currentSrc after unload.
+  await expect(video).toHaveJSProperty("readyState",0);
+  await expect(video.locator("source")).toHaveCount(0);
+  await link.click();
+  await expect(video).toHaveJSProperty("duration",30);
+  await expect(video).toHaveJSProperty("paused",false);
+  await expect.poll(() => video.evaluate((v: HTMLVideoElement) => v.currentTime), { timeout: 2000 }).toBeGreaterThanOrEqual(4.24);
+  await page.locator("#cinema button").click();
+  await expect(link).toBeFocused();
+  expect(links.size).toBe(1);
+});

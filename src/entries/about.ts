@@ -6,6 +6,9 @@ import { find } from "../dom.ts";
 const movie = find<HTMLVideoElement>(".screening video")!;
 const ticket = find<HTMLButtonElement>(".screening button")!;
 
+if (location.hash === "#recit") find<HTMLDetailsElement>("#film details")!.open = true;
+for (const track of movie.textTracks) if (track.mode === "disabled") track.mode = "hidden";
+
 function showControls(): void {
   ticket.hidden = true;
   movie.controls = true;
