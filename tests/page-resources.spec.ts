@@ -46,8 +46,31 @@ for (const { route, js, css, reducedMotion } of cases) {
     for (const [extension, budget] of [[".js", js], [".css", css]] as const) {
       const resources = [...assets].filter(([path]) => path.endsWith(extension));
       expect(resources.length).toBeGreaterThan(0);
-      const bytes = resources.reduce((sum, [, size]) => sum + size, 0);
+      const inline = extension === ".css" ? await page.locator("head style").evaluateAll(tags =>
+        tags.reduce((total, tag) => total + new TextEncoder().encode(tag.textContent ?? "").length, 0)) : 0;
+      const bytes = resources.reduce((sum, [, size]) => sum + size, inline);
       expect(bytes, JSON.stringify(resources)).toBeLessThanOrEqual(budget);
     }
   });
 }
+test("the coastal print is ready before external styles and scripts arrive", async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  // Simulate the first paint in a browser with scripting enabled, without
+  // depending on a transition actually playing in a background CI window.
+  await page.route(/\/assets\/.*\.(css|js)$/, route => route.fulfill({
+    contentType: route.request().url().endsWith(".css") ? "text/css" : "application/javascript",
+    body: "",
+  }));
+  await page.goto("/");
+  await page.locator(".zone-list a").first().focus();
+  await expect(page.locator(".coast-book")).toHaveCSS("view-transition-name", "coast-print");
+  await page.goto("/en/conciergerie-airbnb-porto-vecchio");
+  const print = page.locator(".page-hero .postcard");
+  await expect(print).toHaveCSS("view-transition-name", "coast-print");
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await expect(print).toHaveCSS("view-transition-name", "none");
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  await page.setViewportSize({ width: 390, height: 844 });
+  await expect(print).toHaveCSS("view-transition-name", "none");
+});

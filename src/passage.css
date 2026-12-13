@@ -1,11 +1,11 @@
 /* Only the home and its five local chapters opt in. Each remains an ordinary
    static link. The old and new states share the matching print on wide screens. */
-@media (min-width: 1000px) and (prefers-reduced-motion: no-preference) {
+@media (scripting: enabled) and (min-width: 1000px) and (prefers-reduced-motion: no-preference) {
   @view-transition { navigation: auto; }
-  html[data-motion=running] :is(.page-hero .postcard, .coast:has(.zone-list a:is(:focus,:hover)) .coast-book) {
+  html:not([data-motion=paused]) :is(.page-hero .postcard, .coast:has(.zone-list a:is(:focus,:hover)) .coast-book) {
     view-transition-name: coast-print;
   }
-  html[data-motion=running] .site-header { view-transition-name: masthead; }
+  html:not([data-motion=paused]) .site-header { view-transition-name: masthead; }
   ::view-transition-group(root) { animation-duration: .2s; }
   ::view-transition-group(coast-print) {
     animation-duration: .52s;
@@ -13,5 +13,5 @@
     z-index: 1;
   }
   ::view-transition-group(masthead) { z-index: 2; }
-  html:not([data-motion=running])::view-transition-group(*) { animation: none; }
+  html[data-motion=paused]::view-transition-group(*) { animation: none; }
 }
