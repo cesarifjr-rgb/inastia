@@ -1,23 +1,23 @@
 import type { Locale } from "./content/pages.ts";
 import { t } from "./lib.ts";
 
-// Small physical scenes. No image represents a client's home.
+// Painted vignettes are fictional. No property portfolio or staff likenesses.
 const objects = {
-  cloche: ["La concierge tend la clé au ruban rouge par-dessus le comptoir.", "The concierge holds out the key on its red ribbon across the counter."],
-  table: ["Le propriétaire et la concierge échangent autour d’un café, le contrat ouvert devant eux.", "The owner and concierge chat over coffee with the agreement open in front of them."],
-  audit: ["Une maison de papier examinée à la loupe", "A small paper house under a magnifying glass"],
-  volets: ["Une femme a ouvert les volets bleus pour aérer la maison.", "A woman has opened the blue shutters to air the house."],
-  metiers: ["Deux commerces voisins et une bicyclette sur un livre", "Two neighbouring shops and a bicycle on a book"],
-  voyage: ["Une valise, un chapeau de paille et un panier de clémentines", "A suitcase, a straw hat and a basket of clementines"],
-  saison: ["Devant le calendrier, un homme prépare la première annonce sur son ordinateur.", "A man prepares the first listing on his computer with the calendar in view."],
-  lettre: ["Une lettre cachetée au soleil d’Inastia", "A letter sealed with Inastia’s sun"],
-  avion: ["Un avion en papier", "A paper plane"],
+  cloche: ["Une sonnette en laiton et une clé au ruban rouge sur le comptoir de la conciergerie.", "A brass bell and a key on a red ribbon on the concierge’s desk."],
+  table: ["Sous la tonnelle, deux fauteuils, deux cafés et un carnet ouvert face à la mer.", "Two chairs, coffee for two and an open notebook overlooking the sea under a vine-covered pergola."],
+  audit: ["Une loupe sur le plan d’une maison, à côté d’un rameau d’olivier.", "A magnifying glass on a floor plan beside an olive branch."],
+  volets: ["Le rideau se soulève entre les volets bleus ouverts sur la baie.", "A curtain stirs between the blue shutters overlooking the bay."],
+  metiers: ["Une bicyclette rouge devant les boutiques du village.", "A red bicycle outside the village shops."],
+  voyage: ["Une valise bleue, un chapeau de paille et un panier d’oranges sur le port.", "A blue suitcase, a straw hat and a basket of oranges on the quayside."],
+  saison: ["Un appareil photo et un agenda devant une maison aux volets bleus.", "A camera and a diary in front of a house with blue shutters."],
+  lettre: ["Une lettre cachetée au soleil d’Inastia.", "A letter sealed with Inastia’s sun."],
+  avion: ["Un avion en papier.", "A paper plane."],
 } as const;
 export type Subject = keyof typeof objects;
-export function sculpture(locale: Locale, name: Subject): string {
+export function vignette(locale: Locale, name: Subject): string {
   const base = `/images/maison-${name}-`;
   const sizes = name === "lettre" ? "(max-width: 760px) 26vw, 275px" : "(max-width: 760px) 67vw, (min-width:1440px) 620px, 45vw";
-  return `<figure class="sculpture piece-${name}">
+  return `<figure class="vignette piece-${name}">
     <picture>
       <source type="image/avif" srcset="${base}480.avif 480w, ${base}960.avif 960w" sizes="${sizes}">
       <img width="960" height="960" src="${base}480.webp" srcset="${base}480.webp 480w, ${base}960.webp 960w" sizes="${sizes}" alt="${t(locale, objects[name][0], objects[name][1])}" decoding="async" fetchpriority="high">

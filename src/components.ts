@@ -1,3 +1,4 @@
+import { ornament } from "./objects.ts";
 import { bookplate, lettering } from "./brand.ts";
 import type { Locale } from "./content/pages.ts";
 import { arrow, contactPath, escape, external, motionIcon, path, t, upwards } from "./lib.ts";
@@ -38,13 +39,13 @@ export function header(locale: Locale, slug: string): string {
       <details class="service-menu">
         <summary>${t(locale, "Nos services", "Services")}<svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="m3 6 5 5 5-5" stroke="currentColor" stroke-width="1.4"/></svg></summary>
         <div>
-          <a href="${path(locale)}#services">${t(locale, "Gestion complète", "Full management")}</a>
-          <a href="${path(locale)}#histoire">${t(locale, "Notre travail en images", "Our work in pictures")}</a>
-          <a href="${path(locale, firstRentalSlug)}">${t(locale, "Première mise en location", "Your first rental")}</a>
-          <a href="${path(locale, intendanceSlug)}" ${care ? 'aria-current="page"' : ""}>${t(locale, "Intendance", "Home care")}</a>
-          <a href="${path(locale, privateConciergeSlug)}" ${privateConcierge ? 'aria-current="page"' : ""}>${t(locale, "Conciergerie privée", "Private concierge")}</a>
-          <a href="${path(locale, "audit-gratuit-potentiel-locatif")}" ${audit ? 'aria-current="page"' : ""}>${t(locale, "Audit gratuit", "Free property review")}</a>
-          <a href="${path(locale)}#tarifs">${t(locale, "Honoraires", "Fees")}</a>
+          <a href="${path(locale)}#services">${ornament("cle","38px")}${t(locale, "Gestion complète", "Full management")}</a>
+          <a href="${path(locale)}#histoire">${ornament("photo","38px")}${t(locale, "Notre travail en images", "Our work in pictures")}</a>
+          <a href="${path(locale, firstRentalSlug)}">${ornament("reveil","38px")}${t(locale, "Première mise en location", "Your first rental")}</a>
+          <a href="${path(locale, intendanceSlug)}" ${care ? 'aria-current="page"' : ""}>${ornament("linge","38px")}${t(locale, "Intendance", "Home care")}</a>
+          <a href="${path(locale, privateConciergeSlug)}" ${privateConcierge ? 'aria-current="page"' : ""}>${ornament("chef","38px")}${t(locale, "Conciergerie privée", "Private concierge")}</a>
+          <a href="${path(locale, "audit-gratuit-potentiel-locatif")}" ${audit ? 'aria-current="page"' : ""}>${ornament("dossier","38px")}${t(locale, "Audit gratuit", "Free property review")}</a>
+          <a href="${path(locale)}#tarifs">${ornament("courrier","38px")}${t(locale, "Honoraires", "Fees")}</a>
         </div>
       </details>
       <a href="${path(locale)}#la-cle">${t(locale, "Les coulisses", "Behind the scenes")}</a>
@@ -59,17 +60,17 @@ export function header(locale: Locale, slug: string): string {
   </div>
   <nav id="mobile-menu" class="mobile-menu" aria-label="${t(locale, "Navigation mobile", "Mobile navigation")}" hidden>
     <span class="eyebrow">${t(locale, "Votre maison, notre attention", "Your home, our care")}</span>
-    <a href="${path(locale)}#services">${t(locale, "Gestion complète", "Full management")}</a>
-    <a href="${path(locale)}#histoire">${t(locale, "Notre travail en images", "Our work in pictures")}</a>
-    <a href="${path(locale, firstRentalSlug)}">${t(locale, "Première mise en location", "Your first rental")}</a>
-    <a href="${path(locale)}#tarifs">${t(locale, "Honoraires", "Fees")}</a>
-    <a href="${path(locale, "audit-gratuit-potentiel-locatif")}">${t(locale, "Audit gratuit", "Free property review")}</a>
-    <a href="${path(locale, intendanceSlug)}" ${slug === intendanceSlug ? 'aria-current="page"' : ""}>${t(locale, "Intendance", "Home care")}</a>
-    <a href="${path(locale)}#la-cle">${t(locale, "Les coulisses", "Behind the scenes")}</a>
-    <a href="${path(locale)}#zone">${t(locale, "Le territoire", "Our region")}</a>
-    <a href="${path(locale, privateConciergeSlug)}" ${privateConcierge ? 'aria-current="page"' : ""}>${t(locale, "Conciergerie privée", "Private concierge")}</a>
-    <a href="${path(locale, "about")}">${t(locale, "L’esprit Inastia", "About Inastia")}</a>
-    <a href="${path(locale, partnersSlug)}" ${partnership ? 'aria-current="page"' : ""}>${t(locale, "Partenaires", "Partners")}</a>
+    <a href="${path(locale)}#services">${ornament("cle","38px")}${t(locale, "Gestion complète", "Full management")}</a>
+    <a href="${path(locale)}#histoire">${ornament("photo","38px")}${t(locale, "Notre travail en images", "Our work in pictures")}</a>
+    <a href="${path(locale, firstRentalSlug)}">${ornament("reveil","38px")}${t(locale, "Première mise en location", "Your first rental")}</a>
+    <a href="${path(locale)}#tarifs">${ornament("courrier","38px")}${t(locale, "Honoraires", "Fees")}</a>
+    <a href="${path(locale, "audit-gratuit-potentiel-locatif")}">${ornament("dossier","38px")}${t(locale, "Audit gratuit", "Free property review")}</a>
+    <a href="${path(locale, intendanceSlug)}" ${slug === intendanceSlug ? 'aria-current="page"' : ""}>${ornament("linge","38px")}${t(locale, "Intendance", "Home care")}</a>
+    <a href="${path(locale)}#la-cle">${ornament("appel","38px")}${t(locale, "Les coulisses", "Behind the scenes")}</a>
+    <a href="${path(locale)}#zone">${ornament("boussole","38px")}${t(locale, "Le territoire", "Our region")}</a>
+    <a href="${path(locale, privateConciergeSlug)}" ${privateConcierge ? 'aria-current="page"' : ""}>${ornament("chef","38px")}${t(locale, "Conciergerie privée", "Private concierge")}</a>
+    <a href="${path(locale, "about")}">${ornament("voile","38px")}${t(locale, "L’esprit Inastia", "About Inastia")}</a>
+    <a href="${path(locale, partnersSlug)}" ${partnership ? 'aria-current="page"' : ""}>${ornament("bouquet","38px")}${t(locale, "Partenaires", "Partners")}</a>
     <a class="button" href="${ctaHref}">${cta}${arrow}</a>
     <a class="menu-phone" href="tel:+33613812550">+33 6 13 81 25 50</a>
   </nav></header>`;
@@ -141,7 +142,7 @@ export function contactCallout(locale: Locale, intent: "audit" | "gestion" = "ge
           <span>${t(locale,"Ouvrir le livre","Open the book")}</span><span>${t(locale,"Fermer le livre","Close the book")}</span>
         </span>
       </label>
-      <span class="sr-only" id="epilogue">${t(locale,"Dans le livre ouvert, le propriétaire et une proche partagent un café sur la terrasse de la maison.", "Inside the open book, the owner shares a coffee with a family member on the terrace.")}</span>
+      <span class="sr-only" id="epilogue">${t(locale,"Sur la dernière page, le propriétaire et une proche partagent un café sur la terrasse au soleil couchant.", "On the last page, the owner and a family member share coffee on the terrace at sunset.")}</span>
     </div>
   </section>`;
 }

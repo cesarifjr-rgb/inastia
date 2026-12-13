@@ -13,8 +13,9 @@ export const lettering = `<svg class="signature" aria-hidden="true" viewBox="0 -
   </svg>`;
 
 // A rising sun above two folded leaves, repeated on the binding.
-export const bookplate = `<svg class="plate" viewBox="0 0 56 48" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="2.1" aria-hidden="true">
-  <path d="M18 24a10 10 0 0 1 20 0M28 9V2m-6.4 8.6-2.5-5.4M16 14.9l-5.3-4.5M12.7 21 5.6 18.4m28.8-7.8 2.5-5.4M40 14.9l5.3-4.5M43.3 21l7.1-2.6"/>
-  <path d="M28 31c-6-6-14-6-22-6v12c8-.2 16 1 22 6 6-5 14-6.2 22-6V25c-8 0-16 0-22 6v12"/>
-  <path d="M2 29v12c10-.1 18 .6 26 5 8-4.4 16-5.1 26-5V29"/>
+export const bookplate = `<svg class="plate" viewBox="0 0 64 54" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="2.15" aria-hidden="true">
+  <path fill="#fcb044" stroke="none" d="M17 30C19 12 42 13 44 29L32 35Z"/>
+  <path d="M19 29a13 13 0 0 1 26 0M32 9V2m-6.4 8.6-2-5.8m-4.1 8.6-4.4-5.6m-1 10-6.7-3m3.3 9.3-7-1.6m35-11.9 2-5.8m4.2 8.6 4.5-5.6m1 10 6.7-3m-3.3 9.3 7-1.6"/>
+  <path d="M32 35C25 30 18 29 6 30v12q16-2 26 6 10-8 26-6V30q-16-1-26 5v12M2 36v11c13-2 19-1 30 5 10-6 19-7 30-5V36"/>
+  <path d="M11 35q8-.9 15 2m12 0q8-2.8 15-2" stroke-width="1.5"/>
 </svg>`;

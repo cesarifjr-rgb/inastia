@@ -51,7 +51,7 @@
   bottom:13%;
   width:16%;
   aspect-ratio:1;
-  background:url(/images/souvenirs.webp) 0/400%;
+  background:url(/images/souvenirs.svg) 0/400%;
   filter:drop-shadow(3px 8px 4px #3819025e);
   pointer-events:none;
   transform:translateZ(0);

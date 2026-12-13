@@ -1,6 +1,6 @@
 import { find } from "./dom.ts";
 
-// Both mechanisms are rendered as sheets of true camera poses. Keep the
+// Only the moving ink and paper folds are stored as sequences. Keep the
 // static pair on screen until the complete sheet has been decoded.
 const network = (navigator as Navigator & { connection?: { saveData?: boolean; effectiveType?: string } }).connection;
 export const lightData = network?.saveData || network?.effectiveType?.endsWith("2g")

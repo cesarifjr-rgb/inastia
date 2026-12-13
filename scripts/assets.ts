@@ -15,12 +15,16 @@ if (gallery.some(file => /^(?:villa_amichi|villa_lova|casa_verde)[.-]/.test(file
 }
 
 const stills = new Map<string, number[]>([
-  ["cap-jour", [960,1320,1672]],
+  ["cap-jour", [600,640,832,864,960,1160,1320,1672,1920]],
   ["relief-corse", [400,800]],
-  ["cap-nuit", [960,1320,1672]],
+  ["inastia-partners-home", [480,800,1122]],
+  ["cap-nuit", [600,640,832,864,960,1160,1320,1672,1920]],
   ["dernier", [880,1440,2400]],
   ["inastia-family-pool-welcome", [480,720,960,1400]],
 ]);
+for (const name of ["home-services","introductions","real-estate"]) {
+  stills.set("inastia-partners-" + name, [400,800]);
+}
 for (const name of [...serviceObjects,...guestObjects]) {
   stills.set("objet-" + name, [192,480]);
 }
@@ -36,16 +40,15 @@ async function checkImage(file: string, width: number, height?: number): Promise
 }
 for (const [name,widths] of stills) {
   await Promise.all(widths.flatMap(width => ["avif","webp"].map(type =>
-    checkImage(`${name}-${width}.${type}`,width))));
+    checkImage(`${name}-${width}.${type}`,width, name.startsWith("cap-")
+      ? Math.round(width * ([600,864,960].includes(width) ? 1.25 : width <= 1160 ? 1 : 1 / 2.34375)) : undefined))));
 }
 await Promise.all([
   checkImage("projection.webp",1040,585),
   checkImage("carnet.webp",850,1291),
   checkImage("feuillet.webp",1900,1013),
-  checkImage("souvenirs.webp",1664,416),
+  checkImage("souvenirs.svg",1664,416),
   checkImage("goeland.webp", 3936, 126),
-  checkImage("ecume-jour.webp", 836, 471),
-  checkImage("ecume-nuit.webp", 836, 471),
   checkImage("grain.webp", 140, 140),
   ...["avif","webp"].flatMap(ext => [
     checkImage("cle." + ext,1680,3360),
@@ -95,4 +98,4 @@ for (const lang of ["fr","en"]) {
     throw new Error("Check the short film captions for " + lang);
   }
 }
-console.log("Local fonts, prints, 3D poses, silent scenes, loops and captioned short film verified.");
+console.log("Local fonts, gouache landscapes, illustrated sequences, silent scenes, loops and captioned short film verified.");

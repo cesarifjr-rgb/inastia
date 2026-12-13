@@ -10,6 +10,11 @@ for (const prefix of ["", "/en"]) {
     await page.keyboard.press("Enter");
     await page.keyboard.press("Tab");
     await expect(menu.locator("a").first()).toBeFocused();
+    const icons = menu.locator(".ornament img");
+    await expect(icons).toHaveCount(7);
+    await expect.poll(() => icons.evaluateAll(images => images.every(image =>
+      image instanceof HTMLImageElement && image.naturalWidth && image.getBoundingClientRect().width >= 36
+    ))).toBe(true);
     await page.keyboard.press("Escape");
     await expect(trigger).toBeFocused();
     await expect(menu).not.toHaveAttribute("open");
@@ -23,7 +28,10 @@ for (const prefix of ["", "/en"]) {
   test(`First visit keeps both choices and the fee link in view (${prefix || "fr"})`, async ({ page }) => {
     await page.goto(prefix + "/");
     await page.evaluate(() => document.fonts.ready);
-    for (const [width, height] of [[320, 640], [390, 844], [1024, 768], [1280, 720], [1440, 900]] as const) {
+    for (const [width, height] of [
+      [320, 568], [320, 640], [390, 844], [568, 320], [667, 375], [844, 390],
+      [740, 980], [768, 1024], [1024, 768], [1280, 720], [1440, 900], [2560, 1080],
+    ] as const) {
       await page.setViewportSize({ width, height });
       const result = await page.evaluate(() => {
         const choices = document.querySelector("#ads-consent")!;
@@ -32,7 +40,11 @@ for (const prefix of ["", "/en"]) {
           cueOnPaper: getComputedStyle(document.querySelector(".scroll-cue")!).backgroundColor ===
             getComputedStyle(document.querySelector(".daylight")!).backgroundColor,
           clipped: choices.scrollWidth > choices.clientWidth,
-          obscured: fees.bottom > choices.getBoundingClientRect().top,
+          obscured: fees.bottom > choices.getBoundingClientRect().top ||
+            [".hero-actions .button", ".book-spine", ".cape-controls", ".scroll-cue"].some(selector => {
+              const rect = document.querySelector(selector)!.getBoundingClientRect();
+              return rect.width < 1 || rect.top < 0 || rect.bottom > choices.getBoundingClientRect().top;
+            }),
           overflow: document.documentElement.scrollWidth > innerWidth,
           controls: Array.from(choices.querySelectorAll(":scope > div > button"))
             .filter(button => button.getBoundingClientRect().height >= 44).length,

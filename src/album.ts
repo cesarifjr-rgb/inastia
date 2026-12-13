@@ -13,7 +13,7 @@ export function album(locale: Locale): string {
         "Chaque année, toute la famille se retrouve à cette table. Avant de signer le contrat, on prend un café avec vous. On note la semaine à garder libre.",
         "Every summer your family gathers around this table. Before you sign the agreement, we sit down over coffee and mark the week you want to keep.",
       ),
-      alt: text("Sur la terrasse, un propriétaire signe avec la concierge. Une clé au ruban rouge repose entre deux tasses.", "On the terrace, an owner signs the agreement with the concierge. A key on a red ribbon lies between two cups."),
+      alt: text("Sur la terrasse, un propriétaire, stylo en main, échange avec la concierge. Deux cafés et une clé au ruban rouge sont posés sur la table.", "Pen in hand, an owner sits talking with the concierge on the terrace. Two cups of coffee and a key on a red ribbon lie on the table."),
     },
     {
       prop: "coffee",
@@ -23,7 +23,7 @@ export function album(locale: Locale): string {
         "C’est la photo qui ouvre votre annonce. Au clavier, on décrit les pièces et l’accès à la maison. Sur le calendrier, votre semaine d’août est déjà bloquée.",
         "That’s the photo we choose for the listing. We describe the rooms and explain how to get there. Your week in August is already blocked out.",
       ),
-      alt: text("À son ordinateur, un homme rédige l’annonce et choisit la photo de la terrasse dans la galerie.", "A man types the listing on a computer and picks the terrace photo from the gallery."),
+      alt: text("Un homme rédige l’annonce. Sur son écran, la terrasse aux deux cafés.", "A man prepares the listing on his computer. The terrace and two cups of coffee fill his screen."),
     },
     {
       prop: "lemon",
@@ -33,7 +33,7 @@ export function album(locale: Locale): string {
         "On ne la voit qu’à contre-jour. Le lit est fait, les serviettes sont pliées. Un dernier coup de chiffon et les voyageurs verront la mer comme sur la photo.",
         "It only shows when the light hits the window. The bed is made, the towels folded. One last wipe and your guests will see the sea just as it looked in the photo.",
       ),
-      alt: text("Une femme passe un chiffon rouge sur la fenêtre de la chambre. La mousse s’efface et son sourire apparaît.", "A woman wipes the bedroom window with a red cloth. Her smile appears as the suds clear."),
+      alt: text("Une femme passe un chiffon rouge sur la fenêtre de la chambre. Un brin de lavande repose sur le linge plié.", "A woman wipes the bedroom window with a red cloth. A sprig of lavender rests on the folded towels."),
     },
     {
       prop: "ring",
@@ -43,7 +43,7 @@ export function album(locale: Locale): string {
         "La concierge du premier café accueille la voyageuse et lui fait visiter la maison. Le 15 août, les deux tasses sur la terrasse seront pour vous.",
         "The concierge you met over coffee welcomes your guest and shows her around. On August 15, those two cups on the terrace will be yours.",
       ),
-      alt: text("La concierge du premier rendez-vous accueille une voyageuse en chapeau de paille. Le ruban rouge retombe sur la clé dorée.", "The concierge from the first meeting welcomes a guest in a straw hat. The red ribbon falls across the golden key."),
+      alt: text("La concierge du premier rendez-vous accueille une voyageuse en chapeau de paille. Elle tient la clé dorée par son ruban rouge.", "The concierge from the first meeting welcomes a guest in a straw hat. She holds the gold key by its red ribbon."),
     },
   ];
   return `<section class="album" id="histoire" data-album="/src/album-client.ts" aria-labelledby="story-title">

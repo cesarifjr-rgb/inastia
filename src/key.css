@@ -1,11 +1,11 @@
-/* A clockwork theatre. The four rows are arrival, late
-   arrival, the stay and departure. The columns are the two sides of the set. */
+/* Four painted dials with a front and a back. The two sides share a
+   single plate. A separate turning key closes the iris as the plate changes. */
 @property --pose {
   syntax: "<integer>";
-  inherits: false;
+  inherits: true;
   initial-value: 0;
 }
-/* Change ink and paper on the same frame. Only the clockwork turns. */
+
 .key-story {
   --scene: 0;
   --face: 0;
@@ -51,13 +51,7 @@
   touch-action: manipulation;
 }
 .key-stage { position: relative; width: 100%; max-width: min(590px,70svh); }
-.key-stage::before {
-  content: "";
-  position: absolute;
-  inset: 64% -10% -3%;
-  background: radial-gradient(ellipse closest-side at 52% 58%, #301b14ab, #38191352 54%, transparent);
-  filter: blur(9px);
-}
+
 .key-object { position: relative; display: block; width: 100%; aspect-ratio: 1; overflow: clip; }
 .key-object picture { position: absolute; inset: 0; }
 .key-object img { width: 200%; max-width: none; transform: translate(calc(var(--face) * -50%), calc(var(--scene) * -25%)); }
@@ -84,18 +78,18 @@
 @supports (background-position: calc(mod(1,6) * 20%) calc(round(down,1,6) * 1%)) {
   html[data-motion=running] .key-object.ready { touch-action: pan-y pinch-zoom; cursor: grab; }
   html[data-motion=running] .key-object.ready:active { cursor: grabbing; }
-  html[data-motion=running] .key-object.ready picture { visibility: hidden; }
+  html[data-motion=running] .key-object.ready { --pose:0; transition:--pose 1s linear; }
+  /* The iris is opaque over both central frames, including a reversed drag. */
+  html[data-motion=running] .key-object.ready img { --face:round(down,var(--pose) / 18,1); }
   html[data-motion=running] .key-object.ready .key-motion {
-    --pose: 0;
     position: absolute;
     inset: 0;
     background-image: var(--frames);
     background-size: 600% 600%;
     background-position: calc(mod(var(--pose),6) * 20%) calc(round(down,var(--pose) / 6,1) * 20%);
-    transition: --pose 1s linear;
   }
-  html[data-motion=running] #turn-key:checked ~ .key-stage .key-object.ready .key-motion { --pose: 35; }
-  html[data-motion=running] .key-object.dragging .key-motion { --pose: var(--drag) !important; transition: none; }
+  html[data-motion=running] #turn-key:checked ~ .key-stage .key-object.ready { --pose: 35; }
+  html[data-motion=running] .key-object.dragging { --pose: var(--drag) !important; transition:none; }
 }
 
 .moments {

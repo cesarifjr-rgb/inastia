@@ -11,6 +11,11 @@ const screenshotDirectory = ".codex-work/screenshots";
 mkdirSync(screenshotDirectory, { recursive: true });
 
 async function loadImages(page: Page): Promise<void> {
+  // A collapsed navigation panel cannot be scrolled into view. Trigger those
+  // lazy requests explicitly and verify every result alongside the page art.
+  await page.locator(".site-header .ornament img").evaluateAll(images => {
+    for (const image of images) (image as HTMLImageElement).loading = "eager";
+  });
   for (const image of await page.locator("img").all()) {
     await image.evaluate(element => (element.closest(".management-art-scene") ?? element).scrollIntoView({ block: "center", behavior: "instant" }));
     await expect(image).toHaveJSProperty("complete", true);

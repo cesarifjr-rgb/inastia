@@ -86,14 +86,12 @@ films.forEach((film, i) => {
       void film.play().catch(label);
     }
   };
-  // WebKit can report the first frame again when a paused player comes
-  // back on screen. Return it to the frame the reader chose to keep.
+  // When a paused player resurfaces, WebKit can report zero or the last
+  // timeupdate *before* pause. Ignore rounding within half a frame at 24 fps.
   let bookmark = 0;
   film.ontimeupdate = () => {
-    if (film.paused && film.currentTime === 0 && bookmark > 0 && film.readyState >= 1) {
-      const resume = bookmark;
-      bookmark = 0;
-      film.currentTime = resume;
+    if (film.paused && !film.seeking && film.readyState && film.currentTime + 1/48 < bookmark) {
+      film.currentTime = bookmark;
     }
   };
   film.onplay = () => { bookmark = 0; label(); };

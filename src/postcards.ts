@@ -1,4 +1,4 @@
-import { sculpture } from "./objects.ts";
+import { vignette } from "./objects.ts";
 import type { Locale, PageContent } from "./content/pages.ts";
 import { horizon } from "./art.ts";
 import { zones } from "./components.ts";
@@ -37,11 +37,11 @@ function postmark(): string {
 export function chapterArt(locale: Locale, page: PageContent): string {
   const i = zones.findIndex(([,slug]) => slug === page.slug);
   const sheet = coast[i];
-  if (!sheet) return sculpture(locale, page.kind === "audit" ? "audit" : page.kind === "about" ? "table" : "cloche");
+  if (!sheet) return vignette(locale, page.kind === "audit" ? "audit" : page.kind === "about" ? "table" : "cloche");
   const caption = zones[i]![0];
   return `<figure class="postcard stamp">
     ${print(locale, sheet, true)}${postmark()}
-    <figcaption>${caption}<span aria-hidden="true">0${i+1} / 05</span></figcaption>
+    <figcaption><i>${caption}</i></figcaption>
   </figure>`;
 }
 
@@ -66,7 +66,7 @@ export function territory(locale: Locale): string {
       ${zones.map(([name,slug],i) => `<a href="${path(locale, slug)}"><span aria-hidden="true" class="zone-index">0${i+1}</span><span>${name}</span>${arrow}</a>`).join("")}
     </nav>
     <div class="postcard stamp coast-book" aria-hidden="true">
-      ${coast.map((name,i) => `<div class="${i === 2 ? "coast-art" : "coast-leaf"}">${print(locale, name, false, true)}<p>${zones[i]![0]}</p></div>`).join("")}
+      ${coast.map((name,i) => `<div class="${i === 2 ? "coast-art" : "coast-leaf"}">${print(locale, name, false, true)}<p><i>${zones[i]![0]}</i></p></div>`).join("")}
       ${postmark()}
     </div>
     <p class="coast-note">${t(locale,"Nous confirmons les prestations possibles à partir de votre adresse.", "We confirm available services based on your address.")}</p>

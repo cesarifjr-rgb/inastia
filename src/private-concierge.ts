@@ -1,4 +1,4 @@
-import { guestObjects, ornament, sculpture } from "./objects.ts";
+import { guestObjects, ornament, vignette } from "./objects.ts";
 import type { Locale } from "./content/pages.ts";
 import { privateConciergeMail, privateFaq, privateServices } from "./content/private-concierge.ts";
 import { arrow, escape, path, t } from "./lib.ts";
@@ -14,7 +14,7 @@ export function privateConcierge(locale: Locale): string {
         <a class="button" href="#prestations">${t(locale, "Découvrir les prestations", "Explore the services")}${arrow}</a>
         <p class="private-season">${t(locale, "Notre conciergerie privée est disponible dès maintenant. Présentez-nous vos envies. Chaque prestation est proposée sur devis, selon les disponibilités.", "Our private concierge services are available now. Share your wishes. Each service is offered by quotation, subject to availability.")}</p>
       </div>
-      ${sculpture(locale, "voyage")}
+      ${vignette(locale, "voyage")}
     </section>
 
     <nav class="private-contents container" aria-label="${t(locale, "Explorer la conciergerie privée", "Explore private concierge services")}"><a href="#prestations">01 ${t(locale, "Les prestations", "The services")}${arrow}</a><a href="#vos-sejours">02 ${t(locale, "Pour vos séjours", "For your stays")}${arrow}</a><a href="#sur-mesure">03 ${t(locale, "Sur mesure", "Your way")}${arrow}</a></nav>
