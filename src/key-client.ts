@@ -14,11 +14,19 @@ export function syncKeyArt(key: HTMLElement): void {
     print = "";
     if (!visible || document.hidden || document.documentElement.dataset.motion !== "running") return;
     print = pose;
-    turnSheet(key, pose === "0" ? "geste" : "geste-" + pose, () => print === pose);
+    void turnSheet(key, pose === "0" ? "geste" : "geste-" + pose, () => print === pose);
   };
+  // On a long scroll to the last page the key can cross the viewport.
+  // Only fetch its poses if the visitor stops here. Taps still work at once.
+  let approach: number | undefined;
   const observe = new IntersectionObserver(entries => {
-    visible = entries.at(-1)!.isIntersecting;
-    update();
+    clearTimeout(approach);
+    visible = false;
+    if (!entries.at(-1)!.isIntersecting) return;
+    approach = window.setTimeout(() => {
+      visible = true;
+      update();
+    }, 170);
   }, { rootMargin:"-120px 0px -85px" });
   observe.observe(key);
   for (const choice of document.querySelectorAll(".daylight,.moments")) choice.addEventListener("change", update);

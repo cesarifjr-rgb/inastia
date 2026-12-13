@@ -5,6 +5,7 @@
   inherits: false;
   initial-value: 0;
 }
+/* Change ink and paper on the same frame. Only the clockwork turns. */
 .key-story {
   --scene: 0;
   --face: 0;
@@ -62,7 +63,8 @@
 .key-object img { width: 200%; max-width: none; transform: translate(calc(var(--face) * -50%), calc(var(--scene) * -25%)); }
 .turn-invitation {
   position: relative;
-  display: flex;
+  display: grid;
+  text-align: center;
   align-items: center;
   justify-content: center;
   gap: 13px;
@@ -74,6 +76,7 @@
   font-weight: 590;
 }
 .turn-invitation svg { width: 28px; }
+.turn-invitation span { grid-area: 1/2; }
 #turn-key:checked ~ .turn-invitation svg { scale: -1 1; }
 @media (hover:hover) {
   .key-control:hover .turn-invitation { background: var(--print); color: var(--leaf); }
@@ -135,15 +138,13 @@
 .instant > p { grid-area: 2/1; font-size: clamp(16px,1.25vw,20px); line-height: 1.52; max-width: 44ch; text-wrap: pretty; }
 .perspective { font-size: 15px; font-weight: 620; }
 .instant a.text-link { min-height: 44px; margin-top: 24px; color: inherit; }
-.key-story:not(:has(#turn-key:checked)) .team, .key-story:has(#turn-key:checked) .guest,
+/* Both readings occupy the same grid cells. The button, illustration and
+   link keep their places, even when the second paragraph takes another line. */
+.key-story:not(:has(#turn-key:checked)) .team, .key-story:has(#turn-key:checked) .guest { visibility: hidden; }
 :root:not(:has(#night:checked)) .late, :root:has(#night:checked) .early { display: none; }
 .key-story:has([value="0"]:checked) .instant:not(.instant-0),
 .key-story:has([value="1"]:checked) .instant:not(.instant-1),
 .key-story:has([value="2"]:checked) .instant:not(.instant-2) { visibility: hidden; opacity: 0; }
-html[data-motion=running] .key-story { transition: background-color .48s,color .32s; }
-html[data-motion=running] .instant { transition: opacity .39s; }
-html[data-motion=running] .instant > p { animation: taking-place .44s ease-out both; }
-@keyframes taking-place { from { transform: translateY(9px); } }
 @media (max-width: 879px) {
   .key-composition {
     grid-template-columns: minmax(0,1fr);

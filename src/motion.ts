@@ -36,6 +36,7 @@ export function initMotion(): void {
     document.addEventListener("visibilitychange", updateIllustration);
   }
 
+  const reveal = (element: Element): void => element.classList.add("is-visible");
   function update(): void {
     cleanup?.();
     cleanup = undefined;
@@ -48,9 +49,9 @@ export function initMotion(): void {
     window.dispatchEvent(
       new CustomEvent("inastia:motion", { detail: { paused } }),
     );
-    const targets = document.querySelectorAll<HTMLElement>("[data-reveal]");
+    const targets = document.querySelectorAll<HTMLElement>("[data-reveal]:not(.is-visible)");
     if (paused) {
-      targets.forEach((element) => element.classList.add("is-visible"));
+      targets.forEach(reveal);
       return;
     }
     if (!fold && !targets.length) return;
@@ -71,16 +72,14 @@ export function initMotion(): void {
         if (!entry.isIntersecting) continue;
         observer.unobserve(entry.target);
         if (fold && entry.target === fold) {
-          turnSheet(fold, "reliure");
+          void turnSheet(fold, "reliure");
           continue;
         }
-        entry.target.classList.add("is-visible");
+        reveal(entry.target);
         enter(entry.target);
       }
     }, { rootMargin: "0px 0px -6% 0px" });
-    targets.forEach(element => {
-      if (!element.classList.contains("is-visible")) observer.observe(element);
-    });
+    targets.forEach(element => observer.observe(element));
     if (fold && !fold.classList.contains("ready")) observer.observe(fold);
     const onFocus = (event: FocusEvent): void => {
       if (!(event.target instanceof HTMLElement)) return;
@@ -89,7 +88,7 @@ export function initMotion(): void {
       observer.unobserve(block);
       entrances.get(block)?.cancel();
       entrances.delete(block);
-      block.classList.add("is-visible");
+      reveal(block);
     };
     document.addEventListener("focusin", onFocus);
     cleanup = () => {

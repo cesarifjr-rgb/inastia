@@ -49,7 +49,7 @@ for (const [locale, url] of [["fr", "/"], ["en", "/en/"]] as const) {
     await reveal(page);
     await expect(day).toHaveJSProperty("paused", true);
     await expect(page.locator(".key-object")).toHaveClass(/ready/);
-    expect([...media].filter(url => url.includes("/geste"))).toEqual(["/images/geste-mobile.webp"]);
+    expect([...media].filter(url => url.includes("/geste"))).toEqual(["/images/geste-mobile.avif"]);
   });
 
   test(`${locale} • the key moves through intermediate poses and reverses by keyboard`, async ({ page }) => {
@@ -242,7 +242,7 @@ test("with data saving enabled, the night cover and both key faces remain usable
 test("a missing exposure sheet falls back to the original two renders", async ({ page }) => {
   await page.emulateMedia({reducedMotion:"no-preference"});
   let failed = 0;
-  await page.route("**/images/geste*.webp", route => { failed++; return route.abort(); });
+  await page.route(/\/images\/geste.*\.(avif|webp)$/, route => { failed++; return route.abort(); });
   await page.goto("/#la-cle");
   await expect.poll(()=>failed).toBeGreaterThan(0);
   await page.locator(".turn-invitation").click();
@@ -287,4 +287,88 @@ test("a slow night plate leaves the landscape visible and keeps foreground and b
   await labels.last().click();
   await expect(day).toHaveCSS("opacity","0");
   await expect(night).toHaveCSS("opacity","1");
+});
+
+test("the key and the last page keep their WebP animation without the AVIF pictures", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.emulateMedia({ reducedMotion:"no-preference" });
+  await page.route(url => url.pathname === "/", async route => {
+    const response = await route.fetch();
+    const body = (await response.text()).replace(/<(?:source|link) [^>]*type="image\/avif"[^>]*>/g, "");
+    await route.fulfill({ response, body });
+  });
+  const requested = new Set<string>();
+  page.on("request", request => {
+    const path = new URL(request.url()).pathname;
+    if (/^\/images\/(?:geste|reliure)/.test(path)) requested.add(path);
+  });
+  await page.goto("/");
+  await page.locator("[data-ads-choice=reject]").click();
+  for (const [selector, name] of [[".key-object","geste"],[".binding","reliure"]] as const) {
+    const object = page.locator(selector);
+    await object.evaluate(el => el.scrollIntoView({ block:"center", behavior:"instant" }));
+    await expect(object).toHaveClass(/\bready\b/);
+    await expect(object.locator("img")).toHaveJSProperty("complete", true);
+    const src = await object.locator("img").evaluate((img: HTMLImageElement) => img.currentSrc);
+    expect(src).toMatch(/\.webp$/);
+    await expect.poll(() => object.evaluate(el => getComputedStyle(el).getPropertyValue("--frames"))).toContain(name+"-mobile.webp");
+  }
+  expect([...requested]).toEqual(["/images/geste-mobile.webp","/images/reliure-mobile.webp"]);
+});
+
+test("a passing view of the key does not compete with the last page", async ({ page }) => {
+  await page.setViewportSize({ width: 1376, height: 900 });
+  await page.emulateMedia({ reducedMotion:"no-preference" });
+  const media = track(page);
+  await page.goto("/");
+  await page.locator("[data-ads-choice=reject]").click();
+  await reveal(page,"#histoire");
+  await expect(page.locator("#histoire")).not.toHaveAttribute("data-album");
+  await page.evaluate(() => new Promise<void>(resolve => {
+    const key = document.querySelector(".key-object")!;
+    const watch = new IntersectionObserver(rows => {
+      if (!rows.some(r => r.isIntersecting)) return;
+      watch.disconnect();
+      requestAnimationFrame(() => {
+        document.querySelector(".binding")!.scrollIntoView({ block:"center", behavior:"instant" });
+        resolve();
+      });
+    });
+    watch.observe(key);
+    key.scrollIntoView({ block:"center", behavior:"instant" });
+  }));
+  await expect(page.locator(".binding")).toHaveClass(/\bready\b/);
+  expect([...media].some(path => path.includes("/geste"))).toBe(false);
+  await reveal(page);
+  await expect(page.locator(".key-object")).toHaveClass(/\bready\b/);
+  expect([...media].filter(path => path.includes("/geste"))).toEqual(["/images/geste.avif"]);
+});
+
+test("turning the key keeps the controls in place and swaps paper and ink together", async ({ page }) => {
+  await page.setViewportSize({ width: 1000, height: 760 });
+  await page.emulateMedia({ reducedMotion:"no-preference" });
+  await page.goto("/#la-cle");
+  await expect(page.locator(".key-object")).toHaveClass(/\bready\b/);
+  const states = await page.locator("#la-cle").evaluate(section => {
+    const get = (selector:string) => section.querySelector<HTMLElement>(selector)!;
+    const state = () => {
+      const paper = getComputedStyle(section);
+      const accent = getComputedStyle(get(".moments :checked + span"));
+      const boxes = [".key-object",".turn-invitation",".instant-0 a"].map(selector => {
+        const { x, y, width, height } = get(selector).getBoundingClientRect();
+        return [x,y,width,height];
+      });
+      return { boxes, palette:[paper.backgroundColor, paper.color, accent.color] };
+    };
+    const before = state();
+    get("#turn-key").click();
+    const start = state();
+    for (const movement of section.getAnimations({subtree:true})) movement.finish();
+    const end = state();
+    return { before, start, end };
+  });
+  expect(states.start.boxes).toEqual(states.before.boxes);
+  expect(states.end.boxes).toEqual(states.before.boxes);
+  expect(states.start.palette).toEqual(states.end.palette);
+  expect(states.end.palette).not.toEqual(states.before.palette);
 });

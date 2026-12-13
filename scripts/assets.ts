@@ -39,8 +39,6 @@ for (const [name,widths] of stills) {
     checkImage(`${name}-${width}.${type}`,width))));
 }
 await Promise.all([
-  checkImage("reliure.webp",3660,3904),
-  checkImage("reliure-mobile.webp",2340,2496),
   checkImage("projection.webp",1040,585),
   checkImage("carnet.webp",850,1291),
   checkImage("feuillet.webp",1900,1013),
@@ -52,10 +50,12 @@ await Promise.all([
   ...["avif","webp"].flatMap(ext => [
     checkImage("cle." + ext,1680,3360),
     checkImage("cle-mobile." + ext,800,1600),
-  ]),
-  ...["", "-1", "-2", "-3"].flatMap(scene => [
-    checkImage(`geste${scene}.webp`,3600,3600),
-    checkImage(`geste${scene}-mobile.webp`,2304,2304),
+    checkImage("reliure." + ext,3660,3904),
+    checkImage("reliure-mobile." + ext,2340,2496),
+    ...["", "-1", "-2", "-3"].flatMap(scene => [
+      checkImage(`geste${scene}.${ext}`,3600,3600),
+      checkImage(`geste${scene}-mobile.${ext}`,2304,2304),
+    ]),
   ]),
   checkImage("inastia-share.png",1200,630),
   checkImage("inastia-share-en.png",1200,630),

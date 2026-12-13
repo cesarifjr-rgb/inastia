@@ -63,7 +63,7 @@
 .binding input:focus-visible { outline:none; }
 .binding input:focus-visible ~ .book-action { outline:3px solid currentColor; outline-offset:4px; }
 .book-action {
-  display:flex;
+  display:grid;
   align-items:center;
   gap:12px;
   justify-self:center;
@@ -73,8 +73,9 @@
   font-size:15px;
 }
 .book-action svg { width:32px; }
+.book-action span { grid-area: 1/2; text-align:center; }
 .binding:not(:has(:checked)) .book-action span:last-child,
-.binding:has(:checked) .book-action span:first-of-type { display:none; }
+.binding:has(:checked) .book-action span:first-of-type { visibility:hidden; }
 .binding:hover .book-action span { text-decoration: underline; text-underline-offset: .3em; }
 .volume { aspect-ratio: 5 / 4; overflow: hidden; pointer-events: none; position:relative; }
 .volume picture { position:absolute; inset:0; }
@@ -84,6 +85,11 @@ html[data-motion=running] .binding::before { transition: rotate 1.59s, inset 1.5
 @supports (background-position: calc(mod(1,6) * 20%) calc(round(down,1,6) * 1%)) {
   html[data-motion=running] .binding.ready .volume {
     transition: --folio 1.68s linear;
+  }
+  /* Only show the matching high-resolution still at a mechanical end stop.
+     On the opening frame the input has changed but the fold has not moved. */
+  html[data-motion=running] .binding.ready .volume img {
+    translate: calc(var(--folio) * -50% / 47);
   }
   html[data-motion=running] .binding.ready .leaves {
     position:absolute;
