@@ -126,22 +126,30 @@ body:has(.ads-consent:not([hidden])) .home-hero { --safe: calc(78px + env(safe-a
   gap: 12px;
   align-items: center;
 }
-.scroll-cue { color: white; font-size: 15px; font-weight: 550; text-shadow: 0 1px 6px #022641; }
+/* Keep all the lettering on paper, clear of the moving highlights. */
+.scroll-cue {
+  font-size: 15px;
+  font-weight: 550;
+  border-radius: 90px;
+  padding-right: 20px;
+  gap: 0;
+}
 .scroll-cue > span, .hero-bottom .motion-icon, .daylight {
   display: grid;
   place-items: center;
   border-radius: 50%;
   height: 46px;
   width: 46px;
+}
+.scroll-cue, .hero-bottom .motion-icon, .daylight {
   color: var(--ink);
   background: var(--surface);
-  text-shadow: none;
   box-shadow: 0 2px 16px #051b2921;
 }
 .scroll-cue svg { width: 19px; transform: rotate(90deg); transition: translate .2s; }
 .scroll-cue:hover svg { translate: 0 3px; }
 .hero-bottom #motion-toggle { padding: 0; }
-.hero-bottom .motion-icon:hover { background: white; }
+.scroll-cue:hover, .hero-bottom .motion-icon:hover { background: white; }
 .daylight {
   position: relative;
   display: flex;
@@ -223,7 +231,7 @@ body:has(.ads-consent:not([hidden])) .home-hero { --safe: calc(78px + env(safe-a
     min-height: calc(clamp(125px, min(40vw,26svh), 265px) + var(--safe));
     align-items: end;
   }
-  .scroll-cue { font-size: 0; gap: 0; }
+  .scroll-cue { font-size: 0; padding-right: 0; }
   .cape-controls { gap: 8px; }
   .daylight span { width: 65px; gap: 5px; font-size: 13px; }
   .hero-bottom .motion-icon,.scroll-cue > span,.daylight { height: 44px; }

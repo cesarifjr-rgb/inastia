@@ -29,6 +29,8 @@ for (const prefix of ["", "/en"]) {
         const choices = document.querySelector("#ads-consent")!;
         const fees = document.querySelector(".hero-reassurance")!.getBoundingClientRect();
         return {
+          cueOnPaper: getComputedStyle(document.querySelector(".scroll-cue")!).backgroundColor ===
+            getComputedStyle(document.querySelector(".daylight")!).backgroundColor,
           clipped: choices.scrollWidth > choices.clientWidth,
           obscured: fees.bottom > choices.getBoundingClientRect().top,
           overflow: document.documentElement.scrollWidth > innerWidth,
@@ -36,7 +38,7 @@ for (const prefix of ["", "/en"]) {
             .filter(button => button.getBoundingClientRect().height >= 44).length,
         };
       });
-      expect(result, `${width}px`).toEqual({ clipped: false, obscured: false, overflow: false, controls: 2 });
+      expect(result, `${width}px`).toEqual({ cueOnPaper: true, clipped: false, obscured: false, overflow: false, controls: 2 });
     }
     await page.locator("[data-ads-choice=reject]").click();
     await expect(page.locator("#ads-consent")).toBeHidden();
