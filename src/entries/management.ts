@@ -1,4 +1,4 @@
-import "../client.ts";
+import "./owners.ts";
 import { initManagementArt } from "../management-art-client.ts";
 import { initPricing } from "../pricing-client.ts";
 

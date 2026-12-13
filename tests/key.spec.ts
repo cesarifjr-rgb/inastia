@@ -186,8 +186,17 @@ test("the coastal prints follow keyboard focus and preserve local destinations",
   const links = page.locator(".zone-list a");
   const prints = page.locator(".coast-book > div");
   await expect(links).toHaveCount(5);
+  const selected = (index: number) => expect(links.nth(index)).toHaveCSS("text-decoration-line","underline");
+  await selected(2);
+  await links.first().focus();
+  await links.nth(3).hover();
+  await selected(3);
+  await expect(prints.first()).toHaveCSS("opacity","0");
+  await expect(prints.nth(3)).toHaveCSS("opacity","1");
+  await page.mouse.move(1, 1);
   for (let i = 0; i < 5; i++) {
     await links.nth(i).focus();
+    await selected(i);
     await expect(prints.nth(i)).toHaveCSS("opacity", "1");
     await expect(prints.nth(i)).toContainText((await links.nth(i).locator("span").last().innerText()).trim());
   }

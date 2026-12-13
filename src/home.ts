@@ -1,6 +1,7 @@
 import type { Locale } from "./content/pages.ts";
 import { arrow, path, t } from "./lib.ts";
 import { contactCallout, faq } from "./components.ts";
+import { projection } from "./film.ts";
 import { cape } from "./cape.ts";
 import { keyStories } from "./key.ts";
 import { territory } from "./postcards.ts";
@@ -17,7 +18,7 @@ export function home(locale: Locale): string {
     },
     {
       question: t(locale, "Comment serai-je informé de ce qui se passe dans ma maison ?", "How will I know what is happening in my home?"),
-      answer: t(locale, "Vous échangez directement avec notre équipe. Nous vous signalons les anomalies et les interventions qui nécessitent votre décision. Une facture mensuelle détaille nos honoraires et les prestations facturées.", "You speak directly with our team. We flag issues and work that needs your decision. A monthly invoice details our fees and any services charged."),
+      answer: t(locale, "Vous échangez directement avec notre équipe. Nous vous signalons les anomalies et vous consultons avant d’engager une dépense supplémentaire. Une facture mensuelle détaille nos honoraires et les prestations facturées.", "You speak directly with our team. We flag issues and work that needs your decision. A monthly invoice details our fees and any services charged."),
     },
     {
       question: t(locale, "Que se passe-t-il en cas de problème pendant un séjour ?", "What happens if there is a problem during a stay?"),
@@ -56,8 +57,12 @@ export function home(locale: Locale): string {
       answer: t(locale, "Vous faites le point sur votre organisation, votre annonce si elle existe et les priorités à traiter avant de déléguer. L’audit sert à identifier les prochaines étapes et les informations nécessaires à une éventuelle prise en charge. Il est gratuit et qualitatif, sans prévision de revenus. Le rappel sous 24 h, selon vos disponibilités, lance l’échange : ce délai ne concerne pas la restitution complète de l’audit.", "You review your current arrangements, any existing listing and the priorities to address before handing over management. The review identifies next steps and the information needed to consider taking over. It is free and qualitative, without an income forecast. The callback within 24 hours, at a time that suits you, starts the conversation. That time frame does not cover completion of the review."),
     },
   ];
+  const vignette = (name: string) => `<picture aria-hidden="true">
+    <source srcset="/images/maison-${name}-480.avif" type="image/avif">
+    <img src="/images/maison-${name}-480.webp" alt="" height="110" width="110" loading="lazy" decoding="async">
+  </picture>`;
   const steps = [
-    [t(locale, "Votre maison", "Your property"), t(locale, "Indiquez-nous l’adresse, les réservations déjà prévues et la date à laquelle vous souhaitez nous passer le relais.", "Tell us the address, any bookings you already have and when you’d like us to take over.")],
+    [t(locale, "Votre maison", "Your property"), t(locale, "Dites-nous où se situe votre bien, quelles dates sont réservées et quand vous aimeriez nous passer le relais.", "Tell us the address, any bookings you already have and when you’d like us to take over.")],
     [t(locale, "Le premier échange", "Our first conversation"), t(locale, "Nous vérifions ensemble les accès et vos priorités. Pour un audit gratuit, nous vous rappelons sous 24 h, selon vos disponibilités.", "We discuss access and your priorities. For a free review, we’ll call within 24 hours, at a time that suits you.")],
     [t(locale, "Votre proposition", "Your proposal"), t(locale, "Vous recevez le détail des prestations, de la commission et des frais éventuels. La gestion commence avec votre accord.", "We outline the services, commission and any extra costs. We start managing your rental once you agree.")],
   ];
@@ -65,8 +70,8 @@ export function home(locale: Locale): string {
   ${cape(locale)}
   ${keyStories(locale)}
   <nav class="container home-rental-paths" aria-label="${t(locale, "Votre projet de location", "Your rental plans")}">
-    <a href="${path(locale, firstRentalSlug)}"><span><strong>${t(locale, "Première mise en location", "Your first holiday rental")}</strong><span>${t(locale, "Préparer votre première saison, étape par étape", "Prepare for your first season, step by step")}</span></span>${arrow}</a>
-    <a href="${path(locale, "gestion-airbnb-corse-du-sud")}#reprise-gestion"><span><strong>${t(locale, "Logement déjà en location", "Already renting out your property")}</strong><span>${t(locale, "Comprendre comment se prépare la reprise de gestion", "See how we prepare the management handover")}</span></span>${arrow}</a>
+    <a href="${path(locale, firstRentalSlug)}">${vignette("saison")}<span><strong>${t(locale, "Première mise en location", "Your first holiday rental")}</strong><span>${t(locale, "Préparer votre première saison, étape par étape", "Prepare for your first season, step by step")}</span></span>${arrow}</a>
+    <a href="${path(locale, "gestion-airbnb-corse-du-sud")}#reprise-gestion">${vignette("cloche")}<span><strong>${t(locale, "Logement déjà en location", "Already renting out your property")}</strong><span>${t(locale, "Organiser la transition avec notre équipe", "See how we prepare the management handover")}</span></span>${arrow}</a>
   </nav>
   <div class="services-section" id="services"><span id="formules" class="anchor-target" aria-hidden="true"></span><span id="comparaison" class="anchor-target" aria-hidden="true"></span>
     ${managementArt(locale)}
@@ -75,6 +80,6 @@ export function home(locale: Locale): string {
   ${pricing(locale, false)}
   ${territory(locale)}
   <section class="guest-book section"><div class="container">${reviews(locale)}</div></section>
-  <section class="section process-section" id="processus"><div class="container"><div class="section-heading" data-reveal><div><p class="eyebrow">${t(locale, "Les premières étapes", "First steps")}</p><h2>${t(locale, "Du premier appel <em>aux premières clés.</em>", "From the first call <em>to the key handover.</em>")}</h2></div><a class="text-link" href="${path(locale, "audit-gratuit-potentiel-locatif")}">${t(locale, "Encore en réflexion ? Découvrez l’audit gratuit", "Still considering it? Explore the free review")}${arrow}</a></div><ol class="process-list">${steps.map(([title, text], index) => `<li data-reveal><span class="step-index">0${index + 1}</span><div><h3>${title}</h3><p>${text}</p></div></li>`).join("")}</ol><p class="process-note">${t(locale, "L’audit est une analyse qualitative, sans prévision de revenus. Le périmètre, le coût et les modalités de l’accompagnement sont précisés avant de commencer.", "The review is qualitative, not a rental income forecast. Scope, cost and arrangements are specified before work begins.")} <a href="/cgv" lang="fr">${t(locale, "Consulter les CGV", "Read the terms (French)")}</a>.</p></div></section>
-  ${faq(locale, questions)}${contactCallout(locale)}`;
+  <section class="section process-section" id="processus"><div class="container"><div class="section-heading" data-reveal><div><h2>${t(locale, "Du premier appel <em>à la remise des clés.</em>", "From the first call <em>to the key handover.</em>")}</h2></div><a class="text-link" href="${path(locale, "audit-gratuit-potentiel-locatif")}">${t(locale, "Découvrir l’audit gratuit", "Explore our free review")}${arrow}</a></div><ol class="process-list">${steps.map(([title, text], index) => `<li data-reveal><span class="step-index">0${index + 1}</span><div><h3>${title}</h3><p>${text}</p></div></li>`).join("")}</ol><p class="process-note">${t(locale, "L’audit est une analyse qualitative, sans prévision de revenus. Le périmètre, le coût et les modalités de l’accompagnement sont précisés avant de commencer.", "The review is qualitative, not a rental income forecast. Scope, cost and arrangements are specified before work begins.")} <a href="/cgv" lang="fr">${t(locale, "Consulter les CGV", "Read the terms (French)")}</a>.</p></div></section>
+  ${faq(locale, questions)}${contactCallout(locale)}${projection(locale)}`;
 }

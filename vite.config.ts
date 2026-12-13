@@ -54,6 +54,9 @@ export default defineConfig({
     outDir: resolve(import.meta.dirname, "dist"),
     emptyOutDir: true,
     target: "es2022",
+    // Static entries have native imports. A browser without the preload hint
+    // can still load them without a second document-wide MutationObserver.
+    modulePreload: { polyfill: false },
     rollupOptions: { input: inputs },
   },
 });

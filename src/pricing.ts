@@ -1,3 +1,5 @@
+import { printedHeader, printButton } from "./takeaway.ts";
+import { bookplate } from "./brand.ts";
 import type { Locale } from "./content/pages.ts";
 import { arrow, contactPath, path, t } from "./lib.ts";
 
@@ -32,31 +34,38 @@ export function pricing(locale: Locale, detailed = true): string {
   const opening = detailed
     ? '<div class="pricing-detail" id="detail-tarif">'
     : `<details class="pricing-fold" id="detail-tarif"><summary>${t(locale, "Ce que couvrent les honoraires et les frais à prévoir", "What the fee covers and which costs are separate")}<span aria-hidden="true"></span></summary>`;
-  return `<section class="pricing-section" id="tarifs" aria-labelledby="pricing-title"><div class="container">
+  return `<section class="pricing-section printable" id="tarifs" aria-labelledby="pricing-title"><div class="container">
+    ${printedHeader(locale)}
     <div class="pricing-top">
-      <div class="pricing-copy"><p class="eyebrow">${t(locale, "COMMENT SONT CALCULÉS LES FRAIS", "HOW THE FEES ARE CALCULATED")}</p>
-        <h2 id="pricing-title" class="pricing-rate"><span>20</span><span class="pricing-rate-unit">%<small>${t(locale, "TTC", "incl. VAT")}</small></span></h2>
+      <div class="pricing-copy">
+        <h2 id="pricing-title" class="pricing-rate" aria-label="${t(locale, "Honoraires de gestion de 20 % TTC", "Management fees of 20% incl. VAT")}"><span>20</span><span class="pricing-rate-unit">%<small>${t(locale, "TTC", "incl. VAT")}</small></span></h2>
         <p class="pricing-tagline">${t(locale, "Toute la gestion,<br><em>une seule commission.</em>", "Complete management,<br><em>one commission.</em>")}</p>
         <p class="pricing-basis">${t(locale, "Du montant des nuitées, avant les frais des plateformes. Hors ménage, linge et taxe de séjour.", "Of the accommodation amount, before platform fees. Cleaning, linen and tourist tax are excluded from this calculation.")}</p>
         <p>${t(locale, "Vous encaissez les loyers directement. Le ménage, le linge et les consommables sont facturés à part au locataire. Les frais de réparation vous sont soumis pour accord.", "You receive the rent directly. Guests pay separately for cleaning, linen and supplies. We ask you to approve any repair costs.")}</p>
         ${detailed ? `<a class="text-link" href="#detail-tarif">${t(locale, "Voir ce qui est inclus et ce qui ne l’est pas", "See what is included and what is separate")}${arrow}</a>` : ""}
       </div>
       <div class="pricing-calculator" role="group" data-pricing-calculator data-locale="${locale}" aria-labelledby="pricing-example-title">
-        <div class="pricing-calculator-body"><h3 id="pricing-example-title">${t(locale, "Calculer mes honoraires", "Calculate my fees")}</h3>
-          <div class="pricing-input-row"><label for="pricing-revenue">${t(locale, "Montant des nuitées", "Accommodation amount")}</label><div class="pricing-input"><input id="pricing-revenue" type="number" min="0" max="1000000" step="0.01" value="5000" inputmode="decimal" aria-describedby="pricing-example-note pricing-error" disabled><span>€</span></div></div>
-          <div class="pricing-input-row"><label for="pricing-platform-rate">${t(locale, "Frais de plateforme pour cet exemple", "Platform fee for this example")}</label><div class="pricing-input"><input id="pricing-platform-rate" type="number" min="0" max="100" step="0.01" value="17" inputmode="decimal" aria-describedby="pricing-platform-note pricing-error" disabled><span>%</span></div></div>
-          <p class="pricing-input-note" id="pricing-platform-note">${t(locale, "17 % est une hypothèse de calcul. Utilisez le taux réellement appliqué à votre réservation.", "17% is an example assumption. Enter the fee that actually applies to your booking.")}</p>
+        <div class="pricing-calculator-body"><h3 id="pricing-example-title">${bookplate}${t(locale, "Calculer mes honoraires", "Calculate my fees")}</h3>
+          <div class="pricing-input-row"><label for="pricing-revenue">${t(locale, "Montant des nuitées", "Accommodation amount")}</label><div class="pricing-input"><input id="pricing-revenue" type="number" min="0" max="1000000" step="0.01" value="5000" inputmode="decimal" aria-describedby="pricing-example-note pricing-error" disabled><span>€</span><b class="print-value"></b></div></div>
+          <div class="pricing-input-row"><label for="pricing-platform-rate">${t(locale, "Frais de plateforme pour cet exemple", "Platform fee for this example")}</label><div class="pricing-input"><input id="pricing-platform-rate" type="number" min="0" max="100" step="0.01" value="17" inputmode="decimal" aria-describedby="pricing-platform-note pricing-error" disabled><span>%</span><b class="print-value"></b></div></div>
+          <p class="pricing-input-note" id="pricing-platform-note">${t(locale, "Le taux de 17 % sert d’exemple. Remplacez-le par celui de votre réservation.", "We’ve used 17% as an example. Enter the rate that applies to your booking.")}</p>
           <div class="pricing-results" aria-live="polite" aria-atomic="true"><dl>
             <div><dt>${t(locale, "Frais de plateforme", "Platform fees")}</dt><dd data-platform-fees>− 850 €</dd></div>
-            <div><dt>${t(locale, "Commission Inastia · 20 % TTC", "Inastia commission · 20% incl. VAT")}</dt><dd data-management-fees>− 1 000 €</dd></div>
+            <div><dt>${t(locale, "Commission Inastia · 20 % TTC", "Inastia commission · 20% incl. VAT")}</dt><dd data-management-fees>− 1 000 €</dd></div>
             <div class="pricing-balance"><dt>${t(locale, "Solde avant autres charges", "Balance before other costs")}</dt><dd data-pricing-balance>3 150 €</dd></div>
           </dl></div>
           <p class="pricing-error" id="pricing-error" data-pricing-error role="status" hidden>${t(locale, "Indiquez un montant entre 0 et 1 000 000 € et un taux entre 0 et 100 %, avec deux décimales au maximum.", "Enter an amount from €0 to €1,000,000 and a rate from 0 to 100%, with no more than two decimal places.")}</p>
           <p class="pricing-example-note" id="pricing-example-note">${t(locale, "Exemple arithmétique, sans estimation de revenus ni garantie de résultat. Ménage, linge, taxe de séjour, entretien, assurances et impôts restent à traiter séparément selon votre situation.", "An arithmetic example, not an income estimate or a guarantee. Cleaning, linen, tourist tax, maintenance, insurance and taxes must be considered separately for your circumstances.")}</p>
           <noscript><p class="pricing-example-note">${t(locale, "Le calcul ci-dessus reste consultable. Activez JavaScript pour modifier les montants.", "The example above remains available. Enable JavaScript to change the amounts.")}</p></noscript>
           <a class="button button-cream" href="${contactPath(locale, "gestion")}">${t(locale, "Parlons de votre logement", "Let’s talk about your property")}${arrow}</a>
+          ${printButton(locale,t(locale,"Imprimer mon calcul","Print my calculation"))}
         </div>
       </div>
+    </div>
+    <div class="print-caption">
+      <h4>${t(locale,"Mes questions pour Inastia","My questions for Inastia")}</h4>
+      <i></i><i></i><i></i><i></i><i></i><i></i>
+      <p>${t(locale,"Préparez notre échange sur inastia.fr/contact","Plan your first conversation at inastia.fr/en/contact")}</p>
     </div>
     ${opening}<div class="pricing-detail-heading"><p class="eyebrow">${t(locale, "LE DÉTAIL DU TARIF", "THE FEE IN DETAIL")}</p><h3>${t(locale, "Que couvrent <em>les 20 % ?</em>", "What does <em>the 20% cover?</em>")}</h3><p>${t(locale, "La gestion à 100 % signifie que nous prenons en charge toutes les étapes de votre location. La commission rémunère cette gestion. Le ménage, le linge et les consommables sont facturés au locataire. Les réparations et autres dépenses du logement restent séparées, avec votre accord.", "Complete management means we take care of every stage of your rental. The commission pays for that management. Cleaning, linen and supplies are charged to the guest. Repairs and other property expenses are separate and require your approval.")}</p></div>
       <div class="pricing-columns"><article class="pricing-card pricing-card-included"><h4>${t(locale, "Honoraires de gestion", "Management fees")}</h4>${detailed ? list(included) : `<p>${t(locale, "La gestion de votre location présentée ci-dessus, de l’annonce au suivi de votre maison.", "The rental management described above, from your listing to the care of your home.")}</p><a class="text-link" href="${path(locale, "gestion-airbnb-corse-du-sud")}#section-1">${t(locale, "Consulter le périmètre complet", "Read the full service scope")}${arrow}</a>`}<p>${t(locale, "Couverts par la commission de 20 % TTC, facturée au propriétaire.", "Covered by the 20% commission including VAT, invoiced to the owner.")}</p></article><article class="pricing-card"><h4>${t(locale, "Prestations liées au séjour", "Services linked to stays")}</h4>${list(stay)}<p>${t(locale, "Le devis identifie le payeur et le montant de chaque prestation. Ces services concernent les locations en gestion complète. L’intendance des résidences secondaires dispose de ses propres forfaits et suppléments.", "The quote identifies who pays and how much each service costs. These services apply to fully managed rentals. Second-home care has its own plans and additional-service prices.")}</p></article><article class="pricing-card pricing-card-agreed"><h4>${t(locale, "Entretien du logement", "Property maintenance")}</h4>${list(maintenance)}<p>${t(locale, "Dépenses à votre charge, distinctes des honoraires de gestion. Les besoins et les coûts vous sont présentés pour décision.", "Costs borne by you, separate from management fees. We present the work needed and its cost so you can decide.")}</p></article><article class="pricing-card"><h4>${t(locale, "Obligations du propriétaire", "Owner’s responsibilities")}</h4>${list(ownerCosts)}<p>${t(locale, "Ces frais et obligations sont à traiter séparément selon votre logement et votre situation.", "These costs and responsibilities must be addressed separately according to your property and circumstances.")}</p></article></div>

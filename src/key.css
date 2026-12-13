@@ -1,85 +1,106 @@
-/* The key is a real pair of poses even without motion or JS.
-   Supporting browsers use the 6 x 6 Cycles exposure sheet during a turn. */
+/* A clockwork theatre on an open spread. The four rows are arrival, late
+   arrival, the stay and departure. The columns are the two sides of the set. */
 @property --pose {
   syntax: "<integer>";
   inherits: false;
   initial-value: 0;
 }
 .key-story {
+  --scene: 0;
+  --face: 0;
+  --leaf: #fdf3d9;
+  --print: #113079;
+  --rubric: #a82d17;
   position: relative;
   isolation: isolate;
-  background: #092e39;
-  color: #fffaed;
+  background: var(--leaf);
+  color: var(--print);
   overflow: clip;
-  scroll-margin-top: -23px;
-  --gold: #ffce87;
-  --rule: #ffffff47;
+  scroll-margin-top: -17px;
 }
-.key-story:before {
+/* Night changes the arrival only. A selected stay or departure always wins. */
+:where(:root:has(#night:checked)) .key-story { --scene: 1; --leaf: #182d61; --print: #fff3d4; --rubric: #ffd37c; }
+#la-cle:has([value="1"]:checked) { --scene: 2; --leaf: #d4ebe8; --print: #0a4361; --rubric: #9b331c; }
+#la-cle:has([value="2"]:checked) { --scene: 3; --leaf: #fae4d4; --print: #462351; --rubric: #91251a; }
+#la-cle:has(#turn-key:checked) { --face: 1; --leaf: #17377a; --print: #fff6df; --rubric: #ffcb83; }
+.key-story::before, .key-story::after {
   content: "";
   position: absolute;
   z-index: -1;
-  inset: 0;
-  background: radial-gradient(ellipse at 73% 45%,#1e6064a6,transparent 48%);
-  transition: opacity .8s;
+  pointer-events: none;
 }
-.key-story:has(#turn-key:checked):before { opacity: .3; }
+.key-story::before {
+  inset: 0;
+  background: linear-gradient(90deg,transparent 42%,#61441c05 46%,#3e2c160e 48%,#27192b2e 49.95%,#19083733 50%,#5d431e0f 51.7%,transparent 57%),
+    url(/images/grain.webp);
+  opacity: .32;
+}
+.key-story::after {
+  top: 0;
+  left: 50%;
+  height: clamp(46px,7vw,116px);
+  width: clamp(25px,2.9vw,54px);
+  margin-left: 1%;
+  rotate: -5deg;
+  background: linear-gradient(90deg,#c52317 2%,#f38a58 5%,#ea341d 7%,#c12817 92%,#f68c63 95%,#cc2713 98%);
+  clip-path: polygon(0 0,100% 0,100% 100%,50% 81%,0 100%);
+  transform-origin: top;
+}
 .key-composition {
   display: grid;
-  grid-template-columns: minmax(0,1fr) minmax(0,1fr);
-  grid-template-rows: 1fr auto 1fr;
-  grid-template-areas: "title stage" "choice stage" "story stage";
-  gap: 33px 7%;
+  grid-template-columns: 46% 44%;
+  grid-template-areas: "stage title" "stage choice" "stage story";
+  grid-template-rows: 1fr auto 1.68fr;
   align-items: start;
-  padding-block: clamp(68px,7vw,124px);
+  gap: 28px 10%;
+  padding-block: clamp(32px,4.7vw,90px) clamp(56px,6vw,112px);
 }
-.key-title { grid-area: title; align-self: end; }
-.key-title .eyebrow { color: var(--gold); margin-bottom: 25px; }
-.key-title h2 { font-size: clamp(54px,6.2vw,98px); line-height: .98; letter-spacing: -.042em; }
-.key-story em { display: block; color: var(--gold); }
+#key-title {
+  grid-area: title;
+  align-self: end;
+  font: 600 13px/1.35 var(--sans);
+  text-transform: uppercase;
+  letter-spacing: .155em;
+}
 .key-control {
   grid-area: stage;
   display: grid;
-  position: relative;
-  width: 100%;
   align-self: center;
   justify-items: center;
-  gap: 18px;
+  position: relative;
   cursor: pointer;
   user-select: none;
   -webkit-user-select: none;
   touch-action: manipulation;
 }
-.key-stage { width: 100%; max-width: 540px; position: relative; aspect-ratio: 1; display: grid; place-items: center; }
-.key-orbit {
+.key-stage { position: relative; width: 100%; max-width: min(590px,70svh); }
+.key-stage::before {
+  content: "";
   position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  color: #d8ad6c;
-  opacity: .69;
-  transition: rotate 1.35s cubic-bezier(.25,.68,.23,1);
+  inset: 64% -10% -3%;
+  background: radial-gradient(ellipse closest-side at 52% 58%, #301b14ab, #38191352 54%, transparent);
+  filter: blur(9px);
 }
-#turn-key:checked ~ .key-stage .key-orbit { rotate: -90deg; }
-.key-object { position: relative; width: 86%; aspect-ratio: 1; filter: drop-shadow(0 15px 12px #00101b73); overflow: clip; }
-.key-object img { width: 200%; max-width: none; }
-#turn-key:checked ~ .key-stage img { transform: translateX(-50%); }
+.key-object { position: relative; display: block; width: 100%; aspect-ratio: 1; overflow: clip; }
+.key-object picture { position: absolute; inset: 0; }
+.key-object img { width: 200%; max-width: none; transform: translate(calc(var(--face) * -50%), calc(var(--scene) * -25%)); }
 .turn-invitation {
-  font-size: 16px;
-  display: inline-flex;
-  gap: 15px;
+  position: relative;
+  display: flex;
   align-items: center;
-  min-height: 48px;
-  padding: 6px 24px;
-  border: 1px solid #e2c296b5;
-  border-radius: 100px;
-  transition: color .24s, background .24s;
+  justify-content: center;
+  gap: 13px;
+  border: 1px solid;
+  min-height: 51px;
+  padding: 8px 22px;
+  border-radius: 33px;
+  font-size: 16px;
+  font-weight: 590;
 }
-.turn-invitation svg { width: 27px; color: var(--gold); }
+.turn-invitation svg { width: 28px; }
 #turn-key:checked ~ .turn-invitation svg { scale: -1 1; }
 @media (hover:hover) {
-  .key-control:hover .turn-invitation { background: var(--gold); color: var(--ink); }
-  .key-control:hover .turn-invitation svg { color: inherit; }
+  .key-control:hover .turn-invitation { background: var(--print); color: var(--leaf); }
 }
 @supports (background-position: calc(mod(1,6) * 20%) calc(round(down,1,6) * 1%)) {
   html[data-motion=running] .key-object.ready { touch-action: pan-y pinch-zoom; cursor: grab; }
@@ -97,53 +118,102 @@
   html[data-motion=running] #turn-key:checked ~ .key-stage .key-object.ready .key-motion { --pose: 35; }
   html[data-motion=running] .key-object.dragging .key-motion { --pose: var(--drag) !important; transition: none; }
 }
+
 .moments {
   grid-area: choice;
+  display: flex;
   padding: 0;
   margin: 0;
-  display: flex;
-  align-items: stretch;
-  gap: clamp(16px,2.6vw,48px);
+  justify-content: space-between;
+  gap: 8px;
   border: 0;
-  border-bottom: 1px solid var(--rule);
+  border-bottom: 1px solid color-mix(in srgb,currentColor 32%,transparent);
   min-width: 0;
 }
-.moments label { cursor: pointer; position: relative; }
-.moments span { display: flex; align-items: center; min-height: 48px; padding-bottom: 8px; color: #c4d2d3; font-size: 17px; border-bottom: 2px solid transparent; }
-.moments span:hover { color: white; }
-.moments :checked + span { border-color: var(--gold); color: var(--gold); }
-.moments :focus-visible + span,#turn-key:focus-visible ~ .turn-invitation { outline: 3px solid white; outline-offset: 5px; }
-.key-narrative { grid-area: story; max-width: 50ch; display: grid; min-width: 0; }
-.instant { grid-area: 2/1; display: grid; grid-template-rows: auto 1fr; align-self: start; }
-.instant > p { grid-area: 2/1; }
-.key-narrative .perspective { font-size: 12px; font-weight: 600; letter-spacing: .125em; color: var(--gold); text-transform: uppercase; }
-.instant h3 { margin: 13px 0; font-size: clamp(28px,2.65vw,41px); line-height: 1.09; }
-.instant p { font-size: clamp(16px,1.3vw,19px); line-height: 1.52; color: #deebe8; text-wrap: pretty; }
-.key-story:not(:has(#turn-key:checked)) .perspective .team,
-.key-story:has(#turn-key:checked) .perspective .guest { display: none; }
-.key-story:not(:has(#turn-key:checked)) .instant .team,
-.key-story:has(#turn-key:checked) .instant .guest,
+.moments label { position:relative; cursor:pointer; }
+.moments span {
+  display: flex;
+  align-items: baseline;
+  gap: .45em;
+  min-height: 45px;
+  padding: 7px 0 11px;
+  font-size: clamp(15px,1.24vw,20px);
+  font-weight: 520;
+  border-bottom: 3px solid transparent;
+}
+.moments small { font-size: .7em; font-variant-numeric:tabular-nums; }
+.moments :checked + span { color: var(--rubric); border-color: currentColor; font-weight: 660; }
+.moments span:hover { border-color: currentColor; }
+.moments :focus-visible + span, #turn-key:focus-visible ~ .turn-invitation, .key-story a:focus-visible { outline: 3px solid var(--rubric); outline-offset: 5px; }
+.key-narrative { grid-area: story; display: grid; min-width: 0; }
+.instant { grid-area: 1/1; display: grid; grid-template-rows: auto 1fr auto; align-self: start; justify-items: start; }
+.instant h3 {
+  font-size: clamp(44px,4.87vw,88px);
+  line-height: 1;
+  margin: 16px 0 22px;
+  letter-spacing: -.028em;
+  word-spacing: .032em;
+  max-width: 13.45ch;
+}
+.instant em, .perspective { color: var(--rubric); }
+.instant > p { grid-area: 2/1; font-size: clamp(16px,1.25vw,20px); line-height: 1.52; max-width: 44ch; text-wrap: pretty; }
+.perspective { font-size: 15px; font-weight: 620; }
+.instant a.text-link { min-height: 44px; margin-top: 24px; color: inherit; }
+.key-story:not(:has(#turn-key:checked)) .team, .key-story:has(#turn-key:checked) .guest,
+:root:not(:has(#night:checked)) .late, :root:has(#night:checked) .early { display: none; }
 .key-story:has([value="0"]:checked) .instant:not(.instant-0),
 .key-story:has([value="1"]:checked) .instant:not(.instant-1),
-.key-story:has([value="2"]:checked) .instant:not(.instant-2) { visibility: hidden; opacity: 0; translate: 0 4px; }
-html[data-motion=running] :is(.instant,.instant p) { transition: opacity .32s, translate .35s; }
-@media (max-width: 820px) {
+.key-story:has([value="2"]:checked) .instant:not(.instant-2) { visibility: hidden; opacity: 0; }
+html[data-motion=running] .key-story { transition: background-color .48s,color .32s; }
+html[data-motion=running] .instant { transition: opacity .39s; }
+html[data-motion=running] .instant > p { animation: taking-place .44s ease-out both; }
+@keyframes taking-place { from { transform: translateY(9px); } }
+@media (max-width: 879px) {
+  .key-story::before { background: url(/images/grain.webp); opacity: .17; }
+  .key-story::after { left: auto; right: 20px; height: 45px; width: 19px; }
   .key-composition {
     grid-template-columns: minmax(0,1fr);
+    grid-template-areas: "title" "choice" "stage" "story";
     grid-template-rows: auto;
-    grid-template-areas: "title" "stage" "choice" "story";
-    gap: 15px;
-    padding-block: clamp(26px,4.2svh,54px);
+    gap: 12px;
+    padding-block: clamp(24px,4svh,50px);
     text-align: center;
   }
-  .key-title .eyebrow { font-size: 11px; margin-bottom: 13px; }
-  .key-title h2 { font-size: clamp(38px,10.8vw,61px); }
-  .key-control { gap: 7px; }
-  .key-stage { width: min(66vw,28svh,340px); }
+  #key-title { font-size: 11px; }
+  .key-stage { width: min(85vw,38svh,364px); }
   .turn-invitation { font-size: 15px; min-height: 44px; }
-  .moments { justify-content: space-between; width: min(100%,390px); margin: 0 auto; }
-  .moments span { font-size: 16px; padding: 5px 1px 7px; }
-  .key-narrative { justify-self: center; }
-  .instant h3 { font-size: clamp(25px,6.6vw,34px); margin: 10px 0; }
-  .instant p { text-wrap: balance; max-width: 39ch; margin-inline: auto; line-height: 1.45; }
+  .moments { width: min(100%,408px); margin: auto; }
+  .moments span { min-height: 44px; padding: 11px 0 4px; line-height: 1.35; }
+  .key-narrative { justify-self: center; margin-top: 6px; }
+  .instant { justify-items: center; }
+  .perspective { font-size: 13px; }
+  .instant h3 { max-width: 100%; font-size: clamp(29px,7.8vw,47px); margin: 6px 0 11px; }
+  .instant > p { font-size: 16px; text-wrap: balance; max-width: 39ch; line-height: 1.43; }
+  .instant a.text-link { margin-top: 10px; font-size: 14px; }
+  body:has(.ads-consent:not([hidden])) .key-stage { width: min(77vw,calc(100svh - 568px),340px); }
+}
+@media (max-width: 879px) and (max-height: 760px) {
+  .key-composition { padding-top: 16px; gap: 5px; }
+  .key-stage { width: min(72vw,33svh); }
+  body:has(.ads-consent:not([hidden])) .key-stage { width: min(68vw, max(122px, 100svh - 506px)); }
+  .instant h3 { font-size: clamp(24px,6.85vw,37px); margin: 4px 0 7px; }
+  .instant > p { font-size: 15px; line-height: 1.37; }
+  .instant a.text-link { margin-top: 3px; }
+}
+@media (max-width: 389px) {
+  .moments span { font-size: 14px; gap: 4px; }
+  .key-story::after { width: 14px; right: 12px; height: 34px; }
+}
+
+@media (max-width:879px) and (max-height:625px) {
+  body:has(.ads-consent:not([hidden])) .key-composition { padding-top: 3px; gap: 3px; grid-template-areas: "choice" "stage" "story"; }
+  body:has(.ads-consent:not([hidden])) #key-title { position: absolute; clip-path: inset(50%); }
+  .key-narrative { margin-top: 0; }
+  .key-story .instant a.text-link { margin-top: 0; }
+}
+@media (min-width:880px) and (max-height:925px) {
+  .key-composition { grid-template-rows: 1fr auto 2.34fr; padding-block: 24px 45px; gap: 21px 10%; }
+  .key-stage { max-width: min(580px, max(350px,100svh - var(--header) - var(--notice) - 115px)); }
+  .instant a.text-link { margin-top: 14px; }
+  .instant h3 { font-size: clamp(41px,4.6vw,68px); }
 }

@@ -1,3 +1,4 @@
+import { sculpture } from "../src/objects.ts";
 import { mkdir, writeFile, rm } from "node:fs/promises";
 import { pages } from "../src/content/pages.ts";
 import type { Locale } from "../src/content/pages.ts";
@@ -136,7 +137,7 @@ await output(
   "404",
   "Page introuvable — Inastia",
   "Cette page n’existe pas ou a changé d’adresse.",
-  `<section class="not-found container"><div><p class="eyebrow">Erreur 404</p><h1>La clé est là. <em>La page a filé.</em></h1><p>Cette page n’existe pas ou a changé d’adresse.</p><a class="button" href="/">Retour à l’accueil →</a></div><div class="keepsake" aria-hidden="true"></div></section>`,
+  `<section class="not-found container"><div><p class="eyebrow">Erreur 404</p><h1>Cette page <em>s’est envolée.</em></h1><p>Cette page n’existe pas ou a changé d’adresse.</p><a class="button" href="/">Retour à l’accueil →</a></div>${sculpture("fr","avion")}</section>`,
   false,
   true,
 );

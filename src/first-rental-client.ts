@@ -1,3 +1,4 @@
+import { enableSheet } from "./takeaway-client.ts";
 import { find } from "./dom.ts";
 export function initFirstRental(): void {
   const checklist = find<HTMLElement>("[data-first-checklist]");
@@ -15,6 +16,7 @@ export function initFirstRental(): void {
   };
   update();
   panel.hidden = false;
+  enableSheet();
   checklist.addEventListener("change", update);
   window.addEventListener("pageshow", update);
 }

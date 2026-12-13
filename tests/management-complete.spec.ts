@@ -69,11 +69,17 @@ for (const locale of ["fr", "en"] as const) {
     await expect(page.locator(".home-hero")).toBeVisible();
     await expect(page.locator(".hero-main")).toHaveCSS("display", "grid");
     await page.evaluate(() => document.fonts.ready);
-    await expect(page.locator(".hero-copy h1")).toHaveCSS("font-family", /Newsreader/);
+    await expect(page.locator(".hero-copy h1")).toHaveCSS("font-family", /Fraunces/);
     await expect(page.locator(".rivage img")).toBeVisible();
-    expect(await page.locator(".rivage img").evaluate(image => (image as HTMLImageElement).naturalWidth)).toBeGreaterThanOrEqual(1320);
-    await expect(page.locator(".hero-accent")).toHaveCSS("color", "rgb(23, 83, 96)");
-    await expect(page.locator(".home-hero")).toHaveCSS("background-color", "rgb(248, 243, 233)");
+    // naturalWidth is density corrected by sizes. Check the actual resource and its use.
+    const cover = await page.locator(".rivage img").evaluate((image: HTMLImageElement) => ({
+      url: new URL(image.currentSrc).pathname, displayed: image.getBoundingClientRect().width,
+    }));
+    const sourceWidth = Number(cover.url.match(/cap-jour-(\d+)\./)?.[1]);
+    expect(sourceWidth).toBeGreaterThanOrEqual(1320);
+    expect(sourceWidth).toBeGreaterThanOrEqual(cover.displayed);
+    await expect(page.locator(".hero-accent")).toHaveCSS("color", "rgb(16, 46, 128)");
+    await expect(page.locator(".home-hero")).toHaveCSS("background-color", "rgb(198, 227, 249)");
     await expect(page.locator("[data-hospitality-scene] svg.hospitality-illustration")).toBeVisible();
     await expect(page.locator(".hero-actions .button")).toHaveAttribute("href", `${prefix}/contact?intent=gestion`);
     await expect(page.locator(".territory-note")).toContainText(/Ghisonaccia.*Porto-Vecchio/);

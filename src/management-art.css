@@ -1,11 +1,101 @@
-.management-art{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(260px,.8fr);gap:24px 48px;align-items:center;isolation:isolate}
-.management-art-heading{grid-column:1/-1}.management-art-heading h2{font-family:var(--display);font-size:clamp(30px,4vw,50px);font-weight:500;line-height:1.12;margin:12px 0 0;letter-spacing:-.025em}
-.management-art-controls{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px;border:0;padding:0;margin:0;min-width:0}.management-art-controls legend{font-size:13px;color:var(--muted);margin-bottom:12px}.management-art-controls label{position:relative;cursor:pointer}.management-art-controls input{position:absolute;inset:0;appearance:none;background:transparent;border:0;border-radius:999px;width:100%;height:100%;cursor:pointer;margin:0}.management-art-controls span{display:flex;align-items:center;justify-content:center;min-height:46px;min-width:100px;padding:10px 20px;border:1px solid var(--line);border-radius:999px;background:var(--surface);font-size:14px}.management-art-controls input:checked+span{background:var(--ink);color:var(--surface);border-color:var(--ink)}.management-art-controls input:focus,.management-art-controls input:focus+span{outline:3px solid #a75932;outline-offset:3px}
-.management-art-figure{min-width:0;margin:0;align-self:start}.management-art-scene{border-radius:5px;background:var(--surface);overflow:hidden}.management-art-welcome,.management-art-welcome img{display:block;width:100%;height:auto}.management-art-welcome{display:block}.management-art-diagrams{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
-.management-art-zone{transition:filter .3s ease}.management-art:has(input[value=listing]:checked) .management-art-zone-listing,.management-art:has(input[value=guests]:checked) .management-art-zone-guests,.management-art:has(input[value=home]:checked) .management-art-zone-home{filter:drop-shadow(0 5px 5px #17455b28)}
-.management-art-copy{display:grid;gap:4px;min-width:0}.management-art-copy>div{position:relative;border-left:2px solid var(--line);padding:17px 0 17px 42px}.management-art-index{position:absolute;left:14px;top:20px;font:12px var(--display);color:var(--muted)}.management-art-copy h3{font-family:var(--display);font-size:25px;line-height:1.3;font-weight:500;letter-spacing:-.02em;margin:0 0 8px}.management-art-copy p{font-size:16px;line-height:1.6;color:var(--muted);margin:0}.management-art:has(input[value=listing]:checked) [data-management-copy=listing],.management-art:has(input[value=guests]:checked) [data-management-copy=guests],.management-art:has(input[value=home]:checked) [data-management-copy=home]{border-color:var(--blue);background:var(--paper)}
-.management-art-scene{position:relative}
-.management-art-diagram{filter:saturate(.65)}
+/* The family illustration keeps the full width of the drawing at every
+   breakpoint. The three independent indicators alone are animated. */
+.management-art-section { padding-block:clamp(54px,5vw,89px); }
+.management-art {
+  color:var(--ultramarine);
+  display:grid;
+  grid-template-columns:minmax(0,1.16fr) minmax(0,1fr);
+  gap:32px 5.4%;
+  align-items:center;
+  isolation:isolate;
+}
+.management-art-heading h2 { font:420 clamp(37px,4.78vw,77px)/1.01 var(--display); margin-top:13px; letter-spacing:-.043em; }
+.management-art-heading em { white-space:nowrap; color:#a4321d; }
+.management-art-controls {
+  display:flex;
+  min-width:0;
+  border:0;
+  margin:0;
+  padding:0 0 5px;
+  gap:4%;
+  align-self:end;
+}
+.management-art-controls legend { color: var(--muted); font-size:14px; margin-bottom:10px; }
+.management-art-controls label { position:relative; flex:auto; cursor:pointer; }
+.management-art-controls input {
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  margin:0;
+  border:none;
+  appearance:none;
+  background:none;
+  cursor:pointer;
+}
+.management-art-controls span {
+  display:flex;
+  align-items:center;
+  gap:9px;
+  min-height:46px;
+  justify-content:center;
+  border-block:1px solid var(--line);
+  font-weight:570;
+}
+.management-art-controls input:checked + span { border-color:currentColor; box-shadow:inset 0 -2px; }
+.management-art-controls input:checked + span::before {
+  content:"";
+  width:10px;
+  height:17px;
+  background:var(--accent);
+  clip-path:polygon(0 0,100% 0,100% 100%,50% 72%,0 100%);
+}
+.management-art-controls input:focus + span { outline:3px solid #af371c; outline-offset:3px; }
+.management-art-figure {
+  min-width:0;
+  padding:clamp(9px,1vw,16px);
+  background:#fffefa;
+  box-shadow:0 1px 3px #44362b1f,2px 8px 19px #462a1c1f;
+  position:relative;
+}
+.management-art-figure::before,.management-art-figure::after {
+  content:"";
+  position:absolute;
+  z-index:1;
+  width:17%;
+  height:6%;
+  background:#f9dd9dc9;
+  top:-3px;
+  right:12%;
+  rotate:4deg;
+  box-shadow:0 1px 1px #3219061a;
+}
+.management-art-figure::after { inset:auto auto -4px 13%; rotate:-6deg; }
+.management-art-scene { position:relative; }
+.management-art-welcome img { display:block; width:100%; height:auto; }
+.management-art-diagrams { position:absolute; inset:0; width:100%; height:100%; pointer-events:none; }
+.management-art-copy { min-width:0; display:grid; gap:6px; }
+.management-art-copy > div {
+  position:relative;
+  padding: 17px 10px 17px clamp(40px,4.21vw,70px);
+  border-left:2px solid var(--line);
+}
+.management-art-index { position:absolute; top:20px; left:13px; color:#953421; font:italic clamp(16px,1.4vw,21px)/1 var(--display); }
+.management-art-copy h3 { margin-bottom:7px; font-size:clamp(21px,2.07vw,34px); line-height:1.1; font-weight:460; }
+.management-art-copy p { color:var(--muted); line-height:1.48; text-wrap:pretty; }
+.management-art:has(input[value=listing]:checked) [data-management-copy=listing],
+.management-art:has(input[value=guests]:checked) [data-management-copy=guests],
+.management-art:has(input[value=home]:checked) [data-management-copy=home] {
+  border-color:var(--blue);
+  background:linear-gradient(90deg,#f1dfbd8c,transparent);
+}
+.management-art .management-art-zone { opacity:.77; }
+.management-art:has(input[value=listing]:checked) .management-art-zone-listing,
+.management-art:has(input[value=guests]:checked) .management-art-zone-guests,
+.management-art:has(input[value=home]:checked) .management-art-zone-home {
+  opacity:1;
+  filter:drop-shadow(0 4px 3px #14366d4d);
+}
 .management-diagram-motion{animation-duration:6s;animation-timing-function:ease-in-out;animation-iteration-count:infinite;animation-play-state:paused;transform-box:fill-box;transform-origin:center}
 .management-calendar-marker{animation-name:management-calendar-step}
 .management-guest-reply{animation-name:management-reply-drift}
@@ -14,35 +104,19 @@
 @keyframes management-calendar-step{0%,20%,100%{transform:translateX(0)}45%,70%{transform:translateX(34px)}}
 @keyframes management-reply-drift{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
 @keyframes management-check-lift{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-3px) scale(1.06)}}
-@media(max-width:760px){.management-art{grid-template-columns:minmax(0,1fr);gap:22px}.management-art-scene{max-width:580px;margin:auto}.management-art-welcome img{aspect-ratio:1;object-fit:cover;object-position:60% center}.management-art-copy{gap:0}.management-art-controls span{min-width:85px;padding:10px 16px}.management-art-copy>div{padding-top:15px;padding-bottom:15px}.management-art-index{top:19px}}
-@media(max-width:360px){.management-art-controls{gap:6px}.management-art-controls span{min-width:76px;padding:10px 12px;font-size:13px}.management-art-copy h3{font-size:19px}.management-art-scene{margin-inline:-8px}}
-@media(prefers-reduced-motion:reduce){html:not([data-motion=running]) .management-art-zone{transition:none}}
-
-/* The focus marker, title and explanatory copy read in the same order on both pages. */
-.management-art-heading h2 { font-size: clamp(38px,4.8vw,74px); line-height: 1.03; letter-spacing: -.039em; }
-.management-art-heading .eyebrow { color: var(--sea); }
-.management-art-heading h2 em { white-space: nowrap; }
-.management-art-copy > div { color: var(--ink); padding: 16px 10px 16px 45px; }
-.management-art-copy p { line-height: 1.5; }
-.management-art-copy h3 { margin-bottom: 6px; }
-.management-art-controls input:checked + span { color: var(--surface); }
-@media (min-width: 980px) {
-  .management-art { grid-template-columns: minmax(0,1.25fr) minmax(0,1fr); gap: 27px 6%; }
-  .management-art-heading { grid-column: 1; grid-row: 1; }
-  .management-art-controls { grid-column: 2; grid-row: 1; align-self: end; padding-bottom: 6px; }
-  .management-art-controls input + span { padding: 8px 21px; font-size: 16px; }
-  .management-art-figure { align-self: center; }
+@media(max-width:959px) {
+  .management-art { gap:22px; grid-template-columns:minmax(0,1fr); max-width:660px; margin:auto; }
+  .management-art-controls { gap:2.5%; width:100%; padding:0; }
+  .management-art-controls legend { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); }
+  .management-art-controls span { gap:6px; font-size:15px; }
+  .management-art-heading h2 { font-size:clamp(35px,10.2vw,59px); text-wrap:pretty; }
+  .management-art-copy { gap:3px; }
+  .management-art-copy > div { padding:13px 0 13px 39px; }
+  .management-art-copy p { font-size:15.5px; }
+  .management-art-index { top:17px; left:10px; }
+  .management-art-copy h3 { font-size:clamp(21px,5.7vw,28px); }
 }
-@media (max-width: 760px) {
-  .management-art { gap: 20px; }
-  .management-art-heading h2 { font-size: clamp(36px,10.4vw,52px); text-wrap: pretty; }
-  .management-art-controls legend { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
-  .management-art-controls { width: 100%; max-width: 480px; }
-  .management-art-controls label { flex: 1 0 auto; }
-  .management-art-controls span { padding: 8px 10px; min-width: 73px; }
-  .management-art .management-art-welcome img { aspect-ratio: 1402/1122; }
-  .management-art-copy > div { padding: 16px 10px 16px 40px; }
-  .management-art-index { left: 12px; }
-  .management-art-copy p { font-size: 15.5px; }
-  .management-art-copy h3 { font-size: 22px; }
+@media(max-width:359px) {
+  .management-art-controls span { font-size:14px; }
+  .management-art-figure { margin-inline:-7px; }
 }

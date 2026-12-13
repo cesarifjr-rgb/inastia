@@ -61,7 +61,7 @@ for (const locale of ["fr", "en"]) for (const width of [390, 1440]) {
       await expect(art.locator(`input[value="${value}"]`)).toBeChecked();
       await expect(art.locator(`input[value="${value}"]`)).toBeFocused();
       await expect(art.locator(`input[value="${value}"] + span`)).toHaveCSS("outline-style", "solid");
-      await expect(art.locator(`[data-management-copy="${value}"]`)).toHaveCSS("border-left-color", "rgb(28, 98, 133)");
+      await expect(art.locator(`[data-management-copy="${value}"]`)).toHaveCSS("border-left-color", "rgb(32, 78, 157)");
       for (const copy of await art.locator("[data-management-copy]").all()) await expect(copy).toBeVisible();
       await art.locator(".management-art-scene").evaluate(element => element.scrollIntoView({ block: "center", behavior: "instant" }));
       await expect(art.locator("[data-management-diagram]:visible")).toHaveCount(3);
@@ -131,7 +131,7 @@ test("welcome choices remain usable without JavaScript and movement stays static
     await page.locator('[data-management-art] input[value="listing"]').focus();
     await page.keyboard.press("ArrowRight");
     await expect(page.locator('[data-management-art] input[value="guests"]')).toBeChecked();
-    await expect(page.locator('[data-management-copy="guests"]')).toHaveCSS("border-left-color", "rgb(28, 98, 133)");
+    await expect(page.locator('[data-management-copy="guests"]')).toHaveCSS("border-left-color", "rgb(32, 78, 157)");
     await expect(page.locator("[data-management-copy]:visible")).toHaveCount(3);
     await pausedScene(page);
   } finally { await context.close(); }

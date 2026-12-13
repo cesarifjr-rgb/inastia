@@ -1,0 +1,70 @@
+.print-heading,.print-caption,.print-value { display:none; }
+.print-button {
+  display:flex;
+  align-items:center;
+  gap:10px;
+  margin:15px auto 0;
+  padding:6px;
+  min-height:44px;
+  background:none;
+  color:var(--ultramarine);
+  font:560 15px/1.35 var(--sans);
+  border:none;
+  text-decoration:underline;
+  text-underline-offset:4px;
+}
+.print-button svg { width:21px; height:21px; }
+.print-button:disabled { cursor:not-allowed; }
+.print-button:not(:disabled):hover { color:#9a2b16; }
+.first-checklist .print-button { margin:11px 0 0; padding-inline:0; }
+
+@media print {
+  /* Print only the requested sheet, with the current checked items or totals. */
+  @page { margin:11mm; }
+  body.printing :not(.printable, .printable *, :has(.printable)),
+  .printing .print-button,.printing .pricing-calculator::before,.printing .pricing-calculator::after,
+  .printing .pricing-top a,.printing .pricing-detail,.printing .pricing-fold,
+  .printing .pricing-input :is(input,span),.printing .pricing-input-note { display:none !important; }
+  .printing :is(.pricing-section,.first-notebook),.printing .printable {
+    background:white;
+    padding:0;
+    margin:0;
+    color:var(--ink);
+    box-shadow:none;
+    border:none;
+  }
+  .printing .container { width:100%; display:block; margin:0; }
+  .printing .print-heading {
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    margin-bottom:4mm;
+    padding-bottom:3mm;
+    border-bottom:1pt solid;
+    color:var(--ultramarine);
+    text-align:right;
+    font:500 9pt/1.4 var(--sans);
+  }
+  .print-heading .signature { width:42mm; }
+  .printing .pricing-top { display:block; }
+  .printing .pricing-copy { display:grid; grid-template-columns:35% 1fr; align-items:center; column-gap:6mm; }
+  .printing .pricing-copy .eyebrow { margin:0; }
+  .printing .pricing-rate { grid-area:2/1/4; font-size:74pt; }
+  .printing .pricing-rate-unit small { font-size:11pt; }
+  .printing .pricing-tagline { display:none; }
+  .printing .pricing-copy .pricing-basis { grid-area:1/2/3; }
+  .printing .pricing-copy > p:last-of-type { grid-area:3/2; margin-top:2mm; }
+  .printing .pricing-copy p { max-width:none; font-size:11pt; line-height:1.35; }
+  .printing .pricing-calculator { background:white; box-shadow:none; border-top:.75pt solid; margin-top:6mm; }
+  .printing .pricing-calculator-body { padding:5mm 0 0; }
+  .printing .pricing-calculator h3 { font-size:17pt; margin:0 0 3mm; padding-bottom:3mm; }
+  .printing .pricing-input-row { margin-top:2mm; grid-template-columns:1fr 52mm; }
+  .printing .print-value { display:block; width:100%; font:555 13pt/1.6 var(--sans); text-align:right; }
+  .printing .pricing-results { margin-top:5mm; }
+  .printing .print-caption { display:block; padding-top:6mm; margin-top:11mm; border-top:1pt solid; }
+  .print-caption h4 { margin:0; font:430 16pt var(--display); }
+  .print-caption i { display:block; height:1cm; border-bottom:.5pt dashed var(--line); }
+  .print-caption p { margin-top:5mm; font-size:10pt; }
+  .printing .pricing-results dl > div { padding-block:3mm; }
+  .printing .pricing-example-note,.printing .pricing-input-note { font-size:10.5pt; margin:3mm 0; }
+}

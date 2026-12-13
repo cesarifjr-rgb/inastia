@@ -1,18 +1,18 @@
 import { find } from "./dom.ts";
 
-let disposeArt: (() => void) | undefined;
+import { canTurn, lightData, turnSheet } from "./strips.ts";
 
-export function initManagementArt(activateKey?: (key: HTMLElement) => void): () => void {
-  if (disposeArt) return disposeArt;
+export function initManagementArt(activateKey?: (key: HTMLElement) => void): void {
   const scenes = Array.from(document.querySelectorAll<HTMLElement>("[data-management-art]"));
+  const cinema = find<HTMLDialogElement>("#cinema");
   const day = find<HTMLVideoElement>(".rivage video");
   const night = find<HTMLVideoElement>(".moonlight video");
   const switcher = find<HTMLInputElement>("#night");
   const light = switcher?.closest("fieldset");
   const key = find<HTMLElement>(".key-object");
   let film = day;
-  let requestedKey = false;
-  if ((!scenes.length && !day) || typeof IntersectionObserver === "undefined") return () => {};
+  let requestedKey = "";
+  if ((!scenes.length && !day) || typeof IntersectionObserver === "undefined") return;
   const lifecycle = new AbortController();
   const options = { signal: lifecycle.signal };
   const visible = new Set<Element>();
@@ -24,18 +24,24 @@ export function initManagementArt(activateKey?: (key: HTMLElement) => void): () 
     void film?.play().catch(() => {});
   };
   const update = (event?: Event): void => {
-    const allowed = !suspended && !document.hidden && document.documentElement.dataset.motion === "running";
+    if (suspended || document.hidden) cinema?.querySelector("video")?.pause();
+    const allowed = !cinema?.open && !suspended && !document.hidden && document.documentElement.dataset.motion === "running";
     scenes.forEach((scene) => { scene.dataset.artRunning = String(allowed && visible.has(scene)); });
-    if (allowed && key && visible.has(key) && !requestedKey) {
-      requestedKey = true;
-      const stripe = new Image();
-      stripe.src = matchMedia("(max-width:760px)").matches ? "/images/geste-mobile.webp" : "/images/geste.webp";
-      // Keep the static pair of faces if the optional turn could not decode.
-      void stripe.decode().then(() => {
-        key.style.setProperty("--frames", `url(${stripe.src})`);
-        key.classList.add("ready");
-        activateKey?.(key);
-      }).catch(() => {});
+    if (key) {
+      // The same CSS variable selects the two stills and their turn sequence.
+      const pose = getComputedStyle(key).getPropertyValue("--scene").trim();
+      if (requestedKey !== pose) {
+        key.classList.remove("ready");
+        requestedKey = "";
+        if (allowed && visible.has(key)) {
+          requestedKey = pose;
+          turnSheet(key, pose === "0" ? "geste" : "geste-" + pose, () => {
+            if (requestedKey !== pose) return false;
+            activateKey?.(key);
+            return true;
+          });
+        }
+      }
     }
     if (!day) return;
     const current = switcher?.checked ? night : day;
@@ -64,15 +70,14 @@ export function initManagementArt(activateKey?: (key: HTMLElement) => void): () 
     update();
   // An anchor leaves the sticky masthead and its breathing space above the target.
   // The sliver of film behind it should not keep the decoder running.
-  }, { rootMargin: "-120px 0px 0px" });
+  }, { rootMargin: "-120px 0px -85px" });
   scenes.forEach((scene) => {
     const drawing = scene.querySelector(".management-art-scene");
     if (drawing) observer.observe(drawing);
   });
   const observeFilm = (): void => {
     if (!day) return;
-    const network = (navigator as Navigator & { connection?: { saveData?: boolean; effectiveType?: string } }).connection;
-    if (network?.saveData || network?.effectiveType?.endsWith("2g") || matchMedia("(prefers-reduced-data: reduce)").matches) return;
+    if (lightData) return;
     for (const movie of [day, night]) {
       if (movie) {
         movie.onplaying = () => movie.classList.add("has-frame");
@@ -80,7 +85,8 @@ export function initManagementArt(activateKey?: (key: HTMLElement) => void): () 
       }
     }
     light?.addEventListener("change", update, options);
-    if (key && CSS.supports("background-position", "calc(mod(1,6) * 20%) calc(round(down,1,6) * 1%)")) observer.observe(key);
+    find(".moments")?.addEventListener("change", update, options);
+    if (key && canTurn) observer.observe(key);
     observer.observe(day);
   };
   // Give the illustration, typography and interactions priority over the film.
@@ -90,20 +96,15 @@ export function initManagementArt(activateKey?: (key: HTMLElement) => void): () 
   const hide = (event: PageTransitionEvent): void => {
     suspended = true;
     update();
-    if (!event.persisted) disposeArt?.();
+    if (!event.persisted) {
+      observer.disconnect();
+      lifecycle.abort();
+    }
   };
+  cinema?.addEventListener("toggle", update, options);
   document.addEventListener("visibilitychange", update, options);
   window.addEventListener("inastia:motion", update, options);
   window.addEventListener("pageshow", show, options);
   window.addEventListener("pagehide", hide, options);
-  disposeArt = () => {
-    observer.disconnect();
-    lifecycle.abort();
-    window.clearTimeout(playTimer);
-    scenes.forEach((scene) => { scene.dataset.artRunning = "false"; });
-    film?.pause();
-    disposeArt = undefined;
-  };
   update();
-  return disposeArt;
 }

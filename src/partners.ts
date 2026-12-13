@@ -1,11 +1,9 @@
+import { sculpture } from "./objects.ts";
 import type { Locale } from "./content/pages.ts";
 import { partnerFaq, partnerMail, partnerProfiles } from "./content/partners.ts";
 import { intendanceSlug } from "./content/intendance.ts";
 import { arrow, escape, path, t } from "./lib.ts";
 
-function partnerHeroIllustration(locale: Locale): string {
-  return `<picture><source type="image/avif" srcset="/images/inastia-partners-hero-480.avif 480w, /images/inastia-partners-hero-800.avif 800w, /images/inastia-partners-hero-1254.avif 1254w" sizes="(min-width: 1024px) 51vw, calc(100vw - 48px)"><img src="/images/inastia-partners-hero-800.webp" srcset="/images/inastia-partners-hero-480.webp 480w, /images/inastia-partners-hero-800.webp 800w, /images/inastia-partners-hero-1254.webp 1254w" sizes="(min-width: 1024px) 51vw, calc(100vw - 48px)" width="1254" height="1254" alt="${t(locale, "Un vélo devant une boutique, dans une ruelle de village qui descend vers la mer, illustration", "Illustration of a bicycle by a shop on a village street leading down to the sea")}" loading="eager" fetchpriority="high" decoding="async"></picture>`;
-}
 
 function partnerIllustration(locale: Locale): string {
   return `<picture><source type="image/avif" srcset="/images/inastia-partners-home-480.avif 480w, /images/inastia-partners-home-800.avif 800w, /images/inastia-partners-home-1122.avif 1122w" sizes="(min-width: 700px) 44vw, calc(100vw - 48px)"><img src="/images/inastia-partners-home-800.webp" srcset="/images/inastia-partners-home-480.webp 480w, /images/inastia-partners-home-800.webp 800w, /images/inastia-partners-home-1122.webp 1122w" sizes="(min-width: 700px) 44vw, calc(100vw - 48px)" width="1122" height="1402" alt="${t(locale, "Illustration d’une maison corse en pierre, entourée d’oliviers, avec une piscine et la mer en arrière-plan", "Illustration of a Corsican stone home among olive trees, with a swimming pool and the sea in the background")}" loading="lazy" decoding="async"></picture>`;
@@ -36,7 +34,7 @@ export function partners(locale: Locale): string {
     ["A collaboration may be agreed.", "Depending on the project, this could be a service or an introduction. The first conversation explores possibilities. It does not guarantee what happens next."],
   ];
   return `<div class="partners-page">
-    <section class="partners-hero" aria-labelledby="partners-title">
+    <section class="partners-hero opening" aria-labelledby="partners-title">
       <div class="partners-hero-copy">
         <nav class="breadcrumb" aria-label="${t(locale, "Fil d’Ariane", "Breadcrumb")}"><a href="${path(locale)}">${t(locale, "Accueil", "Home")}</a><span aria-hidden="true">/</span><span>${t(locale, "Partenaires", "Partners")}</span></nav>
         <p class="eyebrow"><span class="partners-dot" aria-hidden="true"></span>${t(locale, "PARTENARIATS · INASTIA", "PARTNERSHIPS · INASTIA")}</p>
@@ -46,17 +44,13 @@ export function partners(locale: Locale): string {
         <p class="partners-hero-help">${t(locale, "Votre activité, votre secteur, la collaboration envisagée. Le bouton prépare un message à compléter puis à envoyer dans votre messagerie.", "Your work, relevant area and proposed collaboration. The button prepares an email for you to complete and send in your email app.")}</p>
         <p class="partners-hero-location">${t(locale, "UNE ÉQUIPE FAMILIALE, INSTALLÉE À TRAVO.", "A FAMILY TEAM, BASED IN TRAVO.")}<span>Ghisonaccia — Porto-Vecchio</span></p>
       </div>
-      <figure class="partners-hero-visual">
-        ${partnerHeroIllustration(locale)}
-        <div class="partners-photo-label">${t(locale, "CORSE ORIENTALE", "CORSICA’S EAST COAST")} <span>42° N · 09° E</span></div>
-        <div class="partners-photo-note">${connectionMark}<p>${t(locale, "Un même territoire.<br><em>Une attention commune.</em>", "A place we share.<br><em>A care we have in common.</em>")}</p></div>
-      </figure>
+      ${sculpture(locale, "metiers")}
     </section>
 
     <div class="partners-values container" role="group" aria-label="${t(locale, "Notre façon de travailler", "Our approach")}"><p><span>01</span>${t(locale, "Un ancrage local", "Local knowledge")}</p><p><span>02</span>${t(locale, "Des rôles clairs", "Clear roles")}</p><p><span>03</span>${t(locale, "Une relation directe", "A direct relationship")}</p></div>
 
     <section class="partners-section container" id="collaborations" aria-labelledby="collaborations-title">
-      <div class="partners-section-heading"><div><p class="eyebrow">${t(locale, "01 / NOS COLLABORATIONS", "01 / WORKING TOGETHER")}</p><h2 id="collaborations-title">${t(locale, "Une collaboration<br><em>qui part de votre métier.</em>", "Working together,<br><em>starting with your expertise.</em>")}</h2></div><p>${t(locale, "Vous vous reconnaissez dans plusieurs situations ? Présentez simplement ce que vous envisagez. Ces entrées vous orientent, sans vous imposer un statut.", "More than one situation sounds like you? Simply tell us what you have in mind. These starting points help you find your way without assigning you a formal status.")}</p></div>
+      <div class="partners-section-heading"><div><p class="eyebrow">${t(locale, "01 / NOS COLLABORATIONS", "01 / WORKING TOGETHER")}</p><h2 id="collaborations-title">${t(locale, "Une collaboration<br><em>qui part de votre métier.</em>", "Working together,<br><em>starting with your expertise.</em>")}</h2></div><p>${t(locale, "Vous intervenez à plusieurs titres ? Indiquez-nous votre métier, les communes où vous travaillez et ce que vous aimeriez faire avec nous.", "More than one role fits? Tell us what you do, which towns you cover and how you’d like to work together.")}</p></div>
       <div class="partners-profiles">${profiles.map((profile, index) => `<article class="partner-profile"><div class="partner-profile-top"><span>0${index + 1}</span>${connectionMark}</div>${partnerProfileIllustration(locale, index)}<p class="eyebrow">${escape(profile.label)}</p><h3>${escape(profile.title)}</h3><div class="partner-profile-text"><p>${escape(profile.text)}</p><p>${escape(profile.next)}</p></div><div class="partner-profile-detail"><p>${escape(profile.detail)}</p><a href="#${profile.detailAnchor}">${escape(profile.detailLink)} <span aria-hidden="true">↓</span></a></div><a class="text-link" data-partner-profile="${profile.id}" data-contact-placement="profile" href="${partnerMail(locale, profile.id)}">${escape(profile.action)}${arrow}</a></article>`).join("")}</div>
     </section>
 

@@ -1,46 +1,44 @@
 # Direction graphique Inastia
 
-## Les deux côtés de la clé
+## Le livre des arrivées
 
-L’ouverture prend le point de vue de la personne qui arrive en Corse. La clé dévoile le travail de l’équipe. À la fin du parcours, la lumière de la lanterne signale le retour à la maison. Cette séquence relie les paysages, les exemples du quotidien et la prise de contact. Elle existe en français et en anglais.
+La maquette d’un livre ouvert fait surgir la côte corse entre deux pages. On suit d’abord le regard du voyageur. En faisant tourner le décor, le propriétaire découvre les gestes que l’équipe effectue en son absence. La lumière, le choix d’un moment et le point de vue fonctionnent indépendamment. Le choix de la nuit décale l’arrivée du ferry.
 
 ## Couleurs et typographie
 
-Les variables communes sont dans `src/styles.css`, les deux lumières du cap dans `src/home.css` et les couleurs du médaillon dans `src/key.css`.
+Les variables communes résident dans `src/styles.css`. Les éclairages de la couverture et les deux faces du petit théâtre sont dans `src/home.css` et `src/key.css`.
 
-| Variable | Valeur | Usage |
+| Variable | Valeur | Emploi |
 |---|---|---|
-| `--sand` | `#f8f3e9` | Papier de fond |
-| `--surface` | `#fffcf5` | Surface claire |
-| `--surface-up` et `--paper` | `#e4eeea` | Fond vert d’eau |
-| `--ink` | `#12394a` | Titres, textes et boutons |
-| `--blue` | `#1c6285` | Accent |
-| `--sea` | `#175360` | Accents de titres |
-| `--muted` | `#3b4e51` | Détails |
-| `--line` | `#ccd1c9` | Séparateurs |
-| `--gold` | `#ffce87` | Accent sur le fond de la clé `#092e39` |
-| `--gutter` | `clamp(36px, 5.55vw, 88px)` | Marge avant adaptation mobile |
-| `--max` | `1280px` | Largeur de lecture maximale |
+| `--sand` | `#fcf8ef` | Papier ivoire |
+| `--surface` | `#fffdf7` | Feuilles claires, carte de contact |
+| `--surface-up` et `--paper` | `#e1eff8` et `#e2f0f8` | Papier bleuté |
+| `--ink` | `#152953` | Texte courant |
+| `--ultramarine` | `#102e80` | Marque, titres, actions |
+| `--accent` | `#e23a1b` | Soleil, rubans, repère de lecture |
+| `--muted` et `--line` | `#41516b` et `#b9c6d6` | Notes et filets |
+| `--dawn` et `--dusk` | `#c6e3f9` et `#eff3f2` | Couverture de jour |
+| `--dawn` et `--dusk` de nuit | `#0b1841` et `#132e5a` | Port sous la lune |
 
-Newsreader compose les titres. L’italique détache la seconde moitié d’une phrase. Hanken Grotesk porte les commandes et le texte courant. Les fichiers WOFF2 et leurs licences sont locaux. Vérifier le contraste, le retour à la ligne et la lisibilité avant et après le chargement des polices dans les deux langues.
+Le mot Inastia et l’emblème du livre sont des dessins vectoriels dans `src/brand.ts`. Les titres associent Fraunces romain et italique. Instrument Sans sert aux textes, commandes et légendes. Les trois polices WOFF2 et leurs licences sont hébergées sur le domaine. Ne pas convertir les textes d’interface en images.
 
-## Composition et usages
+## Lecture et actions
 
-- **Le cap** ouvre la page avec la promesse, la zone, le contact et les honoraires. Sur petit écran, le titre prend place au-dessus du paysage pour garder les deux commandes lisibles. L’affiche, les deux films et le cadrage se règlent dans `src/cape.ts` et `src/home.css`. Le petit dessin de clé près de la signature reste le SVG `hospitalityArt`.
-- **Les coulisses** associent trois situations à deux faces. L’émail vert et le soleil montrent le séjour. Le croissant et l’émail bleu racontent le travail d’Inastia. Le retournement est une action volontaire. Le toucher, le clavier et le clic donnent accès aux mêmes histoires. Garder les anciennes ancres `#portfolio` et `#resultats`.
-- **Les services** se lisent dans une seule scène peinte. Les cinq personnes et la clé doivent rester visibles. Les repères explorent les volets d’une gestion complète. Les sept domaines du service sont détaillés sur sa page. Le calculateur conserve les centimes, les frais distincts et le contrôle du propriétaire sur les dépenses.
-- **La côte** rassemble cinq estampes accessibles par liens directs. Sur grand écran, la souris et le focus clavier montrent le paysage de chaque étape. Le même dessin accompagne la page de destination. Les transitions interpages sont facultatives.
-- **Le livre d’or** conserve les avis, leurs sources et leurs dates. Sur mobile, le lecteur avance à son rythme au doigt ou avec les flèches. Aucune rotation automatique.
-- **La lanterne** ponctue la fin du parcours. Le contact donne accès au formulaire et aux moyens directs de joindre l’équipe. Les pages de service, les mentions légales et la page introuvable gardent une hiérarchie de lecture ordinaire.
+- Le début de page rend visibles la nature du service, les communes desservies, le lien vers la prise de contact et les honoraires de 20 % TTC. Vérifier l’ensemble dès la première visite avec les préférences de confidentialité affichées.
+- La clé actionne un théâtre à deux faces. Les trois scènes illustrent l’arrivée, une douche froide et le départ. Un choix radio change de scène. Une case à cocher retourne le décor. Le glissement horizontal est facultatif.
+- Les deux chemins de location rejoignent les pages de première mise en location ou de reprise. Le bloc des services conserve les cinq personnages et trois repères de la scène de remise des clés. Le détail des honoraires le suit immédiatement.
+- Le calculateur illustre une réservation. Garder le taux illustratif de plateforme distinct du tarif de gestion. Le propriétaire peut imprimer son calcul et sa liste de préparation sans communiquer les valeurs.
+- La carte relie cinq entrées du littoral à cinq pages. Le soulignement du lieu, la taille du repère et le timbre changent ensemble. Les reliefs sont accentués, les points sont indicatifs. Les sources de la carte sont accessibles sous le visuel.
+- Le livre d’or conserve les sources et les dates des avis. La consultation est manuelle. La dernière couverture se déplie à la demande, à côté des actions de contact.
 
 ## Mouvement et accessibilité
 
-L’illustration du cap est une gouache fixe dans laquelle évoluent une scène calculée, les reflets et les voiliers. Les deux boucles muettes durent vingt secondes. Le médaillon en laiton et émail est une suite de rendus Blender. Les textes, les contrôles et la navigation restent dans le document HTML. La préférence de mouvement réduit, le bouton de pause, la visibilité de la zone et celle de l’onglet pilotent les animations. Les versions fixes préservent le même choix. Voir [les ressources par page](frontend-resources.md).
+Le livre, la mer, les oiseaux, les personnages de papier et les accessoires utilisent des images fixes, des boucles muettes et des planches de poses. Les deux boucles durent vingt secondes. Une action explicite lance le film sonore. Le lecteur natif conserve les sous-titres et les commandes du système. Une description écrite est disponible sur `/about#film` et `/en/about#film`.
 
-Contrôler au minimum les deux lumières, les trois moments, les deux faces, l’accès clavier, le geste horizontal, le défilement vertical, le départ et le retour sur la page, les images lentes ou indisponibles, la navigation sans JavaScript, le bandeau de consentement et l’action de contact mobile.
+Conserver la préférence de mouvement réduit, la pause, le focus au clavier et les alternatives sans script. Vérifier la lisibilité en plein jour, de nuit, avec le bandeau de consentement, avec les vidéos bloquées et à 320 px de large. Les contrôles correspondants sont décrits dans [Ressources par page](frontend-resources.md).
 
 ## Sources et limites éditoriales
 
 Les images illustrent une idée du lieu ou un geste de l’équipe. Les situations sont des exemples. Les anciennes photographies et les noms des logements gérés sont retirés du site. Conserver la présentation familiale collective et distinguer les avis de voyageurs des preuves propriétaires. Aucun résultat, délai d’intervention physique, équipement inclus ou secteur supplémentaire ne se déduit du dessin.
 
-Les sources de la version du 13 décembre 2026 et les poses haute résolution restent dans l’atelier de création hors du dossier publié. `npm run assets` contrôle les livrables web. `npx tsx scripts/render-share.ts` génère les deux cartes sociales. Les versions `900c977` et `1f1bd78` servent de repères historiques, avec leurs mesures de l’époque. Les trois textes juridiques restent indépendants de la refonte graphique.
+Les sources de la version du 13 décembre 2026 et les poses haute résolution restent dans l’atelier de création hors du dossier publié. `npm run assets` contrôle les livrables web. `npx tsx scripts/render-share.ts` génère les deux cartes sociales. Les versions `900c977`, `1f1bd78` et `aadf026` servent de repères historiques, avec leurs mesures de l’époque. Les trois textes juridiques restent indépendants de la refonte graphique.

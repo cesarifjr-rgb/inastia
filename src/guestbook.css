@@ -1,0 +1,150 @@
+/* A folder of notes, preserving each visitor's original language and link. */
+.guest-book {
+  overflow: clip;
+  background:linear-gradient(#d4e9f6,#e4f1f5);
+  color:var(--ultramarine);
+}
+.google-reviews { scroll-margin-top:14px; }
+.reviews-heading,.rating-summary { display:flex; align-items:center; gap:24px; justify-content:space-between; }
+.reviews-heading { margin-bottom:clamp(22px,2.4vw,39px); }
+.reviews-heading h2 { font-size:clamp(45px,4.65vw,78px); line-height:1.05; letter-spacing:-.04em; }
+.reviews-heading em { color:#9e2a14; }
+.rating-summary { flex:none; gap:9px 14px; font-size:15px; display:grid; grid-template-columns:auto auto; }
+.rating-summary strong { font:480 42px/1 var(--display); grid-row:1/3; }
+.rating-summary strong span { font-size:20px; }
+.rating-summary a,.review-card a { text-decoration:underline; text-underline-offset:4px; }
+.review-stars { font-size:18px; line-height:1; color:#a8321c; }
+.review-stars svg { width:5em; height:1em; }
+.reviews-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:2.3%; padding-block:10px 20px; }
+.review-card {
+  margin:0;
+  padding:clamp(21px,2.3vw,42px);
+  min-width:0;
+  background:var(--surface);
+  box-shadow:0 2px 3px #2b35571a,1px 11px 17px -7px #14336c29;
+  display:flex;
+  flex-direction:column;
+  gap:23px;
+  position:relative;
+}
+.review-card:nth-child(2) { background:#fff5d8; }
+.review-card .review-stars { display:flex; align-items:center; min-height:40px; }
+.review-card .review-stars::after {
+  content:"";
+  margin-left:auto;
+  background:url(/images/oblitere.svg) center/contain no-repeat;
+  width:clamp(68px,7vw,109px);
+  aspect-ratio:1.94;
+  opacity:.76;
+  rotate:-12deg;
+}
+.review-quote {
+  text-wrap:pretty;
+  font:420 clamp(20px,1.76vw,29px)/1.33 var(--display);
+  letter-spacing:-.02em;
+  overflow-wrap:anywhere;
+}
+.review-card footer {
+  margin-top:auto;
+  color:var(--muted);
+  font-size:14px;
+  display:flex;
+  flex-wrap:wrap;
+  gap:6px 12px;
+  border-top:1px dashed #8da1bb;
+  padding-top:17px;
+}
+.review-card footer strong { color:var(--ink); font-weight:600; }
+.review-card footer a { width:fit-content; margin-right:auto; padding-block:6px; }
+.reviews-note,.process-note { font-size:14px; color:var(--muted); margin-top:22px; }
+.review-controls { display:none; }
+@media(min-width:961px) {
+  .review-card:nth-child(1) { rotate:-1.25deg; }
+  .review-card:nth-child(2) { rotate:.88deg; margin-block:9px -9px; }
+  .review-card:nth-child(3) { rotate:-.54deg; }
+  html[data-motion=running] .review-card { transition:rotate .31s,translate .35s; }
+  html[data-motion=running] .review-card:is(:hover,:focus-within) { rotate:0deg; translate:0 -5px; }
+}
+@media(max-width:960px) {
+  .guest-book { padding-block:44px; }
+  .google-reviews { display:grid; grid-template-columns:minmax(0,1fr); }
+  .reviews-heading { grid-row:1; }
+  .review-controls { display:flex; gap:12px; grid-row:3; margin-top:8px; }
+  .review-controls button {
+    display:grid;
+    place-items:center;
+    width:46px;
+    height:46px;
+    border:1px solid;
+    color:var(--ultramarine);
+    background:transparent;
+    border-radius:50%;
+  }
+  .review-controls button:first-child svg { rotate:180deg; }
+  .review-controls button:is(:focus-visible,:hover) { color:var(--surface); background:var(--ultramarine); }
+  html[data-motion=running] .reviews-grid { scroll-behavior:smooth; }
+  .reviews-heading { margin-bottom:11px; flex-wrap:wrap; gap:15px; }
+  .reviews-heading h2 { font-size:clamp(36px,9.8vw,54px); }
+  .reviews-heading h2 em { display:block; }
+  .rating-summary { max-width:100%; min-width:0; display:flex; align-items:center; flex-wrap:wrap; justify-content:start; gap:6px 9px; font-size:14px; }
+  .rating-summary .review-stars { font-size:15px; letter-spacing:.035em; }
+  .rating-summary strong { font-size:26px; }
+  .rating-summary strong span { font-size:16px; }
+  .reviews-grid {
+    position:relative;
+    margin-inline:calc(0px - var(--gutter));
+    padding: 12px var(--gutter) 17px;
+    display:flex;
+    align-items:stretch;
+    gap:calc(2 * var(--gutter));
+    overflow-x:auto;
+    overscroll-behavior-inline:contain;
+    scroll-snap-type:x mandatory;
+    scroll-padding-inline:var(--gutter);
+    scrollbar-width:thin;
+    scrollbar-color:var(--ink) var(--surface);
+  }
+  .reviews-grid:focus-visible { outline-offset:-4px; }
+  .reviews-grid .review-card { flex:0 0 100%; gap:17px; scroll-snap-align:start; }
+  .review-quote { font-size:clamp(20px,5.54vw,30px); line-height:1.29; }
+  .reviews-note { margin-top:18px; }
+  html:not([data-motion]) .reviews-grid { display:grid; grid-template-columns:1fr; gap:18px; }
+}
+.process-section { color:var(--ultramarine); }
+.process-section > .container {
+  display:grid;
+  grid-template-columns: .86fr 1.14fr;
+  align-items:start;
+  gap:0 7%;
+}
+.process-section .section-heading { display:block; }
+.process-section .section-heading h2 { font-size:clamp(47px,4.2vw,70px); line-height:1.02; letter-spacing:-.043em; }
+.process-section h2 em { display:block; color:#a42d18; }
+.process-section .text-link { margin-top:26px; color:var(--ultramarine); }
+.process-list { grid-area: 1/2/3; list-style:none; padding:0; }
+.process-list li {
+  display:grid;
+  grid-template-columns: 13% 1fr;
+  gap: 5%;
+  border-top:1px solid var(--line);
+  padding-block:23px;
+}
+.process-list li:first-child { border:none; padding-top:0; }
+.process-list li:last-child { padding-bottom:0; }
+.process-list h3 { font-size:clamp(25px,2.3vw,38px); margin-bottom:10px; }
+.process-list p { color:var(--muted); line-height:1.55; }
+.step-index { text-align:center; font:italic clamp(32px,3.85vw,59px)/1 var(--display); color:#a42d18; }
+.process-note { max-width:49ch; align-self:end; margin:0; }
+.process-note a { white-space:nowrap; color:var(--ink); text-decoration:underline; }
+@media(max-width:760px) {
+  .process-section > .container { display:block; }
+  .process-section { padding-block:45px; }
+  .process-section .section-heading { margin-bottom:25px; }
+  .process-section .section-heading h2 { font-size:clamp(34px,8.7vw,53px); }
+  .process-section .text-link { margin-top:14px; font-size:15px; }
+  .process-list li { padding-block:17px; }
+  .process-list h3 { margin:0 0 7px; font-size:23px; }
+  .process-section .process-list p { font-size:15.5px; line-height:1.44; }
+  .process-note { margin-top:22px; }
+  .step-index { font-size:27px; }
+}
