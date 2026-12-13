@@ -1,5 +1,6 @@
-import { enquiryAttribution, trackEnquiry } from "./ads.ts";
-import { enquiryJourney, trackFormError, type FormErrorCategory } from "./analytics.ts";
+import { find } from "./dom.ts";
+import { enquiryAttribution } from "./ads.ts";
+import { enquiryJourney, trackEnquiry, trackFormError, initFormEvents, type FormErrorCategory } from "./form-events.ts";
 import { enquiryAcquisition } from "./acquisition.ts";
 
 interface TurnstileAPI {
@@ -71,14 +72,15 @@ const messages = {
 };
 
 export function initContact(): void {
-  const form = document.querySelector<HTMLFormElement>("#contact-form");
-  const status = document.querySelector<HTMLElement>("#form-status");
-  const container = document.querySelector<HTMLElement>("#turnstile-container");
-  const submit = document.querySelector<HTMLButtonElement>("#submit-contact");
-  const reset = document.querySelector<HTMLButtonElement>("#form-reset");
+  const form = find<HTMLFormElement>("#contact-form");
+  const status = find<HTMLElement>("#form-status");
+  const container = find<HTMLElement>("#turnstile-container");
+  const submit = find<HTMLButtonElement>("#submit-contact");
+  const reset = find<HTMLButtonElement>("#form-reset");
   if (!form || !status || !container || !submit || form.dataset.initialized)
     return;
   form.dataset.initialized = "true";
+  initFormEvents(form);
   const locale = form.dataset.locale === "en" ? "en" : "fr";
   const copy = messages[locale];
   const contactPreference = form.querySelector<HTMLSelectElement>("#contactPreference");
@@ -111,9 +113,9 @@ export function initContact(): void {
     if (lead) lead.textContent = audit ? text("Un premier audit gratuit, sans vous engager dans une gestion complète. Nous vous rappelons sous 24 h, selon vos disponibilités, pour commencer l’échange. L’analyse se poursuit ensuite.", "A free initial review without committing to full management. We call you back within 24 hours, taking your availability into account, to start the conversation. The review continues afterwards.") : text("Indiquez où se trouve votre logement et ce que vous souhaitez déléguer. Ces informations nous permettent de vérifier sa prise en charge et de préparer notre premier échange.", "Tell us where your home is and what you would like to delegate. This helps us check whether we can look after it and prepare our first conversation.");
     const messageHelp = document.getElementById("message-help");
     if (messageHelp) messageHelp.textContent = audit ? text("Vous pouvez préciser vos questions et vos disponibilités pour le rappel. Aucune décision de déléguer n’est nécessaire.", "You can add your questions and availability for the callback. You do not need to have decided to hand over management.") : care ? text("Précisez vos périodes de présence, les dépendances, les accès et le suivi souhaité.", "Tell us when you stay, about any outbuildings and access, and the care you need.") : text("Précisez la capacité d’accueil, les accès et vos disponibilités pour notre échange.", "Add the guest capacity, access details and your availability for our conversation.");
-    const nextStep = document.querySelector(".contact-next-steps li:nth-child(2)");
+    const nextStep = find(".contact-next-steps li:nth-child(2)");
     if (nextStep) nextStep.textContent = audit ? text("Nous vous rappelons sous 24 h, selon vos disponibilités, pour préparer l’audit gratuit.", "We call you back within 24 hours, taking your availability into account, to prepare the free review.") : care ? text("Nous échangeons sur vos habitudes et le rythme de visite adapté.", "We discuss your routines and the right visit schedule.") : text("Nous échangeons pour préciser votre projet de gestion complète.", "We discuss your full management plans.");
-    const finalStep = document.querySelector(".contact-next-steps li:nth-child(3)");
+    const finalStep = find(".contact-next-steps li:nth-child(3)");
     if (finalStep) finalStep.textContent = audit ? text("Vous décidez ensuite si vous souhaitez poursuivre. Une éventuelle gestion fait l’objet d’une proposition distincte.", "You then decide whether to continue. Any management service is covered by a separate proposal.") : text("Nous définissons ensemble les prestations et le devis adaptés à votre logement.", "Together, we define the services and quote suited to your property.");
     const preferenceGroup = document.getElementById("contact-preference-field");
     if (preferenceGroup) preferenceGroup.hidden = audit;

@@ -63,7 +63,7 @@ for (const locale of ["fr", "en"] as const) {
     await expect(page.locator(".pricing-card-included li")).toHaveCount(9);
   });
 
-  test(`illustrated hospitality hero, property identities and contact facts remain (${locale})`, async ({ page }) => {
+  test(`illustrated hero, two-sided key and contact facts without a property portfolio (${locale})`, async ({ page }) => {
     await page.setViewportSize({ width: 1440, height: 1000 });
     await page.goto(`${prefix}/`);
     await expect(page.locator(".home-hero")).toBeVisible();
@@ -77,18 +77,14 @@ for (const locale of ["fr", "en"] as const) {
     await expect(page.locator("[data-hospitality-scene] svg.hospitality-illustration")).toBeVisible();
     await expect(page.locator(".hero-actions .button")).toHaveAttribute("href", `${prefix}/contact?intent=gestion`);
     await expect(page.locator(".territory-note")).toContainText(/Ghisonaccia.*Porto-Vecchio/);
-    const properties = page.locator(".property-row");
-    await expect(properties).toHaveCount(3);
-    for (const [index, [name, location, image]] of [
-      ["Villa d’Amichi", "Pinarello · Zonza", "villa_amichi"],
-      ["Casa Verde", "Pinarello · Zonza", "casa_verde"],
-      ["Cala Lova", "Cala d’Oro · Solenzara", "villa_lova"],
-    ].entries()) {
-      const property = properties.nth(index);
-      await expect(property).toContainText(name!);
-      await expect(property).toContainText(location!);
-      await expect(property.locator("img")).toHaveAttribute("src", new RegExp(`/images/${image}-`));
+    await expect(page.locator(".property-row, .property-list, .page-property")).toHaveCount(0);
+    await expect(page.locator(".desktop-nav a[href$='#la-cle']")).toBeVisible();
+    await expect(page.locator("#la-cle #turn-key")).toHaveCount(1);
+    await expect(page.locator("#la-cle [name=moment]")).toHaveCount(3);
+    for (const id of ["portfolio", "resultats"]) {
+      await expect(page.locator(`#la-cle #${id}`)).toHaveCount(1);
     }
+    expect(await page.content()).not.toMatch(/villa_amichi|villa_lova|casa_verde|Villa d.Amichi|Casa Verde|Cala Lova/i);
     await expect(page.locator('.site-footer a[href="tel:+33613812550"]')).toBeVisible();
     await expect(page.locator('.site-footer a[href="mailto:contact@inastia.fr"]')).toBeVisible();
   });

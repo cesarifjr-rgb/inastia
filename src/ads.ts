@@ -1,8 +1,7 @@
-import { ANALYTICS_ID, formAnalyticsParameters, initAnalyticsInteractions, measurementPageContext, trackAnalytics, updateAnalyticsConsent } from "./analytics.ts";
+import { find } from "./dom.ts";
+import { ANALYTICS_ID, initAnalyticsInteractions, measurementPageContext, updateAnalyticsConsent } from "./analytics.ts";
 
-const TAG_ID = "AW-18439914063";
-const CONVERSION = `${TAG_ID}/16GeCNTTh_IcEM-E69hE`;
-const INTENDANCE_CONVERSION = `${TAG_ID}/nZIzCL6Ih_UcEM-E69hE`;
+export const TAG_ID = "AW-18439914063";
 const CONSENT_KEY = "inastia-measurement-consent-v1";
 const LEGACY_CONSENT_KEY = "inastia-ads-consent-v2";
 const CLICK_KEY = "inastia-ads-click-v1";
@@ -29,7 +28,6 @@ let loaded = false;
 let adsConfigured = false;
 let consentExpiresAt = 0;
 let expiryTimer: number | undefined;
-const recorded = new Set<string>();
 let click: { gclid: string; at: number } | undefined;
 
 function captureClick(): void {
@@ -136,16 +134,16 @@ function applyConsent(): void {
 }
 
 export function initAdsConsent(): void {
-  const banner = document.querySelector<HTMLElement>("#ads-consent");
-  const settings = document.querySelector<HTMLButtonElement>("#ads-consent-settings");
+  const banner = find<HTMLElement>("#ads-consent");
+  const settings = find<HTMLButtonElement>("#ads-consent-settings");
   if (!banner || !settings || banner.dataset.initialized) return;
   // Preview deployments must not contribute to the production account.
   if (!["inastia.fr", "www.inastia.fr", "localhost", "127.0.0.1", "[::1]"].includes(window.location.hostname)) return;
   banner.dataset.initialized = "true";
   settings.hidden = false;
-  const adsChoice = banner.querySelector<HTMLInputElement>("#consent-advertising");
-  const analyticsChoice = banner.querySelector<HTMLInputElement>("#consent-analytics");
-  const preferences = banner.querySelector<HTMLDetailsElement>("details");
+  const adsChoice = find<HTMLInputElement>("#consent-advertising", banner);
+  const analyticsChoice = find<HTMLInputElement>("#consent-analytics", banner);
+  const preferences = find<HTMLDetailsElement>("details", banner);
   const reflectChoices = () => {
     if (adsChoice) adsChoice.checked = allowed;
     if (analyticsChoice) analyticsChoice.checked = analyticsAllowed;
@@ -205,19 +203,13 @@ export function initAdsConsent(): void {
   });
 }
 
-export function trackEnquiry(requestId: string, intent: "audit" | "gestion" | "intendance" = "gestion"): void {
-  // Tracking must never affect delivery or the success message of the enquiry.
-  try {
-    if ((!allowed && !analyticsAllowed) || !loaded || recorded.has(requestId)) return;
-    // Re-check expiration, including a tab left open for a long time.
-    if (Date.now() >= consentExpiresAt) {
-      allowed = analyticsAllowed = false;
-      applyConsent();
-      return;
-    }
-    recorded.add(requestId);
-    // An exploratory audit must not count as a full-management Ads request.
-    if (allowed && intent !== "audit") window.gtag?.("event", "conversion", { send_to: intent === "intendance" ? INTENDANCE_CONVERSION : CONVERSION, transaction_id: requestId });
-    trackAnalytics("generate_lead", formAnalyticsParameters(intent));
-  } catch { /* Ad blockers or a tag failure must not break the contact form. */ }
+export function enquiryConsent(): { ads: boolean } | undefined {
+  if ((!allowed && !analyticsAllowed) || !loaded) return;
+  // Re-check expiration, including a tab left open for a long time.
+  if (Date.now() >= consentExpiresAt) {
+    allowed = analyticsAllowed = false;
+    applyConsent();
+    return;
+  }
+  return { ads: allowed };
 }

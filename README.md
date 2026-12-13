@@ -37,7 +37,12 @@ intégration, sans fusion automatique.
 ```text
 src/content/pages.ts       Contenus des pages secondaires FR/EN
 src/content/legal/         Fragments juridiques français
-src/home.ts                Accueil FR/EN : gestion complète en trois volets
+src/home.ts                Accueil bilingue et parcours propriétaire
+src/cape.ts                Ouverture du cap en version jour et nuit
+src/key.ts                 Les deux côtés de la clé, textes et commandes natives
+src/key-client.ts          Manipulation directe des poses sur l’accueil
+src/postcards.ts           Estampes communes au territoire et à ses cinq pages
+src/form-events.ts         Mesure consentie des étapes propres au contact
 src/reviews.ts             Extraits Google statiques, sources et date de relevé
 src/components.ts          Navigation, footer, FAQ et appels à contact
 src/templates.ts           Documents, pages secondaires et formulaire
@@ -52,8 +57,8 @@ src/styles.css             Typographie, navigation et styles communs
 src/home.css               Composition de l’accueil et cadrage du littoral
 src/management.css         Composition de l’offre unique
 src/management-art.ts      Illustration de maison et textes FR/EN
-src/management-art.css     Scène SVG/CSS en volume et sélection des volets
-src/management-art-client.ts Visibilité, pause et cycle de page de la scène
+src/management-art.css     Repères et sélection des volets sur la gouache
+src/management-art-client.ts Visibilité et cycle de vie des scènes, films et clé
 src/pricing.ts             Tarif FR/EN à 20 % TTC et détail des prestations
 src/pricing-client.ts      Exemple de calcul en centimes, taux en points de base
 src/pricing.css            Présentation des tarifs et calcul mobile
@@ -72,35 +77,31 @@ arithmétique modifiable, sans estimation de revenus. Sa valeur de 17 % pour la
 plateforme est une hypothèse à remplacer par les frais réels. La politique et
 les limites du contrôle de conservation figurent dans `docs/data-retention.md`.
 
-## Images et polices
+## Images, films et polices
 
-Les variantes AVIF/WebP à 240, 480, 800 et 1200 pixels sont versionnées dans `public/images/`. Les originaux `villa_amichi.webp`, `villa_lova.webp` et `casa_verde.webp` restent à la racine. Après une modification d'original, exécuter manuellement :
+La version du 13 décembre 2026 retire la galerie et les photos des logements gérés du site public. Les fichiers historiques à la racine du dépôt ne sont pas des ressources à déployer. La compilation utilise uniquement les illustrations et rendus préparés dans `public/`. Les polices Newsreader et Hanken Grotesk et leurs licences sont conservées dans `public/fonts/`.
 
 ```sh
 npm run assets
 ```
 
-Cette commande régénère les photographies et vérifie la présence des polices locales. Les sous-ensembles latins de Newsreader et de Hanken Grotesk sont versionnés dans `public/fonts/` avec leurs licences. Conserver ces fichiers dans chaque livraison.
+Cette commande vérifie les polices, les dimensions des affiches et des planches de la clé, les huit fichiers vidéo et l’absence des anciennes variantes photographiques dans la galerie publique. Elle ne régénère aucune photo.
 
-## Illustration d’accueil et image sociale
+## Les deux côtés de la clé
 
-La page d’accueil associe le dessin du soleil et de la clé à deux paysages en gouache créés pour Inastia. Ces vues imaginaires du littoral restent fixes. Les variantes légères AVIF et WebP de `rivage` et `baie` sont versionnées dans `public/images/`. Le portfolio utilise les photographies des trois logements. Une scène interactive présente les volets de la gestion complète avant le tarif et le calculateur.
+Deux plans muets de vingt secondes montrent le cap de jour et de nuit. La sélection de lumière fonctionne avec des commandes HTML. Chaque plan dispose de deux formats et deux encodages. Les affiches restent disponibles lorsque la vidéo est suspendue ou indisponible. Les poses de la clé en laiton et émail sont calculées dans Blender, puis regroupées en planches WebP. Aucune scène 3D, bibliothèque vidéo ou compilation de shaders n’est requise sur le téléphone du visiteur. Les masters, les scripts de rendu et la sauvegarde de la version `1f1bd78` sont conservés hors du dépôt web.
 
-L’équipe est présentée collectivement, conformément au choix actuel de ne pas publier de prénoms. Le suivi d’une rotation décrit le processus annoncé ; il ne constitue pas un cas client ni un document de mission réelle. Les extraits Google de `src/reviews.ts` sont des avis de voyageurs conservés dans leur langue d’origine, avec auteur, date de séjour et lien source. La note globale porte sa date de relevé, le 5 septembre 2026. Ces contenus sont statiques : vérifier manuellement les sources avant de les actualiser ; ne pas les présenter comme une synchronisation Google ni comme des témoignages propriétaires.
+Les trois situations de `src/key.ts` illustrent le service, sans les attribuer à un client. Les cartes du littoral sont des vues imaginaires. Le site n’identifie aucun logement géré. Les extraits Google de `src/reviews.ts` restent dans leur langue d’origine, avec auteur, date de séjour et lien source. La note globale porte sa date de relevé. Vérifier les sources avant toute mise à jour. Ces extraits concernent des séjours de voyageurs.
 
-La fonction `hospitalityArt(locale)` de `src/art.ts` génère le SVG intégré au HTML en français ou en anglais. L’accueil présente également un film décoratif de 20 secondes, en boucle et sans piste audio. Les objets 3D et les reflets ont été calculés avant la publication. La compilation du site et la lecture du film ne nécessitent ni moteur 3D ni dépendance vidéo.
+Les contrôles de mouvement et la pause sont décrits dans [Ressources frontend](docs/frontend-resources.md). Le fonctionnement sans JavaScript et la réduction des mouvements font partie de la recette de [la direction graphique](docs/design-system.md).
 
-Les quatre fichiers de `public/films` sont des variantes du même plan. La première image est disponible en AVIF et WebP dans `public/images/rivage-brise-*`. Conserver le cadrage et le premier plan synchronisés lors du remplacement du film. Le navigateur choisit la version mobile jusqu’à 760 px, puis le format compatible. Les détails et les conditions de lecture figurent dans [la documentation des ressources](docs/frontend-resources.md).
-
-Chrome doit être disponible pour produire la carte de partage en local. Depuis la racine, exécuter la commande suivante.
+## Images sociales
 
 ```sh
 npx tsx scripts/render-share.ts
 ```
 
-Ce script compose la carte dans Chrome avec les polices locales et la vue du littoral. Il génère `public/images/inastia-share.png` en 1200 × 630 avec Sharp ainsi que les icônes. Cette opération est indépendante de la compilation Vercel.
-
-`src/motion.ts` coordonne Web Animations et IntersectionObserver. La clé pivote en CSS sur son anneau. La commande de pause, la préférence de réduction des mouvements, la visibilité de la page et la restauration de l’historique pilotent les mouvements. Les textes restent lisibles sans JavaScript.
+Avec Chrome et les fontes locales, ce script génère les cartes de partage française et anglaise en 1200 × 630 et les icônes. Cette étape est indépendante de la compilation Vercel.
 
 ## Formulaire et configuration
 

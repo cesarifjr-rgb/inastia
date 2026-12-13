@@ -308,7 +308,7 @@ test("entrance motion yields to keyboard focus and the pause control", async ({ 
   await expect.poll(() => block.evaluate(element => element.getAnimations().length)).toBe(0);
   await expect(block).toHaveCSS("transform", "none");
 
-  const next = page.locator(".property-row[data-reveal]").first();
+  const next = page.locator(".review-card[data-reveal]").first();
   await next.evaluate(element => element.scrollIntoView({ block: "center", behavior: "instant" }));
   await expect.poll(() => next.evaluate(element => element.getAnimations().length)).toBe(1);
   await page.locator("#motion-toggle").evaluate(element => (element as HTMLButtonElement).click());

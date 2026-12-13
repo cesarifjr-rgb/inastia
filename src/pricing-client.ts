@@ -1,12 +1,13 @@
+import { find } from "./dom.ts";
 export function initPricing(): void {
-  const calculator = document.querySelector<HTMLElement>("[data-pricing-calculator]");
+  const calculator = find<HTMLElement>("[data-pricing-calculator]");
   if (!calculator) return;
-  const revenue = calculator.querySelector<HTMLInputElement>("#pricing-revenue");
-  const platformRate = calculator.querySelector<HTMLInputElement>("#pricing-platform-rate");
-  const platformFees = calculator.querySelector<HTMLElement>("[data-platform-fees]");
-  const managementFees = calculator.querySelector<HTMLElement>("[data-management-fees]");
-  const balance = calculator.querySelector<HTMLElement>("[data-pricing-balance]");
-  const error = calculator.querySelector<HTMLElement>("[data-pricing-error]");
+  const revenue = find<HTMLInputElement>("#pricing-revenue", calculator);
+  const platformRate = find<HTMLInputElement>("#pricing-platform-rate", calculator);
+  const platformFees = find<HTMLElement>("[data-platform-fees]", calculator);
+  const managementFees = find<HTMLElement>("[data-management-fees]", calculator);
+  const balance = find<HTMLElement>("[data-pricing-balance]", calculator);
+  const error = find<HTMLElement>("[data-pricing-error]", calculator);
   if (!revenue || !platformRate || !platformFees || !managementFees || !balance || !error) return;
   const currency = new Intl.NumberFormat(calculator.dataset.locale === "en" ? "en-GB" : "fr-FR", {
     style: "currency",

@@ -7,9 +7,8 @@ export type PageContent = {
   description: string;
   eyebrow: string;
   heading: string;
+  accent: string;
   intro: string;
-  image: "villa_amichi" | "villa_lova" | "casa_verde";
-  imageAlt: string;
   sections: { title: string; summary?: string; text: string; items?: string[] }[];
   faq: { question: string; answer: string }[];
 };
@@ -66,12 +65,10 @@ export const pages: Record<Locale, PageContent[]> = {
       description:
         "Propriétaire à Porto-Vecchio ? Gestion complète de votre location saisonnière : annonces, voyageurs, ménage et linge. Première location ou reprise de gestion.",
       eyebrow: "Porto-Vecchio",
-      heading:
-        "Votre conciergerie pour la location saisonnière à Porto-Vecchio.",
+      heading: "Votre location",
+      accent: "à Porto-Vecchio.",
       intro:
-        "Annonce, réservations, messages voyageurs, passages sur place : la location demande un suivi régulier, même quand vous êtes loin. Notre équipe familiale en assure la gestion complète à Porto-Vecchio. Vous choisissez vos périodes personnelles et validez les interventions supplémentaires. Nous coordonnons le quotidien.",
-      image: "villa_amichi",
-      imageAlt: "Villa d’Amichi, une maison du portfolio Inastia à Pinarello",
+        "Vous choisissez les semaines que vous gardez pour vous. Notre conciergerie familiale gère les réservations, accueille les voyageurs et prépare la maison entre deux séjours.",
       sections: [
         {
           title: "Porto-Vecchio : situer votre logement et ses accès",
@@ -142,15 +139,14 @@ export const pages: Record<Locale, PageContent[]> = {
       description:
         "Conciergerie à Solenzara et Sari-Solenzara : gestion de votre location saisonnière, annonces, voyageurs et rotations. Secteur et accès étudiés avec vous.",
       eyebrow: "Solenzara · Sari-Solenzara",
-      heading: "À Solenzara, déléguez toute votre location saisonnière.",
+      heading: "Votre location",
+      accent: "à Solenzara.",
       intro:
-        "Propriétaire d’une maison ou d’une villa à Solenzara ? Notre gestion complète réunit la création et la diffusion des annonces, les prix et le calendrier, les réservations, les échanges voyageurs et la coordination sur place. Vous gardez un lien direct avec notre équipe pour les décisions concernant votre bien.",
-      image: "villa_lova",
-      imageAlt: "Cala Lova, à Cala d’Oro, Solenzara",
+        "De l’annonce à la remise des clés, nous organisons chaque séjour. Indiquez-nous le lieu-dit et les accès pour vérifier les passages possibles à Sari-Solenzara.",
       sections: [
         {
           title: "Solenzara, Cala d’Oro : partir de l’adresse exacte",
-          text: "La photo de cette page présente Cala Lova, une maison de notre portfolio à Cala d’Oro, Solenzara. Pour votre propre logement à Solenzara ou sur la commune de Sari-Solenzara, précisez le lieu-dit, les conditions d’accès et la remise des clés. Nous confirmons le secteur couvert et les passages possibles à partir de ces informations, avant de convenir de la gestion.",
+          text: "Pour votre logement à Solenzara ou sur la commune de Sari-Solenzara, précisez le lieu-dit, les conditions d’accès et la remise des clés. Nous confirmons le secteur couvert et les passages possibles à partir de ces informations, avant de convenir de la gestion.",
         },
         {
           title: "Organiser les rotations",
@@ -203,11 +199,10 @@ export const pages: Record<Locale, PageContent[]> = {
       description:
         "Gestion de location à Pinarello et Sainte-Lucie-de-Porto-Vecchio, sur le littoral de Zonza : annonces, voyageurs et suivi du logement. Secteur à confirmer.",
       eyebrow: "Pinarello · Sainte-Lucie-de-Porto-Vecchio · Zonza",
-      heading: "Votre maison à Pinarello. Notre équipe pour la location.",
+      heading: "Votre maison",
+      accent: "à Pinarello.",
       intro:
-        "Vous souhaitez louer votre maison tout en gardant des moments pour votre famille ? Nous suivons l’annonce, les réservations, les voyageurs et la préparation du logement dans le cadre de la gestion complète. Vos périodes personnelles s’organisent selon le calendrier et les modalités convenus.",
-      image: "casa_verde",
-      imageAlt: "Casa Verde, à Pinarello, Zonza",
+        "À Zonza et à Pinarello, notre équipe familiale gère votre location autour de vos propres séjours. Nous tenons le calendrier, préparons la maison et veillons sur vos voyageurs.",
       sections: [
         {
           title: "Préciser où se trouve votre maison",
@@ -267,11 +262,10 @@ export const pages: Record<Locale, PageContent[]> = {
       description:
         "Votre location de courte durée à Lecci ou Saint-Cyprien, en Corse : annonces, réservations, accueil, ménage et linge. Gestion complète avec Inastia.",
       eyebrow: "Lecci · Saint-Cyprien · Corse-du-Sud",
-      heading: "Votre conciergerie à Lecci et Saint-Cyprien, en Corse.",
+      heading: "De Lecci",
+      accent: "à Saint-Cyprien.",
       intro:
-        "Préparer l’annonce, répondre aux voyageurs et organiser la maison entre deux séjours : nous réunissons ces tâches dans notre gestion complète à Lecci et Saint-Cyprien. Vous n’avez plus à en coordonner chaque étape. Les prestations et leurs coûts sont définis ensemble.",
-      image: "villa_amichi",
-      imageAlt: "Villa d’Amichi, une maison du portfolio Inastia à Pinarello",
+        "Vous louez votre maison quelques semaines ou toute la saison ? Nous gérons les réservations et les arrivées, puis organisons le ménage et le linge entre les séjours.",
       sections: [
         {
           title: "Saint-Cyprien, à Lecci : préciser le secteur de votre location",
@@ -341,11 +335,10 @@ export const pages: Record<Locale, PageContent[]> = {
       description:
         "Gestion complète de location à Ghisonaccia, Ventiseri et Prunelli-di-Fiumorbo : annonce, voyageurs et suivi local avec Inastia.",
       eyebrow: "Ghisonaccia · Ventiseri · Prunelli-di-Fiumorbo",
-      heading: "Un relais près de Ghisonaccia pour votre location.",
+      heading: "Autour de",
+      accent: "Ghisonaccia.",
       intro:
-        "Depuis Travo, à Ventiseri, notre équipe familiale suit les locations autour de Ghisonaccia et de Prunelli-di-Fiumorbo. Notre gestion complète relie l’annonce, les réservations et la coordination locale. Vous gardez un lien direct avec nous pour les informations et les décisions concernant votre maison.",
-      image: "villa_lova",
-      imageAlt: "Cala Lova, une maison du portfolio Inastia à Solenzara",
+        "À Ghisonaccia et Prunelli-di-Fiumorbo, vous échangez directement avec la famille qui gère votre location. Nous suivons votre annonce, vos réservations et votre maison sur place.",
       sections: [
         {
           title: "Depuis Travo : préciser votre secteur autour de Ghisonaccia",
@@ -396,11 +389,10 @@ export const pages: Record<Locale, PageContent[]> = {
       description:
         "Gestion de votre location en Corse de A à Z : annonces, réservations, ménage, linge, clés, assistance voyageurs 24 h/24 et 7 j/7, cautions et dommages.",
       eyebrow: "Gestion complète",
-      heading: "Votre location gérée à 100 %, de A à Z.",
+      heading: "Votre location,",
+      accent: "de A à Z.",
       intro:
-        "De la création des annonces au suivi des dommages, notre équipe familiale prend en charge toutes les étapes de votre location en Corse. Réservations, prix, ménage, linge, clés et assistance voyageurs 24 h/24 et 7 j/7 : vous déléguez la gestion de A à Z. Vous gardez vos séjours personnels, encaissez directement les loyers et validez les dépenses supplémentaires.",
-      image: "villa_amichi",
-      imageAlt: "Villa d’Amichi, à Pinarello, Zonza",
+        "Notre équipe gère vos annonces, vos prix, les séjours et l’entretien courant. Vous choisissez vos dates, encaissez vos loyers et validez les dépenses supplémentaires.",
       sections: [
         {
           title: "Annonces et diffusion",
@@ -534,11 +526,10 @@ export const pages: Record<Locale, PageContent[]> = {
       description:
         "Découvrez Inastia, une entreprise familiale de conciergerie sur la côte orientale de la Corse. Un lien direct avec les propriétaires, une attention au séjour.",
       eyebrow: "L’esprit Inastia",
-      heading: "Des propriétaires à vos côtés pour gérer votre location.",
+      heading: "D’une famille",
+      accent: "à l’autre.",
       intro:
-        "Confier les clés de sa maison, c’est aussi confier son quotidien de location. Propriétaires nous-mêmes, nous avons créé Inastia pour accompagner les propriétaires en Corse. Vous échangez directement avec notre équipe familiale pour organiser la gestion complète et les points qui demandent votre décision.",
-      image: "casa_verde",
-      imageAlt: "Casa Verde, une maison accompagnée par Inastia à Pinarello",
+        "Nous aussi, nous sommes propriétaires en Corse. Nous avons créé Inastia pour que vous puissiez parler directement aux personnes qui prennent soin de votre maison.",
       sections: [
         {
           title: "Notre équipe suit l’annonce et les réservations",
@@ -584,11 +575,10 @@ export const pages: Record<Locale, PageContent[]> = {
       description:
         "Un premier audit gratuit pour préparer la gestion complète de votre location en Corse. Rappel sous 24 h selon vos disponibilités, sans prévision de revenus.",
       eyebrow: "Audit gratuit",
-      heading: "Identifiez les priorités avant de déléguer votre location.",
+      heading: "Votre audit",
+      accent: "gratuit.",
       intro:
-        "Vous préparez une première location ou souhaitez passer le relais ? L’audit gratuit vous aide à identifier les points à préparer, les informations manquantes et les prochaines étapes possibles. Nous vous rappelons sous 24 h, selon vos disponibilités, pour commencer l’échange sur votre logement. L’analyse est qualitative, sans prévision de revenus.",
-      image: "villa_amichi",
-      imageAlt: "Villa d’Amichi, à Pinarello, Zonza",
+        "Avant une première location ou une reprise de gestion, faisons le point sur votre maison. Nous vous rappelons sous 24 h, selon vos disponibilités, pour ce premier échange.",
       sections: [
         {
           title: "1. Présentez votre bien et votre projet",
@@ -652,11 +642,10 @@ export const pages: Record<Locale, PageContent[]> = {
       description:
         "Own a home in Porto-Vecchio? Full holiday rental management: listings, guests, cleaning and linen. Plan your first rental or a management handover.",
       eyebrow: "Porto-Vecchio",
-      heading: "Holiday rental management for your Porto-Vecchio home.",
+      heading: "Your rental",
+      accent: "in Porto-Vecchio.",
       intro:
-        "Listings, bookings, guest messages and property visits need regular attention, even when you are away. Our family team provides full management in Porto-Vecchio. You choose your own stays and approve additional work. We coordinate the day-to-day tasks.",
-      image: "villa_amichi",
-      imageAlt: "Villa d’Amichi, an Inastia portfolio home in Pinarello",
+        "Choose the weeks you want to spend at home. Our family team looks after bookings, welcomes guests and prepares the property between stays.",
       sections: [
         {
           title: "Porto-Vecchio: identify your property and its access",
@@ -726,15 +715,14 @@ export const pages: Record<Locale, PageContent[]> = {
       description:
         "Holiday rental management in Solenzara and Sari-Solenzara: listings, guests and changeovers. We review the exact area and property access with you.",
       eyebrow: "Solenzara · Sari-Solenzara",
-      heading: "Delegate your entire Solenzara holiday rental.",
+      heading: "Your rental",
+      accent: "in Solenzara.",
       intro:
-        "Own a house or villa in Solenzara? Our full management brings together listing creation and distribution, pricing and calendar management, bookings, guest communication and local coordination. You keep a direct link with our team for decisions about your property.",
-      image: "villa_lova",
-      imageAlt: "Cala Lova in Cala d’Oro, Solenzara",
+        "We take care of your listing and every stay, right through to the key handover. Tell us the exact location and how to get in so we can confirm coverage in Sari-Solenzara.",
       sections: [
         {
           title: "Solenzara and Cala d’Oro: start with the exact address",
-          text: "The photograph on this page shows Cala Lova, a portfolio home in Cala d’Oro, Solenzara. For your own property in Solenzara or the municipality of Sari-Solenzara, specify the locality, access arrangements and key handover. We use these details to confirm coverage and possible visits before agreeing management.",
+          text: "For your property in Solenzara or the municipality of Sari-Solenzara, specify the locality, access arrangements and key handover. We use these details to confirm coverage and possible visits before agreeing management.",
         },
         {
           title: "Coordinate each changeover",
@@ -786,11 +774,10 @@ export const pages: Record<Locale, PageContent[]> = {
       description:
         "Rental management in Pinarello and Sainte-Lucie-de-Porto-Vecchio, on Zonza’s coast: listings, guests and property care. Exact coverage confirmed with you.",
       eyebrow: "Pinarello · Sainte-Lucie-de-Porto-Vecchio · Zonza",
-      heading: "Your Pinarello home. Our team for the rental.",
+      heading: "Your home",
+      accent: "in Pinarello.",
       intro:
-        "Want to rent out your home while keeping time there with your family? We manage the listing, bookings, guest communication and property preparation as part of full management. Your personal stays are arranged within the agreed calendar and terms.",
-      image: "casa_verde",
-      imageAlt: "Casa Verde in Pinarello, Zonza",
+        "In Zonza and Pinarello, we plan bookings around your own stays, keep the calendar up to date and look after the home and your guests.",
       sections: [
         {
           title: "Tell us exactly where your home is",
@@ -850,11 +837,10 @@ export const pages: Record<Locale, PageContent[]> = {
       description:
         "Your short-term rental in Lecci or Saint-Cyprien, Corsica: listings, bookings, guest arrivals, cleaning and linen. Full management with Inastia.",
       eyebrow: "Lecci · Saint-Cyprien · Southern Corsica",
-      heading: "Rental management in Lecci and Saint-Cyprien, Corsica.",
+      heading: "From Lecci",
+      accent: "to Saint-Cyprien.",
       intro:
-        "Preparing the listing, responding to guests and arranging the home between stays: we bring these tasks together in full management in Lecci and Saint-Cyprien. You no longer have to coordinate each step. We agree the services and costs together.",
-      image: "villa_amichi",
-      imageAlt: "Villa d’Amichi, an Inastia portfolio home in Pinarello",
+        "Renting your home for a few weeks or the whole season? Our family team takes care of bookings and arrivals, then arranges cleaning and fresh linen between stays.",
       sections: [
         {
           title: "Saint-Cyprien in Lecci: locate your rental precisely",
@@ -924,11 +910,10 @@ export const pages: Record<Locale, PageContent[]> = {
       description:
         "Full rental management in Ghisonaccia, Ventiseri and Prunelli-di-Fiumorbo: listings, guests and local coordination with Inastia.",
       eyebrow: "Ghisonaccia · Ventiseri · Prunelli-di-Fiumorbo",
-      heading: "Local support for your rental near Ghisonaccia.",
+      heading: "Around",
+      accent: "Ghisonaccia.",
       intro:
-        "Based in Travo, Ventiseri, our family team looks after rentals around Ghisonaccia and Prunelli-di-Fiumorbo. Full management connects your listing, bookings and local coordination. You keep a direct link with us for updates and decisions about your home.",
-      image: "villa_lova",
-      imageAlt: "Cala Lova, an Inastia portfolio home in Solenzara",
+        "In Ghisonaccia and Prunelli-di-Fiumorbo, you can speak directly to the family managing your rental. We look after your listing, bookings and property.",
       sections: [
         {
           title: "Based in Travo: identify your area around Ghisonaccia",
@@ -979,11 +964,10 @@ export const pages: Record<Locale, PageContent[]> = {
       description:
         "Rental management in Corsica from start to finish: listings, bookings, cleaning, linen, keys, 24/7 guest assistance, deposits and damage follow-up.",
       eyebrow: "Full rental management",
-      heading: "100% rental management, from start to finish.",
+      heading: "Your rental,",
+      accent: "in our care.",
       intro:
-        "From creating listings to following up on damage, our family team handles every stage of your Corsican rental. Bookings, pricing, cleaning, linen, keys and 24/7 guest assistance: you hand over management from start to finish. You keep your own stays, receive rental payments directly and approve additional spending.",
-      image: "villa_amichi",
-      imageAlt: "Villa d’Amichi in Pinarello, Zonza",
+        "We manage your listings, rates, bookings and routine care. You choose your own dates, receive rent directly and approve extra costs.",
       sections: [
         {
           title: "Listings and distribution",
@@ -1117,11 +1101,10 @@ export const pages: Record<Locale, PageContent[]> = {
       description:
         "Meet Inastia, a family-run concierge on Corsica’s east coast. Direct relationships with owners and thoughtful attention to every stay.",
       eyebrow: "The Inastia approach",
-      heading: "Fellow owners, here to manage your rental.",
+      heading: "From one family",
+      accent: "to another.",
       intro:
-        "Handing over your keys also means handing over the day-to-day work of a rental. As owners ourselves, we created Inastia to support homeowners in Corsica. You speak directly with our family team about full management and the matters that need your decision.",
-      image: "casa_verde",
-      imageAlt: "Casa Verde, a home supported by Inastia in Pinarello",
+        "We own homes in Corsica too. We started Inastia so you can speak directly to the people looking after your home.",
       sections: [
         {
           title: "Our team manages the listing and bookings",
@@ -1167,11 +1150,10 @@ export const pages: Record<Locale, PageContent[]> = {
       description:
         "A free review to prepare full management of your Corsican rental. We call back within 24 hours at a time that suits you. The review excludes income forecasts.",
       eyebrow: "Free rental review",
-      heading: "Identify what to prepare before handing over your rental.",
+      heading: "Your free",
+      accent: "property review.",
       intro:
-        "Preparing your first rental or ready to hand over an existing one? The free review helps identify what needs preparation, missing information and possible next steps. We call you back within 24 hours, taking your availability into account, to begin discussing your home. The review is qualitative, without an income forecast.",
-      image: "villa_amichi",
-      imageAlt: "Villa d’Amichi in Pinarello, Zonza",
+        "Getting ready for your first booking or changing managers? We’ll call you within 24 hours at a time that suits you for an initial conversation about your property.",
       sections: [
         {
           title: "1. Tell us about your home and plans",

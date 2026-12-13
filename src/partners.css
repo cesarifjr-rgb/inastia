@@ -18,9 +18,9 @@
 .partners-hero-copy .breadcrumb { margin-bottom: 47px; }
 .partners-hero-copy > .eyebrow { font-size: 13px; letter-spacing: .13em; display: flex; gap: 10px; align-items: center; }
 .partners-dot { width: 7px; height: 7px; background: var(--blue); border-radius: 50%; }
-.partners-hero h1 { font-size: clamp(43px, 3.7vw, 60px); line-height: 1.08; letter-spacing: -.035em; margin: 23px 0 26px; text-wrap: balance; }
+.partners-hero h1 { font-size: clamp(52px, 5.35vw, 86px); line-height: 1.08; letter-spacing: -.035em; margin: 23px 0 26px; text-wrap: balance; }
 .partners-hero h1 em { display: inline; font-family: var(--display); font-style: italic; font-weight: 400; letter-spacing: -.035em; }
-.partners-lead { max-width: 430px; font-size: 16px; line-height: 1.8; color: var(--muted); }
+.partners-lead { max-width: 460px; font-size: 18px; line-height: 1.6; color: var(--muted); }
 .partners-hero-help { max-width: 450px; font-size: 13px; line-height: 1.8; color: var(--muted); margin-top: 17px; }
 .partners-hero-actions { display: flex; gap: 25px; flex-wrap: wrap; align-items: center; margin-top: 29px; }
 .partners-discover { font-size: 14px; display: flex; align-items: center; gap: 16px; padding: 10px 0; border-bottom: 1px solid var(--line); }

@@ -1,11 +1,12 @@
+import { find } from "./dom.ts";
 import { initAdsConsent } from "./ads.ts";
 import { initMotion } from "./motion.ts";
 import { initMobileContact } from "./mobile-contact.ts";
 
-const toggle = document.querySelector<HTMLButtonElement>(".menu-toggle");
-const menu = document.querySelector<HTMLElement>("#mobile-menu");
-const main = document.querySelector<HTMLElement>("main");
-const footer = document.querySelector<HTMLElement>(".site-footer");
+const toggle = find<HTMLButtonElement>(".menu-toggle");
+const menu = find<HTMLElement>("#mobile-menu");
+const main = find<HTMLElement>("main");
+const footer = find<HTMLElement>(".site-footer");
 
 function closeMenu(returnFocus = false): void {
   if (!toggle || !menu) return;
@@ -15,7 +16,7 @@ function closeMenu(returnFocus = false): void {
   document.body.classList.remove("menu-open");
   if (main) main.inert = false;
   if (footer) footer.inert = false;
-  if (returnFocus) toggle.focus();
+  if (returnFocus) toggle.focus({ preventScroll: true });
 }
 
 toggle?.addEventListener("click", () => {
@@ -30,7 +31,8 @@ toggle?.addEventListener("click", () => {
   document.body.classList.add("menu-open");
   if (main) main.inert = true;
   if (footer) footer.inert = true;
-  menu.querySelector<HTMLAnchorElement>("a")?.focus();
+  menu.scrollTop = 0;
+  menu.querySelector<HTMLAnchorElement>("a")?.focus({ preventScroll: true });
 });
 
 menu?.addEventListener("click", (event) => {
@@ -72,7 +74,7 @@ document.addEventListener("keydown", (event) => {
 matchMedia("(min-width:1024px)").addEventListener("change", (event) => {
   if (event.matches) closeMenu();
 });
-const services = document.querySelector<HTMLDetailsElement>(".service-menu");
+const services = find<HTMLDetailsElement>(".service-menu");
 if (services) {
   document.addEventListener("click", event => {
     if (!(event.target instanceof Element) || !event.target.closest(".service-menu summary")) services.open = false;
@@ -87,6 +89,15 @@ if (services) {
     }
   });
 }
+// Only a focused or hovered coastal print has a matching destination.
+window.addEventListener("pageswap", ({ viewTransition, activation }) => {
+  if (!viewTransition) return;
+  const print = find<HTMLAnchorElement>(".zone-list a:is(:hover,:focus)");
+  if (!print || print.href !== activation?.entry.url || document.documentElement.dataset.motion !== "running") {
+    viewTransition.ready.catch(() => {});
+    viewTransition.skipTransition();
+  }
+});
 initAdsConsent();
 initMotion();
 initMobileContact();

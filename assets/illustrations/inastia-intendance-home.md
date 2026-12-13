@@ -1,10 +1,7 @@
 # Illustration de la page Intendance
 
-Création originale générée le 25 septembre 2026 avec l’outil intégré imagegen, à la demande du propriétaire du site. Maison corse imaginaire ; elle ne représente pas un logement du portfolio.
+Gouache numérique créée avec ImageGen pour Inastia le 13 décembre 2026. Une porte s’ouvre sur la mer. Le porte-clés d’Inastia est suspendu à la poignée. La scène évoque l’arrivée dans une résidence secondaire imaginaire.
 
-Source : `inastia-intendance-home.png` (1122 × 1402 px).
-Variantes web : AVIF et WebP en 480, 800 et 1122 px, générées par `scripts/render-intendance-home.ts`.
+L’image source `inastia-intendance-home.png` mesure 1122 × 1402 pixels. Le script `scripts/render-intendance-home.ts` prépare les variantes AVIF et WebP de 480, 800 et 1122 pixels de large. Le texte alternatif reste bilingue.
 
-## Prompt utilisé
-
-Use case: illustration-story. Asset type: premium editorial hero illustration for Inastia's second-home care page in Corsica. Create an exquisite hand-painted gouache painting in a vertical 4:5 composition, full bleed with no border. Show a beautifully cared-for, imagined Corsican stone house from its sunlit entrance courtyard: pale warm limestone facade, terracotta tiled roof, elegant sage green shutters opened around tall French doors, light ivory linen curtains and a welcoming glimpse of a serene interior. The house entrance is central and fully visible, with a small stone stair, terracotta pots of rosemary and white flowers, silver-leaved olive branches framing the scene, a neat Mediterranean garden, and a subtle glimpse of sea and Corsican hills in the distance at the right. A discreet small wooden console near the doorway holds a plain closed envelope and brass house keys, suggesting thoughtful care and a home ready for its owners. Keep the entrance and upper facade within the central 60 percent: this painting will sit inside an arched image frame, and may be cropped from 4:5 to square or narrower portrait. Leave the lower-left quarter simple, with warm paving and dappled shadows, for a website card placed over the image. Refined understated architecture, strong sense of welcome and calm, softly luminous late-afternoon light, delicate olive-tree shadows, rich painterly texture and fine expressive gouache brushwork. A cohesive palette of ivory, honey-colored stone, muted sage, terracotta and soft marine blue. Luxurious illustrated travel-journal aesthetic, clearly a painting, not a photograph or a property listing. No pool, no people, no text, no lettering, no logos, no signs, no watermark, no collage, no UI, no thick cartoon outlines. Deliver only the painting.
+La version antérieure et sa notice sont conservées dans l’historique au commit `1f1bd78`.
