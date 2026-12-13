@@ -1,0 +1,149 @@
+// Enhanced only once a reader reaches the book. Native radios also work offline.
+import { lightData } from "./strips.ts";
+import { find } from "./dom.ts";
+import { enableDrag } from "./key-client.ts";
+import { settleBook, turn } from "./page-turn.ts";
+
+const key = find(".key-object");
+if (key) enableDrag(key);
+
+const root = find("#histoire")!;
+// Warm the other stills only as the reader approaches the illustrations.
+root.removeAttribute("data-album");
+const spread = [...root.querySelectorAll<HTMLElement>(".spread")];
+const choices = [...root.querySelectorAll<HTMLInputElement>("input")];
+const motion = () => document.documentElement.dataset.motion === "running";
+const chosen = () => choices.findIndex(input => input.checked);
+let selected = chosen();
+
+const films = spread.map(page => find<HTMLVideoElement>("video", page)!);
+const near = new Set<Element>();
+const paused = new Set<HTMLVideoElement>();
+const requested = new Set<HTMLVideoElement>();
+const screen = find<HTMLDialogElement>("#cinema")!;
+let away = false;
+let timer: number | undefined;
+let turning = 0;
+function sync(): void {
+  clearTimeout(timer);
+  const film = films[selected]!;
+  const active = !away && !screen.open && !document.hidden && !document.body.classList.contains("menu-open");
+  for (const movie of films) {
+    if (!movie.paused && (movie !== film || !active || !near.has(movie))) movie.pause();
+  }
+  if (active && near.has(film) && film.paused && !film.ended && !paused.has(film)
+    && (requested.has(film) || motion() && !lightData)) {
+    // A quick scroll past the book must not trigger a download.
+    timer = window.setTimeout(() => { void film.play().catch(() => {}); }, Math.max(turning - performance.now(), film.readyState ? 80 : 390));
+  }
+}
+const visible = new IntersectionObserver(entries => {
+  for (const entry of entries) {
+    if (entry.isIntersecting && entry.intersectionRatio >= .23) near.add(entry.target);
+    else near.delete(entry.target);
+  }
+  sync();
+}, { rootMargin:"-74px 0px -12px", threshold:[0,.23] });
+
+films.forEach((film, i) => {
+  const button = find<HTMLButtonElement>("button", spread[i])!;
+  const label = (): void => {
+    button.textContent = (film.ended ? button.dataset.again : film.paused ? button.dataset.start : button.dataset.stop)!;
+  };
+  button.hidden = false;
+  label();
+  button.onclick = () => {
+    clearTimeout(timer);
+    if (!film.paused) {
+      paused.add(film);
+      requested.delete(film);
+      film.pause();
+    } else {
+      paused.delete(film);
+      requested.add(film);
+      void film.play().catch(label);
+    }
+  };
+  // WebKit can report the first frame again when a paused player comes
+  // back on screen. Return it to the frame the reader chose to keep.
+  let bookmark = 0;
+  film.ontimeupdate = () => {
+    if (film.paused && film.currentTime === 0 && bookmark > 0 && film.readyState >= 1) {
+      const resume = bookmark;
+      bookmark = 0;
+      film.currentTime = resume;
+    }
+  };
+  film.onplay = () => { bookmark = 0; label(); };
+  film.onplaying = () => {
+    if (!film.classList.contains("exposed")) {
+      film.classList.add("exposed");
+      if (motion() && !lightData) film.animate?.([{opacity:0},{opacity:1}], {duration:180});
+    }
+    label();
+  };
+  film.onpause = () => { bookmark = film.ended ? 0 : film.currentTime; label(); };
+  film.onended = () => { bookmark = 0; requested.delete(film); label(); };
+  film.onerror = () => { film.classList.remove("exposed"); button.hidden = true; };
+  visible.observe(film);
+
+  const next = find<HTMLLabelElement>(".prose label", spread[i]);
+  if (next) {
+    const advance = document.createElement("button");
+    advance.type = "button";
+    advance.className = next.className;
+    advance.append(...next.childNodes);
+    next.replaceWith(advance);
+    advance.onclick = () => {
+      const input = choices[i+1]!;
+      input.click();
+      input.focus({preventScroll:true});
+      if (input.getBoundingClientRect().top < 80) {
+        root.scrollIntoView({behavior:motion() ? "smooth" : "instant"});
+      }
+    };
+  }
+});
+
+root.onchange = () => {
+  const old = selected;
+  selected = chosen();
+  if (old === selected || !spread[selected]) return;
+  const move = !!motion() && !lightData;
+  turning = performance.now() + (move ? 640 : 0);
+  sync();
+  turn(spread[old]!, spread[selected]!, selected > old, move);
+};
+
+// Keep a normal vertical scroll. A horizontal swipe over a picture turns one page.
+for (const page of spread) {
+  const picture = find("figure", page)!;
+  picture.style.touchAction = "pan-y pinch-zoom";
+  picture.ondragstart = () => false;
+  picture.onpointerdown = e => {
+    if (!e.isPrimary || e.button || !picture.setPointerCapture) return;
+    picture.setPointerCapture(e.pointerId);
+    picture.onpointerup = end => {
+      const dx = end.clientX - e.clientX;
+      const dy = end.clientY - e.clientY;
+      if (Math.abs(dx) > Math.max(36, 1.5 * Math.abs(dy))) choices[selected - Math.sign(dx)]?.click();
+    };
+    picture.onlostpointercapture = () => { picture.onpointerup = null; };
+  };
+}
+window.addEventListener("resize", settleBook);
+
+const menu = new MutationObserver(sync);
+menu.observe(document.body, { attributes:true, attributeFilter:["class"] });
+document.addEventListener("visibilitychange", sync);
+screen.addEventListener("toggle", sync);
+window.addEventListener("inastia:motion", () => {
+  if (!motion()) {
+    settleBook();
+    requested.clear();
+    films.forEach(movie => movie.pause());
+  }
+  sync();
+});
+window.addEventListener("pagehide", () => { away = true; settleBook(); sync(); });
+window.addEventListener("pageshow", () => { away = false; selected = chosen(); sync(); });

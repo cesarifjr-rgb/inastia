@@ -12,7 +12,7 @@ export function enableDrag(key: HTMLElement): void {
   key.onpointerdown = event => {
     if (!event.isPrimary || event.button !== 0) return;
     dragged = false;
-    if (document.documentElement.dataset.motion !== "running") return;
+    if (!key.classList.contains("ready") || document.documentElement.dataset.motion !== "running") return;
     const start = event.clientX;
     const width = key.offsetWidth;
     key.setPointerCapture(event.pointerId);

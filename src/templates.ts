@@ -39,7 +39,7 @@ export function document(options: DocumentOptions): string {
   const share = `https://inastia.fr/images/inastia-share${locale === "en" ? "-en" : ""}.png`;
   const pageStyles: Record<string, string[]> = {
     about: ["article", "film"],
-    "": ["guestbook", "home", "key", "management-art", "pricing", "takeaway"],
+    "": ["guestbook", "home", "album", "key", "management-art", "pricing", "takeaway"],
     "gestion-airbnb-corse-du-sud": ["article", "management", "management-art", "pricing", "takeaway"],
     "intendance-residence-secondaire-corse": ["intendance"],
     partenaires: ["partners"],
@@ -56,6 +56,7 @@ export function document(options: DocumentOptions): string {
     "": "entries/home",
     "gestion-airbnb-corse-du-sud": "entries/management",
     contact: "entries/contact",
+    about: "entries/about",
     "intendance-residence-secondaire-corse": "entries/owners",
     partenaires: "entries/partners",
     "premiere-mise-en-location-corse": "entries/first-rental",

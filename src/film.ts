@@ -29,13 +29,20 @@ export function filmSpread(locale: Locale): string {
     <div>
       <p class="eyebrow">${t(locale, "Le film · 30 s", "Short film · 30 s")}</p>
       <h2 id="short-title">${t(locale, "Le livre <em>des arrivées.</em>", "The book <em>of arrivals.</em>")}</h2>
-      <p>${t(locale, "Une clé qu’on tourne, un appel auquel on répond, du linge frais dans la chambre. On a fait tenir une journée à la conciergerie entre les pages d’un livre.", "A turn of a key, a call answered, fresh linen in the bedroom. We tucked a day at Inastia between the pages of a book.")}</p>
+      <p>${t(locale, "Du premier café avec le propriétaire au sourire de la voyageuse, suivez la clé au ruban rouge dans ce court métrage d’animation sans paroles.", "Follow the key on a red ribbon from the owner’s first cup of coffee to a guest’s smile in this animated short without dialogue.")}</p>
       <details><summary>${t(locale, "Description du film", "Film description")}</summary>
-        <p id="recit">${t(locale, "Sur quelques notes de cordes pincées, un livre bleu s’ouvre. Les murs d’une maison de papier se dressent. On entend les vagues. Un voilier glisse devant les façades du port.", "A blue book opens to the sound of plucked strings. The walls of a paper house rise up. Waves break as a sailboat passes the houses on the harbour.")}</p>
-        <p>${t(locale, "Un cliquetis de métal. La clé dorée d’une boîte à musique entraîne le décor. La porte et les bagages laissent place à un comptoir. Le téléphone sonne. Des serviettes se posent l’une après l’autre. La chambre pivote, le lit est fait.", "Metal clicks. The golden key of a music box sets the scene turning. The door and suitcases give way to a reception desk. The phone rings. Folded towels land one after the other. The room turns and the bed is made.")}</p>
-        <p>${t(locale, "La mer se fait entendre à nouveau. Sous la lune, la tour éclaire le port. Les murs de la maison se replient et la couverture se referme sur le nom d’Inastia. La dernière note s’éteint. Le film est sans paroles.", "The sound of the sea returns. By moonlight the tower lights the harbour. The house folds flat and the book closes to reveal the Inastia name. The last note fades. There is no dialogue.")}</p>
+        <p id="recit">${t(locale, "Sur quelques notes de cordes pincées, un livre bleu s’ouvre. Une maison de papier se déplie entre les montagnes et la mer.", "A blue book opens to the sound of plucked strings. A paper house unfolds between the mountains and the sea.")}</p>
+        <p>${t(locale, "Sur la terrasse, la concierge au foulard rouge montre au propriétaire où signer. On entend la pointe du stylo sur le contrat. Ils lèvent les yeux et se sourient. Une clé dorée repose entre deux cafés.", "On the terrace, the concierge in a red scarf shows the owner where to sign. The pen scratches across the contract. They look up and smile at each other. A golden key lies between two cups of coffee.")}</p>
+        <p>${t(locale, "Au bureau, un homme tape l’annonce sur son clavier. À l’écran, il choisit la photo des deux cafés face à la mer. Dans la chambre, une femme en gants jaunes nettoie la vitre. Son visage apparaît à travers la mousse.", "In the office, a man types up the listing. He selects a picture of the two coffees overlooking the sea. In the bedroom, a woman in yellow gloves wipes the window. Her face comes into view as the suds clear.")}</p>
+        <p>${t(locale, "Devant la porte bleue, la même concierge accueille une voyageuse. La clé tinte en passant d’une main à l’autre. Sur la dernière page, le propriétaire est revenu prendre le café en famille. La maison se replie et le livre se referme sur le nom d’Inastia. La dernière note s’éteint.", "At the blue door, the same concierge greets a guest. The key chimes as it passes from one hand to the other. On the last page, the owner is back home for coffee with family. The house folds flat and the book closes to reveal the Inastia name. The last note fades.")}</p>
       </details>
     </div>
-    ${player(locale,true)}
+    <div class="screening">
+      ${player(locale,true)}
+      <button type="button" hidden>
+        <svg viewBox="0 0 48 48" aria-hidden="true" fill="currentColor"><path d="M19 14v20l15-10z"/></svg>
+        ${t(locale, "Voir le film", "Play the film")}
+      </button>
+    </div>
   </div></section>`;
 }

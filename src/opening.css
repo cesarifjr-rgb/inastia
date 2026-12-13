@@ -115,7 +115,8 @@ body:not(.menu-open) .site-header { background: var(--tint); color:var(--pigment
 }
 .opening .postcard { width:95%; max-width:620px; margin:0; }
 .opening .stamp figcaption { font-size:clamp(18px,1.8vw,30px); }
-.piece-table::before { inset:74% -6% -7%; }
+.piece-table::before, .piece-saison::before { inset:73% 1% 6%; }
+.piece-cloche::before { inset:80% 5% -5%; }
 .piece-metiers::before { inset:71% 0 0; }
 .piece-lettre { width: min(78%,310px); margin-top: .7em; }
 .piece-lettre::before { bottom: -4%; }
@@ -152,6 +153,7 @@ body:not(.menu-open) .site-header { background: var(--tint); color:var(--pigment
   }
   .opening h1 br { display:none; }
   .opening h1 em { display:inline; }
+  .first-hero h1 em { display:block; }
   .opening h1 br + em::before { content:" "; }
   .opening .sculpture,.opening .postcard {
     align-self:center;

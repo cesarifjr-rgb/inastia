@@ -31,7 +31,7 @@
 [data-page=home] .desktop-nav > a:nth-last-child(2) { margin-left: auto; }
 .home-hero {
   --room: max(526px,100svh - var(--header) - var(--notice));
-  --exhibit: min(77vw,(var(--room) - 102px) * 1.414);
+  --exhibit: min(77vw,(var(--room) - 102px) * 1.386);
   --ink-light: #ffe088;
   position: relative;
   display: grid;
@@ -51,12 +51,12 @@
 }
 .home-hero::before { background: linear-gradient(transparent, var(--dusk)); }
 .home-hero::after { background: url(/images/grain.webp); opacity: .124; }
-.hero-main { display: grid; padding-top: clamp(12px,1.55svh,24px); align-items: center; justify-items: center; }
+.hero-main { display: grid; padding-top: clamp(12px,1.55svh,24px); place-items: center; }
 .hero-copy { position: relative; width: var(--exhibit); }
 .hero-copy h1 { font: 440 20px/1.1 var(--display); text-align: center; letter-spacing: -.025em; }
 .hero-heading { display: none; }
 .hero-accent { display: block; margin: 0 auto; width: 91%; color: var(--type); rotate: -1.25deg; }
-.theatre { margin-top: -8.1%; position: relative; aspect-ratio: 1672 / 941; }
+.theatre { margin-top: -6.9%; position: relative; aspect-ratio: 1672 / 941; }
 .theatre::before {
   position: absolute;
   content: "";
@@ -108,6 +108,7 @@
   letter-spacing: .17em;
   text-transform: uppercase;
   writing-mode: vertical-rl;
+  white-space:nowrap;
 }
 .book-spine b { font-weight: inherit; }
 .hospitality-illustration { width: 34px; height: auto; }
@@ -205,10 +206,8 @@ html[data-motion=running] .scroll-cue:hover svg { translate: 0 3px; }
   [data-page=home] .header-inner .wordmark > span { left: 56%; }
 }
 @media (max-width:1023px) {
-  .home-hero { --exhibit: min(87vw,(var(--room) - 110px) * 1.41); }
-  .hero-description { font-size: 15px; }
+  .home-hero { --exhibit: min(87vw,(var(--room) - 112px) * 1.41); }
   .hero-actions .button { padding-inline: 15px; font-size: 14px; gap: 10px; }
-  .hero-bottom { margin-top: 0; }
   [data-page=home] .header-inner .plate { display:none; }
   [data-page=home] .header-inner .wordmark { min-width: 285px; }
   .book-spine { left: 10px; }
@@ -239,7 +238,7 @@ html[data-motion=running] .scroll-cue:hover svg { translate: 0 3px; }
   .hero-copy { grid-row: 1; min-width: 0; }
   .hero-heading { display: block; font-size: clamp(16px,4.85vw,26px); margin-bottom: 1.8svh; }
   .hero-accent { width: 88%; }
-  .theatre { margin-top: -6.9%; }
+  .theatre { margin-top: -6.2%; }
   .flyway i { top: 39%; left: 1%; width: 12%; }
   .flyway i:nth-child(2) { display:none; }
   .flyway i:nth-child(3) { top: 32%; left: 88%; width: 10%; }
@@ -253,9 +252,8 @@ html[data-motion=running] .scroll-cue:hover svg { translate: 0 3px; }
   }
   .hero-actions { grid-row: 3; }
   .hero-actions .button { min-height: 49px; padding-inline: 24px; font-size: 15px; gap: 19px; }
-  .book-spine { grid-area: 4/1; justify-self: start; }
   .book-spine, .cape-controls { position: static; translate: none; }
-  .book-spine { writing-mode: initial; min-height:44px; font-size:14px; letter-spacing:0; text-transform:none; gap:7px; }
+  .book-spine { grid-area: 4/1; justify-self: start; writing-mode: initial; min-height:44px; font-size:14px; letter-spacing:0; text-transform:none; gap:7px; }
   .hospitality-illustration { width: 22px; }
   .book-spine .motion-icon { width:17px; height:17px; border:0; order:1; }
   .scroll-cue { grid-area: 4/1/5/3; font-size: 0; gap:0; }
@@ -298,26 +296,17 @@ html[data-motion=running] .scroll-cue:hover svg { translate: 0 3px; }
 }
 
 /* Owner journeys and the service spread */
-.home-rental-paths, .home-service-summary, .home-rental-paths a {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 26px;
+.home-rental-paths,.home-service-summary {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:5%;
 }
-.home-rental-paths { padding-block: 12px; gap: 5%; border-block: 1px solid var(--line); color:var(--ultramarine); }
-.home-rental-paths picture {
-  flex:0 0 clamp(54px,7.6vw,116px);
-  filter:drop-shadow(1px 8px 6px #3920192b);
-}
-.home-rental-paths a svg { margin-left:auto; rotate:-45deg; }
-html[data-motion=running] .home-rental-paths picture { transition: rotate .38s,translate .38s; }
-html[data-motion=running] .home-rental-paths a:is(:hover,:focus-visible) picture { rotate:-5deg; translate:0 -4px; }
-.home-rental-paths a { flex: 1; padding:18px 0; gap:clamp(12px,1.4vw,20px); }
-.home-rental-paths strong { display: block; font: 400 clamp(25px,2.2vw,34px)/1.1 var(--display); letter-spacing: -.024em; }
-.home-rental-paths a > span > span { display: block; margin-top: 6px; color: var(--muted); font-size: 15px; }
-.home-rental-paths a:hover strong { color: var(--sea); }
-.home-rental-paths svg, .zone-list svg { transition: translate .25s; }
-.home-rental-paths a:hover svg, .zone-list a:hover svg { translate: 4px; }
+.home-rental-paths a { flex:1; align-self:stretch; justify-content:space-between; color:var(--ultramarine); padding-block:26px; }
+.home-rental-paths strong { display:block; font:400 clamp(23px,2.2vw,34px)/1.18 var(--display); letter-spacing:-.024em; }
+.home-rental-paths small { display:block; margin-top:5px; color:var(--muted); font-size:15px; }
+.zone-list svg { transition: translate .25s; }
+.zone-list a:hover svg { translate: 4px; }
 .services-section .management-art-section { padding-bottom: 30px; }
 .home-service-summary { padding-block:23px clamp(46px,4vw,72px); border-top: 1px solid var(--line); }
 .home-service-summary p { max-width: 52ch; font-weight:530; color:var(--ultramarine); }
@@ -433,18 +422,8 @@ html[data-motion=running] .relief circle { transition:scale .29s; }
 }
 @media (max-width: 899px) {
   .home-service-summary { flex-direction: column; align-items: flex-start; gap: 20px; }
-  .home-rental-paths { gap: 30px; }
-  .home-rental-paths > a { gap: 10px; }
-}
-@media (max-width: 760px) {
-  .home-rental-paths { display: block; padding-block: 8px; }
-  .home-rental-paths a { padding-block: 19px; }
-  .home-rental-paths a + a { border-top: 1px solid var(--line); }
-  .home-rental-paths a > span > span { font-size: 14px; }
-  .home-rental-paths strong { font-size: clamp(19px,5.5vw,26px); }
-  .home-rental-paths picture { flex-basis:clamp(48px,15vw,74px); }
-  .home-rental-paths a svg { width:19px; }
-  .home-rental-paths a > span > span { line-height:1.38; }
+  .home-rental-paths { display:grid; align-items:stretch; gap:0; }
+  .home-rental-paths a { padding-block:19px; }
 }
 
 /* Private screening. Leave media and subtitle controls to the device. */

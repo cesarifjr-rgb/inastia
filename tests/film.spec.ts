@@ -59,6 +59,30 @@ for (const prefix of ["", "/en"]) {
     await expect(page.locator("#recit")).toBeVisible();
     await expect(page.locator("#film video")).toHaveJSProperty("paused", true);
   });
+  test(`${lang}: film poster hands off to the native player only on request`, async ({page}) => {
+    await page.setViewportSize(prefix ? { width:390, height:844 } : { width:1440, height:900 });
+    const requests = new Set<string>();
+    page.on("request", request => {
+      const path = new URL(request.url()).pathname;
+      if (path.startsWith("/films/le-livre")) requests.add(path);
+    });
+    await page.goto(about + "#film");
+    const start = page.locator(".screening button");
+    const video = page.locator(".screening video");
+    await expect(start).toBeVisible();
+    await expect(video).toHaveJSProperty("paused",true);
+    expect(requests.size).toBe(0);
+    await video.evaluate((el: HTMLVideoElement) => { el.muted = true; });
+    await start.press("Enter");
+    await expect(start).toBeHidden();
+    await expect(video).toBeFocused();
+    await expect(video).toHaveJSProperty("controls",true);
+    await expect.poll(() => video.evaluate((el: HTMLVideoElement) => el.currentTime)).toBeGreaterThan(0);
+    await expect(video).toHaveJSProperty("duration",30);
+    expect(requests.size).toBe(1);
+    await page.evaluate(() => window.dispatchEvent(new PageTransitionEvent("pagehide",{persisted:true})));
+    await expect(video).toHaveJSProperty("paused",true);
+  });
   test.describe(`${lang}: inline film`, () => {
     test.use({ javaScriptEnabled: false });
     test("can be found and controlled without scripts", async ({page}) => {

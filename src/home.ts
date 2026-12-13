@@ -2,6 +2,7 @@ import type { Locale } from "./content/pages.ts";
 import { arrow, path, t } from "./lib.ts";
 import { contactCallout, faq } from "./components.ts";
 import { projection } from "./film.ts";
+import { album } from "./album.ts";
 import { cape } from "./cape.ts";
 import { keyStories } from "./key.ts";
 import { territory } from "./postcards.ts";
@@ -12,6 +13,11 @@ import { firstRentalSlug } from "./content/first-rental.ts";
 
 export function home(locale: Locale): string {
   const questions = [
+    {
+      id: "processus",
+      question: t(locale, "Comment se passe le premier rendez-vous ?", "What happens at the first meeting?"),
+      answer: t(locale, "Indiquez-nous où se trouve la maison, les réservations à reprendre et vos dates de séjour. Nous vérifions ensemble les accès et vos priorités. Vous recevez le détail des prestations, de la commission et des frais éventuels. La gestion commence avec votre accord.", "Tell us where your home is, which bookings are already in place and when you plan to stay. We review access and your priorities together, then outline our services, commission and any extra costs. Management starts once you agree."),
+    },
     {
       question: t(locale, "Que signifie une gestion complète à 100 % ?", "What does complete management mean?"),
       answer: t(locale, "Vous nous confiez toutes les étapes de la location : annonce, prix, réservations, voyageurs, arrivées et départs, ménage, linge, maintenance et suivi des cautions ou dommages. Inastia organise et suit l’ensemble pour vous. Vous choisissez vos séjours personnels, encaissez directement les loyers et validez les dépenses supplémentaires. Les honoraires de gestion, les frais de séjour et les dépenses du logement sont détaillés séparément.", "You hand over every stage of the rental: listing, pricing, bookings, guests, arrivals and departures, cleaning, linen, maintenance and deposit or damage follow-up. Inastia organises and manages the whole process for you. You choose your own stays, receive rental income directly and approve extra expenses. Management fees, stay-related costs and property expenses are itemised separately."),
@@ -54,32 +60,23 @@ export function home(locale: Locale): string {
     },
     {
       question: t(locale, "Que comprend le premier audit gratuit ?", "What does the free review include?"),
-      answer: t(locale, "Vous faites le point sur votre organisation, votre annonce si elle existe et les priorités à traiter avant de déléguer. L’audit sert à identifier les prochaines étapes et les informations nécessaires à une éventuelle prise en charge. Il est gratuit et qualitatif, sans prévision de revenus. Le rappel sous 24 h, selon vos disponibilités, lance l’échange : ce délai ne concerne pas la restitution complète de l’audit.", "You review your current arrangements, any existing listing and the priorities to address before handing over management. The review identifies next steps and the information needed to consider taking over. It is free and qualitative, without an income forecast. The callback within 24 hours, at a time that suits you, starts the conversation. That time frame does not cover completion of the review."),
+      answer: t(locale, "Vous faites le point sur votre organisation, votre annonce si elle existe et les priorités à traiter avant de déléguer. L’audit sert à identifier les prochaines étapes et les informations nécessaires à une éventuelle prise en charge. Il est gratuit et qualitatif, sans prévision de revenus. Nous vous rappelons sous 24 h, selon vos disponibilités, pour ce premier échange. Ce délai concerne le rappel uniquement.", "You review your current arrangements, any existing listing and the priorities to address before handing over management. The review identifies next steps and the information needed to consider taking over. It is free and qualitative, without an income forecast. The callback within 24 hours, at a time that suits you, starts the conversation. That time frame does not cover completion of the review."),
     },
-  ];
-  const vignette = (name: string) => `<picture aria-hidden="true">
-    <source srcset="/images/maison-${name}-480.avif" type="image/avif">
-    <img src="/images/maison-${name}-480.webp" alt="" height="110" width="110" loading="lazy" decoding="async">
-  </picture>`;
-  const steps = [
-    [t(locale, "Votre maison", "Your property"), t(locale, "Dites-nous où se situe votre bien, quelles dates sont réservées et quand vous aimeriez nous passer le relais.", "Tell us the address, any bookings you already have and when you’d like us to take over.")],
-    [t(locale, "Le premier échange", "Our first conversation"), t(locale, "Nous vérifions ensemble les accès et vos priorités. Pour un audit gratuit, nous vous rappelons sous 24 h, selon vos disponibilités.", "We discuss access and your priorities. For a free review, we’ll call within 24 hours, at a time that suits you.")],
-    [t(locale, "Votre proposition", "Your proposal"), t(locale, "Vous recevez le détail des prestations, de la commission et des frais éventuels. La gestion commence avec votre accord.", "We outline the services, commission and any extra costs. We start managing your rental once you agree.")],
   ];
   return `
   ${cape(locale)}
-  ${keyStories(locale)}
+  ${album(locale)}
   <nav class="container home-rental-paths" aria-label="${t(locale, "Votre projet de location", "Your rental plans")}">
-    <a href="${path(locale, firstRentalSlug)}">${vignette("saison")}<span><strong>${t(locale, "Première mise en location", "Your first holiday rental")}</strong><span>${t(locale, "Préparer votre première saison, étape par étape", "Prepare for your first season, step by step")}</span></span>${arrow}</a>
-    <a href="${path(locale, "gestion-airbnb-corse-du-sud")}#reprise-gestion">${vignette("cloche")}<span><strong>${t(locale, "Logement déjà en location", "Already renting out your property")}</strong><span>${t(locale, "Organiser la transition avec notre équipe", "See how we prepare the management handover")}</span></span>${arrow}</a>
+    <a class="text-link" href="${path(locale, firstRentalSlug)}"><span><strong>${t(locale, "Première mise en location", "Your first holiday rental")}</strong><small>${t(locale, "Préparer votre première saison, étape par étape", "Prepare for your first season, step by step")}</small></span>${arrow}</a>
+    <a class="text-link" href="${path(locale, "gestion-airbnb-corse-du-sud")}#reprise-gestion"><span><strong>${t(locale, "Logement déjà en location", "Already renting out your property")}</strong><small>${t(locale, "Organiser la transition avec notre équipe", "See how we prepare the management handover")}</small></span>${arrow}</a>
   </nav>
   <div class="services-section" id="services"><span id="formules" class="anchor-target" aria-hidden="true"></span><span id="comparaison" class="anchor-target" aria-hidden="true"></span>
     ${managementArt(locale)}
     <div class="container home-service-summary"><p>${t(locale, "Vous gardez vos dates, encaissez vos loyers et décidez des dépenses supplémentaires.", "You choose your dates, receive the rent and approve extra costs.")}</p><a class="text-link" href="${path(locale, "gestion-airbnb-corse-du-sud")}#section-1">${t(locale, "Les sept prestations en détail", "Explore all seven services")}${arrow}</a></div>
   </div>
   ${pricing(locale, false)}
+  ${keyStories(locale)}
   ${territory(locale)}
   <section class="guest-book section"><div class="container">${reviews(locale)}</div></section>
-  <section class="section process-section" id="processus"><div class="container"><div class="section-heading" data-reveal><div><h2>${t(locale, "Du premier appel <em>à la remise des clés.</em>", "From the first call <em>to the key handover.</em>")}</h2></div><a class="text-link" href="${path(locale, "audit-gratuit-potentiel-locatif")}">${t(locale, "Découvrir l’audit gratuit", "Explore our free review")}${arrow}</a></div><ol class="process-list">${steps.map(([title, text], index) => `<li data-reveal><span class="step-index">0${index + 1}</span><div><h3>${title}</h3><p>${text}</p></div></li>`).join("")}</ol><p class="process-note">${t(locale, "L’audit est une analyse qualitative, sans prévision de revenus. Le périmètre, le coût et les modalités de l’accompagnement sont précisés avant de commencer.", "The review is qualitative, not a rental income forecast. Scope, cost and arrangements are specified before work begins.")} <a href="/cgv" lang="fr">${t(locale, "Consulter les CGV", "Read the terms (French)")}</a>.</p></div></section>
-  ${faq(locale, questions)}${contactCallout(locale)}${projection(locale)}`;
+  ${faq(locale, questions)}${contactCallout(locale, "gestion", true)}${projection(locale)}`;
 }

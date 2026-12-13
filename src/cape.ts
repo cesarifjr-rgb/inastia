@@ -31,7 +31,7 @@ export function cape(locale: Locale): string {
           <span class="sr-only">Inastia · </span><span class="hero-heading">${service}</span>
           <span class="hero-accent">${lettering}</span>
         </h1>
-        <div class="theatre" role="img" aria-label="${t(locale, "D’un livre ouvert surgit un port corse en papier. Un voilier rouge et blanc se balance au pied de la tour.", "A paper Corsican harbour rises from an open book. A red and white sailboat rocks below the tower.")}">
+        <div class="theatre" role="img" aria-label="${t(locale, "Dans un livre en relief, un voilier longe une tour corse. Sur la page de droite, une concierge remet une clé à une voyageuse.", "In a pop-up book, a boat sails past a Corsican tower. On the right page a concierge hands a key to a guest.")}">
           <div class="rivage" aria-hidden="true">
             <picture>
               <source type="image/avif" srcset="${srcset("avif")}" sizes="${sizes}">
@@ -60,7 +60,7 @@ export function cape(locale: Locale): string {
     </div>
     <div class="hero-bottom">
       <p class="hero-description"><span class="territory-note">${t(locale, "Nous gérons votre location de Ghisonaccia à <span>Porto-Vecchio</span> et répondons aux voyageurs 24&nbsp;h/24, 7&nbsp;j/7.", "From Ghisonaccia to <span>Porto-Vecchio</span>, we manage your rental and look after your guests 24/7.")}</span></p>
-      <a class="scroll-cue" href="#la-cle"><span aria-hidden="true">${arrow}</span>${t(locale, "Suivre un séjour", "Follow a stay")}</a>
+      <a class="scroll-cue" href="#histoire"><span aria-hidden="true">${arrow}</span>${t(locale, "Suivre la clé", "Follow the key")}</a>
       <div class="hero-actions">
         <a class="button" href="${contactPath(locale, "gestion")}">${t(locale, "Parlons de votre logement", "Let’s talk about your property")}${arrow}</a>
         <a class="hero-reassurance" href="#tarifs">${t(locale, "Honoraires de 20 % TTC", "Fees of 20% incl. VAT")}${arrow}</a>
