@@ -39,7 +39,7 @@ export function album(locale: Locale): string {
         "We list your home on Airbnb, Booking.com and Abritel. We adjust rates to demand, answer enquiries and manage bookings.",
       )}</p>`,
       turn: text("Préparer la maison", "Getting the house ready"),
-      alt: text("Un membre de l’équipe rédige l’annonce sur son ordinateur. La première image montre la terrasse et sa vue sur la baie.", "A member of the team writes the listing on a computer. The cover image shows the terrace overlooking the bay."),
+      alt: text("Devant la photo de la terrasse, un membre de l’équipe tape l’annonce au clavier, puis saisit la souris et clique pour la publier.", "With the terrace photo on screen, a team member types the listing, then reaches for the mouse and clicks to publish it."),
     },
     {
       prop: "lemon",
@@ -53,7 +53,7 @@ export function album(locale: Locale): string {
         "<strong>Who pays?</strong> The 20% fee covers coordination and checks. Guests pay for cleaning, linen and supplies separately, as quoted.",
       )}</p>`,
       turn: text("Accueillir les voyageurs", "Welcoming guests"),
-      alt: text("Une femme nettoie la vitre de la chambre. Un brin de lavande repose sur le linge plié au pied du lit.", "A woman cleans the bedroom window. A sprig of lavender rests on the folded towels at the foot of the bed."),
+      alt: text("Une femme passe un chiffon rouge sur la vitre de la chambre. Son autre main prend appui sur le rebord de la fenêtre.", "A woman wipes the bedroom window with a red cloth, resting her other hand on the sill."),
     },
     {
       prop: "ring",
@@ -67,7 +67,7 @@ export function album(locale: Locale): string {
         "During their stay, guests call our team in Travo directly. <strong>We answer their calls 24/7.</strong>",
       )}</p>`,
       turn: text("Et en cas de panne ?", "What if something breaks?"),
-      alt: text("La concierge au foulard rouge remet la clé de la maison à une voyageuse en chapeau de paille.", "The concierge in the red scarf hands the house key to a guest in a straw hat."),
+      alt: text("La concierge dépose la clé dans la paume de la voyageuse. Les doigts se referment sur la clé au ruban rouge.", "The concierge places the key in the guest’s palm. The guest closes her fingers around it, leaving the red ribbon hanging free."),
     },
     {
       prop: "tools",
@@ -80,7 +80,7 @@ export function album(locale: Locale): string {
         "Nous organisons l’accès, suivons la réparation et vous tenons au courant. Au départ, nous récupérons les clés et vérifions la maison.",
         "We arrange access, follow up on the repair and keep you informed. At check-out, we collect the keys and inspect the house.",
       )}</p>`,
-      alt: text("Dans la cuisine face à la baie, un plombier resserre le raccord du robinet en laiton. Sa caisse à outils rouge est ouverte près de l’évier.", "In the kitchen overlooking the bay, a plumber tightens a fitting on the brass tap. His red toolbox is open beside the sink."),
+      alt: text("Un plombier resserre le raccord du robinet en laiton avec une clé à molette, puis vérifie que l’eau ne goutte plus.", "A plumber tightens the fitting on the brass tap with an adjustable wrench, then checks that the dripping has stopped."),
     },
   ];
   return `<section class="album" id="histoire" data-album="/src/album-client.ts" aria-labelledby="story-title">
@@ -109,7 +109,7 @@ export function album(locale: Locale): string {
                 <source type="image/avif" sizes="${size}" srcset="${srcset("avif")}">
                 <img loading="lazy" decoding="async" fetchpriority="low" width="1280" height="960" src="/images/${name}-720.webp" srcset="${srcset("webp")}" sizes="${size}" alt="${alt}">
               </picture>
-              ${n === 1 ? '<span class="signature-line" aria-hidden="true"></span>' : ""}
+              <span class="${n === 1 ? "signature-line" : `action-line action-${n}`}" aria-hidden="true"></span>
               <video aria-hidden="true" width="1280" height="960" muted playsinline preload="none" tabindex="-1" disablepictureinpicture disableremoteplayback>
                 <source media="(max-width: 760px)" src="/films/${name}-mobile-av1.mp4" type='video/mp4; codecs="av01.0.04M.08"'>
                 <source media="(max-width: 760px)" src="/films/${name}-mobile.mp4" type="video/mp4">
