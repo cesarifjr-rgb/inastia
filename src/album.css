@@ -82,7 +82,7 @@
   pointer-events:none;
 }
 @media screen {
-  [data-motion=running] .signature-line.blank { background:url(./feuille.webp) center / 100% 100% no-repeat; }
+  [data-motion=running] .signature-line.blank { background:url(./feuille.webp?no-inline) center / 100% 100% no-repeat; }
 }
 .print video { position:absolute; inset:0; opacity:0; }
 .print .exposed { opacity:1; }
