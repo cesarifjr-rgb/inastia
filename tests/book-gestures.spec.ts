@@ -45,17 +45,21 @@ async function sample(player: Locator, chapter: number, frame: number) {
       area(55,36,217,222,hand),
       area(218,107,246,184,(r,g,b) => r > 62 && Math.max(r,g,b) - Math.min(r,g,b) < 37), // steel
     ];
+    // In the matching wide shots follow the exposed skin below the cuff.
+    // A stationary elbow with a stretching forearm still passes the insert.
+    const elbow = chapter === 3 ? area(210,82,251,156,hand)
+      : chapter === 4 ? area(38,154,116,205,hand) : area(0,154,65,190,hand);
     const cursor = area(263,67,289,77,(r,g,b) => r > 137 && g > 131 && b > 125).count;
     const accepted = area(246,67,290,74,(r,g,b) => g > b - 3 && g > r * 1.2).count;
-    return { skin, object, cursor, accepted };
+    return { skin, object, elbow, cursor, accepted };
   }, { chapter, frame });
 }
 
 for (const [chapter, subject, start, end] of [
   [2,"the hand takes the mouse before the click",74,91],
-  [3,"the cloth follows the hand across the pane",40,71],
-  [4,"the host lowers the key into the guest’s palm",44,84],
-  [5,"the plumber resets the wrench in his grip",48,61],
+  [3,"the elbow leads the cloth down the pane",39,70],
+  [4,"the host lowers the key and draws her arm back",45,84],
+  [5,"the plumber repositions the wrench before withdrawing his arm",40,55],
 ] as const) {
   test(subject, async ({ page }) => {
     await page.setViewportSize({ width:390, height:844 });
@@ -69,6 +73,7 @@ for (const [chapter, subject, start, end] of [
     const play = scene.locator(".print button");
     await play.click();
     await expect(film).toHaveCSS("opacity","1");
+    const before = await sample(film,chapter,24);
     const a = await sample(film,chapter,start);
     const b = await sample(film,chapter,end);
     if (chapter === 2) {
@@ -78,15 +83,26 @@ for (const [chapter, subject, start, end] of [
       expect(b.cursor).toBeGreaterThan(5);
       expect(b.accepted).toBeLessThan(12);
       expect((await sample(film,chapter,106)).accepted).toBeGreaterThan(160);
-    } else if (chapter === 3) {
+      return;
+    }
+    // Compare the same full framing on either side of the close-up.
+    const after = await sample(film,chapter,chapter === 4 ? 133 : 106);
+    expect(before.elbow.count).toBeGreaterThan(420);
+    expect(after.elbow.count).toBeGreaterThan(650);
+    if (chapter === 3) {
       expect(a.skin.x - b.skin.x).toBeGreaterThan(28);
       expect(a.object.x - b.object.x).toBeGreaterThan(55);
+      expect(after.elbow.y - before.elbow.y).toBeGreaterThan(26);
     } else if (chapter === 4) {
-      expect(b.skin.y - a.skin.y).toBeGreaterThan(72);
-      expect(b.object.y - a.object.y).toBeGreaterThan(89);
+      // The ribbon descends and pivots to the left as the key lies flat.
+      expect(b.skin.y - a.skin.y).toBeGreaterThan(54);
+      expect(b.object.y - a.object.y).toBeGreaterThan(70);
+      expect(a.object.x - b.object.x).toBeGreaterThan(26);
+      expect(before.elbow.x - after.elbow.x).toBeGreaterThan(8);
     } else {
-      expect(b.skin.y - a.skin.y).toBeGreaterThan(39);
-      expect(b.object.y - a.object.y).toBeGreaterThan(3);
+      expect(b.skin.y - a.skin.y).toBeGreaterThan(43);
+      expect(b.object.y - a.object.y).toBeGreaterThan(6);
+      expect(before.elbow.x - after.elbow.x).toBeGreaterThan(9);
     }
   });
 }
