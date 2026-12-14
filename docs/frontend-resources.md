@@ -5,7 +5,7 @@ choix en français et en anglais.
 
 | Pages | Fonctionnalités supplémentaires | Styles supplémentaires |
 | --- | --- | --- |
-| Accueil | Deux éclairages, livre, calendrier, coulisses, calcul et impression, côte illustrée, avis, film et retour | home, album, week, guestbook, key, pricing, takeaway, passage, closing |
+| Accueil | Deux éclairages, livre, choix du projet, coulisses, calcul et impression, côte illustrée, avis, film et retour | home, album, start, guestbook, key, pricing, takeaway, passage, closing |
 | Gestion complète | Remise de clés, sept prestations, calcul et impression | opening, article, management, management-art, pricing, takeaway, closing |
 | Contact | Lettre, calcul sur demande et validation, suivi des étapes sous réserve du consentement | opening, form |
 | Première location | Étapes et fiche de préparation imprimable | opening, first-rental, takeaway |
@@ -18,31 +18,33 @@ choix en français et en anglais.
 
 Le générateur déclare les entrées statiques de chaque page. Les styles globaux restent dans `src/common.css`. La navigation, les préférences et le mouvement proviennent de `src/client.ts`. Le rappel de contact mobile ne s’active que sur le parcours propriétaire. Les ressources de formulaire ne sont requises que sur la page de contact.
 
-## Derrière les 20 %, 14 décembre 2026
+## Du contrat au séjour, 14 décembre 2026
 
 Le livre et la FAQ utilisent le même exemple que le premier affichage du calculateur. Les montants proviennent de `src/example.ts` et de `src/amounts.ts`. Les quatre lignes du livre restent fixes, même après modification des champs. Les 17 % de frais de plateforme portent uniquement sur les nuitées dans ce calcul simplifié. La commission de 20 % TTC est calculée avant ces frais. Les montants réels sont à vérifier avec le devis, le contrat et le relevé de la plateforme.
 
-Le film montre ce calcul pendant les dix premières secondes. Chaque version compte 960 images à 24 images par seconde, avec une piste stéréo et 15 repères de sous-titres pour les sons. Les noms `le-livre` et `le-livre-en` distinguent les montages. Les variantes mobiles mesurent 960 × 540 et les autres 1 600 × 900. Seul le fichier choisi pour la langue, la taille et le codec du navigateur est demandé à la lecture. La description comprend les chiffres et les textes importants même quand la vidéo est indisponible. Fermer le film par « Faire mon calcul » rejoint le reçu sans modifier ses valeurs.
+Après la signature, le film montre ce calcul avant de passer à la préparation de l’annonce et aux séjours. Chaque version compte 1 320 images à 24 images par seconde, avec une piste stéréo et 18 repères de sous-titres pour les sons. Les noms `le-livre` et `le-livre-en` distinguent les montages. Les variantes mobiles mesurent 960 × 540 et les autres 1 600 × 900. Seul le fichier choisi pour la langue, la taille et le codec du navigateur est demandé à la lecture. La description comprend les chiffres et les textes importants même quand la vidéo est indisponible. Fermer le film par « Faire mon calcul » rejoint le reçu sans modifier ses valeurs.
 
 Les essais de `tests/owner-offer.spec.ts` couvrent les deux langues, la distinction entre l’exemple et le calcul personnel, le passage du film au reçu, la lettre facultative et le signalement d’un dommage. Si les conditions tarifaires évoluent, revoir aussi les titres et les décomptes intégrés aux deux films, la description et les tests.
 
-## La semaine que vous gardez, 14 décembre 2026
+## Le projet et la première visite, 14 décembre 2026
 
-Le calendrier de `src/week.ts` illustre trois semaines d’août. La première est déjà louée. Le choix du 15 ou du 22 se retrouve dans l’annonce, la présentation de la gestion, les frais et la dernière page ouverte. Le groupe de boutons radio fonctionne sans script. La plume de `src/week-client.ts` suit le trait vectoriel lorsque les mouvements sont actifs. Aucune disponibilité réelle n’est consultée ou modifiée.
+Les deux choix de `src/start.ts` distinguent la première mise en location de la reprise des réservations existantes. Les boutons radio restent utilisables sans script. Sur mobile, les cinq onglets de chapitre suivent le défilement dans le livre. La plume de `src/start-client.ts` suit le trait vectoriel lorsque les mouvements sont actifs. La sélection sert à proposer une question dans la lettre. Elle ne remplit aucun champ de situation locative.
+
+La fonction `visitSheet` de `src/components.ts` fournit le lien vers le PDF dans `public/documents`. Chaque langue dispose de sa fiche d’une page. Télécharger le document, cocher une case ou imprimer sa copie ne déclenche aucun envoi à Inastia. Les cinq cases du document restent distinctes des quatre repères de la page Première location.
 
 `src/amounts.ts` fournit les montants du reçu et de la lettre. Les frais sont arrondis au centime avant soustraction. Après navigation dans l’historique, le navigateur peut rétablir les champs à la fin de `pageshow`. Le reçu est donc recalculé immédiatement, à la tâche suivante et avant impression.
 
-`src/visit.ts` limite les choix fonctionnels à la session de l’onglet, pendant 30 minutes à partir du dernier choix. `src/letter.ts` affiche les suggestions. Seul le texte dans le champ du message est transmis lors de l’envoi. Les montants nécessitent une demande explicite et la suggestion de dates est indépendante. L’utilisateur peut les modifier ou les retirer. Les cases marketing sont séparées et décochées initialement.
+`src/visit.ts` limite les choix fonctionnels à la session de l’onglet, pendant 30 minutes à partir du dernier choix. `src/letter.ts` affiche les suggestions. Seul le texte dans le champ du message est transmis lors de l’envoi. Les montants nécessitent une demande explicite et la question sur la mise en location est indépendante. L’utilisateur peut les modifier ou les retirer. Les cases marketing sont séparées et décochées initialement.
 
 Le code de mesure est chargé à la demande depuis `src/consent.ts` après acceptation de la finalité concernée. L’autorisation et son échéance sont vérifiées à l’arrivée du module. Les liens du livre et de la mesure dans le HTML statique sont résolus à la compilation par `vite.config.ts`.
 
-Les parcours de régression sont dans `tests/owner-week.spec.ts`. Ils n’envoient aucun formulaire. Pour les essais d’envoi, les tests d’intégration locaux simulent les prestataires.
+Les parcours de régression sont dans `tests/owner-start.spec.ts`. Ils n’envoient aucun formulaire. Pour les essais d’envoi, les tests d’intégration locaux simulent les prestataires.
 
 ## Le livre des arrivées, 13 décembre 2026
 
 La page d’accueil précharge une seule vue de jour en AVIF, avec un repli WebP dans `picture`. Le format est panoramique, carré ou vertical selon la fenêtre. Chaque lumière dispose de deux résolutions de film et de deux encodages, AV1 et H.264. La boucle de vingt secondes ajoute le voilier et les reflets à la mer peinte. Les oiseaux ont 24 poses. Le texte et les commandes restent dans le HTML. Un seul titre est accessible. Sur demande, le paysage de nuit et son lettrage se révèlent ensemble en 680 ms une fois l’affiche décodée. La pause conserve les deux vues fixes.
 
-`src/management-art-client.ts` attend le chargement puis 600 ms de présence à l’écran avant de lancer la première boucle. L’onglet caché, la sortie du cadre, le mouvement réduit ou la pause mettent les décodeurs de la couverture au repos. Le mode économie de données et les connexions 2G conservent les affiches. Le film sonore de 40 secondes, avec pistes de sous-titres françaises et anglaises, attend une commande explicite. Les pistes texte sont préparées avant la vidéo, sans son. Les variantes AV1 utilisent la même durée et les mêmes dimensions que les fichiers H.264 de repli. Une vignette dessinée accompagne le démarrage du film et la description écrite s’ouvre sur place, y compris en cas de coupure. Lire le texte met le film en pause. Le lecteur garde la position et les images déjà chargées. Fermer la fenêtre arrête tout transfert encore en cours. En mode économie de données, la lecture du texte interrompt aussi le transfert. Si le film est entièrement chargé, on peut le reprendre hors connexion tant que la page reste ouverte.
+`src/management-art-client.ts` attend le chargement puis 600 ms de présence à l’écran avant de lancer la première boucle. L’onglet caché, la sortie du cadre, le mouvement réduit ou la pause mettent les décodeurs de la couverture au repos. Le mode économie de données et les connexions 2G conservent les affiches. Le film sonore de 55 secondes, avec pistes de sous-titres françaises et anglaises, attend une commande explicite. Les pistes texte sont préparées avant la vidéo, sans son. Les variantes AV1 utilisent la même durée et les mêmes dimensions que les fichiers H.264 de repli. Une vignette dessinée accompagne le démarrage du film et la description écrite s’ouvre sur place, y compris en cas de coupure. Lire le texte met le film en pause. Le lecteur garde la position et les images déjà chargées. Fermer la fenêtre arrête tout transfert encore en cours. En mode économie de données, la lecture du texte interrompt aussi le transfert. Si le film est entièrement chargé, on peut le reprendre hors connexion tant que la page reste ouverte.
 
 Le récit illustré utilise des illustrations 4:3 et des commandes HTML natives. Le navigateur choisit entre AV1 et H.264 et entre deux résolutions selon la largeur. Les pistes sont silencieuses et se jouent une seule fois. Chaque illustration reste lisible sans vidéo. La préférence de mouvement réduit, une liaison 2G ou le mode économie de données laissent l’initiative de lecture au visiteur.
 

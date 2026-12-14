@@ -48,7 +48,7 @@ for (const [route, width, height] of [["/", 390, 844], ["/en/", 1440, 900]] as c
       await page.locator(".scroll-cue").click();
       const stories = pages(page);
       const first = stories.first().locator("video");
-      for (let i = 0; i < 4; i++) {
+      for (let i = 0; i < 5; i++) {
         const story = stories.nth(i);
         const film = story.locator("video");
         const button = story.locator(".print button");
@@ -75,10 +75,10 @@ for (const [route, width, height] of [["/", 390, 844], ["/en/", 1440, 900]] as c
             await expect.poll(() => first.evaluate((v: HTMLVideoElement) => v.currentTime)).toBeCloseTo(time,2);
           } else expect(await first.evaluate((v: HTMLVideoElement) => v.currentTime)).toBe(time);
         }
-        if (i < 3) {
+        if (i < 4) {
           const names = lang === "fr"
-            ? ["Que couvrent ces 200 €", "Entre deux séjours", "L’arrivée des voyageurs"]
-            : ["What does €200 cover?", "Between stays", "Welcoming guests"];
+            ? ["Préparer l’annonce", "Préparer la maison", "Accueillir les voyageurs", "Et en cas de panne"]
+            : ["Preparing the listing", "Getting the house ready", "Welcoming guests", "What if something breaks?"];
           await story.getByRole("button", { name: names[i]! }).click();
           await expect(page.locator("#page-" + (i+2))).toBeFocused();
           await expect(film).toHaveJSProperty("paused", true);
@@ -95,7 +95,7 @@ for (const [route, width, height] of [["/", 390, 844], ["/en/", 1440, 900]] as c
       const requests = clips(page);
       await arrive(page,route);
       await page.locator("#page-1").focus();
-      for (let i = 0; i < 4; i++) {
+      for (let i = 0; i < 5; i++) {
         if (i) await page.keyboard.press("ArrowRight");
         await expect(page.locator("#page-" + (i+1))).toBeChecked();
         const paper = pages(page).nth(i);
@@ -111,11 +111,11 @@ for (const [route, width, height] of [["/", 390, 844], ["/en/", 1440, 900]] as c
       const video = pages(page).last().locator("video");
       await expect(button).toBeFocused();
       await button.press("Enter");
-      await scene(video,6.25);
+      await scene(video,5);
       await video.evaluate((v: HTMLVideoElement) => { v.currentTime = v.duration - .04; });
       await expect(button).toHaveAccessibleName(lang === "fr" ? "Revoir" : "Replay");
       await button.press("Space");
-      await scene(video,6.25);
+      await scene(video,5);
       expect(requests.size).toBe(1);
       await expect(page.locator("html")).toHaveAttribute("data-motion","paused");
     });
@@ -126,12 +126,12 @@ for (const [route, width, height] of [["/", 390, 844], ["/en/", 1440, 900]] as c
         const requests = clips(page);
         await page.goto(route);
         await show(page);
-        for (let i = 0; i < 4; i++) {
+        for (let i = 0; i < 5; i++) {
           const paper = pages(page).nth(i);
           await expect(paper).toBeVisible();
           await expect(paper.locator(".print button")).toBeHidden();
           await expect.poll(() => paper.locator("img").evaluate((img: HTMLImageElement) => img.naturalWidth)).toBeGreaterThan(0);
-          if (i < 3) await paper.locator(".text-link").click();
+          if (i < 4) await paper.locator(".text-link").click();
         }
         await expect(pages(page).last().getByRole("link")).toHaveAttribute("href",contact);
         expect(requests.size).toBe(0);
@@ -165,15 +165,15 @@ test("quick turns keep focus, discard old leaves and never start an intermediate
   await arrive(page);
   await scene(pages(page).first().locator("video"),6.25);
   await page.locator("#page-1").focus();
-  for (const key of ["ArrowRight","ArrowRight","ArrowLeft","ArrowRight","ArrowRight"]) {
+  for (const key of ["ArrowRight","ArrowRight","ArrowLeft","ArrowRight","ArrowRight","ArrowRight"]) {
     await page.keyboard.press(key);
   }
-  await expect(page.locator("#page-4")).toBeFocused();
+  await expect(page.locator("#page-5")).toBeFocused();
   await expect(page.locator(".leaf video,.leaf [id]")).toHaveCount(0);
   await expect(page.locator(".leaf")).toHaveCount(0);
   const active = pages(page).last().locator("video");
-  await scene(active,6.25);
-  expect([...requests].some(url=>/histoire-0[23]/.test(url))).toBe(false);
+  await scene(active,5);
+  expect([...requests].some(url=>/histoire-0[234]/.test(url))).toBe(false);
   await show(page, "#tarifs");
   await expect(active).toHaveJSProperty("paused",true);
   await show(page);

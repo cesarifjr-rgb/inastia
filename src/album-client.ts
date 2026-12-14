@@ -1,4 +1,4 @@
-import { pen } from "./week-client.ts";
+import { pen } from "./start-client.ts";
 // Enhance the book, key and reviews together on first approach.
 import { lightData } from "./strips.ts";
 import { find } from "./dom.ts";
@@ -121,9 +121,6 @@ films.forEach((film, i) => {
       const input = choices[i+1]!;
       input.click();
       input.focus({preventScroll:true});
-      if (input.getBoundingClientRect().top < 80) {
-        root.scrollIntoView({behavior:motion() ? "smooth" : "instant"});
-      }
     };
   }
 });
@@ -132,6 +129,11 @@ root.onchange = () => {
   const old = selected;
   selected = chosen();
   if (old === selected || !spread[selected]) return;
+  // A chapter selected from the sticky row should open at its beginning,
+  // even when the previous page was scrolled all the way to its last line.
+  if (root.getBoundingClientRect().top < 0) {
+    root.scrollIntoView({behavior:motion() ? "smooth" : "instant"});
+  }
   const move = !!motion() && !lightData;
   turning = performance.now() + (move ? 640 : 0);
   sync();

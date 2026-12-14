@@ -1,6 +1,6 @@
 import type { Locale } from "./content/pages.ts";
 import { arrow, path, t } from "./lib.ts";
-import { contactCallout, faq } from "./components.ts";
+import { contactCallout, faq, visitSheet } from "./components.ts";
 import { projection } from "./film.ts";
 import { album } from "./album.ts";
 import { cape } from "./cape.ts";
@@ -8,7 +8,6 @@ import { keyStories } from "./key.ts";
 import { territory } from "./postcards.ts";
 import { reviews } from "./reviews.ts";
 import { example } from "./example.ts";
-import { forWeek } from "./week.ts";
 import { serviceNotes } from "./management-art.ts";
 import { pricing } from "./pricing.ts";
 import { firstRentalSlug } from "./content/first-rental.ts";
@@ -25,7 +24,7 @@ export function home(locale: Locale): string {
     },
     {
       question: t(locale, "Qui paie le ménage et le linge ?", "Who pays for cleaning and linen?"),
-      answer: t(locale, "Les 20 % TTC couvrent l’organisation des passages et le contrôle de la maison. Le voyageur paie le ménage, le linge et les consommables à part, selon le devis. Le ménage, le linge et la taxe de séjour sont exclus du calcul de nos honoraires. Pour vos séjours personnels, le devis précise le coût de la préparation du logement.", "Our 20% fee including VAT covers scheduling and checking the home. Guests pay for cleaning, linen and supplies separately, as quoted. We exclude cleaning, linen and tourist tax when calculating our fee. Your quote sets out the cost of preparing your home for your own visits."),
+      answer: t(locale, "Les 20 % TTC couvrent l’organisation des passages et le contrôle de la maison. Le voyageur paie le ménage, le linge et les consommables à part, selon le devis. Le ménage, le linge et la taxe de séjour sont exclus du calcul de nos honoraires.", "Our 20% fee including VAT covers scheduling and checking the home. Guests pay for cleaning, linen and supplies separately, as quoted. We exclude cleaning, linen and tourist tax when calculating our fee."),
     },
     {
       question: t(locale, "Et si un voyageur abîme ma maison ?", "What if a guest damages my home?"),
@@ -38,7 +37,7 @@ export function home(locale: Locale): string {
     {
       id: "processus",
       question: t(locale, "Comment se passe le premier rendez-vous ?", "What happens at the first meeting?"),
-      answer: t(locale, "Indiquez-nous où se trouve la maison, les réservations à reprendre et vos dates de séjour. Nous vérifions ensemble les accès et vos priorités. Vous recevez le détail des prestations, de la commission et des frais éventuels. La gestion commence avec votre accord.", "Tell us where your home is, which bookings are already in place and when you plan to stay. We review access and your priorities together, then outline our services, commission and any extra costs. Management starts once you agree."),
+      answer: t(locale, "Nous vérifions d’abord que nous intervenons à votre adresse. Lors de la visite, nous faisons le tour du logement, des équipements et des accès. Nous examinons aussi les séjours déjà réservés. Vous recevez un devis détaillé. Si vous le validez, nous signons le contrat, fixons la date de démarrage et organisons la remise des clés.", "We first check that we cover your address. During the visit, we go through your home, amenities and access together. We also review any confirmed bookings. You receive an itemised quote. If you accept it, we sign the agreement, set a start date and arrange to collect the keys."),
     },
     {
       question: t(locale, "Quels logements pouvez-vous prendre en charge ?", "Which properties can you manage?"),
@@ -50,7 +49,7 @@ export function home(locale: Locale): string {
     },
     {
       question: t(locale, "Que se passe-t-il en cas de problème pendant un séjour ?", "What happens if there is a problem during a stay?"),
-      answer: t(locale, "Notre assistance voyageurs est disponible 24 h/24, 7 j/7. Nous répondons, évaluons le problème et organisons sa résolution avec les intervenants nécessaires. Le délai d’intervention sur place dépend de la situation et de la disponibilité des prestataires. Nous vous tenons informé et vous soumettons les achats ou réparations supplémentaires à votre charge.", "Our guest assistance is available 24/7. We respond, assess the issue and arrange its resolution with the people needed. The time for an on-site visit depends on the situation and contractor availability. We keep you informed and ask you to approve extra purchases or repairs at your expense."),
+      answer: t(locale, "Les voyageurs nous joignent 24 h/24, 7 j/7. Nous évaluons la situation et vous indiquons le coût prévu. Dès votre accord, nous organisons au plus vite l’intervention du professionnel adapté, par exemple un plombier ou un électricien. L’heure de passage dépend des accès et de ses disponibilités. Nous assurons le suivi avec vous et les voyageurs.", "Guests can contact us 24/7. We assess the situation and explain the likely cost. Once you approve it, we arrange the earliest available visit from the right professional, such as a plumber or electrician. Timing depends on access and availability. We follow up with you and your guests."),
     },
     {
       question: t(locale, "Pouvez-vous suivre ma maison si je ne la loue pas ?", "Can you care for my home if I don’t rent it out?"),
@@ -68,15 +67,10 @@ export function home(locale: Locale): string {
     <div class="container house-notes">
       <div>
         <h2>${t(locale,"Que couvrent <em>les 20 % ?</em>", "What does <em>the 20% cover?</em>")}</h2>
-        <p>${t(locale, "Vous confiez la gestion complète à notre équipe de Travo. Vous encaissez les loyers, choisissez vos dates et validez les dépenses supplémentaires.", "Our team in Travo handles full management. You receive the rent, choose your dates and approve any extra costs.")}</p>
-        <p data-week-service>${forWeek([
-          t(locale, "Dans le livre, la semaine du 8 au 14 août est déjà louée. Nous respectons cette réservation et cherchons une autre date avec vous.", "In the book, August 8 to 14 is already booked. We honour the booking and help you choose another week."),
-          t(locale, "Dans le livre, vous avez gardé la semaine du 15 au 21 août. Ces sept nuits restent hors location.", "In the book, you’ve kept August 15 to 21 for yourself. Those seven nights stay off the rental calendar."),
-          t(locale, "Dans le livre, vous avez gardé la semaine du 22 au 28 août. Ces sept nuits restent hors location.", "In the book, you’ve kept August 22 to 28 for yourself. Those seven nights stay off the rental calendar."),
-        ])}</p>
-        <div class="faq-list"><details><summary>${t(locale, "Puis-je continuer à profiter de ma maison ?", "Can I still enjoy my own home?")}<span aria-hidden="true">+</span></summary>
-          <div class="faq-answer"><p>${t(locale, "Oui. Donnez-nous vos dates avant la mise en ligne ou choisissez une période encore libre. Nous la bloquons sur les plateformes et convenons avec vous de la préparation de la maison. Votre devis en précise le coût.", "Yes. Give us your dates before the listing goes live or choose a week that’s still free. We block it on the platforms and agree how to prepare the house for your return. Your quote sets out the cost.")}</p>
-            <a class="text-link" data-choose-week href="#histoire">${t(locale,"Revoir le calendrier","Back to the calendar")}${arrow}</a>
+        <p>${t(locale, "Une fois le contrat signé, notre équipe à Travo assure la gestion complète de votre location. Vous encaissez vos loyers directement et vous validez les dépenses supplémentaires.", "Once you sign the agreement, our team in Travo takes on full management of your rental. You receive the rent directly and approve any extra costs.")}</p>
+        <div class="faq-list"><details><summary>${t(locale, "Que dois-je préparer pour la visite ?", "What should I have ready for the visit?")}<span aria-hidden="true">+</span></summary>
+          <div class="faq-answer"><p>${t(locale, "Montrez-nous les accès, le tableau électrique et l’arrivée d’eau. Prévoyez les clés, les notices utiles et les consignes de la maison. Si vous louez déjà, apportez le lien de l’annonce et la liste des réservations en cours.", "Show us how to get in, where the electrical panel is and where the water supply enters the house. Have your keys, appliance instructions and house rules ready. If you already host guests, bring your listing link and a list of confirmed bookings.")}</p>
+            ${visitSheet(locale)}
           </div>
         </details></div>
         <a class="text-link" href="${path(locale, "gestion-airbnb-corse-du-sud")}#section-1">${t(locale, "Voir les sept prestations", "Explore all seven services")}${arrow}</a>

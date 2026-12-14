@@ -31,7 +31,7 @@ for (const prefix of ["", "/en"]) {
     const statement = page.locator(".statement");
     await expect(statement.locator("dd")).toHaveText(values);
     await expect(statement.locator("dt").last()).toHaveText(before);
-    await expect(page.locator(".book-spine")).toContainText("40 s");
+    await expect(page.locator(".book-spine")).toContainText("55 s");
     await expect(page.locator("#cinema p").first()).toHaveText(example);
     const faq = page.locator("#faq details").first();
     await faq.locator("summary").click();
@@ -41,11 +41,15 @@ for (const prefix of ["", "/en"]) {
     const copy = await page.locator("#services .management-art-copy").innerText();
     expect(copy).toMatch(/Airbnb, Booking.*Abritel/);
     expect(copy).toMatch(en ? /24\/7/ : /24\s?h\/24/);
-    expect(copy).toMatch(en ? /photos.*insurers/ : /photos.*assureurs/);
+    const house = page.locator('#services [data-management-copy="home"]');
+    await expect(house).toContainText(en ? /beds.*photograph.*approval.*insurers/ : /lits.*photos.*accord.*assureurs/);
     await page.locator("#page-3").check();
     await expect(page.locator("#words-3")).toContainText(en ? /Guests pay.*separately/ : /voyageur règle.*à part/);
     await page.locator("#page-4").check();
-    await expect(page.locator("#words-4")).toContainText(en ? /rent goes straight to you/ : /loyers directement/);
+    await expect(page.locator("#words-4")).toContainText(en ? /24\/7/ : /24\s?h\/24/);
+    await page.locator("#page-5").check();
+    await expect(page.locator("#words-5")).toContainText(en ? /approval.*plumber.*electrician/ : /votre accord.*plombier.*électricien/);
+    await expect(page.locator("#tarifs .pricing-tagline")).toContainText(en ? /straight to you/ : /loyers directement/);
   });
 
   test(`${lang} • a personal calculation survives a return to the example and stays out of the URL`, async ({ page }) => {

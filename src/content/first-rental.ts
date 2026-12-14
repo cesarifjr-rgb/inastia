@@ -5,10 +5,10 @@ export const firstRentalSlug = "premiere-mise-en-location-corse";
 export const firstRentalSteps: Record<Locale, { title: string; text: string; owner: string; team: string }[]> = {
   fr: [
     {
-      title: "Dessiner votre saison.",
-      text: "Quelques semaines en été ou une saison plus longue ? Le point de départ, c’est votre façon de vivre la maison. Nous examinons son adresse, ses accès et votre projet avant de confirmer la prise en charge.",
-      owner: "Les périodes que vous souhaitez louer, celles que vous gardez pour vous et vos questions.",
-      team: "Un premier échange pour comprendre le logement, vos besoins et l’organisation possible.",
+      title: "Visiter et signer ensemble.",
+      text: "Après un premier échange, nous visitons le logement et vous remettons un devis. Nous signons ensemble le contrat de gestion qui précise les prestations, les frais et la date de démarrage.",
+      owner: "L’adresse, les accès, vos consignes et les questions à poser avant de signer.",
+      team: "Le détail des 20 % TTC, des frais à part et des modalités de remise des clés.",
     },
     {
       title: "Préparer une maison accueillante.",
@@ -31,10 +31,10 @@ export const firstRentalSteps: Record<Locale, { title: string; text: string; own
   ],
   en: [
     {
-      title: "Shape your season.",
-      text: "A few summer weeks or a longer season? We start with the way you use your home. We review its address, access and your plans before confirming that we can take it on.",
-      owner: "The dates you would like to rent out, the time you want to keep for yourself and your questions.",
-      team: "A first conversation to understand your home, your needs and the arrangements that could work.",
+      title: "The visit and agreement.",
+      text: "After our first call, we visit the property and send you a quote. We sign the agreement together, setting out our services, costs and start date.",
+      owner: "The address, access details, house instructions and any questions before signing.",
+      team: "A breakdown of our 20% fee including VAT, extra costs and how we will collect the keys.",
     },
     {
       title: "Make the house welcoming.",

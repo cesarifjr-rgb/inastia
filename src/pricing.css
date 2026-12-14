@@ -133,9 +133,9 @@
   .pricing-results dl > div { flex-wrap:wrap; gap:4px; }
   .pricing-results dd { margin-left:auto; }
 }
-.pricing-copy p.personal-stay { margin-top:1.35em; font-size:16px; }
+.pricing-copy p.start-fees { margin-top:1.35em; font-size:16px; }
 .no-storage { margin-bottom:18px; font-size:15px; }
-.personal-stay strong,.share-receipt small { display:block; }
+.start-fees strong,.share-receipt small { display:block; }
 .share-receipt:not([hidden]) { display:flex; gap:11px; margin:0 0 1.15rem; line-height:1.35; font-size:15px; font-weight:620; cursor:pointer; }
 .share-receipt small { font-size:14px; color:var(--muted); font-weight:425; margin-top:.3em; }
 .share-receipt input { margin:2px 0; width:19px; height:19px; flex:none; accent-color:var(--ink); }

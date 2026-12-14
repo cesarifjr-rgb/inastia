@@ -2,7 +2,7 @@
 
 ## Le livre des arrivées
 
-Deux cafés et une clé au ruban rouge ouvrent le récit. On retrouve cette terrasse dans l’album, de la première rencontre avec le propriétaire jusqu’à l’arrivée des voyageurs. Au fil des pages, des objets de lecture, quatre scènes dessinées et un cadran à deux faces racontent le travail sur place.
+Deux cafés et une clé au ruban rouge ouvrent le récit. On retrouve cette terrasse dans l’album, de la signature du contrat à la préparation de l’annonce. Au fil des pages, des objets de lecture, cinq scènes dessinées et un cadran à deux faces racontent le travail sur place.
 
 ## Couleurs et typographie
 
@@ -25,16 +25,16 @@ Le mot Inastia et l’emblème du livre sont des dessins vectoriels dans `src/br
 ## Lecture et actions
 
 - Le début de page rend visibles la nature du service, les communes desservies, le lien vers la prise de contact et les honoraires de 20 % TTC. Vérifier l’ensemble dès la première visite avec les préférences de confidentialité affichées.
-- La première double page réunit un décompte et un calendrier illustratifs. Le lecteur peut passer à ses chiffres ou poursuivre avec l’annonce, le ménage et la remise des clés. Les pages restent à la même hauteur pendant le feuilletage.
+- La première double page associe la signature du contrat à un exemple chiffré. Le lecteur peut passer à ses chiffres ou explorer le démarrage d’une première location et la reprise d’une annonce. Viennent ensuite le ménage et les lits, l’accueil et un dépannage. Les pages gardent la même hauteur pendant le feuilletage. Sur mobile, les onglets restent accessibles sous l’en-tête.
 - La clé actionne un cadran à deux faces. Les trois scènes illustrent l’arrivée, une douche froide et une lampe cassée signalée au départ. Un choix radio change de scène. Une case à cocher retourne le décor. Le glissement horizontal est facultatif.
 - Les deux chemins de location rejoignent les pages de première mise en location ou de reprise. Sur l’accueil, trois illustrations expliquent les honoraires avant le calculateur. La page de gestion conserve les cinq personnages et trois repères de la scène de remise des clés. Chaque rubrique des sept prestations relie un exemple à une liste d’actions.
-- Le calculateur illustre une réservation. Garder le taux illustratif de plateforme distinct du tarif de gestion. Le propriétaire peut imprimer son calcul et sa liste de préparation sans communiquer les valeurs.
+- Le calculateur illustre une réservation. Garder le taux illustratif de plateforme distinct du tarif de gestion. Le propriétaire peut imprimer son calcul et sa liste de préparation sans communiquer les valeurs. Il peut aussi télécharger la fiche de visite illustrée, avec ses cinq cases interactives sur une page A4.
 - La carte relie cinq entrées du littoral à cinq pages. Le soulignement du lieu, la taille du repère et le timbre changent ensemble. Les reliefs sont accentués, les points sont indicatifs. Les sources de la carte sont accessibles sous le visuel.
 - Le livre d’or conserve les sources et les dates des avis. La consultation est manuelle. La dernière couverture se déplie à la demande, à côté des actions de contact.
 
 ## Mouvement et accessibilité
 
-Le livre, la mer, les oiseaux, les illustrations de l’album et les accessoires utilisent des images fixes, des boucles muettes et des planches de poses. Les deux boucles durent vingt secondes. Une action explicite lance le film sonore. Le lecteur natif conserve les sous-titres et les commandes du système. Une description écrite est disponible sur `/about#film` et `/en/about#film`.
+Le livre, la mer, les oiseaux, les illustrations de l’album et les accessoires utilisent des images fixes, des boucles muettes et des planches de poses. Les deux boucles durent vingt secondes. Une action explicite lance le film sonore de 55 secondes. Le lecteur natif conserve les sous-titres et les commandes du système. Une description écrite est disponible sur `/about#film` et `/en/about#film`.
 
 Conserver la préférence de mouvement réduit, la pause, le focus au clavier et les alternatives sans script. Vérifier la lisibilité en plein jour, de nuit, avec le bandeau de consentement, avec les vidéos bloquées et à 320 px de large. Les contrôles correspondants sont décrits dans [Ressources par page](frontend-resources.md).
 

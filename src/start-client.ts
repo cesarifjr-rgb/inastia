@@ -1,7 +1,7 @@
 // Track the actual Bézier in CSS pixels. A tap during a stroke cancels the
 // previous nib, and a reduced-motion or hidden page gets the finished mark.
 export function pen(): void {
-  const sheet = document.getElementById("semaine")!;
+  const sheet = document.getElementById("projet")!;
   const nib = sheet.querySelector<SVGElement>(".nib")!;
   let cancel = () => {};
   window.addEventListener("pagehide", () => cancel());
