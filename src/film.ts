@@ -3,8 +3,8 @@ import { path, t } from "./lib.ts";
 import { example } from "./example.ts";
 import { leader } from "./leader.ts";
 
-export const runningTime = "40 s";
-export const filmTitle = (locale: Locale): string => t(locale, "Derrière les 20 %", "Inside the 20% fee");
+export const runningTime = "55 s";
+export const filmTitle = (locale: Locale): string => t(locale, "Du contrat au séjour", "From contract to stay");
 
 function player(locale: Locale, poster = false): string {
   const source = locale === "fr" ? "le-livre" : "le-livre-en";
@@ -23,20 +23,20 @@ function description(locale: Locale, anchor = false): string {
   const bill = example(locale);
   const passage = (fr: string, en: string) => t(locale, fr, en);
   return `<p${anchor ? ' id="recit"' : ""}>${passage(
-    `Un voilier glisse devant la côte corse. Sur quelques notes de piano, une feuille se déroule. Pour ${bill.nights} de nuitées, la plateforme retient ici ${bill.platform} (${bill.rate} dans cet exemple). Les honoraires d’Inastia s’élèvent à ${bill.fee} TTC, soit 20\u202f% des nuitées avant les frais de plateforme. Une plume entoure ce qui vous reste avant les autres charges, ${bill.balance}. Le calcul exclut le ménage, le linge et la taxe de séjour.`,
-    `A sailboat glides past the Corsican coast. As the piano plays, a sheet of paper unfolds. On ${bill.nights} in rent, the platform takes ${bill.platform} (${bill.rate} in this example). Inastia charges ${bill.fee} including VAT, or 20% of the rent before platform fees. A pen circles the ${bill.balance} you keep before other costs. The calculation excludes cleaning, linen and tourist tax.`,
+    `Sur la terrasse, le propriétaire signe le contrat de gestion avec la concierge au foulard rouge. Un voilier passe devant la côte corse. Les honoraires d’Inastia sont de 20\u202f% TTC des nuitées, avant les frais de plateforme. Pour ${bill.nights} de nuitées, la plateforme retient ici ${bill.platform} (${bill.rate} dans cet exemple) et Inastia facture ${bill.fee} TTC. Une plume entoure ce qui vous reste avant les autres charges, ${bill.balance}. Le calcul exclut le ménage, le linge et la taxe de séjour.`,
+    `On the terrace, the owner signs the management agreement with the concierge in the red scarf. A sailboat passes the Corsican coast. Inastia charges 20% of the rent including VAT, before platform fees. On ${bill.nights} in rent, the platform takes ${bill.platform} (${bill.rate} in this example) and Inastia charges ${bill.fee} including VAT. A pen circles the ${bill.balance} left before other costs. The calculation excludes cleaning, linen and tourist tax.`,
   )}</p>
   <p>${passage(
-    `Que couvrent ces ${bill.fee}\u202f? Le livre s’ouvre sur la baie. Sur la terrasse, le propriétaire et la concierge au foulard rouge choisissent les dates à garder pour sa famille. La plume trace un 15. Le cercle rouge devient une soucoupe de café. Du 15 au 21 août, la maison reste hors location.`,
-    `What does ${bill.fee} cover? The book opens on a view of the bay. On the terrace, the owner and the concierge in the red scarf set aside a week for his family. The pen writes a 15. The red circle becomes a coffee saucer. August 15 to 21 stays off the rental calendar.`,
+    "Pendant la visite, trois lignes se cochent sur une feuille. Ce sont les clés, les accès et les consignes du propriétaire. La baie apparaît dans le viseur d’un appareil photo. Inastia organise les photos professionnelles, rédige et publie l’annonce sur Airbnb, Booking et Abritel. L’équipe ajuste les prix et gère les réservations. Une confirmation arrive.",
+    "Three items are ticked off as we walk through the house with the owner. We check the keys, access and instructions. The bay fills the camera viewfinder. Inastia arranges professional photography, writes the listing and publishes it on Airbnb, Booking.com and Abritel. The team adjusts rates and handles bookings. A confirmation comes in.",
   )}</p>
   <p>${passage(
-    "Le clavier crépite. Les deux cafés apparaissent sur la photo de l’annonce. Inastia la publie sur Airbnb, Booking et Abritel, ajuste les prix selon la demande et gère les réservations. Dans la chambre, une femme efface une trace sur la vitre. Inastia organise le ménage et le linge. Le voyageur les paie à part.",
-    "Keys tap. The two coffees appear in the listing photo. Inastia publishes the listing on Airbnb, Booking.com and Abritel, adjusts rates to local demand and manages bookings. In the bedroom, a woman wipes a mark off the window. Inastia arranges cleaning and linen. Guests pay for them separately.",
+    "Une femme nettoie la vitre de la chambre. Les lits sont faits et les serviettes pliées. Le voyageur règle le ménage et le linge à part. La concierge remet la clé à une voyageuse. L’équipe reste joignable 24 h/24, 7 j/7.",
+    "A woman cleans the bedroom window. The beds are made and the towels folded. Guests pay for cleaning and linen separately. The concierge hands a guest the key. The team is available to guests 24/7.",
   )}</p>
   <p>${passage(
-    "La concierge tend la clé au ruban rouge à une voyageuse. Inastia gère les clés et répond aux voyageurs 24 h/24, 7 j/7. La clé tinte, puis les tasses. Le propriétaire, qui encaisse les loyers directement, prend un café en famille face au soleil couchant. Le livre se referme sur ces mots. « Parlons de votre logement. »",
-    "The concierge hands a guest the key on a red ribbon. Inastia handles check-in and answers guests’ calls 24/7. The key chimes, then the cups clink. The owner receives the rent directly. He shares coffee with his family at sunset. The book closes with the words “Let’s talk about your home.”",
+    "« Le robinet fuit ! » Le message s’affiche sur un téléphone. Nous évaluons le problème et vous indiquons le coût. Avec votre accord, nous organisons au plus vite la venue d’un plombier ou, pour une panne électrique, d’un électricien. À l’écran, l’artisan resserre le raccord. Vous encaissez les loyers directement. Une facture mensuelle détaille les frais, puis le livre se referme sur la baie.",
+    "“The tap is leaking!” A message pops up on a phone. We assess the issue and explain the likely cost. With your approval we arrange the earliest possible visit from a plumber, or an electrician for an electrical fault. On screen, the plumber tightens a fitting. You receive the rent directly. A monthly invoice lists the fees, then the book closes on a view of the bay.",
   )}</p>`;
 }
 
@@ -59,12 +59,11 @@ export function projection(locale: Locale): string {
 }
 
 export function filmSpread(locale: Locale): string {
-  const bill = example(locale);
   return `<section id="film" aria-labelledby="short-title"><div class="container">
     <div>
       <p class="eyebrow">${t(locale, "Le film", "Short film")} · ${runningTime}</p>
-      <h2 id="short-title">${t(locale, "Derrière <em>les 20 %.</em>", "Inside <em>the 20% fee.</em>")}</h2>
-      <p>${t(locale, `Sur ${bill.nights} de nuitées, que vous reste-t-il\u202f? Suivez une réservation, du prix de la nuit à la remise des clés, pour voir ce que couvrent les ${bill.fee} TTC d’honoraires.`, `Of ${bill.nights} in rent, how much do you keep? Follow a booking from setting the nightly rate to handing over the keys and see what the ${bill.fee} fee covers.`)}</p>
+      <h2 id="short-title">${t(locale, "Du contrat <em>au séjour.</em>", "From contract <em>to stay.</em>")}</h2>
+      <p>${t(locale, "Vous nous confiez les clés. Suivez la préparation de votre annonce, la première réservation et l’accueil des voyageurs. Et si le robinet fuit, qui appelle le plombier ?", "You hand us the keys. Follow your listing from the photo shoot through the first booking and check-in. And if the tap leaks, who calls the plumber?")}</p>
       <a class="text-link" href="${path(locale)}#calcul">${t(locale,"Calculer avec mes chiffres","Use my own figures")} ↗</a>
       <details><summary>${t(locale, "Description du film", "Film description")}</summary>
         ${description(locale, true)}

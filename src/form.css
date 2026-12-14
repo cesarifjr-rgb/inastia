@@ -413,9 +413,8 @@
 .offers:has(#marketingEmail:checked) summary span:first-child,.offers:has(#marketingPhone:checked) summary span:last-child { display:inline; }
 .offers .contact-consents { margin:0 0 15px; }
 #turnstile-container:empty+#form-status:empty { padding:0; min-height:0; }
-#suggest-week:not([hidden]) { display:flex; align-items:center; gap:12px; text-align:left; }
+#suggest-plan:not([hidden]) { display:flex; align-items:center; gap:12px; text-align:left; }
 .letter-seal { width:92px; height:auto; flex:none; rotate:-9deg; color:#244172; }
-.letter-seal:has([data-stamp]:empty) { display:none; }
 .added .letter-seal { color:#b13923; }
 @media(prefers-reduced-motion:no-preference) {
   html[data-motion=running] .added .letter-seal { animation:mark-letter .34s cubic-bezier(.27,.1,.2,1); }

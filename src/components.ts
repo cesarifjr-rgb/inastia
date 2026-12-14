@@ -1,4 +1,3 @@
-import { forWeek } from "./week.ts";
 import { ornament } from "./objects.ts";
 import { bookplate, lettering } from "./brand.ts";
 import type { Locale } from "./content/pages.ts";
@@ -107,6 +106,11 @@ function measurementConsent(locale: Locale): string {
   </section>`;
 }
 
+export function visitSheet(locale: Locale): string {
+  const name = locale === "fr" ? "inastia-premiere-visite" : "inastia-first-visit";
+  return `<a href="/documents/${name}.pdf" download class="text-link">${t(locale,"Ma fiche de visite (PDF)","My visit checklist (PDF)")}<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v14m-6-6 6 6 6-6M3 16v5h18v-5"/></svg></a>`;
+}
+
 export function contactCallout(locale: Locale, intent: "audit" | "gestion" = "gestion", epilogue = false): string {
   const audit = intent === "audit";
   const sizes = "(max-width: 760px) 180vw, (max-width:1440px) 97vw, 1390px";
@@ -116,17 +120,13 @@ export function contactCallout(locale: Locale, intent: "audit" | "gestion" = "ge
       <div>
         <h2>${audit
           ? t(locale, "Par où <em>commencer ?</em>", "Where <em>to begin?</em>")
-          : epilogue ? forWeek([
-            t(locale,"Et vous, quand rentrez-vous ?","When will you come home?"),
-            t(locale,"Le 15 août, <em>à votre table.</em>","August 15, <em>back at your table.</em>"),
-            t(locale,"Le 22 août, <em>à votre table.</em>","August 22, <em>back at your table.</em>"),
-          ]) : t(locale, "Et si on parlait de votre maison ?", "Let’s talk about your home.")}</h2>
+          : epilogue ? t(locale, "On fait le tour <em>ensemble ?</em>", "Shall we <em>take a look?</em>") : t(locale, "Et si on parlait de votre maison ?", "Let’s talk about your home.")}</h2>
       </div>
       <div class="callout-action">
         <p>${audit
           ? t(locale, "Indiquez vos disponibilités. Nous vous rappelons sous 24 h, à un moment qui vous convient, pour un premier échange sur votre projet.", "Let us know when you’re free. We’ll call within 24 hours at a time that suits you for an initial conversation.")
           : epilogue
-            ? t(locale, "Et pour votre maison ? Indiquez la commune, le quartier et les dates qui comptent pour vous. Nous vérifions les accès avec vous et détaillons ce que vous paierez avant de vous engager.", "What would it cost for your home? Tell us where it is and which dates matter to you. We’ll check access with you and explain what you would pay before you commit.")
+            ? t(locale, "Indiquez-nous la commune, le quartier et ce que vous louez. Nous préparons la visite et détaillons les prestations et leurs coûts avant la signature.", "Tell us about your property, the town and the neighbourhood. We’ll plan a visit and go through what’s included and what it costs before you sign.")
             : t(locale, "Indiquez sa commune et son quartier. Nous vérifions avec vous les conditions d’accueil et les coûts à prévoir avant toute décision.", "Tell us the town and neighbourhood. We’ll go over how to welcome your guests and what it would cost before you decide.")}</p>
         <a class="button button-cream" href="${contactPath(locale, intent)}">${audit ? t(locale, "Demander mon audit gratuit", "Request my free review") : t(locale, "Parlons de votre logement", "Let’s talk about your property")}${arrow}</a>
         <div class="direct-links">
@@ -147,7 +147,7 @@ export function contactCallout(locale: Locale, intent: "audit" | "gestion" = "ge
           <span>${t(locale,"Ouvrir le livre","Open the book")}</span><span>${t(locale,"Fermer le livre","Close the book")}</span>
         </span>
       </label>
-      <span class="sr-only" id="epilogue">${t(locale,"Sur la dernière page, le propriétaire et une proche partagent un café sur la terrasse au soleil couchant.", "On the last page, the owner and a family member share coffee on the terrace at sunset.")}</span>
+      <span class="sr-only" id="epilogue">${t(locale,"Sur la dernière page, la clé au ruban rouge et deux cafés attendent sur la terrasse, face à la baie.", "On the last page, a key with a red ribbon and two coffees sit on the terrace overlooking the bay.")}</span>
     </div>
   </section>`;
 }

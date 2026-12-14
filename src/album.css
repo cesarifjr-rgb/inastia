@@ -12,7 +12,7 @@
 }
 .album fieldset {
   border: 0;
-  grid-template-columns: 1fr repeat(4,auto);
+  grid-template-columns: 1fr repeat(5,auto);
   min-width:0;
   width: min(96%,1500px,max(920px,159svh));
   padding: 0;
@@ -23,7 +23,7 @@
 .album h2 { margin-left:7%; letter-spacing:-.035em; }
 .chapter {
   font-size: clamp(15px,1.26cqi,20px);
-  margin: 0 1.61cqi;
+  margin: 0 1.21cqi;
   min-height: 48px;
   font-weight: 555;
 }
@@ -59,6 +59,7 @@
 }
 .prop.coffee { background-position:33.333%; width:12%; }
 .prop.lemon { background-position:66.667%; width:13%; }
+.prop.tools { background: url(/images/outils.svg) center/100%; width:12%; }
 .prop.ring { background-position:100%; width:15%; }
 @media (min-width:761px) and (max-width:860px) {
   .prop { scale:.82; transform-origin:100% 100%; }
@@ -86,8 +87,11 @@
 .prose p { margin:clamp(13px,1.67cqi,27px) 0; font-size:clamp(16px,1.4cqi,21px); line-height:1.5; color:var(--ink); text-wrap:pretty; max-width:44ch; }
 .prose .text-link { padding:0; border:solid; border-width:0 0 1px; color:inherit; background:none; cursor:pointer; gap:clamp(8px,1.17cqi,19px); text-align:left; }
 @media(max-width:760px) {
-  .album fieldset { width:min(100%,490px); grid-template-columns:repeat(4,1fr); }
-  .chapter,.chapter:last-of-type { margin:0; text-align:center; font-size:clamp(13px,3.5vw,16px); }
+  .album fieldset { width:min(100%,490px); grid-template-columns:repeat(5,auto); }
+  .chapter,.chapter:last-of-type { margin:0; text-align:center; font-size:clamp(12.5px,3.4vw,16px); position:sticky; top:var(--header); z-index:8; background:#173972; }
+  .chapter input:focus-visible { outline-offset:-3px; }
+  .story-heading { padding-bottom:6px; }
+  .spread :is(a,button,input) { scroll-margin-top:44px; }
   .album { padding-bottom:22px; }
   .spread {
     grid-area:3/1/4/-1;

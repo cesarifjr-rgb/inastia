@@ -1,10 +1,10 @@
 // Only functional choices. No address, free text, identity or marketing preference
-// is copied into storage. The price and week never travel in a URL.
+// is copied into storage. The price and project never travel in a URL.
 type Visit = {
-  week?: number;
+  plan?: "first" | "transfer";
   price?: [string, string];
   receipt?: boolean;
-  includeWeek?: boolean;
+  includePlan?: boolean;
   checks?: string;
   paused?: boolean;
   situation?: string;
@@ -66,7 +66,7 @@ export function followLanguage(): void {
     const url = new URL(language.href);
     // A scroll can leave an older fragment in the address. Prefer the
     // section occupying the centre of the screen when the anchor is out
-    // of view. A focused book tab may be centred after using the calendar.
+    // of view. A focused book tab may be centred after choosing a project.
     let target = document.getElementById(location.hash.slice(1));
     const box = target?.getBoundingClientRect();
     const y = innerHeight / 2;

@@ -20,7 +20,7 @@ export function keyStories(locale: Locale): string {
       when: fr("Le séjour", "The stay"), section: 6, link: fr("L’assistance et les réparations", "Guest support and repairs"),
       title: fr("La douche est froide.", "The shower runs cold."),
       guest: fr("Dimanche, retour de plage. L’eau reste froide. Les voyageurs peuvent nous appeler, de jour comme de nuit.", "It’s Sunday. After a day at the beach, there’s no hot water. Guests can call us at any hour."),
-      team: fr("Nous vérifions la panne. Vous validez les frais avant que nous organisions le passage d’un professionnel disponible.", "We assess the problem with the guests. You approve the cost before we arrange a visit with an available contractor."),
+      team: fr("Nous recherchons la cause et vous indiquons le coût. Avec votre accord, nous organisons au plus vite le passage du plombier ou de l’électricien.", "We assess the fault and explain the cost. With your approval, we arrange the earliest available visit from a plumber or electrician."),
     },
     {
       when: fr("Le départ", "Departure"), section: 7, link: fr("Les cautions et les dommages", "Deposits and damage"),
@@ -32,7 +32,7 @@ export function keyStories(locale: Locale): string {
   return `<section id="la-cle" class="key-story" aria-labelledby="key-title">
     <span id="portfolio" class="anchor-target" aria-hidden="true"></span><span id="resultats" class="anchor-target" aria-hidden="true"></span>
     <div class="container key-composition">
-      <h2 id="key-title">${fr("La semaine du 8 août · En coulisses", "Behind the scenes · August 8")}</h2>
+      <h2 id="key-title">${fr("Les imprévus du séjour", "When plans change")}</h2>
       <fieldset class="moments">
         <legend class="sr-only">${fr("Choisir une scène", "Choose a scene")}</legend>
         ${moments.map(({when}, i) => `<label><input type="radio" class="sr-only" name="moment" value="${i}"${i === 0 ? " checked" : ""}><span><small aria-hidden="true">0${i+1}</small>${when}</span></label>`).join("")}

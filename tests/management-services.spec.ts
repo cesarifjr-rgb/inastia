@@ -60,7 +60,8 @@ for (const locale of ["fr", "en"] as const) {
     await page.locator('#services a[href$="#section-1"]').click();
     await expect(page).toHaveURL(new RegExp(`${route}#section-1$`));
     await expect(page.locator("#section-1 .management-service-content")).toBeVisible();
-    await page.locator(".management-services-intro a").click();
+    await expect(page.locator(".management-services-intro a[download]")).toHaveCount(1);
+    await page.locator('.management-services-intro a[href="#tarifs"]').click();
     await expect(page).toHaveURL(/#tarifs$/);
     await expect(page.locator("#pricing-title")).toBeInViewport();
   });

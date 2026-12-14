@@ -72,7 +72,7 @@ for (const light of ["jour", "nuit"]) {
     }
   }
 }
-for (const id of ["01", "02", "03", "04"]) {
+for (const id of ["01", "02", "03", "04", "05"]) {
   const name = "histoire-" + id;
   for (const width of [720,1280]) {
     for (const ext of ["webp","avif"]) await checkImage(`${name}-${width}.${ext}`, width, width * 3/4);
@@ -105,7 +105,7 @@ for (const lang of ["fr","en"]) {
     }
     end = Number(times[2]);
   }
-  if (signature !== "WEBVTT" || blocks.length !== 15 || end !== 40 || cues.includes(";")) {
+  if (signature !== "WEBVTT" || blocks.length !== 18 || end !== 55 || cues.includes(";")) {
     throw new Error("Check the short film captions for " + lang);
   }
 }

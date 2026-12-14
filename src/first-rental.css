@@ -25,7 +25,7 @@
 .first-section-heading > p { font-size: 15px; line-height:1.62; color: var(--muted); padding-bottom: 4px; }
 .first-steps { list-style: none; padding: 0; border-top: 1px solid var(--pigment); }
 .first-step { display: grid; grid-template-columns: 80px 1fr .87fr; gap: 34px; padding-block: 36px; border-bottom: 1px solid var(--line); }
-.first-step-number { font:italic 51px/1 var(--display); color: var(--spot); }
+.first-step-number { white-space:nowrap; letter-spacing:-.05em; font:italic 51px/1 var(--display); color: var(--spot); }
 .first-step h3 { font-size: 27px; letter-spacing: -.045em; margin: 3px 0 16px; }
 .first-step-story p { max-width: 440px; font-size: 15px; line-height:1.62; color: var(--muted); }
 .first-step-roles { padding-left: 35px; margin: 0; border-left: 1px solid var(--line); }
@@ -99,6 +99,7 @@
 .first-final-phone { display: inline-block; font-size: 14px; padding: 12px; margin-top: 9px; text-decoration: underline; }
 @media (max-width: 1100px) {
   .first-chapters a { padding-inline: 17px; gap: 10px; font-size: 13px; }
+  .first-step-number { font-size:42px; }
   .first-step { grid-template-columns: 58px 1fr .9fr; gap: 24px; }
   .first-step-roles { padding-left: 24px; }
   .first-checklist { padding-inline: 25px; }
@@ -134,9 +135,9 @@
   .first-intro > p:last-child { font-size: 15px; }
   .first-section-heading { flex-direction: column; gap: 23px; margin-bottom: 30px; }
   .first-section-heading h2 { font-size: 40px; }
-  .first-section-heading > p br { display: none; }
+  .first-section-heading .text-link { margin-top:4px; }
   .first-step { grid-template-columns: 38px 1fr; gap: 15px; padding-block: 28px; }
-  .first-step-number { font-size: 35px; }
+  .first-step-number { font-size: 32px; }
   .first-step h3 { font-size: 25px; line-height: 1.17; margin-top: 0; }
   .first-step-roles { grid-template-columns: 1fr; gap: 15px; }
   .first-step-story p, .first-step-roles dd { font-size: 14px; }

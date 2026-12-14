@@ -49,7 +49,7 @@ export function leader(locale: Locale): string {
       </g>
       <g stroke="#ffd886" stroke-width="2.8"><path d="M527 164l17-15M535 177l28-7M532 192l12 2M458 196l-13 8"/></g>
       <g fill="#fff1d4" text-anchor="middle" font-family="var(--display)" font-size="55" letter-spacing="-2">
-        <text x="480" y="392">${t(locale,"Derrière","Inside")} <tspan fill="#ffce82" font-style="italic">${t(locale,"les 20 %.","the 20% fee.")}</tspan></text>
+        <text x="480" y="392">${t(locale,"Du contrat","From contract")} <tspan fill="#ffce82" font-style="italic">${t(locale,"au séjour.","to stay.")}</tspan></text>
       </g>
     </svg>
   </div>`;

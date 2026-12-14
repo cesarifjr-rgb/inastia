@@ -29,7 +29,7 @@ export const managementHandoverContent = {
       },
       {
         title: "Clés et date de relais",
-        text: "Nous préparons les accès au logement, la remise des clés et les consignes utiles. Nous convenons ensemble d’une date de démarrage et des tâches reprises par Inastia.",
+        text: "Nous précisons les missions, les coûts et la date de reprise dans le contrat. À la signature, nous organisons la remise des clés, les accès et les consignes avec vous.",
       },
     ],
     note: "Le transfert des comptes, des avis ou des réservations n’est pas automatique. Les modalités dépendent de votre situation et des plateformes utilisées.",
@@ -49,7 +49,7 @@ export const managementHandoverContent = {
       },
       {
         title: "Keys and handover date",
-        text: "We prepare property access, the key handover and useful instructions. Together, we agree a start date and the tasks Inastia will take over.",
+        text: "Our agreement sets out the services, costs and handover date. When you sign, we go through keys, access and instructions together.",
       },
     ],
     note: "Accounts, reviews and bookings do not transfer automatically. The arrangements depend on your situation and the platforms you use.",
@@ -68,7 +68,7 @@ export const pages: Record<Locale, PageContent[]> = {
       heading: "Votre location",
       accent: "à Porto-Vecchio.",
       intro:
-        "Vous choisissez les semaines que vous gardez pour vous. Notre conciergerie familiale gère les réservations, accueille les voyageurs et prépare la maison entre deux séjours.",
+        "Après la visite et la signature du contrat, notre équipe prépare votre annonce, gère les réservations et s’occupe de la maison avant et après chaque séjour.",
       sections: [
         {
           title: "Porto-Vecchio : situer votre logement et ses accès",
@@ -392,7 +392,7 @@ export const pages: Record<Locale, PageContent[]> = {
       heading: "Votre location,",
       accent: "de A à Z.",
       intro:
-        "Notre équipe gère vos annonces, vos prix, les séjours et l’entretien courant. Vous choisissez vos dates, encaissez vos loyers et validez les dépenses supplémentaires.",
+        "Dès la signature, nous préparons votre mise en location. Notre équipe organise les photos, gère les réservations et veille sur la maison. Vous encaissez les loyers et validez les dépenses supplémentaires.",
       sections: [
         {
           title: "Annonces et diffusion",
@@ -426,12 +426,12 @@ export const pages: Record<Locale, PageContent[]> = {
         },
         {
           title: "Tarification et calendrier",
-          summary: "Nous ajustons vos prix à la demande et réservons vos dates personnelles.",
-          text: "Vous souhaitez rentrer la semaine du 15 août ? Si elle est libre, nous la bloquons. Pour les autres nuits, nous comparons les tarifs du secteur et suivons la demande. Une semaine encore libre en juin et un week-end très demandé en août appellent des prix différents. Les réservations confirmées sont maintenues.",
+          summary: "Nous adaptons le prix des nuitées et tenons le calendrier à jour.",
+          text: "Avant de publier, nous vérifions les réservations déjà confirmées et les périodes ouvertes à la location. Nous comparons les tarifs des logements du secteur et suivons la demande pour ajuster le prix des nuits disponibles. À chaque réservation, nous mettons le calendrier à jour.",
           items: [
             "Prix ajustés selon la saison, la demande et le marché",
             "Suivi des disponibilités et des réservations",
-            "Vos périodes personnelles intégrées au calendrier",
+            "Mise à jour du calendrier sur les plateformes",
           ],
         },
         {
@@ -447,7 +447,7 @@ export const pages: Record<Locale, PageContent[]> = {
         {
           title: "Assistance et maintenance",
           summary: "Les voyageurs nous joignent 24 h/24, 7 j/7. Vous validez les achats et réparations.",
-          text: "Un dimanche, les voyageurs n’ont plus d’eau chaude. Nous prenons l’appel, aidons les voyageurs à identifier le problème et vous informons. Si un professionnel doit se déplacer, nous vous soumettons les frais à votre charge. Le délai de passage dépend de la panne, des accès et de la disponibilité du prestataire.",
+          text: "Le robinet fuit ou le chauffe-eau tombe en panne. Nous prenons l’appel, vérifions la situation avec les voyageurs et vous expliquons l’intervention et son coût. Dès votre accord, nous organisons au plus vite le passage du plombier, de l’électricien ou de l’artisan adapté. Nous lui donnons accès au logement et suivons la réparation. Le délai dépend des accès et de la disponibilité du professionnel.",
           items: [
             "Une équipe joignable 24 h/24 et 7 j/7",
             "Évaluation du problème et organisation des intervenants",
@@ -645,7 +645,7 @@ export const pages: Record<Locale, PageContent[]> = {
       heading: "Your rental",
       accent: "in Porto-Vecchio.",
       intro:
-        "Choose the weeks you want to spend at home. Our family team looks after bookings, welcomes guests and prepares the property between stays.",
+        "After visiting your home and signing the agreement, our team prepares the listing, handles bookings and looks after the house before and after each stay.",
       sections: [
         {
           title: "Porto-Vecchio: identify your property and its access",
@@ -967,7 +967,7 @@ export const pages: Record<Locale, PageContent[]> = {
       heading: "Your rental,",
       accent: "in our care.",
       intro:
-        "We manage your listings, rates, bookings and routine care. You choose your own dates, receive rent directly and approve extra costs.",
+        "Once you sign, we prepare your home for rental. Our team arranges photography, handles bookings and looks after the house. You receive the rent and approve extra costs.",
       sections: [
         {
           title: "Listings and distribution",
@@ -1001,12 +1001,12 @@ export const pages: Record<Locale, PageContent[]> = {
         },
         {
           title: "Pricing and calendar",
-          summary: "We adjust rates to demand and set aside your own dates.",
-          text: "Want to come home for the week of August 15? If it’s available, we block it for you. For the other nights, we compare rates nearby and track demand. An open week in June and a busy August weekend call for different prices. We honour confirmed bookings.",
+          summary: "We adjust nightly rates and keep the calendar up to date.",
+          text: "Before publishing, we check any confirmed bookings and the dates available for rental. We compare rates for similar homes nearby and follow demand to adjust the price of open nights. We update the calendar with every booking.",
           items: [
             "Rates adjusted for the season, demand and local market",
             "Availability and booking management",
-            "Your own stays included in the calendar",
+            "Calendar updates across booking platforms",
           ],
         },
         {
@@ -1022,7 +1022,7 @@ export const pages: Record<Locale, PageContent[]> = {
         {
           title: "Assistance and maintenance",
           summary: "Guests can reach us 24/7. You approve purchases and repairs.",
-          text: "The hot water goes off on a Sunday. We take the call, help guests work out what’s wrong and let you know. If a specialist is needed, we ask you to approve any costs you’ll be paying. The timing of a visit depends on the issue, access and contractor availability.",
+          text: "A tap is leaking or the hot water has stopped working. We take the call, assess the fault with the guests and explain the proposed work and its cost to you. With your approval we arrange the earliest available visit from a plumber, electrician or other suitable professional. We arrange access and follow up on the repair. Timing depends on access and availability.",
           items: [
             "A team guests can reach 24 hours a day, 7 days a week",
             "Problem assessment and contractor arrangements",

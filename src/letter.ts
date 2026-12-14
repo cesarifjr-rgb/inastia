@@ -10,7 +10,7 @@ export function prepareLetter(form: HTMLFormElement, locale: string): void {
   const town = find<HTMLInputElement>("#location", form)!;
   const suggestion = find<HTMLButtonElement>("#suggest-town", form)!;
   const situation = find<HTMLSelectElement>("#rentalSituation", form)!;
-  const sample = find<HTMLButtonElement>("#suggest-week", form)!;
+  const sample = find<HTMLButtonElement>("#suggest-plan", form)!;
   const remove = find<HTMLButtonElement>("#remove-receipt", form)!;
   let previous = "";
   if (document.referrer) {
@@ -45,17 +45,15 @@ export function prepareLetter(form: HTMLFormElement, locale: string): void {
   }
   // Everything in the letter is visible and editable. Only the exact suggested
   // sentences can be regenerated in another language, never personal text.
-  const day = draft.week;
-  const eligible = day === 8 || day === 15 || day === 22;
-  const addLabel = day === 8
-    ? say("Parler des réservations en cours", "Ask about existing bookings")
-    : say(`Évoquer la semaine du ${day} août`, `Mention the week of August ${day}`);
-  const idea = !eligible ? "" : day === 8
-    ? say("Comment organiser une reprise avec des réservations déjà confirmées\u202f?", "How would you take over a property with existing bookings?")
-    : say(`J’aimerais garder la semaine du ${day} août pour ma famille. Comment l’organiser\u202f?`, `I’d like to keep the week of August ${day} for my family. How would that work?`);
-  if (day === 15 || day === 22) find("[data-stamp]", sample)!.textContent = day + "–" + (day + 6);
+  const first = draft.plan === "first";
+  const addLabel = first
+    ? say("Demander comment démarrer", "Ask about getting started")
+    : say("Préparer la reprise", "Ask about taking over");
+  const idea = !first && draft.plan !== "transfer" ? "" : first
+    ? say("Pour une première mise en location, que dois-je préparer pour la visite et les photos professionnelles ?", "For a first rental, what should I prepare for the visit and the professional photos?")
+    : say("Comment reprendre mon annonce et assurer les réservations déjà confirmées ?", "How would you take over my listing and look after my confirmed bookings?");
   let calculation = "";
-  if (draft.receipt || draft.includeWeek) remember({ receipt:false, includeWeek:false });
+  if (draft.receipt || draft.includePlan) remember({ receipt:false, includePlan:false });
   if (intent.value === "gestion" && !message.value) {
     if (draft.receipt && Array.isArray(draft.price)) {
       const [gross, rate] = draft.price.map(Number);
@@ -67,12 +65,15 @@ export function prepareLetter(form: HTMLFormElement, locale: string): void {
         );
       }
     }
-    message.value = [calculation, draft.includeWeek && idea].filter(Boolean).join("\n");
+    message.value = [calculation, draft.includePlan && idea].filter(Boolean).join("\n");
   }
   const has = (line: string) => !!line && message.value.split("\n").includes(line);
   function reflect(): void {
     const included = has(idea);
-    sample.hidden = !idea || intent.value !== "gestion" || !included && (message.value + "\n" + idea).length > message.maxLength;
+    // A real answer takes precedence over an example explored in the book.
+    // Always leave a previously added sentence removable.
+    const conflict = situation.value && situation.value !== "reflexion" && (situation.value === "premiere") !== first;
+    sample.hidden = !idea || intent.value !== "gestion" || !included && (conflict || (message.value + "\n" + idea).length > message.maxLength);
     find("span", sample)!.textContent = included ? say("Retirer la suggestion", "Remove suggestion") : addLabel;
     sample.classList.toggle("added", included);
     remove.hidden = !has(calculation);
@@ -93,6 +94,7 @@ export function prepareLetter(form: HTMLFormElement, locale: string): void {
   reflect();
   fit();
   message.addEventListener("input", reflect);
+  situation.addEventListener("change", reflect);
   intent.addEventListener("change", () => {
     if (intent.value !== "gestion") {
       message.value = message.value.split("\n").filter(value => !value || value !== calculation && value !== idea).join("\n");
@@ -102,7 +104,7 @@ export function prepareLetter(form: HTMLFormElement, locale: string): void {
   });
   find(".language-link")?.addEventListener("click", () => {
     if (intent.value === "gestion" && message.value && message.value.split("\n").every(value => value === idea || value === calculation)) {
-      remember({ includeWeek:has(idea), receipt:has(calculation) });
+      remember({ includePlan:has(idea), receipt:has(calculation) });
     }
   });
   form.addEventListener("reset", () => {

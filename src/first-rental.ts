@@ -3,7 +3,7 @@ import { vignette } from "./objects.ts";
 import type { Locale } from "./content/pages.ts";
 import { firstRentalChecklist, firstRentalFaq, firstRentalSteps } from "./content/first-rental.ts";
 import { arrow, contactPath, escape, path, t } from "./lib.ts";
-import { faq } from "./components.ts";
+import { faq, visitSheet } from "./components.ts";
 import { print } from "./postcards.ts";
 
 const sun = `<svg class="first-sun" viewBox="0 0 100 100" fill="none" aria-hidden="true"><circle cx="50" cy="50" r="20"/><circle cx="50" cy="50" r="7"/><path d="M50 4v14m0 64v14M4 50h14m64 0h14M17.5 17.5l10 10m45 45 10 10M17.5 82.5l10-10m45-45 10-10M32.4 7.5l5.4 13m24.4 59 5.4 13M7.5 32.4l13 5.4m59 24.4 13 5.4M7.5 67.6l13-5.4m59-24.4 13-5.4M32.4 92.5l5.4-13m24.4-59 5.4-13"/></svg>`;
@@ -36,7 +36,7 @@ export function firstRental(locale: Locale): string {
     <section class="first-intro container" aria-labelledby="first-intro-title"><p class="eyebrow">${t(locale, "LOUER POUR LA PREMIÈRE FOIS", "RENTING OUT FOR THE FIRST TIME")}</p><h2 id="first-intro-title">${t(locale, "Vous n’avez pas à tout savoir.<br> <em>On commence par votre maison.</em>", "You don’t need every answer.<br> <em>We start with your home.</em>")}</h2><p>${t(locale, "Les équipements, les photos, les annonces, les clés… Une première location soulève beaucoup de questions. Nous les reprenons avec vous, dans le bon ordre, pour préparer l’accueil et vous permettre de décider sereinement.", "Equipment, photographs, listings, keys… Your first rental raises plenty of questions. We work through them with you, in the right order, to prepare for guests and help you decide with confidence.")}</p></section>
 
     <section class="first-journey container" id="le-parcours" aria-labelledby="first-journey-title">
-      <div class="first-section-heading"><div><p class="eyebrow">${t(locale, "01 / LE PARCOURS", "01 / THE JOURNEY")}</p><h2 id="first-journey-title">${t(locale, "De l’idée<br> <em>aux premières clés.</em>", "From an idea<br> <em>to the first handover.</em>")}</h2></div><p>${t(locale, "Quatre étapes pour avancer.<br> Et une équipe à vos côtés.", "Four steps to move forward.<br> And a team by your side.")}</p></div>
+      <div class="first-section-heading"><div><p class="eyebrow">${t(locale, "01 / LE PARCOURS", "01 / THE JOURNEY")}</p><h2 id="first-journey-title">${t(locale, "De l’idée<br> <em>aux premières clés.</em>", "From an idea<br> <em>to the first handover.</em>")}</h2></div><p>${t(locale, "Préparez votre première visite avec notre équipe.", "Get ready for your first visit with our team.")}<br>${visitSheet(locale)}</p></div>
       <ol class="first-steps">${firstRentalSteps[locale].map((step, i) => `<li class="first-step" data-reveal><span class="first-step-number" aria-hidden="true">0${i + 1}</span><div class="first-step-story"><h3>${escape(step.title)}</h3><p>${escape(step.text)}</p></div><dl class="first-step-roles"><div><dt>${t(locale, "VOUS", "YOU")}</dt><dd>${escape(step.owner)}</dd></div><div><dt>INASTIA</dt><dd>${escape(step.team)}</dd></div></dl></li>`).join("")}</ol>
     </section>
 

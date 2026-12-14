@@ -1,5 +1,4 @@
 import { booking, example } from "./example.ts";
-import { forWeek } from "./week.ts";
 import { printedHeader, printButton } from "./takeaway.ts";
 import { bookplate } from "./brand.ts";
 import type { Locale } from "./content/pages.ts";
@@ -45,7 +44,7 @@ export function pricing(locale: Locale, detailed = true): string {
         <p class="pricing-tagline">${t(locale, "Vous encaissez<br><em>les loyers directement.</em>", "The rent goes<br><em>straight to you.</em>")}</p>
         <p class="pricing-basis">${t(locale, "Nous calculons nos 20 % TTC sur les nuitées avant les frais des plateformes. Le ménage, le linge et la taxe de séjour sont exclus du calcul.", "We charge 20% including VAT on accommodation before platform fees. We exclude cleaning, linen and tourist tax.")}</p>
         <p>${t(locale, "La facture mensuelle détaille vos loyers, nos honoraires et les frais convenus. Le voyageur paie le ménage, le linge et les consommables à part. Vous validez les achats et réparations à votre charge.", "Our monthly invoice shows your rent, our commission and any agreed costs. Guests pay separately for cleaning, linen and supplies. You approve any purchases and repairs at your expense.")}</p>
-        <p class="personal-stay"><strong data-week-price>${detailed ? t(locale, "Et quand vous rentrez ?", "When you come home") : forWeek([t(locale, "Exemple du 8 août, déjà réservé", "August 8 example, already booked"), t(locale, "Exemple d’un retour le 15 août", "Example stay from August 15"), t(locale, "Exemple d’un retour le 22 août", "Example stay from August 22")])}</strong> ${t(locale, "Nous tenons compte des réservations confirmées. Votre devis précise le coût de la préparation de la maison pour votre séjour.", "We work around confirmed bookings. Your quote sets out the cost of preparing the house for your own stay.")}</p>
+        <p class="start-fees"><strong>${t(locale,"Avant de signer","Before you sign")}</strong> ${t(locale,"Nous détaillons dans le devis les prestations prévues pour votre logement et les éventuels frais de démarrage, notamment pour les photos et les clés.", "Your quote sets out the services for your home and any setup costs, including those for photography and keys.")}</p>
         ${detailed ? `<a class="text-link" href="#detail-tarif">${t(locale, "Voir le détail des frais", "See the breakdown")}${arrow}</a>` : ""}
       </div>
       <div id="calcul" class="pricing-calculator" tabindex="-1" role="group" data-pricing-calculator data-locale="${locale}" aria-labelledby="pricing-example-title">
@@ -71,7 +70,7 @@ export function pricing(locale: Locale, detailed = true): string {
     <div class="print-caption">
       <h4>${t(locale,"Mes questions pour Inastia","My questions for Inastia")}</h4>
       <p>${t(locale,"Quels frais prévoir pour les photos, les clés et la mise en location ?","What costs should I allow for photos, keys and getting started?")}</p><i></i>
-      <p>${t(locale,"Combien coûte la préparation de la maison pour mes séjours ?","How much does it cost to prepare the house for my own visits?")}</p><i></i>
+      <p>${t(locale,"Comment valider une réparation et suivre son coût ?","How do I approve a repair and keep track of the cost?")}</p><i></i>
       <p>${t(locale,"Quelle durée d’engagement et quel préavis pour mon contrat ?","How long does my contract run and what notice is required?")}</p><i></i>
       <p>${t(locale,"Préparez notre échange sur inastia.fr/contact","Plan your first conversation at inastia.fr/en/contact")}</p>
     </div>

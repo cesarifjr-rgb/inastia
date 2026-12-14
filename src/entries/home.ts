@@ -5,16 +5,12 @@ import { initManagementArt } from "../management-art-client.ts";
 import { find } from "../dom.ts";
 import { initPricing } from "../pricing-client.ts";
 
-const week = visit().week;
-if (week === 8 || week === 15 || week === 22) {
-  find<HTMLInputElement>("#week-" + week)!.checked = true;
+const plan = visit().plan;
+if (plan === "first" || plan === "transfer") find<HTMLInputElement>("#plan-" + plan)!.checked = true;
+for (const input of document.querySelectorAll<HTMLInputElement>(".start-plan input")) {
+  input.onclick = () => { remember({ plan: input.value === "first" ? "first" : "transfer" }); };
 }
-find("#semaine")!.addEventListener("click", event => {
-  if (event.target instanceof HTMLInputElement) remember({ week: Number(event.target.value) });
-});
-for (const link of document.querySelectorAll("[data-choose-week]")) {
-  link.addEventListener("click", () => find<HTMLInputElement>("#page-1")!.click());
-}
+find(".scroll-cue")!.onclick = () => { find<HTMLInputElement>("#page-1")!.click(); };
 initManagementArt();
 initPricing();
 

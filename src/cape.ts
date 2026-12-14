@@ -71,7 +71,7 @@ export function cape(locale: Locale): string {
     </div>
     <div class="hero-bottom">
       <p class="hero-description"><span class="territory-note">${t(locale, "Nous gérons votre location de Ghisonaccia à <span>Porto-Vecchio</span> et répondons aux voyageurs 24&nbsp;h/24, 7&nbsp;j/7.", "From Ghisonaccia to <span>Porto-Vecchio</span>, we manage your rental and look after your guests 24/7.")}</span></p>
-      <a class="scroll-cue" data-choose-week href="#histoire"><span class="hero-visual" data-hospitality-scene data-illustration-active="false" aria-hidden="true">${hospitalityArt(locale)}</span>${t(locale, "Garder ma semaine", "Keep a week for me")}${arrow}</a>
+      <a class="scroll-cue" href="#histoire"><span class="hero-visual" data-hospitality-scene data-illustration-active="false" aria-hidden="true">${hospitalityArt(locale)}</span>${t(locale, "Voir les étapes", "How it works")}${arrow}</a>
       <div class="hero-actions">
         <a class="button" href="${contactPath(locale, "gestion")}">${t(locale, "Parlons de votre logement", "Let’s talk about your property")}${arrow}</a>
         <a class="hero-reassurance" href="#tarifs">${t(locale, "Honoraires de 20 % TTC", "Fees of 20% incl. VAT")}${arrow}</a>
