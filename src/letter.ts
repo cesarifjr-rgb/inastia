@@ -62,8 +62,8 @@ export function prepareLetter(form: HTMLFormElement, locale: string): void {
       if (gross !== undefined && gross >= 0 && gross <= 1000000 && rate !== undefined && rate >= 0 && rate <= 100) {
         const bill = receipt(gross, rate, locale === "en" ? "en-GB" : locale);
         calculation = say(
-          `Mon exemple de calcul pour ${bill.gross} de nuitées et ${bill.rate} de frais de plateforme donne ${bill.commission} d’honoraires TTC et un solde de ${bill.balance} avant autres charges.`,
-          `My example for ${bill.gross} in accommodation and a ${bill.rate} platform fee gives ${bill.commission} in management fees including VAT and ${bill.balance} before other costs.`,
+          `Pour ${bill.gross} de nuitées avec ${bill.rate} de frais de plateforme, je calcule ${bill.commission} d’honoraires TTC et ${bill.balance} avant autres charges. Quels frais supplémentaires dois-je prévoir pour mon logement\u202f?`,
+          `On ${bill.gross} of accommodation with a ${bill.rate} platform fee, I get ${bill.commission} in management fees including VAT and ${bill.balance} before other costs. What other costs should I allow for at my property?`,
         );
       }
     }

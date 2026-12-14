@@ -17,8 +17,17 @@ for (const locale of ["fr", "en"] as const) {
     const revenue = page.locator("#pricing-revenue");
     const rate = page.locator("#pricing-platform-rate");
     await expect(revenue).toBeEnabled();
-    await expect(revenue).toHaveValue("5000");
+    await expect(revenue).toHaveValue("1000");
     await expect(rate).toHaveValue("17");
+    await expectAmounts(page, locale === "fr"
+      ? ["− 170,00 €", "− 200,00 €", "630,00 €"]
+      : ["− €170.00", "− €200.00", "€630.00"]);
+    await rate.fill("10");
+    await expectAmounts(page, locale === "fr"
+      ? ["− 100,00 €", "− 200,00 €", "700,00 €"]
+      : ["− €100.00", "− €200.00", "€700.00"]);
+    await revenue.fill("5000");
+    await rate.fill("17");
     await expectAmounts(page, locale === "fr"
       ? ["− 850,00 €", "− 1 000,00 €", "3 150,00 €"]
       : ["− €850.00", "− €1,000.00", "€3,150.00"]);
@@ -111,7 +120,7 @@ test("without JavaScript the fixed example, explanation and management link rema
         await expect(calculator).toBeVisible();
         await expect(page.locator("#pricing-revenue")).toBeDisabled();
         await expect(page.locator("#pricing-platform-rate")).toBeDisabled();
-        await expectAmounts(page, ["− 850 €", "− 1 000 €", "3 150 €"]);
+        await expectAmounts(page, prefix ? ["− €170", "− €200", "€630"] : ["− 170 €", "− 200 €", "630 €"]);
         await expect(calculator.locator("noscript p")).toBeVisible();
         await expect(calculator.locator("noscript p")).toContainText(prefix
           ? "Enable JavaScript to change the amounts."
@@ -124,7 +133,9 @@ test("without JavaScript the fixed example, explanation and management link rema
   }
 });
 
-test("home and service pricing are accessible on mobile and the keyboard CTA selects management", async ({ page }) => {
+test("home and service pricing are accessible on mobile and the keyboard CTA selects management", async ({ page, browserName }) => {
+  // On macOS, WebKit uses Option+Tab to reach checkboxes and links by default.
+  const next = browserName === "webkit" && process.platform === "darwin" ? "Alt+Tab" : "Tab";
   test.setTimeout(60_000);
   const errors: string[] = [];
   page.on("pageerror", error => errors.push(error.message));
@@ -144,9 +155,9 @@ test("home and service pricing are accessible on mobile and the keyboard CTA sel
       const calculator = page.locator("[data-pricing-calculator]");
       await expect(calculator).toHaveCount(1);
       await expect(calculator).toHaveRole("group");
-      await expect(calculator).toHaveAccessibleName(prefix ? "Calculate my fees" : "Calculer mes honoraires");
+      await expect(calculator).toHaveAccessibleName(prefix ? "See how much I keep" : "Calculer ce qu’il me reste");
       const revenue = calculator.getByLabel(prefix ? "Accommodation amount" : "Montant des nuitées", { exact: true });
-      const rate = calculator.getByLabel(prefix ? "Platform fee for this example" : "Frais de plateforme pour cet exemple", { exact: true });
+      const rate = calculator.getByLabel(prefix ? "Platform fee rate" : "Taux de la plateforme", { exact: true });
       await expect(revenue).toBeEnabled();
       await calculator.scrollIntoViewIfNeeded();
       await page.evaluate(() => document.fonts.ready);
@@ -160,14 +171,14 @@ test("home and service pricing are accessible on mobile and the keyboard CTA sel
       const accessibility = await new AxeBuilder({ page }).include("#tarifs").analyze();
       expect(accessibility.violations).toEqual([]);
       await revenue.focus();
-      await page.keyboard.press("Tab");
+      await page.keyboard.press(next);
       await expect(rate).toBeFocused();
       await expect(rate).toHaveCSS("outline-style", "solid");
-      await page.keyboard.press("Tab");
+      await page.keyboard.press(next);
       const share = calculator.getByRole("checkbox");
       await expect(share).toBeFocused();
       await expect(share).not.toBeChecked();
-      await page.keyboard.press("Tab");
+      await page.keyboard.press(next);
       const cta = calculator.getByRole("link", { name: prefix ? "Let’s talk about your property" : "Parlons de votre logement" });
       await expect(cta).toBeFocused();
       await page.keyboard.press("Enter");

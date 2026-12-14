@@ -23,7 +23,7 @@
 .pricing-basis { max-width:44ch; font-size:clamp(17px,1.28vw,21px); line-height:1.48; font-weight:610; text-wrap:pretty; }
 .pricing-copy > p + p { max-width:45ch; margin:16px 0 0; text-wrap:pretty; }
 .pricing-copy .text-link { margin-top:20px; color:inherit; }
-.pricing-calculator { min-width:0; background:var(--surface); position:relative; box-shadow: 6px 16px 31px -12px #753A0042; }
+.pricing-calculator { container-type:inline-size; scroll-margin-top:24px; min-width:0; background:var(--surface); position:relative; box-shadow: 6px 16px 31px -12px #753A0042; }
 .pricing-calculator::before,.pricing-calculator::after {
   content:"";
   position:absolute;
@@ -37,7 +37,7 @@
 .pricing-calculator .plate { flex:none; width:clamp(35px,3vw,52px); color:#b3311b; }
 .pricing-input-row { display:grid; grid-template-columns:minmax(0,1fr) 178px; align-items:center; gap:18px; margin-top:14px; font-weight:570; line-height:1.35; }
 .pricing-input { display:flex; align-items:center; gap:8px; }
-.pricing-input input { width:100%; min-width:0; min-height:45px; padding:8px; border:1px solid #597396; border-radius:3px; color:var(--ink); background:#f4f8ff; font:550 18px var(--sans); text-align:right; }
+.pricing-input input { width:100%; min-width:0; min-height:45px; padding:8px; border:1px solid #597396; border-radius:3px; color:var(--ink); background:#f4f8ff; font:550 18px var(--sans); font-variant-numeric:tabular-nums; text-align:right; }
 .pricing-input input:disabled { opacity:1; }
 .pricing-input input:focus-visible { outline:2px solid var(--ink); outline-offset:2px; }
 .pricing-input input[aria-invalid=true] { border-color:var(--sea); }
@@ -125,12 +125,8 @@
 @media(max-width:379px) {
   .pricing-calculator-body { padding:22px 15px; }
   .pricing-calculator .button { font-size:14px; padding:12px; }
-  .pricing-input-row { grid-template-columns: 1fr; gap:7px; }
-  .pricing-input input { text-align:left; }
 }
 
-.pricing-input input { font-variant-numeric:tabular-nums; }
-.pricing-calculator { container-type:inline-size }
 @container (width < 373px) {
   .pricing-input-row { grid-template-columns: 1fr; gap:5px; }
   .pricing-input input { text-align:left; }

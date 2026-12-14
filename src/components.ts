@@ -126,8 +126,8 @@ export function contactCallout(locale: Locale, intent: "audit" | "gestion" = "ge
         <p>${audit
           ? t(locale, "Indiquez vos disponibilités. Nous vous rappelons sous 24 h, à un moment qui vous convient, pour un premier échange sur votre projet.", "Let us know when you’re free. We’ll call within 24 hours at a time that suits you for an initial conversation.")
           : epilogue
-            ? t(locale, "Et chez vous, quelles dates comptent pour votre famille ? Écrivez-nous quelques mots sur la maison et les semaines que vous voulez garder.", "Which dates matter most to your family? Tell us about your home and the weeks you’d like to keep.")
-            : t(locale, "Où se trouve-t-elle ? Quand souhaitez-vous la louer ? Quelques mots suffisent pour faire connaissance.", "Where is it? When would you like to rent it out? A few words are all we need to start the conversation.")}</p>
+            ? t(locale, "Et pour votre maison ? Indiquez la commune, le quartier et les dates qui comptent pour vous. Nous vérifions les accès avec vous et détaillons ce que vous paierez avant de vous engager.", "What would it cost for your home? Tell us where it is and which dates matter to you. We’ll check access with you and explain what you would pay before you commit.")
+            : t(locale, "Indiquez sa commune et son quartier. Nous vérifions avec vous les conditions d’accueil et les coûts à prévoir avant toute décision.", "Tell us the town and neighbourhood. We’ll go over how to welcome your guests and what it would cost before you decide.")}</p>
         <a class="button button-cream" href="${contactPath(locale, intent)}">${audit ? t(locale, "Demander mon audit gratuit", "Request my free review") : t(locale, "Parlons de votre logement", "Let’s talk about your property")}${arrow}</a>
         <div class="direct-links">
           <a class="callout-phone" href="tel:+33613812550">+33 6 13 81 25 50</a>

@@ -76,7 +76,10 @@ for (const [route, width, height] of [["/", 390, 844], ["/en/", 1440, 900]] as c
           } else expect(await first.evaluate((v: HTMLVideoElement) => v.currentTime)).toBe(time);
         }
         if (i < 3) {
-          await story.getByRole("button", { name: lang === "fr" ? "Tourner la page" : "Turn the page" }).click();
+          const names = lang === "fr"
+            ? ["Que couvrent ces 200 €", "Entre deux séjours", "L’arrivée des voyageurs"]
+            : ["What does €200 cover?", "Between stays", "Welcoming guests"];
+          await story.getByRole("button", { name: names[i]! }).click();
           await expect(page.locator("#page-" + (i+2))).toBeFocused();
           await expect(film).toHaveJSProperty("paused", true);
         }

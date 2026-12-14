@@ -18,15 +18,16 @@
   padding: 0;
   margin: auto;
   isolation: isolate;
+  container-type:inline-size;
 }
-.album h2 { margin-left: 7%; font-size: clamp(40px,4.43vw,74px); letter-spacing: -.035em; }
+.album h2 { margin-left:7%; letter-spacing:-.035em; }
 .chapter {
-  font-size: clamp(15px,1.21vw,20px);
-  margin: 0 1.55vw;
+  font-size: clamp(15px,1.26cqi,20px);
+  margin: 0 1.61cqi;
   min-height: 48px;
   font-weight: 555;
 }
-.chapter:last-of-type { margin-right: clamp(20px,5vw,72px); }
+.chapter:last-of-type { margin-right: clamp(20px,5.2cqi,72px); }
 .album em, .chapter:has(:checked), .chapter:hover { color: #ffe09c; }
 .chapter :checked + span { text-decoration: underline 2px; text-underline-offset: 8px; }
 .chapter input:focus-visible { outline: 2px solid #ffe09c; outline-offset: 2px; }
@@ -40,14 +41,14 @@
   width: 100%;
   min-height: min(51.2vw,800px,max(485px,85svh));
   background: url(/images/feuillet.webp) 0/100% 100%;
-  padding: 4.8% 0 11%;
+  padding: max(5.8%,48px) 0 max(13%,158px);
   color: var(--ultramarine);
   filter: drop-shadow(1px 13px 12px #06153b63);
   visibility: hidden;
 }
 .prop {
   position:absolute;
-  right:-.5%;
+  right:0;
   bottom:13%;
   width:16%;
   aspect-ratio:1;
@@ -76,17 +77,16 @@
   justify-content:space-between;
   height:44px;
   margin-bottom:-15px;
-  font:italic clamp(15px,1.13vw,19px)/1 var(--display);
+  font:italic clamp(15px,1.17cqi,19px)/1 var(--display);
 }
 .print button { height:44px; border:0; padding:0 5px; color:inherit; background:none; font:595 14px var(--sans); text-decoration:underline; }
 .prose { padding: 0 15% 0 12%; }
-.prose h3 { font-size:clamp(36px,4.34vw,73px); line-height:1; letter-spacing:-.036em; }
+.prose h3 { font-size:clamp(30px,4cqi,64px); line-height:1; letter-spacing:-.036em; }
 .prose em { display:block; color:#a42d18; }
-.prose p { margin:clamp(13px,1.6vw,27px) 0; font-size:clamp(16px,1.34vw,21px); line-height:1.5; color:var(--ink); text-wrap:pretty; max-width:44ch; }
-.prose .text-link { padding:0; border:solid; border-width:0 0 1px; color:inherit; background:none; cursor:pointer; gap:clamp(8px,1.12vw,19px); text-align:left; }
+.prose p { margin:clamp(13px,1.67cqi,27px) 0; font-size:clamp(16px,1.4cqi,21px); line-height:1.5; color:var(--ink); text-wrap:pretty; max-width:44ch; }
+.prose .text-link { padding:0; border:solid; border-width:0 0 1px; color:inherit; background:none; cursor:pointer; gap:clamp(8px,1.17cqi,19px); text-align:left; }
 @media(max-width:760px) {
   .album fieldset { width:min(100%,490px); grid-template-columns:repeat(4,1fr); }
-  .album h2 { grid-column:1/-1; margin:0 auto 7px; font-size:clamp(30px,9.86vw,43px); }
   .chapter,.chapter:last-of-type { margin:0; text-align:center; font-size:clamp(13px,3.5vw,16px); }
   .album { padding-bottom:22px; }
   .spread {
@@ -94,7 +94,7 @@
     grid-template-columns:auto;
     gap:12px;
     margin-top:5px;
-    padding:16.5% 11% 13% 13%;
+    padding:max(16.5%,72px) 11% max(13%,63px) 13%;
     background-image:url(/images/carnet.webp);
     align-content:start;
   }

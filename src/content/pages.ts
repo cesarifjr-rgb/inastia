@@ -396,18 +396,18 @@ export const pages: Record<Locale, PageContent[]> = {
       sections: [
         {
           title: "Annonces et diffusion",
-          summary: "Photos, annonces et diffusion sur Airbnb, Booking et Abritel.",
-          text: "Nous organisons les photos et la mise en valeur de votre logement, rédigeons son descriptif et renseignons les équipements, les règles de séjour et les informations pratiques. Nous créons ou améliorons vos annonces sur Airbnb, Booking et Abritel, puis les mettons à jour. Vous nous confiez la présentation et la diffusion de votre location de A à Z.",
+          summary: "Nous présentons votre logement sur Airbnb, Booking et Abritel.",
+          text: "Une terrasse où huit personnes peuvent dîner mérite mieux qu’une ligne dans la liste des équipements. Nous organisons les photos professionnelles et choisissons les atouts à montrer. Nous précisons aussi les accès, le stationnement et les règles de la maison pour que les voyageurs sachent à quoi s’attendre.",
           items: [
-            "Photos et mise en valeur du logement",
+            "Photos professionnelles et mise en valeur du logement",
             "Rédaction et mise à jour des annonces",
             "Diffusion sur Airbnb, Booking et Abritel",
           ],
         },
         {
           title: "Réservations et voyageurs",
-          summary: "Demandes et échanges suivis avant, pendant et après le séjour.",
-          text: "Nous traitons les demandes de réservation, examinons les informations de profil et les avis disponibles, et expliquons les règles de la maison. Nous répondons aux voyageurs avant, pendant et après leur séjour, préparons les informations utiles et suivons leurs avis après le départ. Vous déléguez les échanges et le suivi des réservations à notre équipe.",
+          summary: "Nous gérons les demandes, les réservations et les messages des voyageurs.",
+          text: "« Peut-on arriver tard avec deux enfants ? » C’est à nous de répondre. Nous consultons le profil et les avis disponibles, vérifions les conditions d’accueil et expliquons les règles du logement. Une fois la réservation confirmée, nous préparons avec la famille son arrivée et suivons les échanges jusqu’aux avis laissés après le départ.",
           items: [
             "Suivi des demandes, profils et avis disponibles",
             "Règles du logement expliquées aux voyageurs",
@@ -416,8 +416,8 @@ export const pages: Record<Locale, PageContent[]> = {
         },
         {
           title: "Ménage, linge et consommables",
-          summary: "Nous coordonnons les rotations. Le ménage, le linge et les consommables sont facturés séparément aux voyageurs.",
-          text: "Nous prenons en charge le ménage entre les séjours, la fourniture du linge et le réassort des consommables. Nous organisons chaque passage autour du calendrier des arrivées, puis vérifions la préparation avec une checklist et des photos de fin d’intervention. La coordination fait partie de la gestion. Le ménage, le linge et les consommables sont facturés séparément aux voyageurs selon le devis.",
+          summary: "Nous organisons chaque passage. Ménage, linge et consommables sont facturés séparément aux voyageurs.",
+          text: "Un départ à 10 h, une arrivée à 16 h. Nous prévoyons l’équipe de ménage et le linge selon le nombre de voyageurs. Une fois les lits faits et les serviettes en place, nous vérifions la préparation à l’aide d’une liste de contrôle et de photos. Nos honoraires couvrent la coordination et les vérifications. Le devis précise le prix des prestations.",
           items: [
             "Ménage entre les séjours et fourniture du linge",
             "Réassort des consommables",
@@ -426,8 +426,8 @@ export const pages: Record<Locale, PageContent[]> = {
         },
         {
           title: "Tarification et calendrier",
-          summary: "Des prix ajustés au marché et vos périodes personnelles intégrées au calendrier.",
-          text: "Nous analysons le marché local, la saison et la demande pour ajuster les prix de vos nuitées et favoriser les réservations. Nous tenons à jour les disponibilités et organisons le calendrier. Vous choisissez vos séjours personnels. Nous bloquons ces dates en tenant compte des réservations déjà confirmées.",
+          summary: "Nous ajustons vos prix à la demande et réservons vos dates personnelles.",
+          text: "Vous souhaitez rentrer la semaine du 15 août ? Si elle est libre, nous la bloquons. Pour les autres nuits, nous comparons les tarifs du secteur et suivons la demande. Une semaine encore libre en juin et un week-end très demandé en août appellent des prix différents. Les réservations confirmées sont maintenues.",
           items: [
             "Prix ajustés selon la saison, la demande et le marché",
             "Suivi des disponibilités et des réservations",
@@ -436,8 +436,8 @@ export const pages: Record<Locale, PageContent[]> = {
         },
         {
           title: "Arrivées, départs et clés",
-          summary: "Consignes, accueil et clés organisés, puis contrôle du logement après le départ.",
-          text: "Nous préparons les consignes d’accès et le guide du logement, organisons l’accueil et gérons la remise des clés. L’arrivée est personnalisée ou autonome selon la maison et ses accès. Au départ, nous récupérons les clés ou vérifions leur restitution, contrôlons le logement et signalons les anomalies. Vous n’avez pas à organiser chaque arrivée et chaque départ.",
+          summary: "Nous préparons l’arrivée, organisons la remise des clés et contrôlons la maison au départ.",
+          text: "Le ferry arrive après la tombée de la nuit. La famille a besoin de trouver le bon portail et de savoir où récupérer les clés. Nous lui indiquons le chemin et convenons d’un accueil en personne ou d’une arrivée autonome selon les accès. Au départ, nous vérifions le retour des clés et vous signalons toute anomalie.",
           items: [
             "Consignes d’accès et guide voyageur",
             "Accueil et remise des clés adaptés à la maison",
@@ -446,8 +446,8 @@ export const pages: Record<Locale, PageContent[]> = {
         },
         {
           title: "Assistance et maintenance",
-          summary: "Assistance voyageurs 24 h/24, 7 j/7. Les réparations et les achats nécessitent votre accord.",
-          text: "Notre équipe est joignable par les voyageurs 24 h/24 et 7 j/7. Nous évaluons le problème avec eux, apportons les premières indications et organisons les intervenants nécessaires. Vous êtes informé des anomalies et validez les réparations et achats à votre charge. L’assistance est continue. Le délai d’une intervention sur place dépend du problème, des accès et de la disponibilité de l’intervenant.",
+          summary: "Les voyageurs nous joignent 24 h/24, 7 j/7. Vous validez les achats et réparations.",
+          text: "Un dimanche, les voyageurs n’ont plus d’eau chaude. Nous prenons l’appel, aidons les voyageurs à identifier le problème et vous informons. Si un professionnel doit se déplacer, nous vous soumettons les frais à votre charge. Le délai de passage dépend de la panne, des accès et de la disponibilité du prestataire.",
           items: [
             "Une équipe joignable 24 h/24 et 7 j/7",
             "Évaluation du problème et organisation des intervenants",
@@ -456,8 +456,8 @@ export const pages: Record<Locale, PageContent[]> = {
         },
         {
           title: "Cautions et dommages",
-          summary: "Constats et démarches suivis, selon les conditions du dépôt ou de la couverture applicable.",
-          text: "Nous suivons le dispositif de dépôt de garantie prévu par la plateforme ou le canal de réservation utilisé. En cas de dommage constaté, nous réunissons les constats, photos et justificatifs, puis suivons les démarches auprès de la plateforme et des assureurs concernés. Vous êtes informé de l’avancement et des décisions à prendre. Le traitement et l’indemnisation dépendent des conditions du dépôt ou de la couverture applicable.",
+          summary: "Nous documentons les dégâts et suivons les démarches pour vous.",
+          text: "Une lampe de chevet cassée au départ ? Nous vous prévenons et réunissons le constat, les photos et les justificatifs. Nous suivons la demande auprès de la plateforme et des assureurs concernés et vous tenons informé des décisions à prendre. L’indemnisation dépend des conditions de la caution ou de la couverture applicable.",
           items: [
             "Suivi du dépôt de garantie selon le canal de réservation",
             "Constats, photos et justificatifs des dommages",
@@ -467,9 +467,9 @@ export const pages: Record<Locale, PageContent[]> = {
       ],
       faq: [
         {
-          question: "Que signifie une gestion à 100 % ?",
+          question: "Quand vais-je toucher mes loyers et régler Inastia ?",
           answer:
-            "Nous prenons en charge toutes les étapes : annonces, réservations, voyageurs, ménage et linge, prix et calendrier, clés, assistance 24 h/24 et 7 j/7, puis suivi des cautions et dommages. La commission reste de 20 % TTC des nuitées avant frais de plateforme. Le ménage, le linge et les consommables sont facturés séparément aux voyageurs. Les réparations et achats supplémentaires restent à votre charge après accord. Gestion complète ne signifie donc pas tous frais compris.",
+            "Vous encaissez vos loyers directement, selon le calendrier de paiement de chaque plateforme. Chaque mois, nous vous adressons une facture avec les loyers perçus, les honoraires de gestion et les frais convenus. Vous réglez Inastia selon les modalités prévues au contrat.",
         },
         {
           question: "Quels logements pouvez-vous prendre en charge ?",
@@ -479,7 +479,7 @@ export const pages: Record<Locale, PageContent[]> = {
         {
           question: "Comment serai-je informé du suivi de ma maison ?",
           answer:
-            "Vous échangez directement avec notre équipe. Nous vous signalons les anomalies et les interventions qui demandent votre décision. Les factures mensuelles détaillent les revenus locatifs, notre commission et les frais convenus.",
+            "Vous échangez directement avec notre équipe. Nous vous signalons les anomalies constatées sur place et vous expliquons les interventions à prévoir. Vous gardez la décision sur les achats et réparations à votre charge.",
         },
         {
           question: "Que se passe-t-il en cas de problème pendant un séjour ?",
@@ -971,8 +971,8 @@ export const pages: Record<Locale, PageContent[]> = {
       sections: [
         {
           title: "Listings and distribution",
-          summary: "Photographs, listings and distribution on Airbnb, Booking and Abritel.",
-          text: "We arrange photographs and presentation of your home, write its description and add amenities, house rules and practical information. We create or improve your listings on Airbnb, Booking and Abritel, then keep them up to date. You hand over your rental’s presentation and distribution from start to finish.",
+          summary: "We showcase your home on Airbnb, Booking.com and Abritel.",
+          text: "A terrace where eight can dine together deserves more than a line in the amenities list. We arrange professional photography and choose which features to show. We also explain access, parking and house rules so guests know what to expect.",
           items: [
             "Property photographs and presentation",
             "Listing copy and updates",
@@ -981,8 +981,8 @@ export const pages: Record<Locale, PageContent[]> = {
         },
         {
           title: "Bookings and guests",
-          summary: "Enquiries and guest messages handled before, during and after each stay.",
-          text: "We handle booking enquiries, review available profile information and guest reviews, and explain the house rules. We answer guests before, during and after their stay, prepare useful information and follow up on their reviews after departure. Our team handles the conversations and booking follow-up for you.",
+          summary: "We handle enquiries, bookings and guest messages.",
+          text: "“Can we arrive late with two children?” We take that call. We review the guest’s profile and available reviews, check what the home allows and explain your house rules. Once the booking is confirmed, we plan the family’s arrival and follow up through to the review after check-out.",
           items: [
             "Booking enquiries, available profiles and reviews",
             "House rules explained to guests",
@@ -991,8 +991,8 @@ export const pages: Record<Locale, PageContent[]> = {
         },
         {
           title: "Cleaning, linen and supplies",
-          summary: "We coordinate changeovers. Cleaning, linen and supplies are charged separately to guests.",
-          text: "We take care of cleaning between stays, supplying linen and replenishing consumables. We schedule each visit around arrivals, then check preparation using a checklist and photographs at the end of the visit. Coordination is part of management. Cleaning, linen and supplies are charged separately to guests as quoted.",
+          summary: "We schedule each changeover. Cleaning, linen and supplies are charged separately to guests.",
+          text: "One family leaves at 10 am, another arrives at 4 pm. We schedule the clean and arrange linen for the incoming guests. Once the beds are made and towels are in place, we check the rooms against a checklist and take photos. Our fee covers coordination and checks. Your quote sets out the cost of the services.",
           items: [
             "Cleaning between stays and linen provision",
             "Replenishing guest supplies",
@@ -1001,8 +1001,8 @@ export const pages: Record<Locale, PageContent[]> = {
         },
         {
           title: "Pricing and calendar",
-          summary: "Rates adjusted to the market, with your own stays included in the calendar.",
-          text: "We analyse the local market, season and demand to adjust your nightly prices and encourage bookings. We keep availability up to date and organise the calendar. You choose your own stays. We block those dates while taking confirmed bookings into account.",
+          summary: "We adjust rates to demand and set aside your own dates.",
+          text: "Want to come home for the week of August 15? If it’s available, we block it for you. For the other nights, we compare rates nearby and track demand. An open week in June and a busy August weekend call for different prices. We honour confirmed bookings.",
           items: [
             "Rates adjusted for the season, demand and local market",
             "Availability and booking management",
@@ -1011,8 +1011,8 @@ export const pages: Record<Locale, PageContent[]> = {
         },
         {
           title: "Arrivals, departures and keys",
-          summary: "Access, arrivals and keys organised, followed by checks after departure.",
-          text: "We prepare access instructions and the property guide, organise arrivals and handle key handovers. Check-in is personal or self-service depending on the home and its access. After departure, we collect the keys or check their return, inspect the property and report any issues. You no longer have to organise every arrival and departure.",
+          summary: "We organise check-in, manage keys and inspect your home after check-out.",
+          text: "The ferry gets in after dark. The family needs to find the right gate and collect the keys. We send directions and arrange to meet them in person or organise self check-in, depending on access. We check the keys are back after departure and let you know of any issues.",
           items: [
             "Access instructions and a guest guide",
             "Arrival and key handover arrangements suited to the home",
@@ -1021,8 +1021,8 @@ export const pages: Record<Locale, PageContent[]> = {
         },
         {
           title: "Assistance and maintenance",
-          summary: "24/7 guest assistance. Repairs and purchases require your approval.",
-          text: "Our team can be reached by guests 24 hours a day, 7 days a week. We assess the problem with them, provide initial guidance and arrange the people needed to address it. We report issues to you, and you approve repairs and purchases at your expense. Assistance is available around the clock. The timing of an on-site visit depends on the problem, access and the contractor’s availability.",
+          summary: "Guests can reach us 24/7. You approve purchases and repairs.",
+          text: "The hot water goes off on a Sunday. We take the call, help guests work out what’s wrong and let you know. If a specialist is needed, we ask you to approve any costs you’ll be paying. The timing of a visit depends on the issue, access and contractor availability.",
           items: [
             "A team guests can reach 24 hours a day, 7 days a week",
             "Problem assessment and contractor arrangements",
@@ -1031,8 +1031,8 @@ export const pages: Record<Locale, PageContent[]> = {
         },
         {
           title: "Deposits and damage",
-          summary: "Evidence and claims followed up under the terms of the deposit or applicable cover.",
-          text: "We follow the security deposit arrangements provided by the platform or booking channel used. If damage is found, we gather records, photographs and supporting documents, then follow up with the platform and relevant insurers. We keep you informed of progress and the decisions needed. Processing and compensation depend on the terms of the deposit or applicable cover.",
+          summary: "We document damage and follow up on claims for you.",
+          text: "A broken bedside lamp at check-out? We let you know, record the damage and gather photos and evidence. We follow up with the platform and any insurers involved, keeping you informed of decisions you need to make. Compensation depends on the deposit terms or applicable cover.",
           items: [
             "Deposit follow-up through the relevant booking channel",
             "Damage records, photographs and supporting documents",
@@ -1042,9 +1042,9 @@ export const pages: Record<Locale, PageContent[]> = {
       ],
       faq: [
         {
-          question: "What does 100% management mean?",
+          question: "When do I receive the rent and pay Inastia?",
           answer:
-            "We handle every stage: listings, bookings, guests, cleaning and linen, pricing and availability, keys, 24/7 assistance, and deposit and damage follow-up. The commission remains 20% including VAT of accommodation before platform fees. Cleaning, linen and supplies are charged separately to guests. Additional repairs and purchases remain at your expense after approval. Full management therefore does not mean every cost is included.",
+            "You receive the rent directly, according to each platform’s payout schedule. Every month, we send you an invoice listing the rent received, our management fee and any agreed costs. You pay Inastia according to your contract.",
         },
         {
           question: "Which properties can you manage?",
@@ -1054,7 +1054,7 @@ export const pages: Record<Locale, PageContent[]> = {
         {
           question: "How will I hear about my property?",
           answer:
-            "You speak directly with our team. We report issues and work that needs your decision. Monthly invoices detail rental income, our commission and agreed costs.",
+            "You speak directly with our team. We flag anything amiss and explain what work may be needed. You decide on any purchases or repairs at your expense.",
         },
         {
           question: "What happens if there is a problem during a stay?",

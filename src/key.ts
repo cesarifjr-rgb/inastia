@@ -23,10 +23,10 @@ export function keyStories(locale: Locale): string {
       team: fr("Nous vérifions la panne. Vous validez les frais avant que nous organisions le passage d’un professionnel disponible.", "We assess the problem with the guests. You approve the cost before we arrange a visit with an available contractor."),
     },
     {
-      when: fr("Le départ", "Departure"), section: 3, link: fr("Le ménage et le linge", "Cleaning and linen"),
-      title: fr("Une dernière <em>baignade.</em>", "One last <em>swim.</em>"),
-      guest: fr("Les valises sont bouclées. Inastia prend le relais pour le linge et le ménage avant l’arrivée suivante.", "The bags are packed. Inastia takes care of the linen and cleaning before the next guests arrive."),
-      team: fr("Nous coordonnons le ménage et le linge, contrôlons la maison et vous signalons toute anomalie.", "We coordinate the key return, cleaning and linen change. We check the house and report any issues to you."),
+      when: fr("Le départ", "Departure"), section: 7, link: fr("Les cautions et les dommages", "Deposits and damage"),
+      title: fr("La lampe <em>est cassée.</em>", "A broken <em>lamp.</em>"),
+      guest: fr("En bouclant sa valise, un voyageur fait tomber la lampe de chevet. Il nous le signale en rendant les clés.", "While packing, a guest knocks over the bedside lamp. He tells us when he hands back the keys."),
+      team: fr("Nous vous prévenons et réunissons photos et justificatifs pour la demande. L’indemnisation dépend de la caution ou de la couverture applicable.", "We tell you and gather photos and evidence for the claim. Compensation depends on the deposit terms or applicable cover."),
     },
   ];
   return `<section id="la-cle" class="key-story" aria-labelledby="key-title">
