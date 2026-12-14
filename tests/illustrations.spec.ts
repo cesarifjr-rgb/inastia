@@ -74,6 +74,26 @@ test("painted coastal captions retain printed lettering after compositing", asyn
   }
 });
 
+test("replay controls keep a light paper background while the book texture is unavailable", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion:"reduce" });
+  await page.setViewportSize({ width:390, height:844 });
+  await page.route(/\/images\/(?:feuillet|carnet)\.webp$/, route => route.abort());
+  await page.goto("/");
+  await page.locator('[data-ads-choice="reject"]').click();
+  await page.locator("#histoire").scrollIntoViewIfNeeded();
+  for (const width of [390,761]) {
+    await page.setViewportSize({ width, height:844 });
+    for (const chapter of [3,4,5]) {
+      await page.locator(`#page-${chapter}`).check();
+      const button = page.locator(".spread .print button").nth(chapter - 1);
+      await expect(button).toBeVisible();
+      // Measure the composited paper behind the ink, including both layers of the book.
+      const pixels = await sharp(await button.screenshot({ animations:"disabled" })).greyscale().raw().toBuffer();
+      expect(pixels.filter(v => v > 190).length).toBeGreaterThan(pixels.length * .75);
+    }
+  }
+});
+
 test.describe("phone at 1.75×", () => {
   test.use({ viewport: { width:412, height:823 }, deviceScaleFactor:1.75, reducedMotion:"reduce" });
   test("only the chosen size of each cover is requested, with night on demand", async ({ page }) => {
