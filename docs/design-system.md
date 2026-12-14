@@ -25,8 +25,9 @@ Le mot Inastia et l’emblème du livre sont des dessins vectoriels dans `src/br
 ## Lecture et actions
 
 - Le début de page rend visibles la nature du service, les communes desservies, le lien vers la prise de contact et les honoraires de 20 % TTC. Vérifier l’ensemble dès la première visite avec les préférences de confidentialité affichées.
-- La clé actionne un cadran à deux faces. Les trois scènes illustrent l’arrivée, une douche froide et le départ. Un choix radio change de scène. Une case à cocher retourne le décor. Le glissement horizontal est facultatif.
-- Les deux chemins de location rejoignent les pages de première mise en location ou de reprise. Le bloc des services conserve les cinq personnages et trois repères de la scène de remise des clés. Le détail des honoraires le suit immédiatement.
+- La première double page réunit un décompte et un calendrier illustratifs. Le lecteur peut passer à ses chiffres ou poursuivre avec l’annonce, le ménage et la remise des clés. Les pages restent à la même hauteur pendant le feuilletage.
+- La clé actionne un cadran à deux faces. Les trois scènes illustrent l’arrivée, une douche froide et une lampe cassée signalée au départ. Un choix radio change de scène. Une case à cocher retourne le décor. Le glissement horizontal est facultatif.
+- Les deux chemins de location rejoignent les pages de première mise en location ou de reprise. Sur l’accueil, trois illustrations expliquent les honoraires avant le calculateur. La page de gestion conserve les cinq personnages et trois repères de la scène de remise des clés. Chaque rubrique des sept prestations relie un exemple à une liste d’actions.
 - Le calculateur illustre une réservation. Garder le taux illustratif de plateforme distinct du tarif de gestion. Le propriétaire peut imprimer son calcul et sa liste de préparation sans communiquer les valeurs.
 - La carte relie cinq entrées du littoral à cinq pages. Le soulignement du lieu, la taille du repère et le timbre changent ensemble. Les reliefs sont accentués, les points sont indicatifs. Les sources de la carte sont accessibles sous le visuel.
 - Le livre d’or conserve les sources et les dates des avis. La consultation est manuelle. La dernière couverture se déplie à la demande, à côté des actions de contact.

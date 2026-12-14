@@ -85,17 +85,28 @@ for (const id of ["01", "02", "03", "04"]) {
     }
   }
 }
-for (const suffix of ["","-mobile"]) {
-  for (const codec of ["", "-av1"]) {
-    const film = await stat(`public/films/le-livre${suffix}${codec}.mp4`);
-    const limit = codec ? (suffix ? 3_000_000 : 4_600_000) : (suffix ? 5_500_000 : 9_000_000);
-    if (!film.size || film.size > limit) throw new Error("Unexpected short film size");
-  }
-}
 for (const lang of ["fr","en"]) {
+  const name = lang === "en" ? "le-livre-en" : "le-livre";
+  for (const suffix of ["","-mobile"]) {
+    for (const codec of ["", "-av1"]) {
+      const file = `public/films/${name}${suffix}${codec}.mp4`;
+      const film = await stat(file);
+      const limit = codec ? (suffix ? 3_000_000 : 4_600_000) : (suffix ? 5_500_000 : 9_000_000);
+      if (!film.size || film.size > limit) throw new Error("Unexpected short film size for " + file);
+    }
+  }
   const cues = await readFile(`public/sous-titres/livre-${lang}.vtt`, "utf8");
-  if (!cues.startsWith("WEBVTT") || !cues.includes("00:00:30.000") || cues.includes(";")) {
+  const [signature, ...blocks] = cues.trim().split("\n\n");
+  let end = 0;
+  for (const block of blocks) {
+    const times = /^00:00:(\d{2}\.\d{3}) --> 00:00:(\d{2}\.\d{3})\n\[.+\]$/.exec(block);
+    if (!times || Number(times[1]) < end || Number(times[2]) <= Number(times[1])) {
+      throw new Error("Invalid short film cue for " + lang + " " + block);
+    }
+    end = Number(times[2]);
+  }
+  if (signature !== "WEBVTT" || blocks.length !== 15 || end !== 40 || cues.includes(";")) {
     throw new Error("Check the short film captions for " + lang);
   }
 }
-console.log("Local fonts, gouache landscapes, illustrated sequences, silent scenes, loops and captioned short film verified.");
+console.log("Local fonts, gouache landscapes, illustrated sequences, silent scenes, loops and captioned short films verified.");

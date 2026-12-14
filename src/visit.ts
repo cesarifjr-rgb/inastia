@@ -65,10 +65,11 @@ export function followLanguage(): void {
   language.addEventListener("click", () => {
     const url = new URL(language.href);
     // A scroll can leave an older fragment in the address. Prefer the
-    // spread or section under the masthead when the anchor is out of view.
+    // section occupying the centre of the screen when the anchor is out
+    // of view. A focused book tab may be centred after using the calendar.
     let target = document.getElementById(location.hash.slice(1));
     const box = target?.getBoundingClientRect();
-    const y = innerHeight * .35;
+    const y = innerHeight / 2;
     if (!box || box.bottom < 85 || box.top > y) {
       target = Array.from(document.querySelectorAll<HTMLElement>(
         "main section[id],#services,#temoignages,.management-service[open]",

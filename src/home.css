@@ -447,9 +447,10 @@ body:has(#cinema[open]) { overflow:hidden; }
 .leader { position:absolute; inset:0; background:#0c1c48; pointer-events:none; mask:linear-gradient(black 76%,transparent 95%); }
 .leader svg { width:100%; height:100%; }
 #cinema summary, #cinema a { display:flex; align-items:center; min-height:46px; text-decoration:underline; font-size:15px; }
+#cinema summary { width:fit-content; }
 #cinema details { padding:0 16px; }
 #cinema details[open] span:first-child, #cinema details:not([open]) span:last-child,
-#cinema:has([open]) .projector { display:none; }
+#cinema:has([open]) > a, #cinema:has([open]) .projector { display:none; }
 #cinema details div {
   padding:clamp(18px,3vw,48px);
   background:var(--sand);
@@ -462,4 +463,5 @@ body:has(#cinema[open]) { overflow:hidden; }
 #cinema p { max-width:63ch; margin:0 auto 1em; }
 #cinema p:first-child::first-letter { font:450 2em/.8 var(--display); color:#a42d18; }
 #cinema a { justify-content:center; }
+#cinema > a { position:absolute; bottom:0; right:16px; }
 #cinema :focus-visible { outline-color:currentColor; outline-offset:-3px; }

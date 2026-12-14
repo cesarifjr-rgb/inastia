@@ -28,9 +28,9 @@ for (const prefix of ["", "/en"]) {
     await page.keyboard.press("Enter");
     await expect(page.getByRole("dialog")).toBeVisible();
     await expect.poll(() => film.evaluate((el: HTMLVideoElement) => el.currentTime)).toBeGreaterThan(0);
-    await expect(film).toHaveJSProperty("duration", 30);
+    await expect(film).toHaveJSProperty("duration", 40);
     await expect(sea).toHaveJSProperty("paused", true);
-    const variant = prefix ? "le-livre-mobile" : "le-livre";
+    const variant = prefix ? "le-livre-en-mobile" : "le-livre";
     const av1 = await film.evaluate((v: HTMLVideoElement) => {
       const preferred = [...v.querySelectorAll("source")].find(source => !source.media || matchMedia(source.media).matches)!;
       return Boolean(v.canPlayType(preferred.type));
@@ -41,7 +41,7 @@ for (const prefix of ["", "/en"]) {
       return Array.from(el.textTracks, track => track.language);
     });
     expect(languages).toEqual([lang, prefix ? "fr" : "en"]);
-    await expect.poll(() => film.evaluate((el: HTMLVideoElement) => el.textTracks[0]!.cues?.length)).toBe(10);
+    await expect.poll(() => film.evaluate((el: HTMLVideoElement) => el.textTracks[0]!.cues?.length)).toBe(15);
     await page.setViewportSize({ width: 844, height: 390 });
     const dialog = page.locator("#cinema");
     await expect.poll(() => dialog.evaluate(el => el.scrollHeight - el.clientHeight)).toBeLessThanOrEqual(1);
@@ -97,7 +97,7 @@ for (const prefix of ["", "/en"]) {
     await expect(video).toBeFocused();
     await expect(video).toHaveJSProperty("controls",true);
     await expect.poll(() => video.evaluate((el: HTMLVideoElement) => el.currentTime)).toBeGreaterThan(0);
-    await expect(video).toHaveJSProperty("duration",30);
+    await expect(video).toHaveJSProperty("duration",40);
     expect(requests.size).toBe(1);
     await page.evaluate(() => window.dispatchEvent(new PageTransitionEvent("pagehide",{persisted:true})));
     await expect(video).toHaveJSProperty("paused",true);
@@ -128,11 +128,11 @@ test("the two captions are ready before play, closing stops transfers and reopen
   const video = page.locator("#cinema video");
   const link = page.locator(".book-spine");
   await expect.poll(() => video.evaluate((v: HTMLVideoElement) =>
-    [...v.textTracks].map(track => track.cues?.length))).toEqual([10,10]);
+    [...v.textTracks].map(track => track.cues?.length))).toEqual([15,15]);
   expect(links.size).toBe(0);
   await video.evaluate((v: HTMLVideoElement) => { v.muted = true; });
   await link.click();
-  await expect(video).toHaveJSProperty("duration",30);
+  await expect(video).toHaveJSProperty("duration",40);
   await video.evaluate((v: HTMLVideoElement) => { v.pause(); v.currentTime = 4.25; });
   await expect.poll(() => video.evaluate((v: HTMLVideoElement) => v.currentTime)).toBeCloseTo(4.25,1);
   await page.keyboard.press("Escape");
@@ -148,7 +148,7 @@ test("the two captions are ready before play, closing stops transfers and reopen
     await expect(video.locator("source")).toHaveCount(0);
   }
   await link.click();
-  await expect(video).toHaveJSProperty("duration",30);
+  await expect(video).toHaveJSProperty("duration",40);
   await expect(video).toHaveJSProperty("paused",false);
   await expect.poll(() => video.evaluate((v: HTMLVideoElement) => v.currentTime), { timeout: 2000 }).toBeGreaterThanOrEqual(4.24);
   await page.locator("#cinema button").click();
@@ -212,7 +212,7 @@ test("reading the transcript and closing the screening preserve the chosen momen
   await reel.evaluate((v: HTMLVideoElement) => { v.muted=true; });
   for (const close of [false,true]) {
     await page.locator(".book-spine").click();
-    await expect(reel).toHaveJSProperty("duration",30);
+    await expect(reel).toHaveJSProperty("duration",40);
     await reel.evaluate((v: HTMLVideoElement) => { v.pause(); v.currentTime=4.6; });
     await expect.poll(() => reel.evaluate((v: HTMLVideoElement) => v.currentTime)).toBeCloseTo(4.6,1);
     await synopsis.click();
@@ -254,7 +254,7 @@ test("an open transcript keeps a complete film playable at the right frame even 
   await open.click();
   await expect.poll(() => movie.evaluate((v: HTMLVideoElement) =>
     v.networkState === v.NETWORK_IDLE && v.buffered.length === 1 &&
-    v.buffered.start(0) < 0.05 && v.buffered.end(0) > 29.95 && v.currentTime > 0.5
+    v.buffered.start(0) < 0.05 && v.buffered.end(0) > 39.95 && v.currentTime > 0.5
   ), { timeout: 15000 }).toBe(true);
   const count = transfers;
   expect(count).toBeGreaterThan(0);

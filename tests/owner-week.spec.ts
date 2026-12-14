@@ -32,7 +32,7 @@ for (const prefix of ["", "/en"]) {
     await choice.focus();
     await choice.press("Space");
     await expect(page.locator("#week-result")).toContainText(en ? "Already booked" : "réservation est confirmée");
-    await expect(page.locator("#services h2")).toHaveText(en ? /already booked/i : /déjà louée/i, { useInnerText:true });
+    await expect(page.locator("[data-week-service]")).toHaveText(en ? /already booked/i : /déjà louée/i, { useInnerText:true });
     await page.keyboard.press("ArrowRight");
     await page.keyboard.press("ArrowRight");
     await expect(page.locator("#week-22")).toBeChecked();
@@ -43,7 +43,7 @@ for (const prefix of ["", "/en"]) {
     await expect(page.locator(".listing-week .w15")).toBeHidden();
     await page.locator("#page-4").click();
     await expect(page.locator("#words-4")).toHaveText(/22/, { useInnerText:true });
-    for (const selector of ["#services h2","[data-week-price]","#contact h2"]) {
+    for (const selector of ["[data-week-service]","[data-week-price]","#contact h2"]) {
       await expect(page.locator(selector)).toHaveText(/22/, { useInnerText:true });
     }
     await expect(page.locator("#unfold")).toBeChecked();

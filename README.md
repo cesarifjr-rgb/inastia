@@ -40,7 +40,8 @@ src/content/legal/         Fragments juridiques français
 src/home.ts                Accueil bilingue et parcours propriétaire
 src/cape.ts                Couverture en relief et lumières jour et nuit
 src/film.ts                Court métrage, lecteur et récit accessible
-src/album.ts               De main en main, les quatre chapitres FR et EN
+src/album.ts               Derrière les 20 %, les quatre chapitres FR et EN
+src/example.ts             Exemple de séjour du livre, du film et du calculateur
 src/album-client.ts        Lecture des scènes à la demande et changement de page
 src/page-turn.ts           Feuilletage et retour au repos après interruption
 src/closing.css            Reliure de la dernière page
@@ -93,7 +94,7 @@ La version du 13 décembre 2026 retire la galerie et les photos des logements g�
 npm run assets
 ```
 
-Cette commande vérifie les polices, les dimensions des affiches et des planches, les huit variantes des boucles, les seize vidéos des quatre chapitres, le film et ses pistes de sous-titres et l’absence des anciennes variantes photographiques dans la galerie publique. Elle ne régénère aucune photo.
+Cette commande vérifie les polices, les dimensions des affiches et des planches, les huit variantes des boucles, les seize vidéos des quatre chapitres, les huit versions du court métrage et ses deux pistes de sous-titres ainsi que l’absence des anciennes variantes photographiques dans la galerie publique. Elle ne régénère aucune photo.
 
 ## Le livre des arrivées
 
@@ -101,9 +102,9 @@ La couverture associe le lettrage et le soleil de `src/brand.ts` à six illustra
 
 Les dix-huit icônes de services, les deux dessins de correspondance et les quatre objets de lecture ont été dessinés en SVG puis préparés pour le Web. Les pictogrammes des menus se chargent à l’ouverture. Ils accompagnent des liens dont le texte donne le sens, sans annonce redondante par les lecteurs d’écran.
 
-Le récit « De main en main » suit une maison de fiction au fil d’une rencontre, de la publication de l’annonce, du ménage et de l’accueil. Les radios et les illustrations fonctionnent sans script. Les quatre plans silencieux se jouent séparément quand la page est visible et que le visiteur autorise le mouvement. La dernière double page se déplie pour retrouver le propriétaire à sa table. Les personnages sont des illustrations, sans identité ou témoignage de client ni portrait de l’équipe.
+Le récit « Derrière les 20 % » part d’une réservation fictive. Pour 1 000 € de nuitées et 170 € de frais de plateforme donnés en exemple, les 200 € TTC de gestion laissent 630 € avant autres charges. Les quatre chapitres présentent le calcul, les prix et les réservations, la préparation de la maison et l’accueil. Les montants modifiés restent propres au calculateur, à son impression et à la demande du propriétaire s’il choisit de les inclure. Les radios et les illustrations fonctionnent sans script. Les quatre plans silencieux se jouent séparément quand la page est visible et que le visiteur autorise le mouvement. La dernière double page se déplie pour retrouver le propriétaire à sa table. Les personnages sont des illustrations, sans identité ou témoignage de client ni portrait de l’équipe.
 
-Le court métrage de trente secondes se lance uniquement sur demande. Il existe en deux tailles, chacune en AV1 et H.264. La fenêtre de projection garde la position de lecture quand elle se ferme, tout en libérant la connexion. Le lien de la couverture ouvre une projection sur place ou mène au lecteur de `/about#film`. La page anglaise offre les mêmes possibilités. Les originaux illustrés, les tracés SVG des accessoires, les scripts de dessin et de montage, la partition et les sauvegardes des versions antérieures sont conservés en dehors du site.
+Le court métrage de quarante secondes se lance uniquement sur demande. Les montants et légendes sont composés dans la langue de la page, avec des versions distinctes en français et en anglais. Chaque montage existe en deux tailles, chacune en AV1 et H.264. La fenêtre de projection garde la position de lecture quand elle se ferme, tout en libérant la connexion. Le lien du livre ouvre une projection sur place ou mène au lecteur de `/about#film`. Le lien de la projection rejoint `#calcul` au clavier comme au toucher. La page anglaise offre les mêmes possibilités. Les originaux illustrés, les tracés SVG des accessoires, les scripts de dessin et de montage, la partition et les sauvegardes des versions antérieures sont conservés en dehors du site.
 
 Les trois situations de `src/key.ts` illustrent le service, sans les attribuer à un client. Les cartes du littoral sont des vues imaginaires. Le site n’identifie aucun logement géré. Les extraits Google de `src/reviews.ts` restent dans leur langue d’origine, avec auteur, date de séjour et lien source. La note globale porte sa date de relevé. Vérifier les sources avant toute mise à jour. Ces extraits concernent des séjours de voyageurs.
 

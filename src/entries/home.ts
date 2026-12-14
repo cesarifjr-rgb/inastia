@@ -93,6 +93,7 @@ trigger.onclick = event => {
   }
   project();
 };
+find("a[href='#calcul']", screen)!.onclick = () => screen.close();
 // All of the text is already on the page. A second tap resumes the screening.
 text.ontoggle = () => {
   if (!screen.open) return;
@@ -104,5 +105,5 @@ screen.onclose = () => {
   stop();
   text.open = false;
   harbour.splice(0).forEach(resume => resume());
-  trigger.focus({ preventScroll: true });
+  if (document.activeElement?.id !== "calcul") trigger.focus({ preventScroll: true });
 };
