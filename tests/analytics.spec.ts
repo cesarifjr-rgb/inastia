@@ -55,7 +55,7 @@ test("old Ads acceptance does not grant Analytics consent or renew its timestamp
   await page.addInitScript(value => localStorage.setItem("inastia-ads-consent-v2", JSON.stringify({ accepted: true, at: value })), at);
   await page.goto("/");
   await expect(page.locator("#ads-consent")).toBeVisible();
-  expect((await queue(page)).filter(item => item[0] === "config").map(item => item[1])).toEqual(["AW-18439914063"]);
+  await expect.poll(async () => (await queue(page)).filter(item => item[0] === "config").map(item => item[1])).toEqual(["AW-18439914063"]);
   expect(await page.evaluate(() => JSON.parse(localStorage.getItem("inastia-ads-consent-v2")!).at)).toBe(at);
   await page.locator(".consent-preferences summary").click();
   await expect(page.locator("#consent-advertising")).toBeChecked();
@@ -64,13 +64,13 @@ test("old Ads acceptance does not grant Analytics consent or renew its timestamp
   expect(await page.evaluate(() => localStorage.getItem("inastia-ads-consent-v2"))).toBeNull();
   await page.reload();
   await expect(page.locator("#ads-consent")).toBeHidden();
-  expect((await queue(page)).filter(item => item[0] === "config").map(item => item[1])).toEqual(["AW-18439914063"]);
+  await expect.poll(async () => (await queue(page)).filter(item => item[0] === "config").map(item => item[1])).toEqual(["AW-18439914063"]);
 });
 
 test("all-purpose consent preserves validated click attribution and configures GA once", async ({ page }) => {
   await page.goto("/?gclid=synthetic_click_12345&email=private@example.invalid");
   await page.locator('[data-ads-choice="accept"]').click();
-  expect((await queue(page)).filter(item => item[0] === "config").map(item => item[1])).toEqual(["AW-18439914063", ANALYTICS_ID]);
+  await expect.poll(async () => (await queue(page)).filter(item => item[0] === "config").map(item => item[1])).toEqual(["AW-18439914063", ANALYTICS_ID]);
   expect(JSON.stringify(await queue(page))).toContain("gclid=synthetic_click_12345");
   expect(JSON.stringify(await queue(page))).not.toContain("private@example.invalid");
   await page.locator("#ads-consent-settings").click();
@@ -89,6 +89,7 @@ for (const choice of ["ads", "both"]) {
       await page.locator("#consent-advertising").check();
       await page.locator('[data-ads-choice="save"]').click();
     } else await page.locator('[data-ads-choice="accept"]').click();
+    await expect(page.locator("script[src*='googletagmanager']")).toHaveCount(1);
     const commands = await queue(page);
     const configuration = commands.findIndex(item => item[0] === "config" && item[1] === "AW-18439914063");
     const context = commands.findIndex(item => item[0] === "set" && typeof item[1] === "object");

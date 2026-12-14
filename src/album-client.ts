@@ -1,3 +1,4 @@
+import { pen } from "./week-client.ts";
 // Enhance the book, key and reviews together on first approach.
 import { lightData } from "./strips.ts";
 import { find } from "./dom.ts";
@@ -29,11 +30,12 @@ if (key) {
   syncKeyArt(key);
 }
 
+pen();
 const root = find("#histoire")!;
 // Warm the other stills only as the reader approaches the illustrations.
 root.removeAttribute("data-album");
 const spread = [...root.querySelectorAll<HTMLElement>(".spread")];
-const choices = [...root.querySelectorAll<HTMLInputElement>("input")];
+const choices = [...root.querySelectorAll<HTMLInputElement>(".chapter input")];
 const motion = () => document.documentElement.dataset.motion === "running";
 const chosen = () => choices.findIndex(input => input.checked);
 let selected = chosen();
@@ -77,6 +79,7 @@ films.forEach((film, i) => {
   button.onclick = () => {
     clearTimeout(timer);
     if (!film.paused) {
+      bookmark = film.currentTime;
       paused.add(film);
       requested.delete(film);
       film.pause();
@@ -89,7 +92,7 @@ films.forEach((film, i) => {
   // When a paused player resurfaces, WebKit can report zero or the last
   // timeupdate *before* pause. Ignore rounding within half a frame at 24 fps.
   let bookmark = 0;
-  film.ontimeupdate = () => {
+  film.onseeked = film.ontimeupdate = () => {
     if (film.paused && !film.seeking && film.readyState && film.currentTime + 1/48 < bookmark) {
       film.currentTime = bookmark;
     }
@@ -102,12 +105,12 @@ films.forEach((film, i) => {
     }
     label();
   };
-  film.onpause = () => { bookmark = film.ended ? 0 : film.currentTime; label(); };
+  film.onpause = () => { bookmark = film.ended ? 0 : Math.max(bookmark, film.currentTime); label(); };
   film.onended = () => { bookmark = 0; requested.delete(film); label(); };
   film.onerror = () => { film.classList.remove("exposed"); button.hidden = true; };
   visible.observe(film);
 
-  const next = find<HTMLLabelElement>(".prose label", spread[i]);
+  const next = find<HTMLLabelElement>(".prose label.text-link", spread[i]);
   if (next) {
     const advance = document.createElement("button");
     advance.type = "button";

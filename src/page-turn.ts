@@ -22,6 +22,8 @@ function printFace(source: HTMLElement, clip: string, overlay: HTMLElement): HTM
     }
   }
   movie.remove();
+  // Cloned radios must not uncheck the real week on a page turn.
+  paper.querySelectorAll("input").forEach(control => control.removeAttribute("name"));
   paper.querySelector(".prop")?.remove();
   paper.querySelectorAll("[id]").forEach(n => n.removeAttribute("id"));
   paper.querySelectorAll("[for]").forEach(n => n.removeAttribute("for"));

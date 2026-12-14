@@ -90,7 +90,7 @@
     opacity: min(1,var(--folio),47 - var(--folio));
   }
   html[data-motion=running] .binding.ready picture { opacity: max(1 - var(--folio),var(--folio) - 31); }
-  html[data-motion=running] .binding.ready :checked ~ .volume { --folio:47; }
+  .binding :checked ~ .volume { --folio:47; }
 }
 @media(max-width:760px) {
   .callout-inner { display:flex; flex-direction:column; align-items: start; max-width: 570px; gap: 0; padding-block:45px 30px; }
@@ -99,6 +99,7 @@
   .callout-action > p { margin-block: 15px 22px; }
   .direct-links { gap:0 12px; margin-top:9px; }
   .callout-phone { font-size:14px; }
+  .contact-callout.ending .binding { order:-1; margin:0 auto 23px; }
   .binding { max-width: 390px; align-self:center; margin-top:10px; }
   .book-action { font-size:14px; }
 }

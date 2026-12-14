@@ -1,7 +1,9 @@
+import { prepareLetter } from "./letter.ts";
 import { find } from "./dom.ts";
-import { enquiryAttribution } from "./ads.ts";
-import { enquiryJourney, trackEnquiry, trackFormError, initFormEvents, type FormErrorCategory } from "./form-events.ts";
+import { enquiryAttribution } from "./advertising-click.ts";
 import { enquiryAcquisition } from "./acquisition.ts";
+import { events } from "./consent.ts";
+import type { FormErrorCategory } from "./form-events.ts";
 
 interface TurnstileAPI {
   render(
@@ -80,7 +82,6 @@ export function initContact(): void {
   if (!form || !status || !container || !submit || form.dataset.initialized)
     return;
   form.dataset.initialized = "true";
-  initFormEvents(form);
   const locale = form.dataset.locale === "en" ? "en" : "fr";
   const copy = messages[locale];
   const contactPreference = form.querySelector<HTMLSelectElement>("#contactPreference");
@@ -111,9 +112,9 @@ export function initContact(): void {
     const title = document.getElementById("contact-title");
     if (title) title.textContent = audit ? text("Faisons le point sur votre projet locatif", "Let’s review your rental plans") : care ? text("Prenons soin de votre maison en Corse", "Let’s care for your home in Corsica") : text("Parlons de votre projet de gestion", "Let’s talk about managing your property");
     const lead = document.getElementById("contact-lead");
-    if (lead) lead.textContent = audit ? text("Un premier audit gratuit, sans vous engager dans une gestion complète. Nous vous rappelons sous 24 h, selon vos disponibilités, pour commencer l’échange. L’analyse se poursuit ensuite.", "A free initial review without committing to full management. We call you back within 24 hours, taking your availability into account, to start the conversation. The review continues afterwards.") : text("Indiquez la commune et le quartier. Nous vous dirons si nous pouvons prendre soin de votre maison.", "Tell us the town and neighbourhood. We’ll let you know if we can look after your home.");
+    if (lead) lead.textContent = audit ? text("Un premier audit gratuit, sans vous engager dans une gestion complète. Nous vous rappelons sous 24 h, selon vos disponibilités, pour commencer l’échange. L’analyse se poursuit ensuite.", "A free initial review without committing to full management. We call you back within 24 hours, taking your availability into account, to start the conversation. The review continues afterwards.") : text("Depuis Travo, notre équipe familiale vous répond. La commune et le quartier nous aident à vérifier si nous pouvons prendre soin de votre maison.", "Our family team in Travo will get back to you. The town and neighbourhood help us check whether we can look after your home.");
     const messageHelp = document.getElementById("message-help");
-    if (messageHelp) messageHelp.textContent = audit ? text("Vous pouvez préciser vos questions et vos disponibilités pour le rappel. Aucune décision de déléguer n’est nécessaire.", "You can add your questions and availability for the callback. You do not need to have decided to hand over management.") : care ? text("Précisez vos périodes de présence, les dépendances, les accès et le suivi souhaité.", "Tell us when you stay, about any outbuildings and access, and the care you need.") : text("Précisez la capacité d’accueil, les accès et vos disponibilités pour notre échange.", "Add the guest capacity, access details and your availability for our conversation.");
+    if (messageHelp) messageHelp.textContent = audit ? text("Vous pouvez préciser vos questions et vos disponibilités pour le rappel. Aucune décision de déléguer n’est nécessaire.", "You can add your questions and availability for the callback. You do not need to have decided to hand over management.") : care ? text("Précisez vos périodes de présence, les dépendances, les accès et le suivi souhaité.", "Tell us when you stay, about any outbuildings and access, and the care you need.") : text("Quelles semaines aimeriez-vous garder pour vous ? Quelques mots suffisent.", "Which weeks would you like to keep for yourself? A few words are enough.");
     const nextStep = find(".contact-next-steps li:nth-child(2)");
     if (nextStep) nextStep.textContent = audit ? text("Nous vous rappelons sous 24 h, selon vos disponibilités, pour préparer l’audit gratuit.", "We call you back within 24 hours, taking your availability into account, to prepare the free review.") : care ? text("Nous échangeons sur vos habitudes et le rythme de visite adapté.", "We discuss your routines and the right visit schedule.") : text("Nous échangeons pour préciser votre projet de gestion complète.", "We discuss your full management plans.");
     const finalStep = find(".contact-next-steps li:nth-child(3)");
@@ -168,6 +169,7 @@ export function initContact(): void {
   intentField?.addEventListener("change", () => updateIntent(true));
   planField?.addEventListener("change", () => updateIntent());
   updateIntent(true);
+  prepareLetter(form, locale);
   contactPreference?.addEventListener("change", updatePhoneRequirement);
   marketingPhone?.addEventListener("change", updatePhoneRequirement);
   updatePhoneRequirement();
@@ -198,7 +200,7 @@ export function initContact(): void {
     // Native validation reports every invalid field synchronously: count the attempt once.
     if (!invalidReported) {
       invalidReported = true;
-      trackFormError("validation");
+      events?.trackFormError("validation");
       window.setTimeout(() => { invalidReported = false; }, 0);
     }
   }, true);
@@ -210,7 +212,7 @@ export function initContact(): void {
         [copy.timeout]: "timeout", [copy.uncertain]: "unconfirmed", [copy.error]: "server", [copy.requestExpired]: "retry_expired",
       };
       const category = categories[message];
-      if (category) trackFormError(category);
+      if (category) events?.trackFormError(category);
     }
     status!.textContent = message;
     status!.dataset.state = state;
@@ -352,7 +354,7 @@ export function initContact(): void {
     }
     payload.requestId = enquiry.id;
     payload.consentCollectedAt = enquiry.collectedAt;
-    Object.assign(payload, enquiryAttribution(), enquiryJourney(), enquiryAcquisition());
+    Object.assign(payload, enquiryAttribution(), events?.enquiryJourney(), enquiryAcquisition());
     payload.turnstileToken = token;
     // Snapshot first: disabled controls are excluded from FormData.
     const controls = Array.from(form.querySelectorAll<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>("input, select, textarea"));
@@ -388,7 +390,7 @@ export function initContact(): void {
         throw new Error("Request failed");
       }
       completed = true;
-      trackEnquiry(enquiry.id, payload.intent === "audit" ? "audit" : payload.intent === "intendance" ? "intendance" : "gestion");
+      events?.trackEnquiry(enquiry.id, payload.intent === "audit" ? "audit" : payload.intent === "intendance" ? "intendance" : "gestion");
       form.reset();
       if (intentField) intentField.value = String(payload.intent);
       if (planField) planField.value = String(payload.intendancePlan);

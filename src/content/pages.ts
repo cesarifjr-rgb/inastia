@@ -529,7 +529,7 @@ export const pages: Record<Locale, PageContent[]> = {
       heading: "D’une famille",
       accent: "à l’autre.",
       intro:
-        "Nous aussi, nous sommes propriétaires en Corse. Nous avons créé Inastia pour que vous puissiez parler directement aux personnes qui prennent soin de votre maison.",
+        "Nous aussi, nous sommes propriétaires en Corse. Nous avons créé Inastia pour que vous puissiez appeler directement notre équipe de Travo, celle qui prend soin de votre maison.",
       sections: [
         {
           title: "Notre équipe suit l’annonce et les réservations",
@@ -1104,7 +1104,7 @@ export const pages: Record<Locale, PageContent[]> = {
       heading: "From one family",
       accent: "to another.",
       intro:
-        "We own homes in Corsica too. We started Inastia so you can speak directly to the people looking after your home.",
+        "We own homes in Corsica too. Based in Travo, we started Inastia so you can call the people who look after your home directly.",
       sections: [
         {
           title: "Our team manages the listing and bookings",

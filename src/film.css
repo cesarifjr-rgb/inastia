@@ -43,3 +43,22 @@
   .screening { grid-row:1; }
   #film .eyebrow { margin-top:12px; }
 }
+
+/* The notebook and the telephone stay in the picture at every size. */
+[data-page=about] .opening { grid-template-columns: minmax(0,.84fr) minmax(0,1.16fr); }
+[data-page=about] .opening h1 { font-size:clamp(50px,6.17vw,103px); letter-spacing:-.04em; }
+[data-page=about] .opening h1 em { color:inherit; }
+.phone-scene { margin:0; transform:rotate(1.7deg); padding:clamp(6px,.75vw,14px); background:var(--sand); box-shadow:0 12px 25px -12px #7028086b; }
+.phone-scene img { display:block; width:100%; height:auto; }
+.team-note { display:grid; grid-template-columns:1fr 1.38fr; gap:7%; padding-block:clamp(46px,6vw,112px); }
+.team-note h2 { font-size:clamp(40px,4.7vw,74px); line-height:1; letter-spacing:-.036em; color:var(--ultramarine); }
+.team-note p { max-width:57ch; }
+.team-note p+p,.team-note .text-link { margin-top:1.04em; }
+.team-signoff { font:italic clamp(25px,2.4vw,36px)/1.16 var(--display); color:var(--spot); }
+.company-note { color:var(--muted); font-size:14px; }
+.company-note a { text-decoration:underline; text-underline-offset:.2em; }
+@media(max-width:760px){
+  [data-page=about] .opening h1 { font-size:clamp(40px,10.8vw,68px); }
+  .phone-scene { align-self:center; width:min(100%,520px); margin:28px auto 10px; order:-1; }
+  .team-note { grid-template-columns:auto; gap:24px; }
+}

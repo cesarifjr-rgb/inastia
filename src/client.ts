@@ -1,5 +1,6 @@
+import { followLanguage } from "./visit.ts";
 import { find } from "./dom.ts";
-import { initAdsConsent } from "./ads.ts";
+import { initAdsConsent } from "./consent.ts";
 import { initMotion } from "./motion.ts";
 
 const toggle = find<HTMLButtonElement>(".menu-toggle");
@@ -76,7 +77,11 @@ matchMedia("(min-width:1024px)").addEventListener("change", (event) => {
 const services = find<HTMLDetailsElement>(".service-menu");
 if (services) {
   document.addEventListener("click", event => {
-    if (!(event.target instanceof Element) || !event.target.closest(".service-menu summary")) services.open = false;
+    // Resolve direct links immediately. Tapping the cookie banner while WebKit
+    // is animating its initial fragment would cancel that first scroll.
+    if (!(event.target instanceof Element)) return;
+    if (event.target.closest('a[href*="#"]')) document.documentElement.classList.add("browsing");
+    if (!event.target.closest(".service-menu summary")) services.open = false;
   });
   document.addEventListener("focusin", event => {
     if (event.target instanceof Node && !services.contains(event.target)) services.open = false;
@@ -97,5 +102,6 @@ window.addEventListener("pageswap", ({ viewTransition, activation }) => {
     viewTransition.skipTransition();
   }
 });
+followLanguage();
 initAdsConsent();
 initMotion();

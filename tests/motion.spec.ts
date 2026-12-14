@@ -219,7 +219,8 @@ test("without JavaScript the hospitality SVG remains visible and service/contact
     await expectKeyPaused(scene.locator(".welcome-key").first(), page);
     await expect(page.locator("canvas")).toHaveCount(0);
     await expect(page.locator("#motion-toggle")).toBeHidden();
-    await expect(page.locator("#services [data-management-art]")).toBeVisible();
+    await expect(page.locator("#services .house-notes")).toBeVisible();
+    await expect(page.locator("#services [data-management-art]")).toHaveCount(0);
     await expect(page.locator("#services [data-management-copy]")).toHaveCount(3);
     await page
       .locator('main a[href^="/gestion-airbnb-corse-du-sud#section-"]')

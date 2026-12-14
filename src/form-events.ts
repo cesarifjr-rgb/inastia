@@ -1,5 +1,5 @@
-// This file is only bundled with the contact form. Consent, expiry and click
-// attribution remain in the shared modules and are checked for every event.
+// Loaded only when a measurement purpose has been accepted.
+export { setPermissions } from "./ads.ts";
 import { journeyAttribution, journeyPage, type Journey } from "../lib/journey.js";
 import { JOURNEY_KEY, clearJourney, analyticsActive, trackAnalytics } from "./analytics.ts";
 import { TAG_ID, enquiryConsent } from "./ads.ts";

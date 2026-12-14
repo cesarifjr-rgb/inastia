@@ -1,5 +1,7 @@
 import type { Locale } from "./content/pages.ts";
-import { arrow, contactPath, t } from "./lib.ts";
+import { week, forWeek, listingWeek } from "./week.ts";
+import { filmTitle } from "./film.ts";
+import { arrow, contactPath, path, t } from "./lib.ts";
 
 // The same fictional home passes through four scenes. None of this is a guest review.
 export function album(locale: Locale): string {
@@ -8,10 +10,14 @@ export function album(locale: Locale): string {
     {
       prop: "pen",
       tab: text("Rencontre", "Meeting"),
-      title: text("Le 15 août, <em>c’est sacré.</em>", "August 15 <em>is family time.</em>"),
+      title: forWeek([
+        text("Le 8 août, <em>c’est loué.</em>", "August 8 <em>is booked.</em>"),
+        text("Le 15 août, <em>c’est sacré.</em>", "August 15 <em>is family time.</em>"),
+        text("Le 22 août, <em>chez vous.</em>", "Home again <em>on August 22.</em>"),
+      ]),
       story: text(
-        "Chaque année, toute la famille se retrouve à cette table. Avant de signer le contrat, on prend un café avec vous. On note la semaine à garder libre.",
-        "Every summer your family gathers around this table. Before you sign the agreement, we sit down over coffee and mark the week you want to keep.",
+        "Avant de signer, on prend un café. Quand aimeriez-vous retrouver votre maison ?",
+        "We meet over coffee before you sign. When would you like the house to yourself?",
       ),
       alt: text("Sur la terrasse, un propriétaire, stylo en main, échange avec la concierge. Deux cafés et une clé au ruban rouge sont posés sur la table.", "Pen in hand, an owner sits talking with the concierge on the terrace. Two cups of coffee and a key on a red ribbon lie on the table."),
     },
@@ -20,8 +26,8 @@ export function album(locale: Locale): string {
       tab: text("Annonce", "Listing"),
       title: text("Deux cafés <em>face à la mer.</em>", "Coffee for two <em>by the sea.</em>"),
       story: text(
-        "C’est la photo qui ouvre votre annonce. Au clavier, on décrit les pièces et l’accès à la maison. Sur le calendrier, votre semaine d’août est déjà bloquée.",
-        "That’s the photo we choose for the listing. We describe the rooms and explain how to get there. Your week in August is already blocked out.",
+        "C’est la photo qui ouvre votre annonce. Au clavier, on décrit les pièces et l’accès à la maison.",
+        "That’s the photo we choose for the listing. We describe the rooms and explain how to get there.",
       ),
       alt: text("Un homme rédige l’annonce. Sur son écran, la terrasse aux deux cafés.", "A man prepares the listing on his computer. The terrace and two cups of coffee fill his screen."),
     },
@@ -40,15 +46,21 @@ export function album(locale: Locale): string {
       tab: text("Accueil", "Welcome"),
       title: text("La clé <em>change de main.</em>", "The key <em>changes hands.</em>"),
       story: text(
-        "La concierge du premier café accueille la voyageuse et lui fait visiter la maison. Le 15 août, les deux tasses sur la terrasse seront pour vous.",
-        "The concierge you met over coffee welcomes your guest and shows her around. On August 15, those two cups on the terrace will be yours.",
+        "La concierge du premier café accueille la voyageuse et lui fait visiter la maison.",
+        "The concierge you met over coffee welcomes your guest and shows her around.",
       ),
       alt: text("La concierge du premier rendez-vous accueille une voyageuse en chapeau de paille. Elle tient la clé dorée par son ruban rouge.", "The concierge from the first meeting welcomes a guest in a straw hat. She holds the gold key by its red ribbon."),
     },
   ];
   return `<section class="album" id="histoire" data-album="/src/album-client.ts" aria-labelledby="story-title">
     <fieldset><legend class="sr-only">${text("Choisir une page du récit illustré", "Choose a page of the illustrated story")}</legend>
-      <h2 id="story-title">${text("De main <em>en main.</em>", "From hand <em>to hand.</em>")}</h2>
+      <div class="story-heading"><h2 id="story-title">${text("De main en main.", "From hand to hand.")}</h2>
+      <a class="book-spine" href="${path(locale, "about")}#film">
+        <b class="sr-only">${filmTitle(locale)}</b>
+        <svg aria-hidden="true" class="motion-icon" viewBox="0 0 40 40"><path d="M16 12v16l13-8z" fill="currentColor"/></svg>
+        ${t(locale, "Le film", "Film")} <small>30 s</small>
+      </a>
+      </div>
       ${pages.map(({ tab, title, story, alt, prop }, index) => {
         const n = index + 1;
         const name = `histoire-0${n}`;
@@ -59,7 +71,7 @@ export function album(locale: Locale): string {
           <input name="chapter" type="radio" id="page-${n}" aria-labelledby="tab-${n}" aria-describedby="words-${n}"${index ? "" : " checked"}>
           <span id="tab-${n}">${tab}</span>
         </span>
-        <article class="spread" aria-labelledby="title-${n}">
+        <article class="spread${n === 1 ? " encounter" : ""}" aria-labelledby="title-${n}">
           <div class="print">
             <figure>
               <picture>
@@ -78,7 +90,16 @@ export function album(locale: Locale): string {
             </div>
           </div>
           <div class="prose">
-            <div id="words-${n}"><h3 id="title-${n}">${title}</h3><p>${story}</p></div>
+            <div id="words-${n}"><h3 id="title-${n}">${title}</h3><p>${story.trim()}${n === 2 ? " " + forWeek([
+              text("La semaine du 8 août est déjà louée.", "The week of August 8 is already booked."),
+              text("Du 15 au 21 août, le calendrier est bloqué pour vous.", "We keep August 15 to 21 off the rental calendar for you."),
+              text("Du 22 au 28 août, le calendrier est bloqué pour vous.", "We keep August 22 to 28 off the rental calendar for you."),
+            ]) : n === 4 ? " " + forWeek([
+              text("Les voyageurs du 8 août gardent leur réservation.", "The guests arriving on August 8 keep their booking."),
+              text("Le 15 août, les deux tasses vous attendront.", "On August 15, the two cups will be waiting for you."),
+              text("Le 22 août, ce sera votre tour de prendre le café ici.", "On August 22, it will be your turn for coffee here."),
+            ]) : ""}</p></div>
+            ${n === 1 ? week(locale) : n === 2 ? listingWeek() : ""}
             ${next
               ? `<label class="text-link" for="page-${n+1}" aria-hidden="true">${text("Tourner la page", "Turn the page")}${arrow}</label>`
               : `<a class="text-link" href="${contactPath(locale, "gestion")}">${text("Parlons de votre logement", "Let’s talk about your property")}${arrow}</a>`}

@@ -7,7 +7,8 @@ const root = resolve(import.meta.dirname, ".generated");
 const inputs = readdirSync(root, { recursive: true })
   .filter((path) => typeof path === "string" && path.endsWith(".html"))
   .map((path) => resolve(root, String(path)));
-const album = resolve(import.meta.dirname, "src/album-client.ts");
+const optionalEntries = { album: "album-client", measurement: "form-events" };
+const optionalInput = Object.values(optionalEntries).map(name => resolve(import.meta.dirname, "src", name + ".ts"));
 const vercel = JSON.parse(
   readFileSync(resolve(import.meta.dirname, "vercel.json"), "utf8"),
 ) as {
@@ -31,19 +32,23 @@ function retiredOffers(req: IncomingMessage, res: ServerResponse, next: () => vo
 
 export default defineConfig({
   plugins: [{
-    // This optional, native module only runs when the reader reaches a spread.
-    // Its shared imports are already in the document. Keep the hashed URL in
+    // Load the album near the first visible spread and measurement only
+    // after the corresponding permission. Keep the hashed URLs in
     // the HTML so there is no duplicate preloader on the initial page.
-    name: "album-entry",
+    name: "optional-entries",
     apply: "build",
     transformIndexHtml(html, { bundle }) {
-      const attribute = 'data-album="/src/album-client.ts"';
-      if (!html.includes(attribute)) return;
-      const entry = Object.values(bundle ?? {}).find(
-        file => file.type === "chunk" && file.facadeModuleId === album,
-      );
-      if (!entry) throw new Error("Missing album entry");
-      return html.replace(attribute, `data-album="/${entry.fileName}"`);
+      for (const [data, name] of Object.entries(optionalEntries)) {
+        const path = "/src/" + name + ".ts";
+        const attribute = `data-${data}="${path}"`;
+        if (!html.includes(attribute)) continue;
+        const entry = Object.values(bundle ?? {}).find(
+          file => file.type === "chunk" && file.facadeModuleId === resolve(import.meta.dirname, "." + path),
+        );
+        if (entry?.type !== "chunk" || !entry.code.trim()) throw new Error("Missing browser entry " + name);
+        html = html.replace(attribute, `data-${data}="/${entry.fileName}"`);
+      }
+      return html;
     },
   }, {
     name: "retired-offer-redirects",
@@ -73,6 +78,6 @@ export default defineConfig({
     // Static entries have native imports. A browser without the preload hint
     // can still load them without a second document-wide MutationObserver.
     modulePreload: { polyfill: false },
-    rollupOptions: { input: [...inputs, album] },
+    rollupOptions: { preserveEntrySignatures: "exports-only", input: [...inputs, ...optionalInput] },
   },
 });

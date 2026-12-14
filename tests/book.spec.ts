@@ -22,18 +22,20 @@ for (const [prefix, width, height] of [["",1440,900], ["/en",390,844]] as const)
     const control = page.locator("#unfold");
     await expect(page.locator(".binding")).toHaveClass(/\bready\b/);
     expect([...frames]).toEqual([`/images/reliure${suffix}.avif`]);
-    await expect(control).toHaveAccessibleName(prefix ? "Open the book" : "Ouvrir le livre");
+    await expect(control).toBeChecked();
+    await expect(control).toHaveAccessibleName(prefix ? "Close the book" : "Fermer le livre");
     const leaves = page.locator(".binding .leaves");
     const pose = () => leaves.evaluate(e=>getComputedStyle(e).getPropertyValue("--folio").trim());
-    expect(await pose()).toBe("0");
+    expect(await pose()).toBe("47");
     await control.focus();
+    await control.press("Space");
+    await expect(control).not.toBeChecked();
+    await expect.poll(pose).toBe("0");
+    await expect(control).toHaveAccessibleName(prefix ? "Open the book" : "Ouvrir le livre");
     await control.press("Space");
     await expect(control).toBeChecked();
     await expect.poll(pose).toBe("47");
-    await expect(control).toHaveAccessibleName(prefix ? "Close the book" : "Fermer le livre");
     await expect(page.locator(".volume picture")).toHaveCSS("opacity","1");
-    await control.press("Space");
-    await expect.poll(pose).toBe("0");
     await expect(page.locator("#contact .button")).toHaveAttribute("href",prefix+"/contact?intent=gestion");
   });
 
@@ -128,10 +130,10 @@ for(const js of [false,true]){
         await expect(still).toBeVisible();
         await expect.poll(() => still.evaluate((img: HTMLImageElement) => img.complete && img.naturalWidth > 0)).toBe(true);
       }
-      await expect(still).toHaveCSS("translate","none");
-      await control.click();
-      await expect(control.locator("input")).toBeChecked();
       await expect(still).toHaveCSS("translate",/-50%/);
+      await control.click();
+      await expect(control.locator("input")).not.toBeChecked();
+      await expect(still).toHaveCSS("translate","none");
       expect(frames).toEqual([]);
       expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toEqual(320);
     }finally{await ctx.close();}

@@ -49,7 +49,7 @@ async function movingScene(page: Page) {
 for (const locale of ["fr", "en"]) for (const width of [390, 1440]) {
   test(`welcome three choices work by keyboard and keep explanatory text visible (${locale}, ${width})`, async ({ page }) => {
     await page.setViewportSize({ width, height: 1000 });
-    await page.goto(locale === "fr" ? "/" : "/en/");
+    await page.goto((locale === "fr" ? "" : "/en") + "/gestion-airbnb-corse-du-sud");
     const art = page.locator("[data-management-art]");
     await expectWelcomeArtwork(art);
     const first = art.locator('input[value="listing"]');
@@ -62,7 +62,11 @@ for (const locale of ["fr", "en"]) for (const width of [390, 1440]) {
       await expect(art.locator(`input[value="${value}"]`)).toBeFocused();
       await expect(art.locator(`input[value="${value}"] + span`)).toHaveCSS("outline-style", "solid");
       await expect(art.locator(`[data-management-copy="${value}"]`)).toHaveCSS("border-left-color", "rgb(32, 78, 157)");
-      for (const copy of await art.locator("[data-management-copy]").all()) await expect(copy).toBeVisible();
+      await expect(art.locator(`[data-management-copy="${value}"]`)).toBeVisible();
+      const selectedNote = art.locator(`[data-management-copy="${value}"]`);
+      await expect(selectedNote.locator("a")).toHaveAttribute("href", "#section-" + [1,5,3][index]);
+      await expect.poll(() => selectedNote.locator("img").evaluate((img: HTMLImageElement) => img.naturalWidth)).toBeGreaterThan(0);
+      if (width < 960) await expect(art.locator("[data-management-copy]:visible")).toHaveCount(1);
       await art.locator(".management-art-scene").evaluate(element => element.scrollIntoView({ block: "center", behavior: "instant" }));
       await expect(art.locator("[data-management-diagram]:visible")).toHaveCount(3);
       for (const detail of await art.locator("[data-management-motion]").all()) {
@@ -77,7 +81,7 @@ for (const locale of ["fr", "en"]) for (const width of [390, 1440]) {
 for (const preference of ["no-preference", "reduce"] as const) {
   test(`welcome pause preserves phase and explicit keyboard resume works (${preference})`, async ({ page }) => {
     await page.emulateMedia({ reducedMotion: preference });
-    await page.goto("/");
+    await page.goto("/gestion-airbnb-corse-du-sud");
     const welcome = page.locator(".management-art-welcome");
     await welcome.evaluate(element => element.closest(".management-art-scene")?.scrollIntoView({ block: "center", behavior: "instant" }));
     if (preference === "reduce") await pausedScene(page);
@@ -100,7 +104,7 @@ for (const preference of ["no-preference", "reduce"] as const) {
 }
 
 test("welcome suspends offscreen and when document visibility is simulated hidden", async ({ page }) => {
-  await page.goto("/");
+  await page.goto("/gestion-airbnb-corse-du-sud");
   const welcome = page.locator(".management-art-welcome");
   await welcome.evaluate(element => element.closest(".management-art-scene")?.scrollIntoView({ block: "center", behavior: "instant" }));
   await movingScene(page);
@@ -121,7 +125,7 @@ test("welcome choices remain usable without JavaScript and movement stays static
   const context = await browser.newContext({ baseURL, javaScriptEnabled: false, viewport: { width: 390, height: 844 } });
   try {
     const page = await context.newPage();
-    await page.goto("/");
+    await page.goto("/gestion-airbnb-corse-du-sud");
     const welcome = page.locator(".management-art-welcome");
     await welcome.evaluate(element => element.closest(".management-art-scene")?.scrollIntoView({ block: "center", behavior: "instant" }));
     await expect(welcome).toBeVisible();
@@ -132,7 +136,8 @@ test("welcome choices remain usable without JavaScript and movement stays static
     await page.keyboard.press("ArrowRight");
     await expect(page.locator('[data-management-art] input[value="guests"]')).toBeChecked();
     await expect(page.locator('[data-management-copy="guests"]')).toHaveCSS("border-left-color", "rgb(32, 78, 157)");
-    await expect(page.locator("[data-management-copy]:visible")).toHaveCount(3);
+    await expect(page.locator("[data-management-copy]:visible")).toHaveCount(1);
+    await expect(page.locator('[data-management-copy="guests"]')).toBeVisible();
     await pausedScene(page);
   } finally { await context.close(); }
 });
@@ -145,7 +150,7 @@ test("welcome restores actual BFCache with working pause controls", async ({ bas
       Object.assign(window, { welcomeDocumentId: crypto.randomUUID(), welcomeRestored: false });
       window.addEventListener("pageshow", event => { if (event.persisted) Object.assign(window, { welcomeRestored: true }); });
     });
-    await page.goto("/");
+    await page.goto("/gestion-airbnb-corse-du-sud");
     const original = await page.evaluate(() => Reflect.get(window, "welcomeDocumentId"));
     const welcome = page.locator(".management-art-welcome");
     await welcome.evaluate(element => element.closest(".management-art-scene")?.scrollIntoView({ block: "center", behavior: "instant" }));
