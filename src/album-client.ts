@@ -41,10 +41,11 @@ const chosen = () => choices.findIndex(input => input.checked);
 let selected = chosen();
 
 const films = spread.map(page => find<HTMLVideoElement>("video", page)!);
-// The contract enters from below. Wait for the bottom of the sheet
-// so the reader sees the pen touch the paper before the first loop.
+// Each scene starts only once the hands are visible. The first marker
+// also covers the printed signature until the pen begins writing.
+const marks = spread.map(page => find(".signature-line, .action-line", page)!);
 const signing = films[0]!;
-const nib = find(".signature-line", spread[0])!;
+const nib = marks[0]!;
 const near = new Set<Element>();
 const paused = new Set<HTMLVideoElement>();
 const requested = new Set<HTMLVideoElement>();
@@ -59,7 +60,7 @@ function sync(): void {
   for (const movie of films) {
     if (!movie.paused && (movie !== film || !active || !near.has(movie))) movie.pause();
   }
-  const ready = film !== signing || near.has(nib) || film.classList.contains("exposed");
+  const ready = near.has(marks[selected]!) || film.classList.contains("exposed");
   if (active && near.has(film) && film.paused && !film.ended && !paused.has(film)
     && (requested.has(film) || motion() && !lightData && ready)) {
     // A quick scroll past the book must not trigger a download.
@@ -79,17 +80,19 @@ const watch = (covered = 0) => new IntersectionObserver(entries => {
 }, { rootMargin:`-74px 0px -${12 + covered}px`, threshold:[0,.23] });
 const visible = watch();
 // A fixed notice covers part of the screen without changing the viewport.
-// Only the pen needs this tighter frame. Folded and expanded notices differ.
+// Recalculate the visible part when the reader opens or folds it.
 const notice = find("#ads-consent");
-let paper: IntersectionObserver;
-function framePaper(): void {
-  paper?.disconnect();
-  near.delete(nib);
-  paper = watch(notice?.offsetHeight);
-  paper.observe(nib);
+let actions: IntersectionObserver;
+function frameActions(): void {
+  actions?.disconnect();
+  actions = watch(notice?.offsetHeight);
+  for (const mark of marks) {
+    near.delete(mark);
+    actions.observe(mark);
+  }
 }
-framePaper();
-if (notice && typeof ResizeObserver !== "undefined") new ResizeObserver(framePaper).observe(notice);
+frameActions();
+if (notice && typeof ResizeObserver !== "undefined") new ResizeObserver(frameActions).observe(notice);
 
 films.forEach((film, i) => {
   const button = find<HTMLButtonElement>("button", spread[i])!;

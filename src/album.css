@@ -84,6 +84,13 @@
 @media screen {
   [data-motion=running] .signature-line.blank { background:url(./feuille.webp?no-inline) center / 100% 100% no-repeat; }
 }
+/* Keep the action in view on the first frame, even when the lower
+   edge of the print is behind the cookie notice. */
+.action-line { position:absolute; left:45%; width:10%; height:4%; pointer-events:none; }
+.action-2 { top:84%; } /* keyboard and mouse */
+.action-3 { top:35%; } /* path of the cloth */
+.action-4 { top:64%; } /* guest’s palm */
+.action-5 { top:70%; } /* spanner */
 .print video { position:absolute; inset:0; opacity:0; }
 .print .exposed { opacity:1; }
 .print > div {
