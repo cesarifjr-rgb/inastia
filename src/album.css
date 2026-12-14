@@ -40,7 +40,10 @@
   margin-top: 14px;
   width: 100%;
   min-height: min(51.2vw,800px,max(485px,85svh));
-  background: url(/images/feuillet.webp) 0/100% 100%;
+  /* Keep the controls legible while a rotation loads the other texture.
+     Both fills stay inside the painted edges and clear the bookmark. */
+  background: url(/images/feuillet.webp) 0/100% 100%,
+    linear-gradient(#eae3d6 0 0) 50% 28%/94% 76% no-repeat;
   padding: max(5.8%,48px) 0 max(13%,158px);
   color: var(--ultramarine);
   filter: drop-shadow(1px 13px 12px #06153b63);
@@ -120,7 +123,8 @@
     gap:12px;
     margin-top:5px;
     padding:max(16.5%,72px) 11% max(13%,63px) 13%;
-    background-image:url(/images/carnet.webp);
+    background: url(/images/carnet.webp) 0/100% 100%,
+      linear-gradient(#ebe5da 0 0) 50% 60%/85% 89% no-repeat;
     align-content:start;
   }
   .prop { bottom:6%; right:5%; scale:1.32; }
