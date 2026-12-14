@@ -11,34 +11,34 @@ export function keyStories(locale: Locale): string {
     {
       when: fr("L’arrivée", "Arrival"), section: 5, link: fr("L’accueil et les clés", "Arrivals and keys"),
       title: light(fr("Le ferry a de <em>l’avance.</em>", "The ferry is <em>early.</em>"),fr("Il est <em>22&nbsp;h&nbsp;10.</em>", "It’s <em>10:10 pm.</em>")),
-      guest: light(fr("La famille vient de débarquer. Peut-elle déjà poser ses valises ou faut-il attendre la fin du ménage ?", "The family has just landed. Can they drop off their bags now, or is the house still being cleaned?"),
-        fr("Le ferry accoste enfin. Sur le quai, les voyageurs se demandent comment récupérer les clés à cette heure.", "The ferry has finally docked. On the quay, the family wonder how to collect the keys this late.")),
-      team: light(fr("Nous vérifions où en est le ménage et confirmons à la famille quand et où récupérer ses clés.", "We check how the cleaning is going and tell the family when and where they can pick up their keys."),
+      guest: light(fr("Peut-on déjà poser les valises ? La famille appelle Inastia avant de quitter le port. Le dépôt dépend de l’avancement du ménage.", "Can we drop our bags off? The family calls Inastia before leaving the port. It depends on how far the cleaning has progressed."),
+        fr("Le ferry accoste enfin. Inastia indique à la famille comment récupérer ses clés malgré le retard.", "The ferry has finally docked. Inastia tells the family how to collect the keys despite the delay.")),
+      team: light(fr("Le dépôt des valises doit être confirmé avec l’équipe de ménage. En attendant, nous précisons où et quand récupérer les clés.", "Housekeeping needs to confirm whether guests can leave their bags. In the meantime, we tell the family when and where to collect the keys."),
         fr("Nous adaptons la remise des clés et guidons la famille du port jusqu’à la maison.", "We adapt the key handover to the ferry’s arrival and send directions for the last stretch of the drive.")),
     },
     {
       when: fr("Le séjour", "The stay"), section: 6, link: fr("L’assistance et les réparations", "Guest support and repairs"),
-      title: fr("La douche est <em>froide.</em>", "The shower runs <em>cold.</em>"),
+      title: fr("La douche est froide.", "The shower runs cold."),
       guest: fr("Dimanche, retour de plage. L’eau reste froide. Les voyageurs peuvent nous appeler, de jour comme de nuit.", "It’s Sunday. After a day at the beach, there’s no hot water. Guests can call us at any hour."),
       team: fr("Nous vérifions la panne. Vous validez les frais avant que nous organisions le passage d’un professionnel disponible.", "We assess the problem with the guests. You approve the cost before we arrange a visit with an available contractor."),
     },
     {
       when: fr("Le départ", "Departure"), section: 3, link: fr("Le ménage et le linge", "Cleaning and linen"),
       title: fr("Une dernière <em>baignade.</em>", "One last <em>swim.</em>"),
-      guest: fr("Les valises sont bouclées. Les draps sont encore sur le lit et le prochain séjour commence cet après-midi.", "The bags are packed. The sheets are still on the bed and the next guests are due this afternoon."),
+      guest: fr("Les valises sont bouclées. Inastia prend le relais pour le linge et le ménage avant l’arrivée suivante.", "The bags are packed. Inastia takes care of the linen and cleaning before the next guests arrive."),
       team: fr("Nous coordonnons le ménage et le linge, contrôlons la maison et vous signalons toute anomalie.", "We coordinate the key return, cleaning and linen change. We check the house and report any issues to you."),
     },
   ];
   return `<section id="la-cle" class="key-story" aria-labelledby="key-title">
     <span id="portfolio" class="anchor-target" aria-hidden="true"></span><span id="resultats" class="anchor-target" aria-hidden="true"></span>
     <div class="container key-composition">
-      <h2 id="key-title">${fr("Les coulisses d’un séjour", "Behind the scenes of a stay")}</h2>
+      <h2 id="key-title">${fr("La semaine du 8 août · En coulisses", "Behind the scenes · August 8")}</h2>
       <fieldset class="moments">
         <legend class="sr-only">${fr("Choisir une scène", "Choose a scene")}</legend>
         ${moments.map(({when}, i) => `<label><input type="radio" class="sr-only" name="moment" value="${i}"${i === 0 ? " checked" : ""}><span><small aria-hidden="true">0${i+1}</small>${when}</span></label>`).join("")}
       </fieldset>
       <label class="key-control">
-        <input type="checkbox" class="sr-only" id="turn-key" aria-label="${fr("Tourner la clé pour voir le travail d’Inastia", "Turn the key to see what Inastia does")}" aria-controls="story-sides">
+        <input type="checkbox" class="sr-only" id="turn-key" aria-controls="story-sides">
         <span class="key-stage" aria-hidden="true">
           <span class="key-object">
             <picture>

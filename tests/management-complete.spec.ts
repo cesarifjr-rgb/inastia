@@ -38,7 +38,8 @@ for (const locale of ["fr", "en"] as const) {
       await component.scrollIntoViewIfNeeded();
       await expect(component.locator("h3")).toBeVisible();
     }
-    await expect(services.locator("[data-management-art]")).toHaveCount(1);
+    await expect(services.locator("[data-management-art]")).toHaveCount(0);
+    await expect(page.locator("#semaine input")).toHaveCount(3);
     await expect(page.locator(".service-grid, .full-service-list, .care-proof")).toHaveCount(0);
     expect(await services.evaluate(element => element.nextElementSibling?.id)).toBe("tarifs");
     await expect(page.locator("#tarifs")).toHaveCount(1);

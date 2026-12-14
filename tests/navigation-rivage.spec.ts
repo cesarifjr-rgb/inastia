@@ -44,7 +44,7 @@ for (const prefix of ["", "/en"]) {
           clipped: choices.scrollWidth > choices.clientWidth,
           obscured: fees.bottom > choices.getBoundingClientRect().top ||
             document.querySelector(".hero-accent")!.getBoundingClientRect().top < document.querySelector(".site-header")!.getBoundingClientRect().bottom ||
-            [".hero-actions .button", ".book-spine", ".cape-controls", ".scroll-cue"].some(selector => {
+            [".hero-actions .button", ".cape-controls", ".scroll-cue"].some(selector => {
               const rect = document.querySelector(selector)!.getBoundingClientRect();
               return rect.width < 1 || rect.top < 0 || rect.bottom > choices.getBoundingClientRect().top;
             }),

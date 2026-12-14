@@ -10,6 +10,7 @@ async function consent(page: Page) {
   await page.locator(".consent-preferences summary").click();
   await page.locator("#consent-analytics").check();
   await page.locator('[data-ads-choice="save"]').click();
+  await expect(page.locator("script[src*='googletagmanager']")).toHaveCount(1);
 }
 
 test.beforeEach(async ({ page }) => {

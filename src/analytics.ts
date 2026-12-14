@@ -1,10 +1,9 @@
 import { find } from "./dom.ts";
 import { CONTACT_PLACEMENTS, JOURNEY_LIFETIME, JOURNEY_VERSION, journeyAttribution, journeyPage } from "../lib/journey.js";
 import { GBP_PARAMETERS, isGbpCampaign } from "../lib/acquisition.js";
-import { updateAcquisitionConsent } from "./acquisition.ts";
 
-export const ANALYTICS_ID = "G-ZQWEB3WMM4";
-export const JOURNEY_KEY = "inastia-contact-journey-v1";
+import { ANALYTICS_ID, JOURNEY_KEY } from "./measurement-keys.ts";
+export { ANALYTICS_ID, JOURNEY_KEY };
 
 let enabled = false;
 let configured = false;
@@ -71,7 +70,6 @@ export function measurementPageContext(advertising: boolean): Record<string, str
 export function updateAnalyticsConsent(accepted: boolean, advertising: boolean, expiry: number): void {
   enabled = accepted && Date.now() < expiry;
   expiresAt = expiry;
-  updateAcquisitionConsent(enabled, expiry);
   window[`ga-disable-${ANALYTICS_ID}`] = !enabled;
   if (!enabled) { clearJourney(); return; }
   expireJourney();

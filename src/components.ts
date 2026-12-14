@@ -1,3 +1,4 @@
+import { forWeek } from "./week.ts";
 import { ornament } from "./objects.ts";
 import { bookplate, lettering } from "./brand.ts";
 import type { Locale } from "./content/pages.ts";
@@ -21,8 +22,8 @@ export function header(locale: Locale, slug: string): string {
   const privateConcierge = slug === privateConciergeSlug;
   const partnership = slug === partnersSlug;
   const audit = slug === "audit-gratuit-potentiel-locatif";
-  const cta = privateConcierge ? t(locale, "Préparer mon séjour", "Plan my stay") : audit ? t(locale, "Demander mon audit gratuit", "Request my free review") : partnership ? t(locale, "Parlons partenariat", "Let’s work together") : care ? t(locale, "Confier l’intendance de ma maison", "Arrange care for my home") : t(locale, "Parlons de votre logement", "Let’s talk about your property");
-  const ctaHref = privateConcierge ? "#votre-projet" : partnership ? partnerMail(locale) : contactPath(locale, audit ? "audit" : care ? "intendance" : "gestion");
+  const cta = slug === "contact" ? t(locale, "Ma demande", "My enquiry") : privateConcierge ? t(locale, "Préparer mon séjour", "Plan my stay") : audit ? t(locale, "Demander mon audit gratuit", "Request my free review") : partnership ? t(locale, "Parlons partenariat", "Let’s work together") : care ? t(locale, "Confier l’intendance de ma maison", "Arrange care for my home") : t(locale, "Parlons de votre logement", "Let’s talk about your property");
+  const ctaHref = slug === "contact" ? "#contact-form" : privateConcierge ? "#votre-projet" : partnership ? partnerMail(locale) : contactPath(locale, audit ? "audit" : care ? "intendance" : "gestion");
   const alternate = path(
     locale === "fr" ? "en" : "fr",
     ["privacy", "cgv", "mentions-legales", "404"].includes(slug) ? "" : slug,
@@ -40,7 +41,7 @@ export function header(locale: Locale, slug: string): string {
         <summary>${t(locale, "Nos services", "Services")}<svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="m3 6 5 5 5-5" stroke="currentColor" stroke-width="1.4"/></svg></summary>
         <div>
           <a href="${path(locale)}#services">${ornament("cle","38px")}${t(locale, "Gestion complète", "Full management")}</a>
-          <a href="${path(locale)}#histoire">${ornament("photo","38px")}${t(locale, "Notre travail en images", "Our work in pictures")}</a>
+          <a href="${path(locale)}#histoire">${ornament("photo","38px")}${t(locale, "Le livre et le film", "Story and film")}</a>
           <a href="${path(locale, firstRentalSlug)}">${ornament("reveil","38px")}${t(locale, "Première mise en location", "Your first rental")}</a>
           <a href="${path(locale, intendanceSlug)}" ${care ? 'aria-current="page"' : ""}>${ornament("linge","38px")}${t(locale, "Intendance", "Home care")}</a>
           <a href="${path(locale, privateConciergeSlug)}" ${privateConcierge ? 'aria-current="page"' : ""}>${ornament("chef","38px")}${t(locale, "Conciergerie privée", "Private concierge")}</a>
@@ -59,16 +60,16 @@ export function header(locale: Locale, slug: string): string {
     </div>
   </div>
   <nav id="mobile-menu" class="mobile-menu" aria-label="${t(locale, "Navigation mobile", "Mobile navigation")}" hidden>
-    <span class="eyebrow">${t(locale, "Votre maison, notre attention", "Your home, our care")}</span>
+    <span class="eyebrow">${t(locale,"Votre projet","Your plans")}</span>
     <a href="${path(locale)}#services">${ornament("cle","38px")}${t(locale, "Gestion complète", "Full management")}</a>
-    <a href="${path(locale)}#histoire">${ornament("photo","38px")}${t(locale, "Notre travail en images", "Our work in pictures")}</a>
     <a href="${path(locale, firstRentalSlug)}">${ornament("reveil","38px")}${t(locale, "Première mise en location", "Your first rental")}</a>
-    <a href="${path(locale)}#tarifs">${ornament("courrier","38px")}${t(locale, "Honoraires", "Fees")}</a>
-    <a href="${path(locale, "audit-gratuit-potentiel-locatif")}">${ornament("dossier","38px")}${t(locale, "Audit gratuit", "Free property review")}</a>
     <a href="${path(locale, intendanceSlug)}" ${slug === intendanceSlug ? 'aria-current="page"' : ""}>${ornament("linge","38px")}${t(locale, "Intendance", "Home care")}</a>
+    <a href="${path(locale, privateConciergeSlug)}" ${privateConcierge ? 'aria-current="page"' : ""}>${ornament("chef","38px")}${t(locale, "Conciergerie privée", "Private concierge")}</a>
+    <a href="${path(locale, "audit-gratuit-potentiel-locatif")}">${ornament("dossier","38px")}${t(locale, "Audit gratuit", "Free property review")}</a>
+    <a href="${path(locale)}#tarifs">${ornament("courrier","38px")}${t(locale, "Honoraires", "Fees")}</a>
+    <a href="${path(locale)}#histoire">${ornament("photo","38px")}${t(locale, "Le livre et le film", "Story and film")}</a>
     <a href="${path(locale)}#la-cle">${ornament("appel","38px")}${t(locale, "Les coulisses", "Behind the scenes")}</a>
     <a href="${path(locale)}#zone">${ornament("boussole","38px")}${t(locale, "Le territoire", "Our region")}</a>
-    <a href="${path(locale, privateConciergeSlug)}" ${privateConcierge ? 'aria-current="page"' : ""}>${ornament("chef","38px")}${t(locale, "Conciergerie privée", "Private concierge")}</a>
     <a href="${path(locale, "about")}">${ornament("voile","38px")}${t(locale, "L’esprit Inastia", "About Inastia")}</a>
     <a href="${path(locale, partnersSlug)}" ${partnership ? 'aria-current="page"' : ""}>${ornament("bouquet","38px")}${t(locale, "Partenaires", "Partners")}</a>
     <a class="button" href="${ctaHref}">${cta}${arrow}</a>
@@ -92,7 +93,7 @@ export function footer(locale: Locale): string {
 }
 
 function measurementConsent(locale: Locale): string {
-  return `<section id="ads-consent" class="ads-consent" role="region" aria-labelledby="ads-consent-title" tabindex="-1" hidden>
+  return `<section id="ads-consent" data-measurement="/src/form-events.ts" class="ads-consent" role="region" aria-labelledby="ads-consent-title" tabindex="-1" hidden>
     <h2 class="sr-only" id="ads-consent-title">${t(locale, "Vos choix de cookies", "Your cookie choices")}</h2>
     <p>${t(locale, "Avec votre accord, nos cookies mesurent les visites et l’efficacité de nos annonces.", "With your permission, cookies measure visits and the performance of our ads.")}</p>
     <div class="ads-consent-actions"><button type="button" data-ads-choice="reject">${t(locale, "Tout refuser", "Reject all")}</button><button type="button" data-ads-choice="accept">${t(locale, "Tout accepter", "Accept all")}</button></div>
@@ -110,18 +111,22 @@ export function contactCallout(locale: Locale, intent: "audit" | "gestion" = "ge
   const audit = intent === "audit";
   const sizes = "(max-width: 760px) 180vw, (max-width:1440px) 97vw, 1390px";
   const files = (format: string) => [880,1440,2400].map(w => `/images/dernier-${w}.${format} ${w}w`).join(", ");
-  return `<section class="contact-callout" id="contact">
+  return `<section class="contact-callout${epilogue ? " ending" : ""}" id="contact">
     <div class="container callout-inner">
       <div>
         <h2>${audit
           ? t(locale, "Par où <em>commencer ?</em>", "Where <em>to begin?</em>")
-          : t(locale, "Et si on parlait <em>de votre maison ?</em>", "Let’s talk <em>about your home.</em>")}</h2>
+          : epilogue ? forWeek([
+            t(locale,"Et vous, quand rentrez-vous ?","When will you come home?"),
+            t(locale,"Le 15 août, <em>à votre table.</em>","August 15, <em>back at your table.</em>"),
+            t(locale,"Le 22 août, <em>à votre table.</em>","August 22, <em>back at your table.</em>"),
+          ]) : t(locale, "Et si on parlait de votre maison ?", "Let’s talk about your home.")}</h2>
       </div>
       <div class="callout-action">
         <p>${audit
           ? t(locale, "Indiquez vos disponibilités. Nous vous rappelons sous 24 h, à un moment qui vous convient, pour un premier échange sur votre projet.", "Let us know when you’re free. We’ll call within 24 hours at a time that suits you for an initial conversation.")
           : epilogue
-            ? t(locale, "Et chez vous, quelles dates comptent pour votre famille ? Dites-nous où se trouve la maison et quand vous aimeriez la louer.", "Which dates matter most to your family? Tell us where your home is and when you’d like to rent it out.")
+            ? t(locale, "Et chez vous, quelles dates comptent pour votre famille ? Écrivez-nous quelques mots sur la maison et les semaines que vous voulez garder.", "Which dates matter most to your family? Tell us about your home and the weeks you’d like to keep.")
             : t(locale, "Où se trouve-t-elle ? Quand souhaitez-vous la louer ? Quelques mots suffisent pour faire connaissance.", "Where is it? When would you like to rent it out? A few words are all we need to start the conversation.")}</p>
         <a class="button button-cream" href="${contactPath(locale, intent)}">${audit ? t(locale, "Demander mon audit gratuit", "Request my free review") : t(locale, "Parlons de votre logement", "Let’s talk about your property")}${arrow}</a>
         <div class="direct-links">
@@ -130,7 +135,7 @@ export function contactCallout(locale: Locale, intent: "audit" | "gestion" = "ge
         </div>
       </div>
       <label class="binding">
-        <input id="unfold" type="checkbox" aria-describedby="epilogue">
+        <input id="unfold" type="checkbox"${epilogue ? " checked" : ""} aria-describedby="epilogue">
         <span class="volume" aria-hidden="true">
           <picture><source type="image/avif" srcset="${files("avif")}" sizes="${sizes}">
             <img width="1440" height="576" src="/images/dernier-1440.webp" srcset="${files("webp")}" sizes="${sizes}" loading="lazy" decoding="async" alt="">
@@ -154,6 +159,7 @@ export function faq(
 ): string {
   const question = ({ question, answer, id }: typeof items[number]) =>
     `<details${id ? ` id="${escape(id)}"` : ""}><summary>${escape(locale === "fr" ? question.replace(/ (\?|%)/g, " $1") : question)}<span aria-hidden="true">+</span></summary><div class="faq-answer"><p>${escape(answer)}</p></div></details>`;
-  const extra = items.length <= 7 ? "" : `<details class="more-faq"><summary>${t(locale, "Les autres questions", "More questions")}<span aria-hidden="true">+</span></summary>${items.slice(5).map(question).join("")}</details>`;
-  return `<section class="section faq-section" id="faq"><div class="container faq-grid"><div><h2>${t(locale, "Vos questions, <em>nos réponses.</em>", "Your questions, <em>answered.</em>")}</h2><a class="text-link" href="${contactPath(locale, intent)}">${t(locale, "Une autre question ? Échangeons.", "Another question? Let’s talk.")}${arrow}</a><a class="text-link" href="/cgv" lang="fr">${t(locale, "Lire les conditions générales", "Read the terms (French)")}${arrow}</a></div><div class="faq-list">${(extra ? items.slice(0,5) : items).map(question).join("")}${extra}</div></div></section>`;
+  const front = 5;
+  const extra = items.length <= 7 ? "" : `<details class="more-faq"><summary>${t(locale, "Les autres questions", "More questions")}<span aria-hidden="true">+</span></summary>${items.slice(front).map(question).join("")}</details>`;
+  return `<section class="section faq-section" id="faq"><div class="container faq-grid"><div><h2>${t(locale, "Vos questions.", "Your questions.")}</h2><a class="text-link" href="${contactPath(locale, intent)}">${t(locale, "Une autre question ? Échangeons.", "Another question? Let’s talk.")}${arrow}</a><a class="text-link" href="/cgv" lang="fr">${t(locale, "Lire les conditions générales", "Read the terms (French)")}${arrow}</a></div><div class="faq-list">${(extra ? items.slice(0,front) : items).map(question).join("")}${extra}</div></div></section>`;
 }

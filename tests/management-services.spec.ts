@@ -57,7 +57,7 @@ for (const locale of ["fr", "en"] as const) {
     await page.goto(`${route}#section-3`);
     await expect(page.locator("#section-3 .management-service-content")).toBeVisible();
     await page.goto(`${prefix}/`);
-    await page.locator(".home-service-summary a").click();
+    await page.locator('#services a[href$="#section-1"]').click();
     await expect(page).toHaveURL(new RegExp(`${route}#section-1$`));
     await expect(page.locator("#section-1 .management-service-content")).toBeVisible();
     await page.locator(".management-services-intro a").click();

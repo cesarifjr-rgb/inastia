@@ -117,7 +117,7 @@ for (const [locale, url] of [["fr", "/"], ["en", "/en/"]] as const) {
         await expect(page.locator(".instant-1 .team")).toBeVisible();
         await page.locator(".turn-invitation").click();
         await expect(page.locator(".instant-1 .guest")).toBeVisible();
-        await page.locator(".pricing-fold summary").click();
+        await page.locator("#detail-tarif summary").click();
         await expect(page.locator(".pricing-card-agreed")).toBeVisible();
         expect([...media].filter(path => /\.mp4$|geste/.test(path))).toEqual([]);
         expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(390);

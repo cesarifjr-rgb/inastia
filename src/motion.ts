@@ -1,3 +1,4 @@
+import { visit, remember } from "./visit.ts";
 import { find } from "./dom.ts";
 import { canTurn, turnSheet } from "./strips.ts";
 
@@ -6,7 +7,7 @@ export function initMotion(): void {
   const reduced = matchMedia("(prefers-reduced-motion: reduce)");
   const toggle = find<HTMLButtonElement>("#motion-toggle");
   const fold = canTurn && find(".binding");
-  let paused = reduced.matches;
+  let paused = reduced.matches || visit().paused === true;
   let cleanup: (() => void) | undefined;
   const illustration = find<HTMLElement>(
     "[data-hospitality-scene]",
@@ -99,10 +100,12 @@ export function initMotion(): void {
   }
   toggle?.addEventListener("click", () => {
     paused = !paused;
+    remember({ paused });
     update();
   });
   reduced.addEventListener("change", () => {
     paused = reduced.matches;
+    remember({ paused });
     update();
   });
   update();

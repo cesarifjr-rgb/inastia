@@ -2,7 +2,7 @@ import { ACQUISITION_LIFETIME, ACQUISITION_VERSION, acquisitionAttribution, hasC
 import type { Acquisition } from "../lib/acquisition.js";
 import { journeyPage } from "../lib/journey.js";
 
-const KEY = "inastia-acquisition-v1";
+import { ACQUISITION_KEY as KEY } from "./measurement-keys.ts";
 const landingAt = Date.now();
 let enabled = false;
 let expiresAt = 0;

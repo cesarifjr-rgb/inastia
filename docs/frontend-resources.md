@@ -5,18 +5,30 @@ choix en français et en anglais.
 
 | Pages | Fonctionnalités supplémentaires | Styles supplémentaires |
 | --- | --- | --- |
-| Accueil | Deux éclairages, quatre pages illustrées, trois décors, calcul et impression, relief de Corse, avis, film et dernière page | home, album, guestbook, key, management-art, pricing, takeaway, passage, closing |
+| Accueil | Deux éclairages, livre, calendrier, coulisses, calcul et impression, côte illustrée, avis, film et retour | home, album, week, guestbook, key, pricing, takeaway, passage, closing |
 | Gestion complète | Remise de clés, sept prestations, calcul et impression | opening, article, management, management-art, pricing, takeaway, closing |
-| Contact | Formulaire et validation, suivi des étapes sous réserve du consentement | opening, form |
+| Contact | Lettre, calcul sur demande et validation, suivi des étapes sous réserve du consentement | opening, form |
 | Première location | Étapes et fiche de préparation imprimable | opening, first-rental, takeaway |
-| Intendance | Trois formules et choix de la surface | opening, intendance |
+| Intendance | Trois formules, choix de la surface et exemple fictif de compte rendu | opening, intendance |
 | Conciergerie privée | Services à la carte pour voyageurs | opening, private-concierge |
 | Partenaires | Propositions par courriel | opening, partners |
-| Esprit Inastia | Film, sous-titres et description | opening, article, film, closing |
+| Esprit Inastia | Premier appel, film, sous-titres et description | opening, article, film, closing |
 | Villes | Passage depuis la carte, liens entre villes | opening, article, passage, closing |
 | Audit | Détail et contact pour un premier échange | opening, article, closing |
 
 Le générateur déclare les entrées statiques de chaque page. Les styles globaux restent dans `src/common.css`. La navigation, les préférences et le mouvement proviennent de `src/client.ts`. Le rappel de contact mobile ne s’active que sur le parcours propriétaire. Les ressources de formulaire ne sont requises que sur la page de contact.
+
+## La semaine que vous gardez, 14 décembre 2026
+
+Le calendrier de `src/week.ts` illustre trois semaines d’août. La première est déjà louée. Le choix du 15 ou du 22 se retrouve dans l’annonce, la présentation de la gestion, les frais et la dernière page ouverte. Le groupe de boutons radio fonctionne sans script. La plume de `src/week-client.ts` suit le trait vectoriel lorsque les mouvements sont actifs. Aucune disponibilité réelle n’est consultée ou modifiée.
+
+`src/amounts.ts` fournit les montants du reçu et de la lettre. Les frais sont arrondis au centime avant soustraction. Après navigation dans l’historique, le navigateur peut rétablir les champs à la fin de `pageshow`. Le reçu est donc recalculé immédiatement, à la tâche suivante et avant impression.
+
+`src/visit.ts` limite les choix fonctionnels à la session de l’onglet, pendant 30 minutes à partir du dernier choix. `src/letter.ts` affiche les suggestions. Seul le texte dans le champ du message est transmis lors de l’envoi. Les montants nécessitent une demande explicite et la suggestion de dates est indépendante. L’utilisateur peut les modifier ou les retirer. Les cases marketing sont séparées et décochées initialement.
+
+Le code de mesure est chargé à la demande depuis `src/consent.ts` après acceptation de la finalité concernée. L’autorisation et son échéance sont vérifiées à l’arrivée du module. Les liens du livre et de la mesure dans le HTML statique sont résolus à la compilation par `vite.config.ts`.
+
+Les parcours de régression sont dans `tests/owner-week.spec.ts`. Ils n’envoient aucun formulaire. Pour les essais d’envoi, les tests d’intégration locaux simulent les prestataires.
 
 ## Le livre des arrivées, 13 décembre 2026
 

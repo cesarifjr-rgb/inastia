@@ -33,7 +33,7 @@ for (const locale of ["fr", "en"]) {
     await page.locator("#ads-consent-settings").click();
     await expect(page.locator("#ads-consent")).toBeFocused();
     await page.locator('[data-ads-choice="accept"]').click();
-    expect(requests).toHaveLength(1);
+    await expect.poll(() => requests.length).toBe(1);
     const commands = await queue(page);
     expect(commands[0]).toEqual(["consent", "default", { ad_storage: "denied", ad_user_data: "denied", ad_personalization: "denied", analytics_storage: "denied" }]);
     expect(commands[1]).toEqual(["consent", "update", { ad_storage: "granted", ad_user_data: "granted", ad_personalization: "denied", analytics_storage: "granted" }]);
@@ -142,3 +142,32 @@ for (const intent of ["audit", "gestion", "intendance"]) for (const consent of [
     expect((await queue(page)).filter((item) => item[0] === "event" && item[1] === "conversion")).toEqual([]);
   });
 }
+
+test("withdrawal while the optional module is loading prevents all measurement", async ({page}) => {
+  const moduleUrl = /\/assets\/form-events-[\w-]+\.js$/;
+  let release!: () => void;
+  const gate = new Promise<void>(resolve => { release = resolve; });
+  let calls = 0;
+  let thirdParty = 0;
+  page.on("request", req => {
+    if (new URL(req.url()).hostname === "www.googletagmanager.com") thirdParty++;
+  });
+  await page.route(moduleUrl, async route => {
+    calls++;
+    await gate;
+    await route.continue();
+  });
+  await page.goto("/?gclid=synthetic-click-0123");
+  expect(calls).toBe(0);
+  try {
+    await page.locator('[data-ads-choice="accept"]').click();
+    await expect.poll(() => calls).toBe(1);
+    await page.locator("#ads-consent-settings").click();
+    await page.locator('[data-ads-choice="reject"]').click();
+  } finally { release(); }
+  await page.waitForLoadState("networkidle");
+  expect(await queue(page)).toEqual([]);
+  expect(thirdParty).toBe(0);
+  expect(await page.evaluate(() => localStorage.getItem("inastia-ads-click-v1"))).toBeNull();
+  expect(await page.evaluate(() => sessionStorage.getItem("inastia-contact-journey-v1"))).toBeNull();
+});

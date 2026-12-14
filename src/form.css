@@ -401,3 +401,28 @@
   .contact-form .field select { width: 100%; min-width: 0; }
   .contact-project-toggle { align-self: center; }
 }
+
+.prior-situation { margin-block:18px; }
+.letter { margin:22px 0 2px; }
+.letter textarea { background:repeating-linear-gradient(to bottom,transparent 0 27px,#869bb442 27px 28px) left 0 top 8px/100% 28px local,var(--sand); padding:10px 12px; font-size:17px; line-height:28px; min-height:116px; field-sizing:content; max-height:24rem; }
+.letter-tools { display:flex; flex-wrap:wrap; align-items:center; gap:0 25px; }
+.letter-tools button,#suggest-town { background:none; padding:0; border:0; color:var(--blue); font:610 14px/1.35 var(--sans); text-decoration:underline; text-underline-offset:.2em; text-align:left; min-height:44px; }
+.offers { margin-top:18px; border-block:1px solid var(--line); }
+.offers summary { padding:13px 0; font-size:15px; color:var(--ink); cursor:pointer; font-weight:580; }
+.offers summary span { display:none; color:var(--sea); margin-left:.65em; }
+.offers:has(#marketingEmail:checked) summary span:first-child,.offers:has(#marketingPhone:checked) summary span:last-child { display:inline; }
+.offers .contact-consents { margin:0 0 15px; }
+#turnstile-container:empty+#form-status:empty { padding:0; min-height:0; }
+#suggest-week:not([hidden]) { display:flex; align-items:center; gap:12px; text-align:left; }
+.letter-seal { width:92px; height:auto; flex:none; rotate:-9deg; color:#244172; }
+.letter-seal:has([data-stamp]:empty) { display:none; }
+.added .letter-seal { color:#b13923; }
+@media(prefers-reduced-motion:no-preference) {
+  html[data-motion=running] .added .letter-seal { animation:mark-letter .34s cubic-bezier(.27,.1,.2,1); }
+}
+@keyframes mark-letter {
+  0% { opacity:0; transform:scale(1.24) rotate(4deg); }
+  41% { opacity:1; transform:scale(.94); }
+  100% { transform:scale(1); }
+}
+@media(max-width:410px) { .letter-seal { width:73px; } }

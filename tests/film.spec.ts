@@ -49,6 +49,8 @@ for (const prefix of ["", "/en"]) {
     await expect(dialog).toBeHidden();
     await expect(film).toHaveJSProperty("paused", true);
     await expect(link).toBeFocused();
+    // Closing returns to the book. Only a visible landscape restarts.
+    await page.evaluate(() => window.scrollTo({ top: 0, behavior: "instant" }));
     await expect(sea).toHaveJSProperty("paused", false);
   });
   test(`${lang}: requesting the film respects a paused landscape and offers a written alternative`, async ({ page }) => {
@@ -194,8 +196,9 @@ test("the printed title and the full transcript are available before the first f
   await expect(print).toBeHidden();
   await page.keyboard.press("Escape");
   await expect(day.locator("source")).toHaveCount(4);
-  await expect(day).toHaveCSS("opacity","1");
   await expect(page.locator(".book-spine")).toBeFocused();
+  await page.evaluate(() => window.scrollTo({ top: 0, behavior: "instant" }));
+  await expect(day).toHaveCSS("opacity","1");
 });
 
 test("reading the transcript and closing the screening preserve the chosen moment", async ({ page }) => {

@@ -518,6 +518,7 @@ for (const locale of ["fr", "en"] as const) {
       }
       await expect(page.locator("#commercial-consent-help")).toContainText(locale === "fr" ? "n’empêche pas" : "does not prevent");
       await fillContact(page);
+      await page.locator(".offers summary").click();
       await page.locator("#marketingEmail").check();
       await expect(page.locator("#marketingPhone")).not.toBeChecked();
       await expect(page.locator("#phone")).toBeHidden();
@@ -537,6 +538,7 @@ for (const locale of ["fr", "en"] as const) {
       });
       await page.goto(path);
       await fillContact(page);
+      await page.locator(".offers summary").click();
       await page.locator("#marketingPhone").check();
       await expect(page.locator("#phone")).toBeVisible();
       await expect(page.locator("#phone")).toHaveAttribute("required", "");
@@ -575,6 +577,7 @@ for (const locale of ["fr", "en"] as const) {
       await page.locator("#submit-contact").click();
       await expect(page.locator("#form-status")).toHaveAttribute("data-state", "error");
       await page.clock.fastForward(1000);
+      await page.locator(".offers summary").click();
       await page.locator("#marketingEmail").check();
       await page.evaluate(() => window.__solveChallenge());
       await page.locator("#submit-contact").click();

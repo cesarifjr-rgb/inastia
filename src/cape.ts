@@ -1,8 +1,7 @@
 import type { Locale } from "./content/pages.ts";
-import { filmTitle } from "./film.ts";
 import { lettering } from "./brand.ts";
 import { hospitalityArt } from "./art.ts";
-import { arrow, contactPath, motionIcon, path, t } from "./lib.ts";
+import { arrow, contactPath, motionIcon, t } from "./lib.ts";
 
 // The painted coast stays still. A separate light pass adds the sail and the wave crests.
 function film(time: "jour" | "nuit"): string {
@@ -61,11 +60,6 @@ export function cape(locale: Locale): string {
         </div>
         <span class="flyway" aria-hidden="true"><i></i><i></i><i></i></span>
       </div>
-      <a class="book-spine" href="${path(locale, "about")}#film">
-        <b class="sr-only">${filmTitle(locale)}</b>
-        <svg aria-hidden="true" class="motion-icon" viewBox="0 0 40 40"><path d="M16 12v16l13-8z" fill="currentColor"/></svg>
-        ${t(locale, "Le film", "Film")} <small>30 s</small>
-      </a>
       <div class="cape-controls">
         <fieldset class="daylight">
           <legend class="sr-only">${t(locale, "Lumière du paysage", "Landscape lighting")}</legend>
@@ -77,7 +71,7 @@ export function cape(locale: Locale): string {
     </div>
     <div class="hero-bottom">
       <p class="hero-description"><span class="territory-note">${t(locale, "Nous gérons votre location de Ghisonaccia à <span>Porto-Vecchio</span> et répondons aux voyageurs 24&nbsp;h/24, 7&nbsp;j/7.", "From Ghisonaccia to <span>Porto-Vecchio</span>, we manage your rental and look after your guests 24/7.")}</span></p>
-      <a class="scroll-cue" href="#histoire"><span class="hero-visual" data-hospitality-scene data-illustration-active="false" aria-hidden="true">${hospitalityArt(locale)}</span>${t(locale, "Suivre la clé", "Follow the key")}${arrow}</a>
+      <a class="scroll-cue" data-choose-week href="#histoire"><span class="hero-visual" data-hospitality-scene data-illustration-active="false" aria-hidden="true">${hospitalityArt(locale)}</span>${t(locale, "Garder ma semaine", "Keep a week for me")}${arrow}</a>
       <div class="hero-actions">
         <a class="button" href="${contactPath(locale, "gestion")}">${t(locale, "Parlons de votre logement", "Let’s talk about your property")}${arrow}</a>
         <a class="hero-reassurance" href="#tarifs">${t(locale, "Honoraires de 20 % TTC", "Fees of 20% incl. VAT")}${arrow}</a>

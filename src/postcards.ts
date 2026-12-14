@@ -37,7 +37,16 @@ function postmark(): string {
 export function chapterArt(locale: Locale, page: PageContent): string {
   const i = zones.findIndex(([,slug]) => slug === page.slug);
   const sheet = coast[i];
-  if (!sheet) return vignette(locale, page.kind === "audit" ? "audit" : page.kind === "about" ? "table" : "cloche");
+  if (page.kind === "about") {
+    const sizes = "(max-width:760px) 94vw, (min-width:1530px) 800px, 51vw";
+    const source = (format: string) => [520,880,1360].map(w=>`/images/travo-${w}.${format} ${w}w`).join(", ");
+    return `<figure class="phone-scene">
+      <picture><source type="image/avif" srcset="${source("avif")}" sizes="${sizes}">
+        <img src="/images/travo-880.webp" width="1360" height="1020" alt="${t(locale,"La concierge du livre prend des notes au téléphone, un café et la clé posés sur la table.","The concierge from the book takes notes during a call. A cup and the key are on the table.")}" srcset="${source("webp")}" sizes="${sizes}" fetchpriority="high">
+      </picture>
+    </figure>`;
+  }
+  if (!sheet) return vignette(locale, page.kind === "audit" ? "audit" : "cloche");
   const caption = zones[i]![0];
   return `<figure class="postcard stamp">
     ${print(locale, sheet, true)}${postmark()}
@@ -55,7 +64,7 @@ export function territory(locale: Locale): string {
       <h2 id="map-title">${t(locale, "Où se trouve <em>votre maison&nbsp;?</em>", "Where is <em>your home?</em>")}</h2>
     </div>
     <div class="presence-copy map-copy" data-reveal><p>${t(locale, "Nous travaillons en famille sur la côte orientale de la Corse. Choisissez le secteur le plus proche de votre logement.", "Our family works along Corsica’s east coast. Choose the area closest to your property.")}</p>
-      <a href="${path(locale, "about")}" class="text-link">${t(locale, "Découvrir Inastia", "Meet the family")}${arrow}</a>
+      <a href="${path(locale, "about")}" class="text-link">${t(locale, "L’équipe de Travo", "Our team in Travo")}${arrow}</a>
     </div>
     <div class="relief" aria-hidden="true">
       <picture><source type="image/avif" srcset="/images/relief-corse-400.avif 400w, /images/relief-corse-800.avif 800w" sizes="(max-width:899px) 38vw, 27vw">

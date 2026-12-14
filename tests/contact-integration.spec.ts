@@ -115,6 +115,7 @@ const minimal = intent === "gestion" && !lostResponse;
     }
     if (!minimal) await page.locator("#message").fill("Synthetic integration enquiry — never delivered.");
     if (lostResponse) {
+      await page.locator(".offers summary").click();
       await page.locator("#marketingEmail").check();
       await page.locator("#marketingPhone").check();
     }
