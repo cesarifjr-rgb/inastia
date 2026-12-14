@@ -11,6 +11,7 @@ for (const input of document.querySelectorAll<HTMLInputElement>(".start-plan inp
   input.onclick = () => { remember({ plan: input.value === "first" ? "first" : "transfer" }); };
 }
 find(".scroll-cue")!.onclick = () => { find<HTMLInputElement>("#page-1")!.click(); };
+if (!lightData) find(".signature-line")?.classList.add("blank");
 initManagementArt();
 initPricing();
 
