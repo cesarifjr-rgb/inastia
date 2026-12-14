@@ -207,6 +207,42 @@ test("one horizontal swipe turns a single page and a vertical gesture stays with
   await expect(page.locator("#page-1")).toBeChecked();
 });
 
+test("the signature waits until the cookie notice leaves the pen in view", async ({ page }) => {
+  await page.setViewportSize({ width:390, height:844 });
+  await page.emulateMedia({ reducedMotion:"no-preference" });
+  const requests = clips(page);
+  await page.goto("/");
+  const notice = page.locator("#ads-consent");
+  const preferences = notice.locator("summary");
+  await expect(notice).toBeVisible();
+  const line = page.locator(".signature-line");
+  const covered = () => line.evaluate(el => {
+    const b = el.getBoundingClientRect();
+    return !!document.elementFromPoint(b.x + b.width / 2, b.y + b.height / 2)?.closest("#ads-consent");
+  });
+  const place = (gap: number) => line.evaluate((el, gap) => {
+    window.scrollBy({top:el.getBoundingClientRect().bottom + gap - innerHeight, behavior:"instant"});
+  }, gap);
+  // A first visit can stop with the pen behind the short notice.
+  await place(24);
+  await expect(page.locator(".encounter .print button")).toBeVisible();
+  await expect.poll(covered).toBe(true);
+  await page.waitForTimeout(720);
+  expect(requests.size).toBe(0);
+  // Make the panel taller, then scroll to where the folded notice would
+  // have left the line clear. Folding it reveals the pen without opting in.
+  await preferences.click();
+  await place(224);
+  await expect.poll(covered).toBe(true);
+  await page.waitForTimeout(720);
+  expect(requests.size).toBe(0);
+  await preferences.click();
+  await expect.poll(covered).toBe(false);
+  await expect(notice).toBeVisible();
+  await scene(page.locator(".encounter video"), 6.25);
+  expect(requests.size).toBe(1);
+});
+
 test("the owner writes the signature only after the foot of the contract is visible", async ({ page }) => {
   await page.setViewportSize({ width:390, height:844 });
   await page.emulateMedia({ reducedMotion:"no-preference" });
