@@ -25,7 +25,7 @@
   line-height:var(--circle);
   color:#fff8e4;
   border:0;
-  background:radial-gradient(ellipse 48% 45% at 11% 100%,#010a2ce6,transparent),linear-gradient(transparent 56%,#010c2aa1);
+  background:radial-gradient(ellipse 44% 54% at 9% 99%,#010a2ce6 6%,#010a2c99 48%,transparent),linear-gradient(transparent 63%,#010c2a30);
   font-weight:555;
 }
 .screening button svg {
@@ -37,6 +37,19 @@
 }
 .screening button:is(:hover,:focus-visible) svg { background:#fff8e4; color:#0b1841; }
 .screening button:focus-visible { outline:3px solid #ffd69b; outline-offset:6px; }
+/* Keep the label to the left of the pen and the signed page. */
+@media(max-width:479px){
+  .screening button:not([hidden]) {
+    display:grid;
+    grid-template-columns:max-content;
+    justify-items:center;
+    align-content:end;
+    gap:8px;
+    font-size:15px;
+    line-height:1.2;
+    background:radial-gradient(ellipse 43% 73% at 12% 94%,#010a2cee 5%,#010a2c9c 57%,transparent);
+  }
+}
 @media(max-width:859px){
   #film .container { grid-template-columns: 1fr; gap:17px; }
   #film h2 em { display:inline; }

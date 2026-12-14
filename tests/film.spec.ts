@@ -102,6 +102,26 @@ for (const prefix of ["", "/en"]) {
     await page.evaluate(() => window.dispatchEvent(new PageTransitionEvent("pagehide",{persisted:true})));
     await expect(video).toHaveJSProperty("paused",true);
   });
+  test(`${lang}: the play label leaves the pen and the signature visible`, async ({page}) => {
+    await page.goto(about + "#film");
+    const start = page.locator(".screening button");
+    await expect(start).toBeVisible();
+    await page.evaluate(() => document.fonts.ready);
+    for (const width of [320,375,390,479,480,860,1440]) {
+      await page.setViewportSize({width,height:844});
+      const end = await start.evaluate(button => {
+        const label = [...button.childNodes].find(n => n.nodeType === Node.TEXT_NODE && n.textContent?.trim());
+        if (!label) throw new Error("Missing play label");
+        const range = document.createRange();
+        range.selectNodeContents(label);
+        const box = button.getBoundingClientRect();
+        const right = Math.max(range.getBoundingClientRect().right, button.querySelector("svg")!.getBoundingClientRect().right);
+        return (right - box.left) / box.width;
+      });
+      // The pen starts 42% of the way across the poster.
+      expect(end, `${width}px`).toBeLessThan(.42);
+    }
+  });
   test.describe(`${lang}: inline film`, () => {
     test.use({ javaScriptEnabled: false });
     test("can be found and controlled without scripts", async ({page}) => {
