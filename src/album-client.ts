@@ -41,6 +41,10 @@ const chosen = () => choices.findIndex(input => input.checked);
 let selected = chosen();
 
 const films = spread.map(page => find<HTMLVideoElement>("video", page)!);
+// The contract enters from below. Wait for the bottom of the sheet
+// so the reader sees the pen touch the paper before the first loop.
+const signing = films[0]!;
+const nib = find(".signature-line", spread[0])!;
 const near = new Set<Element>();
 const paused = new Set<HTMLVideoElement>();
 const requested = new Set<HTMLVideoElement>();
@@ -55,10 +59,15 @@ function sync(): void {
   for (const movie of films) {
     if (!movie.paused && (movie !== film || !active || !near.has(movie))) movie.pause();
   }
+  const ready = film !== signing || near.has(nib) || film.classList.contains("exposed");
   if (active && near.has(film) && film.paused && !film.ended && !paused.has(film)
-    && (requested.has(film) || motion() && !lightData)) {
+    && (requested.has(film) || motion() && !lightData && ready)) {
     // A quick scroll past the book must not trigger a download.
-    timer = window.setTimeout(() => { void film.play().catch(() => {}); }, Math.max(turning - performance.now(), film.readyState ? 80 : 390));
+    timer = window.setTimeout(() => {
+      void film.play().catch(error => {
+        if (film === signing && error?.name !== "AbortError") nib.classList.remove("blank");
+      });
+    }, Math.max(turning - performance.now(), film.readyState ? 80 : 390));
   }
 }
 const visible = new IntersectionObserver(entries => {
@@ -68,6 +77,7 @@ const visible = new IntersectionObserver(entries => {
   }
   sync();
 }, { rootMargin:"-74px 0px -12px", threshold:[0,.23] });
+visible.observe(nib);
 
 films.forEach((film, i) => {
   const button = find<HTMLButtonElement>("button", spread[i])!;
@@ -107,7 +117,11 @@ films.forEach((film, i) => {
   };
   film.onpause = () => { bookmark = film.ended ? 0 : Math.max(bookmark, film.currentTime); label(); };
   film.onended = () => { bookmark = 0; requested.delete(film); label(); };
-  film.onerror = () => { film.classList.remove("exposed"); button.hidden = true; };
+  film.onerror = () => {
+    if (film === signing) nib.classList.remove("blank");
+    film.classList.remove("exposed");
+    button.hidden = true;
+  };
   visible.observe(film);
 
   const next = find<HTMLLabelElement>(".prose label.text-link", spread[i]);

@@ -109,6 +109,7 @@ export function album(locale: Locale): string {
                 <source type="image/avif" sizes="${size}" srcset="${srcset("avif")}">
                 <img loading="lazy" decoding="async" fetchpriority="low" width="1280" height="960" src="/images/${name}-720.webp" srcset="${srcset("webp")}" sizes="${size}" alt="${alt}">
               </picture>
+              ${n === 1 ? '<span class="signature-line" aria-hidden="true"></span>' : ""}
               <video aria-hidden="true" width="1280" height="960" muted playsinline preload="none" tabindex="-1" disablepictureinpicture disableremoteplayback>
                 <source media="(max-width: 760px)" src="/films/${name}-mobile-av1.mp4" type='video/mp4; codecs="av01.0.04M.08"'>
                 <source media="(max-width: 760px)" src="/films/${name}-mobile.mp4" type="video/mp4">

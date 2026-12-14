@@ -70,6 +70,20 @@
 /* Whole pixels for each 4:3 frame, including a paused video still. */
 .print figure { width:round(100%,4px); aspect-ratio:4/3; position:relative; background:#e6cda3; box-shadow:0 2px 4px #54331b47; }
 .print img,.print video { width:100%; height:auto; display:block; }
+/* The signing line doubles as the visibility target. Only the small area
+   occupied by the static ink is covered while the first frame loads.
+   Coordinates on the original sheet are (756,876) with a 144 × 48 patch. */
+.signature-line {
+  position:absolute;
+  left:calc(756 / 1448 * 100%);
+  top:calc(876 / 1086 * 100%);
+  width:calc(144 / 1448 * 100%);
+  height:calc(48 / 1086 * 100%);
+  pointer-events:none;
+}
+@media screen {
+  [data-motion=running] .signature-line.blank { background:url(./feuille.webp?no-inline) center / 100% 100% no-repeat; }
+}
 .print video { position:absolute; inset:0; opacity:0; }
 .print .exposed { opacity:1; }
 .print > div {

@@ -206,3 +206,87 @@ test("one horizontal swipe turns a single page and a vertical gesture stays with
   await drag(92,-6);
   await expect(page.locator("#page-1")).toBeChecked();
 });
+
+test("the owner writes the signature only after the foot of the contract is visible", async ({ page }) => {
+  await page.setViewportSize({ width:390, height:844 });
+  await page.emulateMedia({ reducedMotion:"no-preference" });
+  const requests = clips(page);
+  await page.goto("/");
+  await page.locator("[data-ads-choice=reject]").click();
+  const figure = page.locator(".encounter figure");
+  const button = page.locator(".encounter .print button");
+  const film = figure.locator("video");
+
+  // Stop halfway down the print, long enough for an eager player to start.
+  await figure.evaluate(el => {
+    const box = el.getBoundingClientRect();
+    window.scrollBy({top:box.top + box.height * .5 - innerHeight, behavior:"instant"});
+  });
+  await expect(button).toBeVisible();
+  await expect(figure.locator(".signature-line")).not.toHaveCSS("background-image","none");
+  await page.waitForTimeout(650);
+  expect(requests.size).toBe(0);
+  await expect(film).toHaveJSProperty("paused",true);
+
+  // Observe real playback. Read only the lower right page of the insert,
+  // in the coordinates of the 704 × 528 mobile film. The pen must move
+  // with the hand and leave fresh blue ink behind when it lifts.
+  await film.evaluate((video: HTMLVideoElement) => {
+    const c = document.createElement("canvas");
+    c.width = 150;
+    c.height = 126;
+    const g = c.getContext("2d", {willReadFrequently:true})!;
+    const seen = new Set<string>();
+    const frame: VideoFrameRequestCallback = (_, {mediaTime:t}) => {
+      if (t >= .8 && t < 5.04) {
+        g.drawImage(video,-350,-252,704,528);
+        const {data} = g.getImageData(0,0,c.width,c.height);
+        let ink = 0, hand = 0;
+        for (let i=0; i<data.length; i+=4) {
+          const y = Math.floor(i/4/c.width);
+          const r = data[i]!, green = data[i+1]!, blue = data[i+2]!;
+          if (y >= 88 && blue-r > 35 && blue-green > 22 && r < 115) ink++;
+          if (y < 85 && r > 147 && green < 145 && blue < 85) hand = Math.max(hand, (i/4) % c.width);
+        }
+        if (t < 1.08 && ink < 20) seen.add("paper");
+        if (t > 1.8 && t < 2.7 && ink > 60 && ink < 400) seen.add("loop");
+        if (t > 3.6 && t < 4.4 && hand > 83) seen.add("reach");
+        if (t > 4.62 && hand < 45 && ink > 520) seen.add("signed");
+        video.dataset.strokes = [...seen].join(" ");
+      }
+      if (t < 5.04) video.requestVideoFrameCallback(frame);
+    };
+    video.requestVideoFrameCallback(frame);
+  });
+  await show(page);
+  await expect(film).toHaveAttribute("data-strokes","paper loop reach signed",{ timeout:12000 });
+  await expect(button).toHaveAccessibleName("Revoir");
+  await button.click();
+  await scene(film,6.25);
+  expect(requests.size).toBe(1);
+});
+
+for (const mode of ["saved data", "autoplay denied"]) {
+  test(`the signed print replaces the opening pose with ${mode}`, async ({page}) => {
+    await page.emulateMedia({reducedMotion:"no-preference"});
+    await page.addInitScript(reason => {
+      if (reason === "saved data") Object.defineProperty(navigator,"connection",{value:{saveData:true}});
+      else HTMLMediaElement.prototype.play = async function () {
+        throw new DOMException("Playback blocked", "NotAllowedError");
+      };
+    }, mode);
+    const requests = clips(page);
+    const pictures = new Set<string>();
+    page.on("request", r => {
+      const file = new URL(r.url()).pathname;
+      if (file.startsWith("/images/histoire-01-")) pictures.add(file);
+    });
+    await arrive(page, "/en/");
+    const image = page.locator(".encounter img");
+    await expect.poll(() => image.evaluate((i:HTMLImageElement) => i.naturalWidth && i.currentSrc))
+      .toMatch(/histoire-01-(720|1280)\.(avif|webp)$/);
+    await expect(page.locator(".signature-line")).toHaveCSS("background-image","none");
+    expect(pictures.size).toBe(1);
+    expect(requests.size).toBe(0);
+  });
+}
