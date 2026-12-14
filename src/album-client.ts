@@ -70,14 +70,26 @@ function sync(): void {
     }, Math.max(turning - performance.now(), film.readyState ? 80 : 390));
   }
 }
-const visible = new IntersectionObserver(entries => {
+const watch = (covered = 0) => new IntersectionObserver(entries => {
   for (const entry of entries) {
     if (entry.isIntersecting && entry.intersectionRatio >= .23) near.add(entry.target);
     else near.delete(entry.target);
   }
   sync();
-}, { rootMargin:"-74px 0px -12px", threshold:[0,.23] });
-visible.observe(nib);
+}, { rootMargin:`-74px 0px -${12 + covered}px`, threshold:[0,.23] });
+const visible = watch();
+// A fixed notice covers part of the screen without changing the viewport.
+// Only the pen needs this tighter frame. Folded and expanded notices differ.
+const notice = find("#ads-consent");
+let paper: IntersectionObserver;
+function framePaper(): void {
+  paper?.disconnect();
+  near.delete(nib);
+  paper = watch(notice?.offsetHeight);
+  paper.observe(nib);
+}
+framePaper();
+if (notice && typeof ResizeObserver !== "undefined") new ResizeObserver(framePaper).observe(notice);
 
 films.forEach((film, i) => {
   const button = find<HTMLButtonElement>("button", spread[i])!;
