@@ -52,8 +52,8 @@ const requested = new Set<HTMLVideoElement>();
 const screen = find<HTMLDialogElement>("#cinema")!;
 let away = false;
 let timer: number | undefined;
-let turning = 0;
-function sync(): void {
+function sync(): void { updatePlayback(390); }
+function updatePlayback(delay: number): void {
   clearTimeout(timer);
   const film = films[selected]!;
   const active = !away && !screen.open && !document.hidden && !document.body.classList.contains("menu-open");
@@ -61,14 +61,16 @@ function sync(): void {
     if (!movie.paused && (movie !== film || !active || !near.has(movie))) movie.pause();
   }
   const ready = near.has(marks[selected]!) || film.classList.contains("exposed");
-  if (active && near.has(film) && film.paused && !film.ended && !paused.has(film)
+  // A turning sheet covers the new illustration. Its completion handler
+  // rechecks visibility, motion preferences and the current chapter.
+  if (active && !root.querySelector(".leaf") && near.has(film) && film.paused && !film.ended && !paused.has(film)
     && (requested.has(film) || motion() && !lightData && ready)) {
     // A quick scroll past the book must not trigger a download.
     timer = window.setTimeout(() => {
       void film.play().catch(error => {
         if (film === signing && error?.name !== "AbortError") nib.classList.remove("blank");
       });
-    }, Math.max(turning - performance.now(), film.readyState ? 80 : 390));
+    }, film.readyState ? 80 : delay);
   }
 }
 const watch = (covered = 0) => new IntersectionObserver(entries => {
@@ -115,10 +117,10 @@ films.forEach((film, i) => {
     }
   };
   // When a paused player resurfaces, WebKit can report zero or the last
-  // timeupdate *before* pause. Ignore rounding within half a frame at 24 fps.
+  // timeupdate *before* pause. Ignore rounding within half a frame at 60 fps.
   let bookmark = 0;
   film.onseeked = film.ontimeupdate = () => {
-    if (film.paused && !film.seeking && film.readyState && film.currentTime + 1/48 < bookmark) {
+    if (film.paused && !film.seeking && film.readyState && film.currentTime + 1/120 < bookmark) {
       film.currentTime = bookmark;
     }
   };
@@ -164,9 +166,8 @@ root.onchange = () => {
     root.scrollIntoView({behavior:motion() ? "smooth" : "instant"});
   }
   const move = !!motion() && !lightData;
-  turning = performance.now() + (move ? 640 : 0);
+  turn(spread[old]!, spread[selected]!, selected > old, move, () => updatePlayback(80));
   sync();
-  turn(spread[old]!, spread[selected]!, selected > old, move);
 };
 
 // Keep a normal vertical scroll. A horizontal swipe over a picture turns one page.
