@@ -1,5 +1,28 @@
 import { expect, test, type Locator } from "@playwright/test";
 
+// Match the same painted detail in two wide shots, using luminance so
+// the check also works with chroma subsampling on phone video.
+function displacement(first: number[], last: number[], x: number, y: number) {
+  let best = Infinity;
+  let move = { x:0, y:0 };
+  for (let dy = -10; dy <= 10; dy++) {
+    for (let dx = -10; dx <= 10; dx++) {
+      let sum = 0;
+      for (let j = y - 8; j <= y + 8; j++) {
+        for (let i = x - 8; i <= x + 8; i++) {
+          const offset = 128 * j + i;
+          sum += Math.abs(first[offset]! - last[offset + 128 * dy + dx]!);
+        }
+      }
+      if (sum < best) {
+        best = sum;
+        move = { x:dx, y:dy };
+      }
+    }
+  }
+  return move;
+}
+
 // Read frames decoded by the actual scene player. Each pair uses a locked
 // camera, so the change has to take place inside the illustration.
 async function sample(player: Locator, chapter: number, frame: number) {
@@ -8,7 +31,7 @@ async function sample(player: Locator, chapter: number, frame: number) {
     // the old texture on the canvas even after the seeked event.
     await new Promise<void>(resolve => {
       const shown: VideoFrameRequestCallback = (_, metadata) => {
-        if (Math.round(metadata.mediaTime * 24) >= frame) resolve();
+        if (Math.round(metadata.mediaTime * 60) >= frame) resolve();
         else video.requestVideoFrameCallback(shown);
       };
       video.requestVideoFrameCallback(shown);
@@ -51,15 +74,24 @@ async function sample(player: Locator, chapter: number, frame: number) {
       : chapter === 4 ? area(38,154,116,205,hand) : area(0,154,65,190,hand);
     const cursor = area(263,67,289,77,(r,g,b) => r > 137 && g > 131 && b > 125).count;
     const accepted = area(246,67,290,74,(r,g,b) => g > b - 3 && g > r * 1.2).count;
-    return { skin, object, elbow, cursor, accepted };
+    const profile: number[] = [];
+    if (chapter === 5) {
+      for (let y = 0; y < 88; y++) {
+        for (let x = 0; x < 128; x++) {
+          const i = 4 * (y * canvas.width + x);
+          profile.push((77 * data[i]! + 150 * data[i + 1]! + 29 * data[i + 2]!) >> 8);
+        }
+      }
+    }
+    return { skin, object, elbow, cursor, accepted, profile };
   }, { chapter, frame });
 }
 
 for (const [chapter, subject, start, end] of [
-  [2,"the hand takes the mouse before the click",74,91],
-  [3,"the elbow leads the cloth down the pane",39,70],
-  [4,"the host lowers the key and draws her arm back",45,84],
-  [5,"the plumber repositions the wrench before withdrawing his arm",40,55],
+  [2,"the hand takes the mouse before the click",185,228],
+  [3,"the elbow leads the cloth down the pane",98,175],
+  [4,"the host lowers the key and draws her arm back",113,210],
+  [5,"the plumber repositions the wrench before withdrawing his arm",100,138],
 ] as const) {
   test(subject, async ({ page }) => {
     await page.setViewportSize({ width:390, height:844 });
@@ -73,7 +105,7 @@ for (const [chapter, subject, start, end] of [
     const play = scene.locator(".print button");
     await play.click();
     await expect(film).toHaveCSS("opacity","1");
-    const before = await sample(film,chapter,24);
+    const before = await sample(film,chapter,60);
     const a = await sample(film,chapter,start);
     const b = await sample(film,chapter,end);
     if (chapter === 2) {
@@ -82,11 +114,11 @@ for (const [chapter, subject, start, end] of [
       expect(b.object.x - a.object.x).toBeGreaterThan(12);
       expect(b.cursor).toBeGreaterThan(5);
       expect(b.accepted).toBeLessThan(12);
-      expect((await sample(film,chapter,106)).accepted).toBeGreaterThan(160);
+      expect((await sample(film,chapter,265)).accepted).toBeGreaterThan(160);
       return;
     }
     // Compare the same full framing on either side of the close-up.
-    const after = await sample(film,chapter,chapter === 4 ? 133 : 106);
+    const after = await sample(film,chapter,chapter === 4 ? 333 : 265);
     expect(before.elbow.count).toBeGreaterThan(420);
     expect(after.elbow.count).toBeGreaterThan(650);
     if (chapter === 3) {
@@ -103,9 +135,45 @@ for (const [chapter, subject, start, end] of [
       expect(b.skin.y - a.skin.y).toBeGreaterThan(43);
       expect(b.object.y - a.object.y).toBeGreaterThan(6);
       expect(before.elbow.x - after.elbow.x).toBeGreaterThan(9);
+
+      // When he pulls back, the collar must move with his head. The ear
+      // can rise as he looks up while their separation stays nearly fixed.
+      const collar = displacement(before.profile, after.profile, 54, 60);
+      const ear = displacement(before.profile, after.profile, 99, 52);
+      expect(collar.x).toBeLessThan(-1);
+      expect(ear.y).toBeLessThan(-1);
+      const length = Math.hypot(45 + ear.x - collar.x, -8 + ear.y - collar.y);
+      expect(Math.abs(length - Math.hypot(45, -8))).toBeLessThan(3);
+
+      // Keep the paper's shadow off the video compositing path.
+      await expect(scene).toHaveCSS("filter","none");
     }
   });
 }
+
+test("the plumber only moves once the turning page has landed", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion:"no-preference" });
+  await page.goto("/");
+  await page.locator("[data-ads-choice=reject]").click();
+  const book = page.locator("#histoire");
+  await book.evaluate(el => el.scrollIntoView({ block:"start", behavior:"instant" }));
+  await expect(book.locator(".encounter .print button")).toBeVisible();
+  const leaf = book.locator(".leaf");
+  const film = book.locator("fieldset > .spread video").last();
+  // Hold the actual page fold beyond its nominal duration, as on a slow display.
+  await book.evaluate(node => {
+    node.querySelector<HTMLInputElement>("#page-5")!.click();
+    for (const a of node.querySelector(".leaf")!.getAnimations({subtree:true})) a.pause();
+  });
+  await expect(leaf).toHaveCount(1);
+  await expect(film).toBeInViewport({ ratio:.23 });
+  await page.waitForTimeout(950);
+  expect(await film.evaluate((v: HTMLVideoElement) => [v.paused, v.currentTime])).toEqual([true, 0]);
+  await leaf.evaluate(node => node.getAnimations({subtree:true}).forEach(a => a.play()));
+  await expect(leaf).toHaveCount(0);
+  await expect(film).toHaveJSProperty("paused",false);
+  await expect.poll(() => film.evaluate((v: HTMLVideoElement) => v.currentTime)).toBeGreaterThan(.16);
+});
 
 test("a covered keyboard waits for the reader to scroll it into view", async ({ page }) => {
   await page.setViewportSize({ width:390, height:844 });

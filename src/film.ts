@@ -10,9 +10,9 @@ function player(locale: Locale, poster = false): string {
   const source = locale === "fr" ? "le-livre" : "le-livre-en";
   const captions = (language: Locale) => `<track kind="captions" src="/sous-titres/livre-${language}.vtt" srclang="${language}" label="${language === "fr" ? "Français" : "English"}">`;
   return `<video controls playsinline preload="none" width="1600" height="900" aria-label="${filmTitle(locale)}"${poster ? ' poster="/images/projection.webp"' : ""}>
-    <source src="/films/${source}-mobile-av1.mp4" media="(max-width: 760px)" type='video/mp4; codecs="av01.0.04M.08, mp4a.40.2"'>
+    <source src="/films/${source}-mobile-av1.mp4" media="(max-width: 760px)" type='video/mp4; codecs="av01.0.05M.08, mp4a.40.2"'>
     <source src="/films/${source}-mobile.mp4" media="(max-width: 760px)" type="video/mp4">
-    <source src="/films/${source}-av1.mp4" type='video/mp4; codecs="av01.0.08M.08, mp4a.40.2"'>
+    <source src="/films/${source}-av1.mp4" type='video/mp4; codecs="av01.0.09M.08, mp4a.40.2"'>
     <source src="/films/${source}.mp4" type="video/mp4">
     ${captions(locale)}${captions(locale === "fr" ? "en" : "fr")}
     ${t(locale, "La lecture de cette vidéo n’est pas disponible dans votre navigateur.", "Your browser cannot play this film.")}

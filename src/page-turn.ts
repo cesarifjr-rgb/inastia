@@ -33,7 +33,7 @@ function printFace(source: HTMLElement, clip: string, overlay: HTMLElement): HTM
   return paper;
 }
 
-export function turn(from: HTMLElement, to: HTMLElement, forward: boolean, move: boolean): void {
+export function turn(from: HTMLElement, to: HTMLElement, forward: boolean, move: boolean, onLanding: () => void): void {
   settleBook();
   if (!to.animate) return;
   if (!move) {
@@ -115,6 +115,7 @@ export function turn(from: HTMLElement, to: HTMLElement, forward: boolean, move:
     to.append(nextProp);
     layer.remove();
     finish = undefined;
+    onLanding();
   };
   animations.at(-1)!.onfinish = finish;
 }
