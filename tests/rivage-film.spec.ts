@@ -45,8 +45,7 @@ for (const [route, width, height] of [["/", 390, 844], ["/en/", 1440, 900]] as c
         pixels: v.videoHeight / v.videoWidth,
         height: v.getBoundingClientRect().height / still.getBoundingClientRect().height,
         offset: (v.getBoundingClientRect().top - still.getBoundingClientRect().top) / still.getBoundingClientRect().height,
-        start: performance.getEntriesByName(v.currentSrc)[0]?.startTime,
-        poster: (performance.getEntriesByName(still.currentSrc)[0] as PerformanceResourceTiming)?.responseEnd,
+        poster: still.currentSrc,
       };
     });
     expect(info).toMatchObject({ silent: true, duration: 40, still: true, framing: true });
@@ -57,7 +56,13 @@ for (const [route, width, height] of [["/", 390, 844], ["/en/", 1440, 900]] as c
     expect(waterline).toBeCloseTo(width <= 760 ? .647 : .730, 3);
     expect(info.active.includes("-mobile")).toBe(width <= 760);
     expect([...requests]).toEqual([info.active]);
-    expect(info.start).toBeGreaterThanOrEqual(info.poster);
+    // Playback can start before the film is fully downloaded and appears
+    // in Resource Timing. Compare the actual requests on the same clock.
+    const resources = await page.requests();
+    const poster = resources.find(r => r.url() === info.poster)!.timing();
+    const movie = resources.find(r => new URL(r.url()).pathname === info.active)!.timing();
+    expect(poster.responseEnd).toBeGreaterThanOrEqual(0);
+    expect(movie.startTime).toBeGreaterThanOrEqual(poster.startTime + poster.responseEnd);
     for (const src of await film.locator("source").evaluateAll(nodes =>
       nodes.map(node => new URL((node as HTMLSourceElement).src).pathname))) {
       expect(statSync(`public${src}`).size).toBeLessThan(src.includes("-mobile") ? 650_000 : 1_400_000);
