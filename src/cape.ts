@@ -14,6 +14,19 @@ function film(time: "jour" | "nuit"): string {
   </video>`;
 }
 
+// The day film spans the print. Trace the headland and the foreground in
+// each painting so the boat can pass behind them. Coordinates use a print
+// 1000 units wide, y = 0 at mid-height. The film is 312.5 units high.
+const coast = (id: string, horizon: number, path: string) =>
+  `<clipPath id="${id}" clipPathUnits="objectBoundingBox">
+    <path transform="translate(0 ${horizon}) scale(.001 .0032)" d="${path}"/>
+  </clipPath>`;
+const shores = `<svg aria-hidden="true" width="0" height="0"><defs>
+  ${coast("bay", .262, "M0 -20H1000V0H887V29L874 33 876 38 859 42 866 48 879 45 881 60 864 66 860 77 854 66 849 73 845 68 843 79 830 73 833 83 824 84 820 69 816 66 814 73 806 69 809 77 798 74 801 84 815 90 810 94 791 89 797 103 781 107 785 96 774 102 770 91 764 100 759 95 758 105 745 102 752 115 729 116 724 106 714 112 700 105 698 119 674 124 636 131 580 164H225V87L214 83 207 82 200 75 193 77 184 81 173 78 168 69 158 66 152 57 143 54V0H0Z")}
+  ${coast("cove", .1056, "M0 -20H1000V0H863V28L842 36 846 47 828 57 831 72 849 65 858 72 865 85 844 99 827 96 824 111 836 120 820 118 817 125 804 130 812 137 810 148 829 135 844 125 838 143 847 155 825 171 822 183 805 191 814 173 800 178 793 164 786 175 780 170 780 182 762 179 780 197 755 202 755 219 720 222 674 203 648 230 570 259H336V145L316 144 309 135 296 134 281 123 267 124 258 130 248 125 237 115 227 114 221 103 203 92 190 91V0H0Z")}
+  ${coast("inlet", -.012, "M0 -20H1000V0H798L783 39 766 40 772 53 753 69 778 70 789 88 804 76 814 85 800 95 804 113 825 105 818 125 802 127 798 140 784 145 795 153 775 153 762 173 789 177 781 194 805 201 808 182 829 179 823 201 802 222 794 229 780 211 770 216 760 228 748 226 737 244 746 248 737 263 763 257 767 282 739 278 732 269 714 267 708 254 698 271 666 274 677 299 545 322H370V174L351 175 341 166 328 163 312 150 291 158 282 146 256 133 250 117 222 107 207 108V0H0Z")}
+</defs></svg>`;
+
 const sun = `<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="5"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4.2 4.2l2 2m11.6 11.6 2 2M4.2 19.8l2-2M17.8 6.2l2-2"/></svg>`;
 const moon = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 14A9 9 0 0 1 10 3.2 9 9 0 1 0 20.8 14Z"/><path d="M16 3v5m-2.5-2.5h5m1 4v3m-1.5-1.5h3"/></svg>`;
 
@@ -51,14 +64,15 @@ export function cape(locale: Locale): string {
               ${paintings}
               <img src="/images/cap-jour-1320.webp" fetchpriority="high" alt="${scene}" width="1920" height="819">
             </picture>
+            ${shores}
             ${film("jour")}
+            <span class="flyway" aria-hidden="true"><i></i><i></i><i></i></span>
           </div>
           <div class="moonlight" aria-hidden="true">
             <div class="mast">${imprint(false)}</div>
             ${film("nuit")}
           </div>
         </div>
-        <span class="flyway" aria-hidden="true"><i></i><i></i><i></i></span>
       </div>
       <div class="cape-controls">
         <fieldset class="daylight">

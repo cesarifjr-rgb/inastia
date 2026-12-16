@@ -50,7 +50,7 @@ await Promise.all([
   checkImage("carnet.webp",850,1291),
   checkImage("feuillet.webp",1900,1013),
   checkImage("souvenirs.svg",1664,416),
-  checkImage("goeland.webp", 3936, 126),
+  checkImage("goeland.webp", 55 * 96, 80),
   checkImage("grain.webp", 140, 140),
   ...["avif","webp"].flatMap(ext => [
     checkImage("cle." + ext,1680,3360),
