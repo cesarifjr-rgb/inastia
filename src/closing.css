@@ -68,6 +68,9 @@
 .binding:hover .book-action span { text-decoration: underline; text-underline-offset: .3em; }
 .volume { aspect-ratio: 5 / 4; overflow: hidden; pointer-events: none; position:relative; }
 .volume picture { position:absolute; inset:0; }
+.volume picture + picture { display:none; }
+body:has(#night:checked) .ending .volume picture:first-child { display:none; }
+body:has(#night:checked) .ending .volume picture + picture { display:block; }
 .volume img { width:200%; max-width:none; }
 .binding :checked ~ .volume img { translate: -50% 0; }
 .volume { filter: drop-shadow(4px 12px 7px #53190e3b); }

@@ -52,7 +52,10 @@
   .printing .pricing-copy .eyebrow { margin:0; }
   .printing .pricing-rate { grid-area:1/1/4; font-size:68pt; }
   .printing .pricing-rate-unit small { font-size:11pt; }
-  .printing .pricing-tagline { display:none; }
+  .printing .pricing-copy > .pricing-tagline { display:none; }
+  .printing .pricing-copy:has(.keep) { display:block; }
+  .printing .pricing-copy .keep { font-size:23pt; }
+  .printing .pricing-copy .keep em { display:inline; }
   .printing .pricing-copy > p { grid-column:2; margin:0; }
   .printing .pricing-copy p+p { margin-top:1.75mm; }
   .printing .personal-stay strong { display:inline; margin-right:1mm; }

@@ -23,7 +23,7 @@ export function initMobileContact(): void {
   main.append(reminder);
   const visible = new Set<Element>();
   const update = (): void => {
-    const editing = document.activeElement?.matches('input, textarea, select, [contenteditable="true"]');
+    const editing = document.activeElement?.matches('input:not([type=checkbox],[type=radio]), textarea, select, [contenteditable=true]');
     const keyboard = window.visualViewport && window.visualViewport.height < window.innerHeight * 0.8;
     reminder.hidden = !mobile.matches || primary.getBoundingClientRect().bottom > 0
       || visible.size > 0 || consent?.hidden === false || document.body.classList.contains("menu-open")

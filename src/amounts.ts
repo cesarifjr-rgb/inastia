@@ -7,6 +7,7 @@ export function receipt(gross: number, rate: number, locale: string) {
   const amount = (n: number) => money.format(n / 100);
   return {
     gross: amount(cents), rate: rate.toLocaleString(locale) + (locale === "fr" ? " %" : "%"),
+    balanceCents: cents - fees - commission,
     fees: amount(fees), commission: amount(commission), balance: amount(cents - fees - commission),
   };
 }

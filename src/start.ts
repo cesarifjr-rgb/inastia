@@ -1,19 +1,7 @@
 import type { Locale } from "./content/pages.ts";
 import { t } from "./lib.ts";
 
-// This is an example, separate from the form’s real rental situation.
-export function plan(locale: Locale): string {
-  const say = (fr: string, en: string) => t(locale, fr, en);
-  const option = (kind: "first" | "transfer", label: string) =>
-    `<label><input id="plan-${kind}" type="radio" name="plan" value="${kind}" aria-describedby="plan-answer"${kind === "first" ? " checked" : ""}>
-      <span>${label}</span>
-      <svg viewBox="0 0 360 52" preserveAspectRatio="none" aria-hidden="true">
-        <path pathLength="1" d="M7 25C55 12 213 6 351 17C294 15 181 28 93 35" fill="none" stroke="#bd361c" stroke-width="6.8" stroke-linecap="round"/>
-      </svg></label>`;
-  return `<div id="projet" class="start-plan" role="radiogroup" aria-label="${say("Comment démarre la gestion ?", "How does management start?")}">
-    ${option("first", say("Je me lance", "First rental"))}
-    ${option("transfer", say("Je loue déjà", "Already listed"))}
-    <svg class="nib" aria-hidden="true" focusable="false" width="100" height="656" viewBox="-50 -656 100 656" fill="none" stroke="#101f4a" stroke-linecap="round" stroke-linejoin="round" hidden>
+const nib = `<svg class="nib" aria-hidden="true" focusable="false" width="100" height="656" viewBox="-50 -656 100 656" fill="none" stroke="#101f4a" stroke-linecap="round" stroke-linejoin="round" hidden>
 <path d="M0 -1 L-32 -86 L-23 -148 H23 L32 -86Z" fill="#ffdb72" stroke-width="6"/>
 <path d="M0 -5 L1 -112 H22 L28 -86Z" fill="#fb932b" stroke="none"/>
 <path d="M0 -9 V-85" stroke-width="5"/><circle cy="-79" r="7" fill="#102453"/>
@@ -24,11 +12,29 @@ export function plan(locale: Locale): string {
 <path d="M-32 -134 H32 M-31 -154 H31 M-34 -363 H34 M-35 -380 H35 M-39 -594 H39" stroke="#ffcc58" stroke-width="11"/>
 <path d="M-2 -591 H12 L10 -407 Q4 -392 -2 -407Z" fill="#f3a332" stroke-width="2"/>
 <path d="M1 -579 V-425" stroke="#ffedbf" stroke-width="3"/>
-</svg>
-  </div>
-  <p id="plan-answer" role="status" aria-atomic="true">
+</svg>`;
+
+// One ink stroke and a native radio group, including when scripts are off.
+export function choose(name: string, title: string, choices: [string, string][]): string {
+  const option = ([value, label]: [string, string], i: number) =>
+    `<label><input id="${name}-${value}" type="radio" name="${name}" value="${value}" aria-describedby="${name}-answer"${!i ? " checked" : ""}>
+      <span>${label}</span>
+      <svg viewBox="0 0 360 52" preserveAspectRatio="none" aria-hidden="true">
+        <path pathLength="1" d="M7 25C55 12 213 6 351 17C294 15 181 28 93 35" fill="none" stroke="#bd361c" stroke-width="6.8" stroke-linecap="round"/>
+      </svg></label>`;
+  return `<div id="${name === "plan" ? "projet" : name}" class="start-plan" role="radiogroup" aria-label="${title}">
+    ${choices.map(option).join("")}${nib}
+  </div>`;
+}
+
+// This is an example, separate from the form’s real rental situation.
+export function plan(locale: Locale): string {
+  const say = (fr: string, en: string) => t(locale, fr, en);
+  return choose("plan", say("Comment démarre la gestion ?", "How does management start?"), [
+    ["first", say("Je me lance", "First rental")], ["transfer", say("Je loue déjà", "Already listed")],
+  ]) + `<p id="plan-answer" role="status" aria-atomic="true">
     <span>${say(
-      "Nous vérifions les équipements, organisons les photos professionnelles et rédigeons votre annonce. Ensemble, nous fixons les règles de la maison.",
+      "Nous vérifions les équipements, organisons les photos professionnelles et rédigeons l’annonce. Ensemble, nous fixons les règles de la maison.",
       "We check the amenities, arrange professional photography and write your listing. We agree the house rules with you.",
     )}</span>
     <span>${say(

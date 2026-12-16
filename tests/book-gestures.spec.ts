@@ -64,19 +64,22 @@ async function sample(player: Locator, chapter: number, frame: number) {
       area(49,20,199,196,hand), area(49,18,205,196,red), // cloth
     ] : chapter === 4 ? [
       area(124,15,185,170,hand), area(62,55,220,254,red), // ribbon
+    ] : chapter === 6 ? [
+      area(148,135,199,191,hand),
+      area(175,88,264,200,(r,g,b) => r > 209 && g > 173 && b > 111 && r - b > 26), // paper
     ] : [
       area(55,36,217,222,hand),
       area(218,107,246,184,(r,g,b) => r > 62 && Math.max(r,g,b) - Math.min(r,g,b) < 37), // steel
     ];
     // In the matching wide shots follow the exposed skin below the cuff.
     // A stationary elbow with a stretching forearm still passes the insert.
-    const elbow = chapter === 3 ? area(210,82,251,156,hand)
+    const elbow = chapter === 6 ? area(86,212,198,238,hand) : chapter === 3 ? area(210,82,251,156,hand)
       : chapter === 4 ? area(38,154,116,205,hand) : area(0,154,65,190,hand);
     const cursor = area(263,67,289,77,(r,g,b) => r > 137 && g > 131 && b > 125).count;
     const accepted = area(246,67,290,74,(r,g,b) => g > b - 3 && g > r * 1.2).count;
     const profile: number[] = [];
-    if (chapter === 5) {
-      for (let y = 0; y < 88; y++) {
+    if (chapter >= 5) {
+      for (let y = 0; y < 115; y++) {
         for (let x = 0; x < 128; x++) {
           const i = 4 * (y * canvas.width + x);
           profile.push((77 * data[i]! + 150 * data[i + 1]! + 29 * data[i + 2]!) >> 8);
@@ -92,6 +95,7 @@ for (const [chapter, subject, start, end] of [
   [3,"the elbow leads the cloth down the pane",98,175],
   [4,"the host lowers the key and draws her arm back",113,210],
   [5,"the plumber repositions the wrench before withdrawing his arm",100,138],
+  [6,"the owner lowers the statement, looks up and keeps his other arm resting on the table",126,309],
 ] as const) {
   test(subject, async ({ page }) => {
     await page.setViewportSize({ width:390, height:844 });
@@ -115,6 +119,17 @@ for (const [chapter, subject, start, end] of [
       expect(b.cursor).toBeGreaterThan(5);
       expect(b.accepted).toBeLessThan(12);
       expect((await sample(film,chapter,265)).accepted).toBeGreaterThan(160);
+      return;
+    }
+    if (chapter === 6) {
+      expect(a.object.count).toBeGreaterThan(1800);
+      expect(b.object.count).toBeGreaterThan(1800);
+      expect(b.object.y - a.object.y).toBeGreaterThan(18);
+      expect(b.skin.y - a.skin.y).toBeGreaterThan(7);
+      expect(Math.abs(b.elbow.y - a.elbow.y)).toBeLessThan(1);
+      expect(Math.abs(b.elbow.x - a.elbow.x)).toBeLessThan(1);
+      const glasses = displacement(a.profile, b.profile, 110, 81);
+      expect(glasses.y).toBeLessThan(-3);
       return;
     }
     // Compare the same full framing on either side of the close-up.
@@ -159,7 +174,7 @@ test("the plumber only moves once the turning page has landed", async ({ page })
   await book.evaluate(el => el.scrollIntoView({ block:"start", behavior:"instant" }));
   await expect(book.locator(".encounter .print button")).toBeVisible();
   const leaf = book.locator(".leaf");
-  const film = book.locator("fieldset > .spread video").last();
+  const film = book.locator("fieldset > .spread video").nth(4);
   // Hold the actual page fold beyond its nominal duration, as on a slow display.
   await book.evaluate(node => {
     node.querySelector<HTMLInputElement>("#page-5")!.click();

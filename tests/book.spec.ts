@@ -35,7 +35,13 @@ for (const [prefix, width, height] of [["",1440,900], ["/en",390,844]] as const)
     await control.press("Space");
     await expect(control).toBeChecked();
     await expect.poll(pose).toBe("47");
-    await expect(page.locator(".volume picture")).toHaveCSS("opacity","1");
+    await expect(page.locator(".volume picture:visible")).toHaveCSS("opacity","1");
+    await page.locator(".daylight label").last().click();
+    await show(page, ".binding");
+    await expect.poll(() => page.locator(".volume img:visible").evaluate((image: HTMLImageElement) =>
+      image.naturalWidth > 0 ? image.currentSrc : "")).toMatch(/dernier-soir-\d+\.avif$/);
+    await expect.poll(pose).toBe("47");
+    expect(frames.size).toEqual(1);
     await expect(page.locator("#contact .button")).toHaveAttribute("href",prefix+"/contact?intent=gestion");
   });
 
@@ -122,7 +128,8 @@ for(const js of [false,true]){
       if(js)await page.locator("[data-ads-choice=reject]").click();
       await show(page,".binding");
       const control=page.locator(".binding");
-      const still=control.locator("img");
+      const still=control.locator("img:visible");
+      await expect(still).toHaveCount(1);
       if (js) await still.evaluate(img => (img as HTMLImageElement).decode());
       else {
         // A page-side decode promise can stay pending with scripting disabled

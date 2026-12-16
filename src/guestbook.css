@@ -66,10 +66,10 @@
   html[data-motion=running] .review-card:is(:hover,:focus-within) { rotate:0deg; translate:0 -5px; }
 }
 @media(max-width:960px) {
-  .guest-book { padding-block:44px; }
+  .guest-book { padding-block:32px; }
   .google-reviews { display:grid; grid-template-columns:minmax(0,1fr); }
   .reviews-heading { grid-row:1; }
-  .review-controls { display:flex; gap:12px; grid-row:3; margin-top:8px; }
+  .review-controls { display:flex; gap:14px; align-items:center; font-variant-numeric:tabular-nums; grid-row:3; margin-top:8px; }
   .review-controls button {
     display:grid;
     place-items:center;
@@ -83,7 +83,7 @@
   .review-controls button:first-child svg { rotate:180deg; }
   .review-controls button:is(:focus-visible,:hover) { color:var(--surface); background:var(--ultramarine); }
   html[data-motion=running] .reviews-grid { scroll-behavior:smooth; }
-  .reviews-heading { margin-bottom:11px; flex-wrap:wrap; gap:15px; }
+  .reviews-heading { margin-bottom:6px; flex-wrap:wrap; gap:10px; }
   .reviews-heading h2 { font-size:clamp(36px,9.8vw,54px); }
   .reviews-heading h2 em { display:block; }
   .rating-summary { max-width:100%; min-width:0; display:flex; align-items:center; flex-wrap:wrap; justify-content:start; gap:6px 9px; font-size:14px; }
@@ -105,8 +105,8 @@
     scrollbar-color:var(--ink) var(--surface);
   }
   .reviews-grid:focus-visible { outline-offset:-4px; }
-  .reviews-grid .review-card { flex:0 0 100%; gap:17px; scroll-snap-align:start; }
+  .reviews-grid .review-card { flex:0 0 100%; gap:12px; scroll-snap-align:start; }
   .review-quote { font-size:clamp(20px,5.54vw,30px); line-height:1.29; }
-  .reviews-note { margin-top:18px; }
+  .reviews-note { margin-top:12px; }
   html:not([data-motion]) .reviews-grid { display:grid; grid-template-columns:1fr; gap:18px; }
 }

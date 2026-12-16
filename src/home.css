@@ -283,35 +283,25 @@ html[data-motion=running] .scroll-cue:hover > svg { translate:0 3px; }
 }
 
 /* Owner journeys and the service spread */
-.home-rental-paths {
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:5%;
-}
-.home-rental-paths a { flex:1; align-self:stretch; justify-content:space-between; color:var(--ultramarine); padding-block:26px; }
-.home-rental-paths strong { display:block; font:400 clamp(23px,2.2vw,34px)/1.18 var(--display); letter-spacing:-.024em; }
-.home-rental-paths small { display:block; margin-top:5px; color:var(--muted); font-size:15px; }
+.home-rental-paths { display:flex; flex-wrap:wrap; justify-content:space-between; column-gap:28px; border-top:1px solid var(--line); padding-block:12px 25px; }
+.home-rental-paths strong { font:435 clamp(21px,1.95vw,31px)/1.22 var(--display); letter-spacing:-.024em; }
 .zone-list svg { transition: translate .25s; }
 .zone-list a:hover svg { translate: 4px; }
 
-.home-rental-paths { border-top:1px solid var(--line); padding-bottom:1.6em; }
-.house-notes { display:grid; grid-template-columns: .92fr 1.08fr; align-items:center; gap:7%; padding-block:clamp(44px,6vw,112px); }
+.house-notes { display:grid; grid-template-columns: .92fr 1.08fr; align-items:center; gap:7%; padding-block:clamp(30px,4vw,80px); }
 .house-notes h2 { color:var(--ultramarine); font-size:clamp(40px,4.7vw,80px); line-height:1.05; letter-spacing:-.036em; text-wrap:balance; }
-.house-notes .faq-list { margin-bottom:12px; }
-.house-notes summary { padding-block:14px; }
-.house-notes .faq-answer p { margin-top:0; }
 .house-notes em { color:#a4351b; white-space:nowrap; }
 .house-notes p { line-height:1.55; margin:1em 0; max-width:42ch; }
-.house-notes [data-management-copy] { padding:18px 0 18px 90px; position:relative; }
+.house-notes [data-management-copy] { padding:16px 0 16px 88px; position:relative; }
 .house-notes [data-management-copy]+div { border-top:1px solid var(--line); }
 .house-notes h3 { font:440 clamp(24px,2.1vw,34px)/1.16 var(--display); letter-spacing:-.03em; color:var(--ultramarine); }
-.house-notes h3+p { margin:7px 0 0; font-size:16px; max-width:58ch; }
+.house-notes h3+p { margin:6px 0 0; font-size:16px; max-width:58ch; line-height:1.44; }
 .house-notes .ornament { width:73px; position:absolute; left:0; }
 @media(max-width:820px) {
-  .house-notes { grid-template-columns:auto; gap:16px; }
-  .house-notes [data-management-copy] { padding-left:64px; }
-  .house-notes .ornament { width:53px; }
+  .house-notes { grid-template-columns:auto; gap:10px; }
+  .house-notes [data-management-copy] { padding:13px 0; }
+  .house-notes h3 { padding-left:54px; line-height:41px; }
+  .house-notes .ornament { width:43px; }
 }
 
 /* Atlas. The five illustrations and their locations share the link focus. */
@@ -372,6 +362,7 @@ html[data-motion=running] .scroll-cue:hover > svg { translate:0 3px; }
 .coast:has(.credits[open]) .coast-note { grid-row: 4; }
 .credits a { text-decoration:underline; }
 .coast-book {
+  pointer-events: none;
   grid-area: stamp;
   width: 100%;
   display: grid;
@@ -412,56 +403,35 @@ html[data-motion=running] .relief circle { transition:scale .29s; }
   }
   .zone-list { margin: 0; }
   .map-copy { padding: 0; justify-self:start; }
+  .presence-section { padding-block:30px; }
   .presence-heading h2 { font-size: clamp(39px,8.9vw,64px); }
   .presence-heading h2 em { display: block; }
   .zone-list a { gap:14px; font-size: clamp(22px,5.3vw,32px); min-height: 50px; }
   .zone-list svg { width:20px; }
-  .coast-book, .relief { max-width: 285px; }
+  .coast-book, .relief { max-width: 250px; }
   .relief { max-width:209px; }
   .coast-book.stamp p { font-size: clamp(10px,2.53vw,17px); }
   .relief circle { r: 7px; }
   .coast:has(.credits[open]) .coast-note { grid-row:5; }
 }
-@media (max-width: 899px) {
-  .home-rental-paths { display:grid; align-items:stretch; gap:0; }
-  .home-rental-paths a { padding-block:19px; }
+.subjects .eyebrow { color:#982a17; padding:17px 0 3px; }
+@media(max-width:699px) {
+  .faq-section { padding-block:32px; }
+  .faq-grid { gap:18px; }
+  .faq-grid h2 { margin-bottom:8px; }
 }
 
-/* Private screening. Leave media and subtitle controls to the device. */
-body:has(#cinema[open]) { overflow:hidden; }
-#cinema {
-  border:0;
-  width:min(94vw,177.77svh - 255px,1500px);
-  max-height:calc(100svh - 28px);
-  padding:0;
-  color:var(--sand);
-  background:#0b1841;
+.subjects summary { padding:11px 0; min-height:48px; gap:10px; }
+.subjects .text-link { margin-top:9px; }
+.subjects details:target summary { color:var(--blue); }
+@media(max-width:899px) {
+  .home-rental-paths a { width:100%; justify-content:space-between; }
 }
-#cinema::backdrop { background:#070e29e8; }
-#cinema form { display:flex; align-items:center; justify-content:space-between; padding-left:16px; }
-#cinema strong { font:430 22px var(--display); }
-#cinema button { border:none; background:none; color:inherit; width:52px; height:52px; display:grid; place-items:center; }
-#cinema video { display:block; background:#020719; width:100%; height:auto; aspect-ratio:16/9; }
-#cinema:has(details[open]) { width:min(94vw,48rem); }
-.projector { position:relative; }
-.leader { position:absolute; inset:0; background:#0c1c48; pointer-events:none; mask:linear-gradient(black 76%,transparent 95%); }
-.leader svg { width:100%; height:100%; }
-#cinema summary, #cinema a { display:flex; align-items:center; min-height:46px; text-decoration:underline; font-size:15px; }
-#cinema summary { width:fit-content; }
-#cinema details { padding:0 16px; }
-#cinema details[open] span:first-child, #cinema details:not([open]) span:last-child,
-#cinema:has([open]) > a, #cinema:has([open]) .projector { display:none; }
-#cinema details div {
-  padding:clamp(18px,3vw,48px);
-  background:var(--sand);
-  color:var(--ink);
-  max-height:calc(90svh - 114px);
-  margin-bottom:16px;
-  overscroll-behavior:contain;
-  overflow:auto;
+
+.keep { font-size:clamp(36px,6.35vw,98px); letter-spacing:-.052em; line-height:1; margin-bottom:.36em; }
+.keep em { display:block; color:var(--sea); }
+.keep + .pricing-basis { font-weight:445; font-size:clamp(16px,1.51vw,25px); line-height:1.42; }
+@media(max-width:760px) {
+  .keep { font-size:clamp(27px,8vw,46px); }
+  .keep em { display:inline; }
 }
-#cinema p { max-width:63ch; margin:0 auto 1em; }
-#cinema p:first-child::first-letter { font:450 2em/.8 var(--display); color:#a42d18; }
-#cinema a { justify-content:center; }
-#cinema > a { position:absolute; bottom:0; right:16px; }
-#cinema :focus-visible { outline-color:currentColor; outline-offset:-3px; }

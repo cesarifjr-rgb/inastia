@@ -308,11 +308,15 @@ test("the key and the last page keep their WebP animation without the AVIF pictu
     const object = page.locator(selector);
     await object.evaluate(el => el.scrollIntoView({ block:"center", behavior:"instant" }));
     await expect(object).toHaveClass(/\bready\b/);
-    await expect(object.locator("img")).toHaveJSProperty("complete", true);
-    const src = await object.locator("img").evaluate((img: HTMLImageElement) => img.currentSrc);
+    await expect(object.locator("img:visible")).toHaveJSProperty("complete", true);
+    const src = await object.locator("img:visible").evaluate((img: HTMLImageElement) => img.currentSrc);
     expect(src).toMatch(/\.webp$/);
     await expect.poll(() => object.evaluate(el => getComputedStyle(el).getPropertyValue("--frames"))).toContain(name+"-mobile.webp");
   }
+  await page.locator(".daylight label").last().click();
+  await page.locator(".binding").scrollIntoViewIfNeeded();
+  await expect.poll(() => page.locator(".binding img:visible").evaluate((img: HTMLImageElement) =>
+    img.complete && img.naturalWidth ? img.currentSrc : "")).toMatch(/dernier-soir-\d+\.webp$/);
   expect([...requested]).toEqual(["/images/geste-mobile.webp","/images/reliure-mobile.webp"]);
 });
 

@@ -49,6 +49,16 @@ export function initAdsConsent(): void {
   let consentExpiresAt = 0;
   let expiryTimer: number | undefined;
   let loading = false;
+  // A fast first edit can precede the optional module. Retain just the fact
+  // that editing began under consent, never the event, target or field data.
+  let started = false;
+  const form = find<HTMLFormElement>("#contact-form");
+  if (form) form.oninput = ({target}) => {
+    if (!analyticsAllowed || started || !(target instanceof Element) ||
+        !target.matches("input:not([type=hidden],[type=checkbox]),select,textarea")) return;
+    started = true;
+    events?.startForm();
+  };
   // Consent decisions are immediate. Fetch the measurement code only when
   // needed and recheck the user's latest choice when that request completes.
   function applyConsent(): void {
@@ -56,6 +66,7 @@ export function initAdsConsent(): void {
     updateAcquisitionConsent(analyticsAllowed, consentExpiresAt);
     if (!allowed) clearCookies("_gcl_");
     if (!analyticsAllowed) {
+      if (!events) started = false;
       try {
         sessionStorage.removeItem(JOURNEY_KEY);
       } catch { /* Optional storage. */ }
@@ -67,9 +78,8 @@ export function initAdsConsent(): void {
       loading = true;
       import(/* @vite-ignore */ banner!.dataset.measurement!).then((module: typeof import("./form-events.ts")) => {
         events = module;
-        const form = find<HTMLFormElement>("#contact-form");
-        if (form) module.initFormEvents(form);
         module.setPermissions(allowed, analyticsAllowed, consentExpiresAt);
+        if (started && analyticsAllowed) module.startForm();
       }).catch(() => { loading = false; });
     }
   }

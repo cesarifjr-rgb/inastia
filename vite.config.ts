@@ -7,7 +7,7 @@ const root = resolve(import.meta.dirname, ".generated");
 const inputs = readdirSync(root, { recursive: true })
   .filter((path) => typeof path === "string" && path.endsWith(".html"))
   .map((path) => resolve(root, String(path)));
-const optionalEntries = { album: "album-client", measurement: "form-events" };
+const optionalEntries = { album: "album-client", cinema: "cinema-client", measurement: "form-events" };
 const optionalInput = Object.values(optionalEntries).map(name => resolve(import.meta.dirname, "src", name + ".ts"));
 const vercel = JSON.parse(
   readFileSync(resolve(import.meta.dirname, "vercel.json"), "utf8"),

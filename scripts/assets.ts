@@ -20,6 +20,8 @@ const stills = new Map<string, number[]>([
   ["inastia-partners-home", [480,800,1122]],
   ["cap-nuit", [600,640,832,864,960,1160,1320,1672,1920]],
   ["dernier", [880,1440,2400]],
+  ["dernier-soir", [880,1440,2400]],
+  ["travo", [520,880,1360]],
   ["inastia-family-pool-welcome", [480,720,960,1400]],
 ]);
 for (const name of ["home-services","introductions","real-estate"]) {
@@ -72,7 +74,7 @@ for (const light of ["jour", "nuit"]) {
     }
   }
 }
-for (const id of ["01", "02", "03", "04", "05"]) {
+for (const id of ["01", "02", "03", "04", "05", "06"]) {
   const name = "histoire-" + id;
   for (const width of [720,1280]) {
     for (const ext of ["webp","avif"]) await checkImage(`${name}-${width}.${ext}`, width, width * 3/4);

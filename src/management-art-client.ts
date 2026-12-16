@@ -3,6 +3,8 @@ import { find } from "./dom.ts";
 import { lightData } from "./strips.ts";
 
 export function initManagementArt(): void {
+  const cue = find("[data-hospitality-scene]");
+  let cueVisible = false;
   const scene = find("[data-management-art]");
   const drawing = find(".management-art-scene");
   const cinema = find<HTMLDialogElement>("#cinema");
@@ -25,6 +27,7 @@ export function initManagementArt(): void {
   };
   const update = (event?: Event): void => {
     const away = suspended || document.hidden;
+    if (cue) cue.dataset.illustrationActive = String(cueVisible && !away);
     if (away) find<HTMLVideoElement>("#cinema video")?.pause();
     const allowed = !cinema?.open && !away && document.documentElement.dataset.motion === "running";
     if (scene) scene.dataset.artRunning = String(allowed && drawingVisible);
@@ -61,6 +64,13 @@ export function initManagementArt(): void {
   // An anchor leaves the sticky masthead and its breathing space above the target.
   // The sliver of film behind it should not keep the decoder running.
   }, { rootMargin: "-120px 0px -85px" });
+  // The cue sits at the very bottom edge of the cover. It needs its own
+  // visibility threshold, but shares the cover’s visibility lifecycle.
+  const border = cue && new IntersectionObserver(entries => {
+    cueVisible = !!entries[0]?.intersectionRatio;
+    update();
+  }, { threshold:.001 });
+  if (cue) border?.observe(cue);
   if (drawing) observer.observe(drawing);
   const observeFilm = (): void => {
     if (!day) return;
@@ -82,7 +92,7 @@ export function initManagementArt(): void {
   const hide = (event: PageTransitionEvent): void => {
     suspended = true;
     update();
-    if (!event.persisted) observer.disconnect();
+    if (!event.persisted) { observer.disconnect(); border?.disconnect(); }
   };
   cinema?.addEventListener("toggle", update);
   document.addEventListener("visibilitychange", update);

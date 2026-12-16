@@ -42,7 +42,11 @@ for (const prefix of ["", "/en"]) {
     expect(copy).toMatch(/Airbnb, Booking.*Abritel/);
     expect(copy).toMatch(en ? /24\/7/ : /24\s?h\/24/);
     const house = page.locator('#services [data-management-copy="home"]');
-    await expect(house).toContainText(en ? /beds.*photograph.*approval.*insurers/ : /lits.*photos.*accord.*assureurs/);
+    await expect(house).toContainText(en ? /approve.*repairs.*insurers/i : /validez.*réparations.*assureurs/i);
+    await expect(page.locator('#services [data-management-copy="guests"]')).toContainText(
+      en ? /guests pay.*cleaning.*linen.*20%.*photographic/i : /voyageur règle.*ménage.*linge.*20.*photos/i,
+    );
+    await expect(page.locator("#words-3")).toContainText(en ? /beds.*towels/ : /lits.*serviettes/);
     await page.locator("#page-3").check();
     await expect(page.locator("#words-3")).toContainText(en ? /Guests pay.*separately/ : /voyageur règle.*à part/);
     await page.locator("#page-4").check();
