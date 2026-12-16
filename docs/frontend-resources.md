@@ -18,6 +18,16 @@ choix en français et en anglais.
 
 Le générateur déclare les entrées statiques de chaque page. Les styles globaux restent dans `src/common.css`. La navigation, les préférences et le mouvement proviennent de `src/client.ts`. Le rappel de contact mobile ne s’active que sur le parcours propriétaire. Les ressources de formulaire ne sont requises que sur la page de contact.
 
+## Le signet du propriétaire, 16 décembre 2026
+
+Les six chapitres sont accessibles directement. Dans « Annonce », chaque choix donne accès au guide correspondant. « Linge » associe un dessin à chaque lit. Dans « Clés », un retard change la lumière de la scène et révèle le port de nuit à 22 h 10, l’heure fictive du récit. Le médaillon partage la planche de la section « Tourner la clé » dans le format retenu pour l’écran. Le changement d’éclairage de la scène et les textes de décision fonctionnent aussi sans script.
+
+Le module différé `src/album-client.ts` initialise le relevé et ses styles dans `src/statement-client.ts`. Le texte sélectionné au fil du livre fournit la ligne du carnet et le dernier choix affiché dans « Bilan ». Le signet et les quatre lignes modifiables du relevé ramènent au contrôle concerné, y compris au clavier. À l’impression, le relevé garde les décisions, le calcul, les coordonnées et la mention d’exemple fictif. Les commandes et les consignes d’édition disparaissent.
+
+Dans « Panne », un montant de 0,01 à 1 000 000 € s’écrit avec un point ou une virgule. La simulation travaille en centimes. Une modification du champ retire l’accord précédent. Le solde, les frais de plateforme et les honoraires restent indépendants du calcul personnel et du formulaire. Seul un changement explicite de langue peut transférer le dernier signet et une dépense déjà approuvée à l’autre version de la page. Le transfert est consommé à la lecture, avec une limite d’une minute. Les montants ne passent ni par l’URL ni par les événements de mesure.
+
+Sur écran court, les deux derniers chapitres placent l’illustration à côté du titre. `tests/bookmark.spec.ts` vérifie le solde et l’annulation en français et en anglais, le signet, les retours au clavier et au toucher ainsi que la position du résultat sur cinq formats mobiles.
+
 ## Du contrat au séjour, 15 décembre 2026
 
 Le livre et la FAQ utilisent le même exemple que le premier affichage du calculateur. Les montants proviennent de `src/example.ts` et de `src/amounts.ts`. Les quatre lignes du livre restent fixes, même après modification des champs. Les 17 % de frais de plateforme portent uniquement sur les nuitées dans ce calcul simplifié. La commission de 20 % TTC est calculée avant ces frais. Les montants réels sont à vérifier avec le devis, le contrat et le relevé de la plateforme.

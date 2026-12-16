@@ -16,19 +16,33 @@ export function breakdown(locale: Locale, closing = false): string {
   </dl>`;
 }
 
+// The same short note appears next to the decision, on the last page and in print.
+export function lastChoice(locale: Locale): string {
+  return `<button type="button" class="last-choice" hidden>
+    <span>${t(locale, "Votre dernier choix", "Your last choice")} · <u>${t(locale, "Modifier", "Edit")}</u></span>
+    <strong></strong>
+  </button>`;
+}
+
 export function incident(locale: Locale): string {
   const say = (fr: string, en: string) => t(locale, fr, en);
   return `<div class="estimate" hidden>
-    <label for="try-cost">${say("Essayez un montant", "Try an amount")} (€)</label>
-    <div><input type="number" inputmode="decimal" min="0.01" max="1000000" step="0.01" id="try-cost" aria-describedby="cost-feedback" required autocomplete="off">
+    <label for="try-cost">${say("Réparation fictive (€)", "Example repair (€)")}</label>
+    <div class="estimate-field"><input type="text" inputmode="decimal" id="try-cost" aria-describedby="cost-feedback" required autocomplete="off" placeholder="${say("Ex. 90,50", "e.g. 90.50")}">
     <button type="button" class="print-ink" data-approve="${say("Simuler mon accord", "Try approving")}" data-undo="${say("Annuler l’exemple", "Undo approval")}"></button></div>
-    <p role="status" id="cost-feedback">${say("Simulation facultative, sans engagement.", "Optional example. No commitment.")}</p>
+    <div role="status" id="cost-feedback" class="cost-feedback" aria-atomic="true">
+      <div class="example-total"><span>${say("Avant autres charges", "Before other costs")}</span><strong>${example(locale).balance}</strong></div>
+      <span class="cost-note">${say("Simulation sans engagement.", "Example only. No commitment.")}</span>
+    </div>
   </div>`;
 }
 
 export function report(locale: Locale): string {
   const say = (fr: string, en: string) => t(locale, fr, en);
   const close = say("Fermer le relevé", "Close statement");
+  const entry = (name: string, label: string) =>
+    `<div><dt><button type="button" data-edit="${name}" aria-describedby="log-${name}">${label}<span class="sr-only">${say(", modifier cet exemple", ", change this example")}</span></button></dt>
+      <dd id="log-${name}" data-log="${name}"></dd></div>`;
   return `<dialog id="owner-report" class="dispatch" aria-labelledby="report-title">
     <header><div>${lettering}</div><button type="button" aria-label="${close}" data-dismiss>×</button></header>
     <div class="dispatch-body">
@@ -38,11 +52,12 @@ export function report(locale: Locale): string {
       ${breakdown(locale, true)}
       <p>${say("Vous percevez les loyers directement. Les 20 % TTC portent sur le montant des nuitées avant déduction des frais de plateforme. Ménage, linge, consommables et taxe de séjour sont hors de cette base.", "You receive rent directly. Our 20% fee includes VAT and is based on rent before platform fees. Cleaning, linen, supplies and tourist tax are excluded.")}</p>
       <h3>${say("Le carnet de la maison", "House log")}</h3>
+      <p class="edit-hint">${say("Sélectionnez une ligne soulignée pour modifier votre exemple.", "Select an underlined item to change your example.")}</p>
       <dl class="report-log">
-        <div><dt>${say("Annonce", "Listing")}</dt><dd data-log="plan"></dd></div>
-        <div><dt>${say("Préparation", "Preparation")}</dt><dd data-log="guests"></dd></div>
-        <div><dt>${say("Accueil", "Arrival")}</dt><dd data-log="ferry"></dd></div>
-        <div><dt>${say("Intervention", "Repair")}</dt><dd data-log="repair"></dd></div>
+        ${entry("plan", say("Annonce", "Listing"))}
+        ${entry("guests", say("Linge", "Linen"))}
+        ${entry("ferry", say("Clés", "Keys"))}
+        ${entry("repair", say("Panne", "Repair"))}
         <div><dt>${say("Départ", "Departure")}</dt><dd>${say("Clés récupérées et maison contrôlée.", "Keys collected and home checked.")}</dd></div>
       </dl>
       <div class="postscript">

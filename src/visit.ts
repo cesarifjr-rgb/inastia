@@ -3,7 +3,7 @@
 type Visit = {
   plan?: "first" | "transfer";
   price?: [string, string];
-  storyCopy?: { cents: number; at: number; path: string };
+  storyCopy?: { cents: number; last?: string; at: number; path: string };
   sharePrice?: boolean;
   receipt?: boolean;
   includePlan?: boolean;

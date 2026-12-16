@@ -16,106 +16,165 @@ export function readStatement(dialog: HTMLDialogElement): void {
   const cost = find<HTMLInputElement>("#try-cost")!;
   const form = find(".estimate")!;
   const accept = find<HTMLButtonElement>("button", form)!;
-  const feedback = find("#cost-feedback")!;
+  const feedback = find(".cost-note", form)!;
   const hint = feedback.textContent;
   const early = find<HTMLInputElement>("#ferry-early")!;
   const late = find<HTMLInputElement>("#ferry-late")!;
   const night = find<HTMLInputElement>("#night")!;
   const day = find<HTMLInputElement>(".daylight [value=day]")!;
   const open = find<HTMLButtonElement>("#see-report")!;
-  const approved = findAll("[data-expense]");
-  const totals = findAll(".ledger div:last-child dd");
+  const balanceLink = find("[data-balance-link]", book)!;
+  const repairLink = find("[data-repair-link]", book)!;
+  const bookmark = find<HTMLButtonElement>(".last-choice", book)!;
+  const ribbon = find(".prop.ribbon", book)!;
+  const approved = book.querySelectorAll<HTMLElement>("[data-expense]");
+  const totals = book.querySelectorAll<HTMLElement>(".ledger div:last-child dd, .example-total strong");
   const money = (value: number) => (value / 100).toLocaleString(locale, {
     style:"currency", currency:"EUR", minimumFractionDigits:value % 100 ? 2 : 0,
   });
   const bill = receipt(booking.nights, booking.rate, locale);
+  const choices = ["plan", "guests", "ferry"] as const;
+  type Choice = typeof choices[number] | "repair";
+  const chapters = { plan:2, guests:3, ferry:4, repair:5 };
+  let last: Choice | undefined;
   let cents = 0;
 
-  function findAll(selector: string) { return book.querySelectorAll<HTMLElement>(selector); }
-  function log(key: string, value: string): void {
-    find(`[data-log="${key}"]`, dialog)!.textContent = value;
+  // The selected caption is also the log entry, in either language.
+  function selected(key: typeof choices[number]) {
+    return find<HTMLInputElement>('input[name="' + key + '"]:checked', book)!;
   }
-  function record(): void {
-    const first = find<HTMLInputElement>("#plan-first")!.checked;
-    const four = find<HTMLInputElement>("#guests-four")!.checked;
-    log("plan", first
-      ? say("Photos professionnelles et mise en ligne de l’annonce.", "Professional photos and new listing published.")
-      : say("Reprise de l’annonce et des réservations confirmées.", "Existing listing and confirmed bookings taken over."));
-    log("guests", four
-      ? say("4 voyageurs, 2 lits doubles et 4 jeux de serviettes.", "4 guests, 2 double beds and 4 towel sets.")
-      : say("2 voyageurs, 1 lit double et 2 jeux de serviettes.", "2 guests, 1 double bed and 2 towel sets."));
-    log("ferry", early.checked
-      ? say("Ferry en avance. Préparation vérifiée avant la remise des clés.", "Early ferry. Readiness checked before handover.")
-      : say("Ferry en retard. Remise des clés décalée et accès expliqué.", "Late ferry. Handover rescheduled and directions given."));
-    log("repair", cents
-      ? say("Fuite du robinet. Coût accepté dans l’exemple, plombier accueilli et réparation vérifiée.", "Leaking tap. Cost approved in the example, plumber let in and repair checked.")
-      : say("Fuite signalée. Aucune dépense validée dans cet exemple.", "Leak reported. No cost approved in this example."));
+  function record(key: Choice): void {
+    let text: string;
+    if (key === "repair") {
+      text = cents
+        ? say("Réparation acceptée · ", "Repair approved · ") + money(cents)
+        : say("Aucune dépense validée dans cet exemple.", "No cost approved in this example.");
+    } else {
+      text = find("[data-entry=" + selected(key).value + "]", find("#" + key + "-answer")!)!.textContent!;
+    }
+    find("[data-log=" + key + "]", dialog)!.textContent = text;
+    if (key === last) {
+      find("strong", bookmark)!.textContent = text;
+      bookmark.hidden = false;
+      ribbon.hidden = true;
+      find("[aria-current]", dialog)?.removeAttribute("aria-current");
+      find("[data-edit=" + key + "]", dialog)!.setAttribute("aria-current", "true");
+    }
   }
+  function edit(key: Choice): void {
+    if (dialog.open) dialog.close();
+    find<HTMLInputElement>("#page-" + chapters[key])!.click();
+    const control = key !== "repair" ? selected(key) : cents ? accept : cost;
+    control.focus({preventScroll:true});
+    // A very short screen may need to skip the illustration to reach the controls.
+    const box = control.getBoundingClientRect();
+    if (box.top < 110 || box.bottom > innerHeight - 28) {
+      control.scrollIntoView({ block:"center", behavior:"instant" });
+    }
+  }
+  bookmark.onclick = () => { if (last) edit(last); };
+  for (const key of [...choices, "repair"] as const) {
+    find("[data-edit=" + key + "]", dialog)!.onclick = () => edit(key);
+  }
+
   function write(amount = 0): void {
     cents = amount;
+    balanceLink.hidden = !!amount;
+    repairLink.hidden = !amount;
     accept.textContent = (amount ? accept.dataset.undo : accept.dataset.approve)!;
-    const price = money(amount);
     const remaining = money(bill.balanceCents - amount);
     approved.forEach(row => {
       row.hidden = !amount;
-      find("dd", row)!.textContent = amount ? "− " + price : "";
+      find("dd", row)!.textContent = amount ? "− " + money(amount) : "";
     });
     totals.forEach(total => { total.textContent = remaining; });
-    feedback.textContent = !amount ? hint : say(
-      `Avec ${price} de frais, le solde passe à ${remaining} avant autres charges. Honoraires inchangés.`,
-      `After a ${price} repair, the balance is ${remaining} before other costs. Our fee is unchanged.`,
-    );
+    feedback.textContent = amount ? say("Honoraires inchangés.", "Our fee is unchanged.") : hint;
+    record("repair");
+  }
+  // A localized decimal keyboard can produce either separator, even after
+  // switching languages. Parse only whole cents, never an exponent or a prefix.
+  function readCost(): number {
+    const parts = /^(\d+)(?:[.,](\d{1,2}))?$/.exec(cost.value.trim());
+    if (!parts) return 0;
+    const amount = Number(parts[1]) * 100 + Number((parts[2] ?? "").padEnd(2, "0"));
+    return amount <= 100000000 ? amount : 0;
   }
   // WebKit stops arrow navigation at a form between two chapter radios.
-  // This rehearsal is local. Check the field itself, with no form to submit.
+  // This fictional decision has no form, navigation or network request.
   accept.onclick = () => {
-    if (!cost.reportValidity()) return;
-    write(cents ? 0 : Math.round(cost.valueAsNumber * 100));
+    const amount = readCost();
+    if (!cents && !amount) {
+      cost.setAttribute("aria-invalid","true");
+      feedback.textContent = say("Entrez de 0,01 à 1 000 000 €, au centime près.", "Enter €0.01 to €1,000,000, to the nearest cent.");
+      cost.focus();
+      return;
+    }
+    cost.removeAttribute("aria-invalid");
+    last = "repair";
+    write(cents ? 0 : amount);
+    if (!cents) feedback.textContent = say("Exemple annulé. Honoraires inchangés.", "Approval undone. Our fee is unchanged.");
   };
   cost.onkeydown = event => {
-    if (event.key === "Enter") {
+    if (event.key === "Enter" && !event.isComposing) {
       event.preventDefault();
+      accept.focus({preventScroll:true});
       accept.click();
     }
   };
   cost.oninput = () => {
-    write();
-    cost.setAttribute("aria-invalid", String(!cost.validity.valid && !cost.validity.valueMissing));
+    cost.removeAttribute("aria-invalid");
+    if (cents) {
+      last = "repair";
+      write();
+    } else if (feedback.textContent !== hint) feedback.textContent = hint;
   };
-  cost.oninvalid = () => {
-    cost.setAttribute("aria-invalid","true");
-    feedback.textContent = say("Entrez de 0,01 à 1 000 000 €, au centime près.", "Enter €0.01 to €1,000,000, to the nearest cent.");
-  };
-  // Two controls on the same spread of the story. The ferry also sets
-  // the light of the key illustration and the final double page.
+  // The ferry and the cover share the same light. Keep the log current even
+  // when the reader uses the switch on the cover to change the time of day.
   const light = () => { (night.checked ? late : early).checked = true; };
   light();
-  find(".daylight")!.addEventListener("change", light);
-  find("#ferry")!.addEventListener("change", () => { (late.checked ? night : day).click(); });
+  find(".daylight")!.addEventListener("change", () => {
+    light();
+    record("ferry");
+  });
+  for (const key of choices) {
+    // A click on an already selected default is a decision too.
+    const group = selected(key).closest(".start-plan")!;
+    const choose = (event: Event) => {
+      if (!(event.target instanceof HTMLInputElement)) return;
+      if (event.type === "click" && last === key) return;
+      last = key;
+      if (key === "ferry" && night.checked !== late.checked) (late.checked ? night : day).click();
+      else record(key);
+    };
+    group.addEventListener("click", choose);
+    group.addEventListener("change", choose);
+  }
   window.addEventListener("pageshow", () => {
     light();
-    if (cents !== Math.round(cost.valueAsNumber * 100)) write();
+    choices.forEach(record);
+    if (cents && cents !== readCost()) write();
   });
   form.hidden = false;
-  // Only a deliberate language switch can carry the approved sample amount.
-  // Do not copy an unfinished field or reuse it on a subsequent visit.
+  // Only a deliberate language switch carries the last bookmark and approved
+  // sample amount. Never copy an unfinished field or reuse it on another visit.
   const copy = visit().storyCopy;
   if (copy) remember({ storyCopy:undefined });
   if (copy && copy.path === location.pathname && Date.now() - copy.at < 60000 &&
-      Number.isInteger(copy.cents) && copy.cents > 0 && copy.cents <= 100000000) {
-    cost.value = String(copy.cents / 100);
+      Number.isInteger(copy.cents) && copy.cents >= 0 && copy.cents <= 100000000) {
+    last = copy.last === "repair" ? "repair" : choices.find(key => key === copy.last);
+    if (copy.cents) cost.value = String(copy.cents / 100).replace(".", fr ? "," : ".");
     write(copy.cents);
   } else write();
+  choices.forEach(record);
   const language = find<HTMLAnchorElement>(".language-link")!;
   language.addEventListener("click", () => {
     if (language.hash.startsWith("#page-")) language.hash = "histoire";
-    if (cents) remember({ storyCopy: { cents, at:Date.now(), path:language.pathname } });
+    if (last || cents) remember({ storyCopy: { cents, last, at:Date.now(), path:language.pathname } });
   });
 
   if (!dialog.showModal) return;
   open.hidden = false;
   open.onclick = () => {
-    record();
     open.focus({ preventScroll:true });
     dialog.showModal();
     dialog.scrollTop = 0;
@@ -126,12 +185,9 @@ export function readStatement(dialog: HTMLDialogElement): void {
       { opacity:.25, transform:"perspective(1550px) rotateX(-9deg) translateY(40px)", transformOrigin:"50% 85%" },
       { opacity:1, transform:"none", transformOrigin:"50% 85%" },
     ], { duration:420, easing });
-    find(".report-stamp", dialog)!.animate([
+    if (!last) find(".report-stamp", dialog)!.animate([
       { transform:"translateY(-90%)" }, { transform:"translateY(5%)", offset:.76 }, { transform:"none" },
     ], { duration:425, delay:115, fill:"backwards", easing });
-    find(".ledger div:last-child", dialog)!.animate([
-      { opacity:0, transform:"translateY(5px)" }, { opacity:1, transform:"none" },
-    ], { duration:240, delay:180, fill:"backwards", easing });
   };
   find("[data-dismiss]", dialog)!.onclick = () => dialog.close();
   find("a", dialog)!.onclick = () => dialog.close();

@@ -38,7 +38,7 @@ export function keyStories(locale: Locale): string {
         ${moments.map(({when}, i) => `<label><input type="radio" class="sr-only" name="moment" value="${i}"${i === 0 ? " checked" : ""}><span><small aria-hidden="true">0${i+1}</small>${when}</span></label>`).join("")}
       </fieldset>
       <label class="key-control">
-        <input type="checkbox" class="sr-only" id="turn-key" aria-controls="story-sides">
+        <input type="checkbox" class="sr-only" id="turn-key" aria-controls="story-sides" aria-labelledby="key-action" aria-describedby="key-hint">
         <span class="key-stage" aria-hidden="true">
           <span class="key-object">
             <picture>
@@ -50,7 +50,8 @@ export function keyStories(locale: Locale): string {
             <span class="key-motion"></span>
           </span>
         </span>
-        <span class="turn-invitation">${turn}<span class="guest">${fr("Tourner la clé", "Turn the key")}</span><span class="team">${fr("Revenir côté voyageurs", "Back to the guests")}</span></span>
+        <span id="key-action" class="turn-invitation">${turn}<span class="guest">${fr("Tourner la clé", "Turn the key")}</span><span class="team">${fr("Revenir côté voyageurs", "Back to the guests")}</span></span>
+        <span id="key-hint"><span class="guest">${fr("Voir ce qu’Inastia fait pour vous", "See what Inastia does for you")}</span><span class="team">${fr("Retrouver le point de vue des voyageurs", "See the guests’ perspective")}</span></span>
       </label>
       <div class="key-narrative" id="story-sides" aria-live="polite" aria-atomic="true">
         ${moments.map(({title, guest, team, section, link}, i) => `<div class="instant instant-${i}"><h3>${title}</h3><p class="guest"><strong class="perspective">${fr("Côté voyageurs", "The guests’ view")}</strong> · ${guest}</p><p class="team"><strong class="perspective">${fr("Pour vous", "For owners")}</strong> · ${team}</p>

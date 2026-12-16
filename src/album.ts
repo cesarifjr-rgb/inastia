@@ -1,6 +1,6 @@
 import type { Locale } from "./content/pages.ts";
 import { choose, plan } from "./start.ts";
-import { breakdown, incident, report } from "./statement.ts";
+import { breakdown, incident, report, lastChoice } from "./statement.ts";
 import { filmTitle, runningTime } from "./film.ts";
 import { arrow, contactPath, path, t } from "./lib.ts";
 
@@ -9,7 +9,7 @@ export function album(locale: Locale): string {
   const text = (fr: string, en: string) => t(locale, fr, en);
   const pages = [
     {
-      prop: "pen",
+      prop: "pen", layout: "encounter",
       tab: text("Devis", "Quote"),
       title: text("Du devis <em>aux clés.</em>", "From quote <em>to keys.</em>"),
       story: `<p>${text(
@@ -43,48 +43,53 @@ export function album(locale: Locale): string {
       story: choose("guests", text("Voyageurs dans cet exemple", "Guests in this example"), [
         ["four", text("4 voyageurs", "4 guests")], ["two", text("2 voyageurs", "2 guests")],
       ]) + `<p id="guests-answer" role="status" aria-atomic="true">
-        <span>${text("Nous faisons les deux lits doubles et préparons quatre jeux de serviettes.", "We make up both double beds and set out four sets of towels.")}</span>
-        <span>${text("Pour ce couple, un lit double et deux jeux de serviettes suffisent.", "For this couple we prepare one double bed and two sets of towels.")}</span>
-        ${text("Après le ménage, nous vérifions chaque pièce, photos à l’appui.", "After cleaning, we check and photograph each room.")}
+        <span><strong data-entry="four">${text("4 voyageurs, 2 lits doubles et 4 jeux de serviettes.", "4 guests, two double beds and four sets of towels.")}</strong></span>
+        <span><strong data-entry="two">${text("2 voyageurs, un lit double et 2 jeux de serviettes.", "2 guests, one double bed and two sets of towels.")}</strong></span>
       </p><p>${text(
-        "Les 20 % couvrent l’organisation et les contrôles. Le voyageur règle le ménage, le linge et les consommables à part, selon le devis.",
-        "The 20% fee covers coordination and checks. Guests pay for cleaning, linen and supplies separately, as quoted.",
+        "Après le ménage, nous vérifions chaque pièce, photos à l’appui. Les 20 % couvrent l’organisation et les contrôles. Le voyageur règle le ménage, le linge et les consommables à part, selon le devis.",
+        "After cleaning, we check and photograph each room. Our 20% fee covers scheduling and checks. Guests pay separately for cleaning, linen and supplies as quoted.",
       )}</p>`,
       turn: text("Accueillir les voyageurs", "Welcoming guests"),
       alt: text("Une femme passe un chiffon rouge sur la vitre de la chambre. Son autre main prend appui sur le rebord de la fenêtre.", "A woman wipes the bedroom window with a red cloth, resting her other hand on the sill."),
     },
     {
-      prop: "ring",
+      prop: "ring", layout: "arrival-page",
       tab: text("Clés", "Keys"),
       title: text("Le ferry <em>accoste.</em>", "The ferry <em>docks.</em>"),
       story: choose("ferry", text("Heure d’arrivée du ferry", "Ferry arrival"), [
         ["early", text("En avance", "Early")], ["late", text("En retard", "Late")],
       ]) + `<p id="ferry-answer" role="status" aria-atomic="true">
-        <span>${text("La famille voudrait déposer ses valises. Nous vérifions si la maison est prête avant de lui remettre les clés.", "The family wants to drop off their bags. We check that the house is ready before handing over the keys.")}</span>
-        <span>${text("La famille accoste de nuit. Nous décalons la remise des clés et guidons les voyageurs du port à la maison.", "The family arrives after dark. We rearrange the key handover and guide them from the port to the house.")}</span>
+        <span><strong data-entry="early">${text("Ferry en avance. Maison vérifiée avant la remise des clés.", "Early ferry. We check the house before handing over the keys.")}</strong>
+          ${text("La famille aimerait déposer ses valises. Nous lui confirmons l’heure à laquelle la maison sera prête.", "The family would like to drop off their bags. We confirm when the house will be ready.")}</span>
+        <span><strong data-entry="late">${text("Ferry en retard, 22 h 10. Remise des clés décalée.", "Late ferry, 10:10 pm. Key handover rescheduled.")}</strong>
+          ${text("La famille accoste de nuit. Nous guidons les voyageurs du port à la maison et leur expliquons les accès.", "The family arrives after dark. We guide the guests from the port to the house and explain how to get in.")}</span>
       </p><p>${text(
-        "Nous expliquons les équipements. Pendant le séjour, notre équipe à Travo répond aux voyageurs <strong>24 h/24, 7 j/7.</strong>",
-        "We show guests how everything works. During their stay, our team in Travo answers their calls <strong>24/7.</strong>",
+        "Nous présentons les équipements. Notre équipe à Travo répond aux voyageurs <strong>24 h/24, 7 j/7.</strong>",
+        "We show guests how everything works. Our team in Travo answers their calls <strong>24/7.</strong>",
       )}</p>`,
       turn: text("Et en cas de panne ?", "What if something breaks?"),
       alt: text("La concierge dépose la clé dans la paume de la voyageuse. Les doigts se referment sur la clé au ruban rouge.", "The concierge places the key in the guest’s palm. The guest closes her fingers around it, leaving the red ribbon hanging free."),
     },
     {
-      prop: "tools",
+      prop: "tools", layout: "account-page repair-page",
       tab: text("Panne", "Leak"),
       title: text("Le robinet fuit. <em>Qui décide ?</em>", "A leaking tap. <em>Who decides?</em>"),
-      story: `<p>${text(
-        "Nous évaluons la panne et vous indiquons le coût prévu. <strong>Avec votre accord</strong>, nous organisons au plus vite le passage du plombier, ou d’un électricien en cas de panne électrique. Nous suivons la réparation.",
-        "We assess the fault and tell you the expected cost. <strong>With your approval</strong>, we arrange the earliest possible visit from a plumber, or an electrician for a power cut. We follow up on the repair.",
-      )}</p>${incident(locale)}`,
-      turn: text("Voir le bilan", "See the statement"),
+      story: `<p>${text("Nous vous indiquons le coût prévu. <strong>Vous décidez.</strong>", "We tell you the expected cost. <strong>You decide.</strong>")}</p>
+        ${incident(locale)}
+        <details class="intervention"><summary>${text("Après accord, qui appelle le plombier ?", "Once I approve, who calls the plumber?")}</summary>
+          <p>${text(
+            "Nous évaluons le coût de l’intervention. Avec votre accord, nous organisons au plus vite le passage du plombier ou, pour une panne électrique, d’un électricien. Le délai dépend des accès et des disponibilités. Nous suivons la réparation.",
+            "We assess the fault and explain the cost of the repair. With your approval, we arrange the earliest possible visit from a plumber, or an electrician for an electrical fault. Timing depends on access and availability. We follow up on the repair.",
+          )}</p>
+        </details>`,
+      turn: `<span data-balance-link>${text("Voir le bilan", "See the statement")}</span><span data-repair-link hidden>${text("Voir la réparation sur le bilan", "See the repair on the statement")}</span>`,
       alt: text("Un plombier resserre le raccord du robinet en laiton avec une clé à molette, puis vérifie que l’eau ne goutte plus.", "A plumber tightens the fitting on the brass tap with an adjustable wrench, then checks that the dripping has stopped."),
     },
     {
-      prop: "ribbon",
+      prop: "ribbon", layout: "account-page",
       tab: text("Bilan", "Total"),
       title: text("Le mois <em>en clair.</em>", "Your month <em>in full.</em>"),
-      story: `<p>${text(
+      story: `${lastChoice(locale)}<p>${text(
         "Nous reprenons les clés et vérifions la maison. La facture du mois distingue nos honoraires des frais convenus.",
         "We collect the keys and check the house. Our monthly invoice lists fees and agreed costs separately.",
       )}</p>${breakdown(locale, true)}`,
@@ -101,7 +106,7 @@ export function album(locale: Locale): string {
         ${t(locale, "Le film", "Film")} <small>${runningTime}</small>
       </a>
       </div>
-      ${pages.map(({ tab, title, story, extra, alt, prop, turn, note }, index) => {
+      ${pages.map(({ tab, title, story, extra, alt, prop, layout, turn, note }, index) => {
         const n = index + 1;
         const name = `histoire-0${n}`;
         const srcset = (format: string) => `/images/${name}-720.${format} 720w, /images/${name}-1280.${format} 1280w`;
@@ -111,7 +116,7 @@ export function album(locale: Locale): string {
           <input name="chapter" type="radio" id="page-${n}" aria-labelledby="tab-${n}" aria-describedby="words-${n}"${index ? "" : " checked"}>
           <span id="tab-${n}">${tab}</span>
         </span>
-        <article class="spread${n === 1 ? " encounter" : ""}" aria-labelledby="title-${n}">
+        <article class="spread${layout ? " " + layout : ""}" aria-labelledby="title-${n}">
           <div class="print">
             <figure>
               <picture>
