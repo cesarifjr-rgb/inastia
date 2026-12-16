@@ -1,4 +1,4 @@
-import { expect, test, type Page } from "@playwright/test";
+import { expect, test, type Locator, type Page } from "@playwright/test";
 import { statSync } from "node:fs";
 
 function filmRequests(page: Page): Set<string> {
@@ -23,6 +23,23 @@ async function frozen(page: Page, observationMs = 240): Promise<void> {
   const start = await film.evaluate((v: HTMLVideoElement) => v.currentTime);
   await page.waitForTimeout(observationMs);
   expect(await film.evaluate((v: HTMLVideoElement) => v.currentTime)).toBe(start);
+}
+
+// "seeked" can fire while drawImage still sees the previous frame.
+// Both films are 30 fps. Wait for the requested frame to reach the compositor.
+async function seekFrame(film: Locator, time: number): Promise<void> {
+  await film.evaluate(async (video: HTMLVideoElement, target) => {
+    video.pause();
+    if (video.currentTime === target && video.readyState >= video.HAVE_CURRENT_DATA) return;
+    await new Promise<void>(resolve => {
+      const shown: VideoFrameRequestCallback = (_, { mediaTime }) => {
+        if (Math.abs(mediaTime - target) < 1 / 30) resolve();
+        else video.requestVideoFrameCallback(shown);
+      };
+      video.requestVideoFrameCallback(shown);
+      video.currentTime = target;
+    });
+  }, time);
 }
 
 const paintings = [
@@ -113,11 +130,9 @@ for (const { width, height, time, x, shore, rock } of [
     await page.goto("/");
     await playing(page);
     await page.locator("#motion-toggle").click();
-    const pass = await page.locator(".rivage video").evaluate(async (v: HTMLVideoElement, spot) => {
-      await new Promise<void>(resolve => {
-        v.addEventListener("seeked", () => resolve(), { once: true });
-        v.currentTime = spot.time;
-      });
+    const player = page.locator(".rivage video");
+    await seekFrame(player, time);
+    const pass = await player.evaluate((v: HTMLVideoElement, spot) => {
       const print = document.querySelector(".rivage img")!.getBoundingClientRect();
       const film = v.getBoundingClientRect();
       const unit = print.width / 1000;
@@ -147,7 +162,7 @@ for (const { width, height, time, x, shore, rock } of [
         waterVisible: exposed(spot.rock - 4),
         filmOnRock: exposed(spot.rock + 4),
       };
-    }, { time, x, rock });
+    }, { x, rock });
     expect(pass.waterVisible).toBe(true);
     expect(pass.filmOnRock).toBe(false);
     expect(pass.hull).toBeGreaterThan(shore);
@@ -220,18 +235,15 @@ test("autoplay denial leaves the static hero and its actions intact", async ({ p
 // the reflections in the film. Sample the actual decoded frames before
 // the light pass is composited over the painting.
 async function trackBoat(page: Page, layer: string, seconds: number[]): Promise<number[]> {
-  return page.locator(layer).evaluate(async (video: HTMLVideoElement, times) => {
-    video.pause();
-    const canvas = document.createElement("canvas");
-    const width = canvas.width = video.videoWidth;
-    canvas.height = Math.floor(video.videoHeight * .46);
-    const ctx = canvas.getContext("2d", { willReadFrequently: true })!;
-    const positions: number[] = [];
-    for (const time of times) {
-      await new Promise<void>(resolve => {
-        video.addEventListener("seeked", () => resolve(), { once: true });
-        video.currentTime = time;
-      });
+  const film = page.locator(layer);
+  const positions: number[] = [];
+  for (const time of seconds) {
+    await seekFrame(film, time);
+    const position = await film.evaluate((video: HTMLVideoElement, time) => {
+      const canvas = document.createElement("canvas");
+      const width = canvas.width = video.videoWidth;
+      canvas.height = Math.floor(video.videoHeight * .46);
+      const ctx = canvas.getContext("2d")!;
       ctx.drawImage(video, 0, 0);
       const { data } = ctx.getImageData(0, 0, width, canvas.height);
       let sum = 0;
@@ -243,10 +255,11 @@ async function trackBoat(page: Page, layer: string, seconds: number[]): Promise<
         }
       }
       if (!pixels) throw new Error(`Missing rig at ${time}s`);
-      positions.push(sum / pixels / width);
-    }
-    return positions;
-  }, seconds);
+      return sum / pixels / width;
+    }, time);
+    positions.push(position);
+  }
+  return positions;
 }
 
 for (const [route, width, height] of [["/", 1440, 900], ["/en/", 390, 844]] as const) {
