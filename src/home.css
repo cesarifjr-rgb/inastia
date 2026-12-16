@@ -59,13 +59,13 @@
 }
 .theatre { height:var(--print); width:calc(var(--print)*var(--ratio)); left:50%; translate:-50%; bottom:calc(-1*var(--lift)); --iris:0; }
 .rivage,.moonlight { isolation:isolate; }
-.theatre video {
-  mix-blend-mode:screen;
-  bottom:auto;
-  opacity:0;
-}
+.sea,.moonlight video { mix-blend-mode:screen; }
+/* The wide film extends below the painting. Exclude that overhang from
+   the bounding box Firefox uses to position the shoreline. */
+.sea { position:absolute; inset:0; overflow:clip; clip-path:url(#bay); }
+.theatre video { bottom:auto; opacity:0; }
 .moonlight video { left:18%; width:65.2%; height:47.75%; top:45.5%; }
-.rivage video { top:30.8125%; height:73.2421875%; clip-path:url(#bay); }
+.rivage video { top:30.8125%; height:73.2421875%; }
 .theatre .has-frame { opacity:1; }
 @property --iris {
   syntax:"<number>";
@@ -252,13 +252,15 @@ html[data-motion=running] .scroll-cue:hover > svg { translate:0 3px; }
   .mast .mark { width:min(55vw,var(--sky)*2.1); }
   .hero-heading { font-size:clamp(14px,4.35vw,27px); }
   :lang(en) .hero-heading { font-size:clamp(13px,3.8vw,24px); }
-  .rivage video { height:31.25%; top:48.7%; clip-path:url(#cove); }
+  .sea { clip-path:url(#cove); }
+  .rivage video { height:31.25%; top:46%; }
 }
 @media(max-width:760px) and (min-height:750px) and (max-aspect-ratio:1/2) {
   .home-hero { --low:79vw; --high:130vw; --ratio:.8; --night:url(/images/cap-nuit-960.webp); }
   .mast .mark { width:min(73vw,var(--sky)*2.21); }
   .moonlight video { left:9.5%; width:81%; height:20.25%; top:53%; }
-  .rivage video { height:25%; top:50.3%; clip-path:url(#inlet); }
+  .sea { clip-path:url(#inlet); }
+  .rivage video { height:25%; top:48.6%; }
 }
 
 @media(min-width:535px) and (max-width:1023px) and (max-height:525px) {
