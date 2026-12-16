@@ -82,9 +82,10 @@ export function initPricing(): void {
   });
   // History may restore controls after module execution, even after pageshow.
   // Read the live fields, never overwrite the restored values with defaults.
-  window.addEventListener("pageshow", () => { update(); window.setTimeout(update, 0); });
-  window.addEventListener("popstate", () => window.setTimeout(update, 0));
-  window.addEventListener("beforeprint", update);
+  const afterRestore = () => setTimeout(update);
+  addEventListener("pageshow", () => { update(); afterRestore(); });
+  addEventListener("popstate", afterRestore);
+  addEventListener("beforeprint", update);
   trigger?.addEventListener("click", e => {
     if (!update()) e.stopImmediatePropagation();
   }, true);

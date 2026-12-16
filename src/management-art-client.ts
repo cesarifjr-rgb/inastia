@@ -12,7 +12,7 @@ export function initManagementArt(): void {
   const night = find<HTMLVideoElement>(".moonlight video");
   const switcher = find<HTMLInputElement>("#night");
   const album = find("#histoire");
-  const story = document.querySelectorAll(".print figure,.key-object,#review-pages");
+  const story = document.querySelectorAll(".spread,.key-object,#review-pages");
   let listening = false;
   let film = day;
   if (typeof IntersectionObserver === "undefined") return;
@@ -72,10 +72,10 @@ export function initManagementArt(): void {
   }, { threshold:.001 });
   if (cue) border?.observe(cue);
   if (drawing) observer.observe(drawing);
+  // The visible book can be used before the last image has finished loading.
+  story.forEach(node => observer.observe(node));
   const observeFilm = (): void => {
-    if (!day) return;
-    story.forEach(node => observer.observe(node));
-    if (lightData) return;
+    if (!day || lightData) return;
     for (const movie of [day, night]) {
       if (movie) {
         movie.onplaying = () => movie.classList.add("has-frame");

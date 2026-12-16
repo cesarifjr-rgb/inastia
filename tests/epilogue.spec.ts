@@ -238,7 +238,11 @@ test("review count follows manual scrolling, keyboard navigation and wrapping", 
 test("the illustrated statement has a keyboard exit and stands alone in print", async ({page}) => {
   await open(page,"/#histoire");
   await page.locator("#page-6").check();
-  await page.locator("#see-report").press("Enter");
+  const trigger = page.locator("#see-report");
+  await expect(trigger).toBeVisible();
+  await trigger.focus();
+  await expect(trigger).toBeFocused();
+  await page.keyboard.press("Enter");
   const report = page.locator("#owner-report");
   await expect(report).toHaveRole("dialog");
   await expect(report).toHaveAccessibleName(/relevé/i);

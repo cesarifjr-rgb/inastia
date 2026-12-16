@@ -5,6 +5,7 @@ import { initManagementArt } from "../management-art-client.ts";
 import { find } from "../dom.ts";
 import { initPricing } from "../pricing-client.ts";
 
+const book = find("#histoire")!;
 function openFragment(): void {
   const item = document.getElementById(location.hash.slice(1));
   if (item instanceof HTMLDetailsElement) item.open = true;
@@ -12,20 +13,26 @@ function openFragment(): void {
     item.click();
     // A sticky tab can still be attached to the bottom of the book when
     // coming from the FAQ. Anchor to the paper, independent of tab position.
-    find("#histoire")!.scrollIntoView({behavior:"instant"});
+    book.scrollIntoView({behavior:"instant"});
   }
 }
 openFragment();
-window.addEventListener("hashchange", openFragment);
+addEventListener("hashchange", openFragment);
 // Following the same fragment a second time does not emit hashchange.
 find("#faq-revenu a")!.onclick = () => {
   if (location.hash === "#page-6") requestAnimationFrame(openFragment);
 };
 
+// These native choices can already be used while the book module is loading.
 const plan = visit().plan;
-if (plan === "first" || plan === "transfer") find<HTMLInputElement>("#plan-" + plan)!.checked = true;
-for (const input of document.querySelectorAll<HTMLInputElement>("#projet input")) {
-  input.onclick = () => { remember({ plan: input.value === "first" ? "first" : "transfer" }); };
+for (const input of book.querySelectorAll<HTMLInputElement>(".start-plan input")) {
+  const listing = input.name === "plan";
+  if (listing && plan === input.value) input.checked = true;
+  input.onclick = () => {
+    book.dataset.last = input.name;
+    if (listing) remember({ plan: input.value as "first" | "transfer" });
+    if (input.name === "ferry") find<HTMLInputElement>(input.value === "late" ? "#night" : "#day")!.click();
+  };
 }
 find(".scroll-cue")!.onclick = () => { find<HTMLInputElement>("#page-1")!.click(); };
 if (!lightData) find(".signature-line")?.classList.add("blank");

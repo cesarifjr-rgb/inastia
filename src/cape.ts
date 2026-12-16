@@ -63,7 +63,7 @@ export function cape(locale: Locale): string {
       <div class="cape-controls">
         <fieldset class="daylight">
           <legend class="sr-only">${t(locale, "Lumière du paysage", "Landscape lighting")}</legend>
-          <label><input type="radio" class="sr-only" name="light" value="day" checked><span>${sun}${t(locale, "Jour", "Day")}</span></label>
+          <label><input type="radio" class="sr-only" name="light" value="day" id="day" checked><span>${sun}${t(locale, "Jour", "Day")}</span></label>
           <label><input type="radio" class="sr-only" name="light" value="night" id="night"><span>${moon}${t(locale, "Nuit", "Night")}</span></label>
         </fieldset>
         <button id="motion-toggle" type="button" aria-pressed="false" aria-label="${t(locale, "Mettre les animations en pause", "Pause animations")}" data-pause="${t(locale, "Mettre les animations en pause", "Pause animations")}" data-play="${t(locale, "Reprendre les animations", "Resume animations")}">${motionIcon}<span class="sr-only">${t(locale, "Animations", "Animations")}</span></button>
