@@ -1,5 +1,6 @@
+import { firstRentalSlug } from "./content/first-rental.ts";
 import type { Locale } from "./content/pages.ts";
-import { t } from "./lib.ts";
+import { path, t } from "./lib.ts";
 
 const nib = `<svg class="nib" aria-hidden="true" focusable="false" width="100" height="656" viewBox="-50 -656 100 656" fill="none" stroke="#101f4a" stroke-linecap="round" stroke-linejoin="round" hidden>
 <path d="M0 -1 L-32 -86 L-23 -148 H23 L32 -86Z" fill="#ffdb72" stroke-width="6"/>
@@ -15,15 +16,15 @@ const nib = `<svg class="nib" aria-hidden="true" focusable="false" width="100" h
 </svg>`;
 
 // One ink stroke and a native radio group, including when scripts are off.
-export function choose(name: string, title: string, choices: [string, string][]): string {
+export function choose(name: "plan" | "guests" | "ferry", title: string, choices: [string, string][]): string {
   const option = ([value, label]: [string, string], i: number) =>
     `<label><input id="${name}-${value}" type="radio" name="${name}" value="${value}" aria-describedby="${name}-answer"${!i ? " checked" : ""}>
       <span>${label}</span>
       <svg viewBox="0 0 360 52" preserveAspectRatio="none" aria-hidden="true">
         <path pathLength="1" d="M7 25C55 12 213 6 351 17C294 15 181 28 93 35" fill="none" stroke="#bd361c" stroke-width="6.8" stroke-linecap="round"/>
       </svg></label>`;
-  return `<div id="${name === "plan" ? "projet" : name}" class="start-plan" role="radiogroup" aria-label="${title}">
-    ${choices.map(option).join("")}${nib}
+  return `<div id="${name === "plan" ? "projet" : name}" class="start-plan${name === "plan" ? "" : " " + name + "-plan"}" role="radiogroup" aria-label="${title}">
+    ${choices.map(option).join("")}${name === "plan" ? nib : ""}
   </div>`;
 }
 
@@ -33,13 +34,11 @@ export function plan(locale: Locale): string {
   return choose("plan", say("Comment démarre la gestion ?", "How does management start?"), [
     ["first", say("Je me lance", "First rental")], ["transfer", say("Je loue déjà", "Already listed")],
   ]) + `<p id="plan-answer" role="status" aria-atomic="true">
-    <span>${say(
-      "Nous vérifions les équipements, organisons les photos professionnelles et rédigeons l’annonce. Ensemble, nous fixons les règles de la maison.",
-      "We check the amenities, arrange professional photography and write your listing. We agree the house rules with you.",
-    )}</span>
-    <span>${say(
-      "Nous vérifions avec vous les accès aux annonces et les réservations déjà confirmées. Nous actualisons les textes et organisons des photos professionnelles si besoin.",
-      "We review access to your listings and go through confirmed bookings with you. We update the descriptions and arrange professional photos if needed.",
-    )}</span>
+    <span><strong data-entry="first">${say("Prise de photos professionnelles et mise en ligne.", "New listing with professional photography.")}</strong>
+      ${say("Nous vérifions les équipements et rédigeons l’annonce. Ensemble, nous fixons les règles de la maison.", "We check the amenities and write the listing. We agree the house rules with you.")}
+      <a href="${path(locale, firstRentalSlug)}">${say("Préparer ma première location", "Prepare for my first rental")}</a></span>
+    <span><strong data-entry="transfer">${say("Reprise de l’annonce et des réservations déjà confirmées.", "Existing listing and confirmed bookings taken over.")}</strong>
+      ${say("Nous vérifions les accès avec vous et actualisons les textes et les photos si besoin.", "We check access with you and update the descriptions and photos where needed.")}
+      <a href="${path(locale, "gestion-airbnb-corse-du-sud")}#reprise-gestion">${say("Organiser la reprise", "Plan the handover")}</a></span>
   </p>`;
 }

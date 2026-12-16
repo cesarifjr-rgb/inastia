@@ -46,7 +46,8 @@ if (key) {
   syncKeyArt(key);
 }
 
-document.querySelectorAll<HTMLElement>(".start-plan").forEach(pen);
+// Reserve the long nib stroke for the listing. The other controls answer immediately.
+pen(find("#projet")!);
 const root = find("#histoire")!;
 // Warm the other stills only as the reader approaches the illustrations.
 root.removeAttribute("data-album");
@@ -116,7 +117,7 @@ frameActions();
 if (notice && typeof ResizeObserver !== "undefined") new ResizeObserver(frameActions).observe(notice);
 
 films.forEach((film, i) => {
-  const button = find<HTMLButtonElement>("button", spread[i])!;
+  const button = find<HTMLButtonElement>(".print button", spread[i])!;
   const label = (): void => {
     button.textContent = (film.ended ? button.dataset.again : film.paused ? button.dataset.start : button.dataset.stop)!;
   };
