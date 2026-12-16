@@ -25,7 +25,13 @@ async function frozen(page: Page, observationMs = 240): Promise<void> {
   expect(await film.evaluate((v: HTMLVideoElement) => v.currentTime)).toBe(start);
 }
 
-for (const [route, width, height] of [["/", 390, 844], ["/en/", 1440, 900]] as const) {
+const paintings = [
+  { route: "/", width: 390, height: 844, filmHeight: .25, top: .486, waterline: .63 },
+  { route: "/", width: 768, height: 1024, filmHeight: .3125, top: .46, waterline: .64 },
+  { route: "/en/", width: 1440, height: 900, filmHeight: .732421875, top: .308125, waterline: .73 },
+];
+
+for (const { route, width, height, filmHeight, top, waterline } of paintings) {
   test(`silent hero film is responsive, defers to the still and pauses in place at ${width}px`, async ({ page }) => {
     await page.setViewportSize({ width, height });
     await page.emulateMedia({ reducedMotion: "no-preference" });
@@ -41,7 +47,7 @@ for (const [route, width, height] of [["/", 390, 844], ["/en/", 1440, 900]] as c
         active: new URL(v.currentSrc).pathname,
         still: still.complete && still.naturalWidth > 0,
         framing: getComputedStyle(still).objectPosition === getComputedStyle(v).objectPosition,
-        // Both art directions align the luminous layer with their own painted waterline.
+        // Each painting has its own waterline.
         pixels: v.videoHeight / v.videoWidth,
         height: v.getBoundingClientRect().height / still.getBoundingClientRect().height,
         offset: (v.getBoundingClientRect().top - still.getBoundingClientRect().top) / still.getBoundingClientRect().height,
@@ -50,10 +56,9 @@ for (const [route, width, height] of [["/", 390, 844], ["/en/", 1440, 900]] as c
     });
     expect(info).toMatchObject({ silent: true, duration: 40, still: true, framing: true });
     expect(info.pixels).toBeCloseTo(5/16, 3);
-    expect(info.height).toBeCloseTo(width <= 760 ? .25 : .732421875, 3);
-    expect(info.offset).toBeCloseTo(width <= 760 ? .503 : .308125, 3);
-    const waterline = info.offset + info.height * 288 / 500;
-    expect(waterline).toBeCloseTo(width <= 760 ? .647 : .730, 3);
+    expect(info.height).toBeCloseTo(filmHeight, 3);
+    expect(info.offset).toBeCloseTo(top, 3);
+    expect(info.offset + info.height * 288 / 500).toBeCloseTo(waterline, 3);
     expect(info.active.includes("-mobile")).toBe(width <= 760);
     expect([...requests]).toEqual([info.active]);
     // Playback can start before the film is fully downloaded and appears
@@ -92,6 +97,61 @@ for (const [route, width, height] of [["/", 390, 844], ["/en/", 1440, 900]] as c
     await frozen(page);
     await page.locator('[data-ads-choice="reject"]').click();
     await expect(page.locator(".scroll-cue")).toBeVisible();
+  });
+}
+
+// Independent landmarks on the three paintings, in units of 1/1000 of
+// the width. At this point in each pass, the hull is behind the outer rock.
+for (const { width, height, time, x, shore, rock } of [
+  { width: 1440, height: 900, time: 22, x: 195, shore: 69, rock: 76 },
+  { width: 768, height: 1024, time: 27, x: 274, shore: 112, rock: 124 },
+  { width: 390, height: 844, time: 29, x: 308, shore: 126, rock: 152 },
+]) {
+  test(`the boat clears the headland and the rock stays in front at ${width}px`, async ({ page }) => {
+    await page.setViewportSize({ width, height });
+    await page.emulateMedia({ reducedMotion: "no-preference" });
+    await page.goto("/");
+    await playing(page);
+    await page.locator("#motion-toggle").click();
+    const pass = await page.locator(".rivage video").evaluate(async (v: HTMLVideoElement, spot) => {
+      await new Promise<void>(resolve => {
+        v.addEventListener("seeked", () => resolve(), { once: true });
+        v.currentTime = spot.time;
+      });
+      const print = document.querySelector(".rivage img")!.getBoundingClientRect();
+      const film = v.getBoundingClientRect();
+      const unit = print.width / 1000;
+      const mid = print.top + print.height / 2;
+      const col = print.left + unit * spot.x;
+
+      // Sample the hull before masking, so a cut-off boat cannot pass.
+      const canvas = document.createElement("canvas");
+      canvas.width = 1;
+      canvas.height = v.videoHeight;
+      const ctx = canvas.getContext("2d")!;
+      ctx.drawImage(v, -Math.round((col - film.left) / film.width * v.videoWidth), 0);
+      const { data } = ctx.getImageData(0, 0, 1, canvas.height);
+      let keel = -1;
+      for (let row = 0; row < canvas.height; row++) {
+        if (data[row * 4]! > 170 && data[row * 4 + 1]! > 170) keel = row;
+      }
+
+      if (keel < 0) throw new Error("Hull missing at the tip of the headland");
+
+      // A clipped point is excluded from browser hit testing.
+      const layer = document.querySelector<HTMLElement>(".sea")!;
+      layer.style.pointerEvents = "auto";
+      const exposed = (y: number) => document.elementsFromPoint(col, mid + y * unit).includes(layer);
+      return {
+        hull: (film.top + keel * film.height / canvas.height - mid) / unit,
+        waterVisible: exposed(spot.rock - 4),
+        filmOnRock: exposed(spot.rock + 4),
+      };
+    }, { time, x, rock });
+    expect(pass.waterVisible).toBe(true);
+    expect(pass.filmOnRock).toBe(false);
+    expect(pass.hull).toBeGreaterThan(shore);
+    expect(pass.hull).toBeLessThan(rock - 1);
   });
 }
 
