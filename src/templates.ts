@@ -41,7 +41,7 @@ export function document(options: DocumentOptions): string {
   const pageStyles: Record<string, string[]> = {
     about: ["article", "film"],
     "": ["guestbook", "home", "album", "start", "key", "pricing", "takeaway"],
-    "gestion-airbnb-corse-du-sud": ["article", "management", "management-art", "pricing", "takeaway"],
+    "gestion-airbnb-corse-du-sud": ["article", "management", "management-art", "pricing", "pricing-detail", "takeaway"],
     "intendance-residence-secondaire-corse": ["intendance"],
     partenaires: ["partners"],
     contact: ["form"],

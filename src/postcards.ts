@@ -42,7 +42,7 @@ export function chapterArt(locale: Locale, page: PageContent): string {
     const source = (format: string) => [520,880,1360].map(w=>`/images/travo-${w}.${format} ${w}w`).join(", ");
     return `<figure class="phone-scene">
       <picture><source type="image/avif" srcset="${source("avif")}" sizes="${sizes}">
-        <img src="/images/travo-880.webp" width="1360" height="1020" alt="${t(locale,"La concierge du livre prend des notes au téléphone, un café et la clé posés sur la table.","The concierge from the book takes notes during a call. A cup and the key are on the table.")}" srcset="${source("webp")}" sizes="${sizes}" fetchpriority="high">
+        <img src="/images/travo-880.webp" width="1360" height="1020" alt="${t(locale,"À Travo, deux personnages du livre étudient une carte de la côte, la clé au ruban rouge à portée de main.","In Travo, two characters from the book study a map of the coast, the red-ribboned key close at hand.")}" srcset="${source("webp")}" sizes="${sizes}" fetchpriority="high">
       </picture>
     </figure>`;
   }
@@ -63,7 +63,7 @@ export function territory(locale: Locale): string {
     <div class="presence-heading" data-reveal>
       <h2 id="map-title">${t(locale, "Où se trouve <em>votre maison&nbsp;?</em>", "Where is <em>your home?</em>")}</h2>
     </div>
-    <div class="presence-copy map-copy" data-reveal><p>${t(locale, "Nous travaillons en famille sur la côte orientale de la Corse. Choisissez le secteur le plus proche de votre logement.", "Our family works along Corsica’s east coast. Choose the area closest to your property.")}</p>
+    <div class="presence-copy map-copy" data-reveal><p>${t(locale, "Sur la côte orientale de la Corse, choisissez le secteur le plus proche de votre maison.", "Choose the area closest to your home on Corsica’s east coast.")}</p>
       <a href="${path(locale, "about")}" class="text-link">${t(locale, "L’équipe de Travo", "Our team in Travo")}${arrow}</a>
     </div>
     <div class="relief" aria-hidden="true">

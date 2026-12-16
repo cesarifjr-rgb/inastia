@@ -2,11 +2,32 @@ import type { Locale } from "./content/pages.ts";
 import { ornament } from "./objects.ts";
 import { t, arrow } from "./lib.ts";
 
-export function serviceNotes(locale: Locale, links = false): string {
+export function serviceNotes(locale: Locale): string {
+  const copy = (fr: string, en: string) => t(locale, fr, en);
+  const notes = [
+    ["listing", "cle", copy("Inastia organise", "We organise"), copy(
+      "Photos pro, annonce sur Airbnb, Booking et Abritel, prix, réservations et clés. Nous répondons aux voyageurs 24 h/24, 7 j/7.",
+      "Professional photos, listings on Airbnb, Booking.com and Abritel, pricing, bookings and keys. We answer guests 24/7.",
+    )],
+    ["guests", "linge", copy("Le voyageur règle", "Guests pay for"), copy(
+      "Le ménage, le linge et les consommables, à part. Les 20 % incluent la coordination et le contrôle des pièces, photos à l’appui.",
+      "Cleaning, linen and supplies, charged separately. The 20% includes coordination and a photographic check of each room.",
+    )],
+    ["home", "dossier", copy("Vous validez", "You approve"), copy(
+      "Les achats et réparations à votre charge. Nous suivons les interventions et les dossiers de dommages auprès des plateformes et des assureurs.",
+      "Purchases and repairs at your expense. We follow up on the work and handle damage claims with the platforms and insurers.",
+    )],
+  ] as const;
+  return `<div class="management-art-copy">${notes.map(([name, icon, title, body]) =>
+    `<div data-management-copy="${name}">${ornament(icon, "72px")}<h3>${title}</h3><p>${body}</p></div>`,
+  ).join("")}</div>`;
+}
+
+function linkedNotes(locale: Locale): string {
   return `<div class="management-art-copy">
-      <div data-management-copy="listing">${ornament("photo", "72px")}<h3>${t(locale, "Des photos à l’annonce", "From photos to listing")}</h3><p>${t(locale, "Nous organisons les photos professionnelles, rédigeons l’annonce et la publions sur Airbnb, Booking et Abritel. Nous ajustons les prix selon la demande.", "We arrange professional photography, write your listing and publish it on Airbnb, Booking.com and Abritel. We adjust prices to demand.")}</p>${links ? `<a class="text-link" href="#section-1">${t(locale,"L’annonce","The listing")}${arrow}</a>` : ""}</div>
-      <div data-management-copy="guests">${ornament("cle", "72px")}<h3>${t(locale, "Des réservations aux clés", "From booking to check-in")}</h3><p>${t(locale, "Nous gérons les réservations, le calendrier, les messages et la remise des clés. Les voyageurs nous joignent 24 h/24, 7 j/7.", "We manage bookings, calendars, messages and keys. Guests can reach us 24/7.")}</p>${links ? `<a class="text-link" href="#section-5">${t(locale,"La remise des clés","Handing over keys")}${arrow}</a>` : ""}</div>
-      <div data-management-copy="home">${ornament("linge", "72px")}<h3>${t(locale, "Veiller sur votre maison", "Looking after your home")}</h3><p>${t(locale, "Nous organisons le ménage, faisons les lits et contrôlons chaque pièce, photos à l’appui. Avec votre accord, nous organisons les réparations. En cas de dégât, nous suivons le dossier auprès des plateformes et des assureurs.", "We arrange cleaning and fresh linen, make the beds and photograph each room as we check it. We arrange repairs with your approval. We follow up on damage claims with platforms and insurers.")}</p>${links ? `<a class="text-link" href="#section-3">${t(locale,"Le ménage et le linge","Cleaning and linen")}${arrow}</a>` : ""}</div>
+      <div data-management-copy="listing">${ornament("photo", "72px")}<h3>${t(locale, "Des photos à l’annonce", "From photos to listing")}</h3><p>${t(locale, "Nous organisons les photos professionnelles, rédigeons l’annonce et la publions sur Airbnb, Booking et Abritel. Nous ajustons les prix selon la demande.", "We arrange professional photography, write your listing and publish it on Airbnb, Booking.com and Abritel. We adjust prices to demand.")}</p><a class="text-link" href="#section-1">${t(locale,"L’annonce","The listing")}${arrow}</a></div>
+      <div data-management-copy="guests">${ornament("cle", "72px")}<h3>${t(locale, "Des réservations aux clés", "From booking to check-in")}</h3><p>${t(locale, "Nous gérons les réservations, le calendrier, les messages et la remise des clés. Les voyageurs nous joignent 24 h/24, 7 j/7.", "We manage bookings, calendars, messages and keys. Guests can reach us 24/7.")}</p><a class="text-link" href="#section-5">${t(locale,"La remise des clés","Handing over keys")}${arrow}</a></div>
+      <div data-management-copy="home">${ornament("linge", "72px")}<h3>${t(locale, "Veiller sur votre maison", "Looking after your home")}</h3><p>${t(locale, "Nous organisons le ménage, faisons les lits et contrôlons chaque pièce, photos à l’appui. Avec votre accord, nous organisons les réparations. En cas de dégât, nous suivons le dossier auprès des plateformes et des assureurs.", "We arrange cleaning and fresh linen, make the beds and photograph each room as we check it. We arrange repairs with your approval. We follow up on damage claims with platforms and insurers.")}</p><a class="text-link" href="#section-3">${t(locale,"Le ménage et le linge","Cleaning and linen")}${arrow}</a></div>
     </div>`;
 }
 
@@ -44,6 +65,6 @@ export function managementArt(locale: Locale): string {
         <g class="management-diagram-motion management-home-check" data-management-motion="home"><circle cx="195" cy="439" r="24" fill="#102e80"/><path d="m183 439 8 8 15-17" stroke="#fffaf3" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></g>
       </g>
     </svg></div></figure>
-    ${serviceNotes(locale, true)}
+    ${linkedNotes(locale)}
   </div></div></section>`;
 }

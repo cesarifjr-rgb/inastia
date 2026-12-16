@@ -53,7 +53,7 @@ export function prepareLetter(form: HTMLFormElement, locale: string): void {
     ? say("Pour une première mise en location, que dois-je préparer pour la visite et les photos professionnelles ?", "For a first rental, what should I prepare for the visit and the professional photos?")
     : say("Comment reprendre mon annonce et assurer les réservations déjà confirmées ?", "How would you take over my listing and look after my confirmed bookings?");
   let calculation = "";
-  if (draft.receipt || draft.includePlan) remember({ receipt:false, includePlan:false });
+  if (draft.receipt || draft.includePlan) remember({ receipt:false, sharePrice:false, includePlan:false });
   if (intent.value === "gestion" && !message.value) {
     if (draft.receipt && Array.isArray(draft.price)) {
       const [gross, rate] = draft.price.map(Number);
@@ -76,7 +76,11 @@ export function prepareLetter(form: HTMLFormElement, locale: string): void {
     sample.hidden = !idea || intent.value !== "gestion" || !included && (conflict || (message.value + "\n" + idea).length > message.maxLength);
     find("span", sample)!.textContent = included ? say("Retirer la suggestion", "Remove suggestion") : addLabel;
     sample.classList.toggle("added", included);
-    remove.hidden = !has(calculation);
+    const attached = has(calculation);
+    remove.hidden = !calculation || intent.value !== "gestion" ||
+      !attached && (message.value + "\n" + calculation).length > message.maxLength;
+    remove.textContent = attached ? say("Retirer le calcul", "Remove calculation")
+      : say("Réinsérer le calcul", "Add calculation back");
   }
   function fit(): void {
     message.style.height = "";
@@ -109,6 +113,7 @@ export function prepareLetter(form: HTMLFormElement, locale: string): void {
   });
   form.addEventListener("reset", () => {
     forgetVisit();
+    calculation = "";
     message.style.height = "";
     sample.hidden = remove.hidden = suggestion.hidden = true;
     find<HTMLDetailsElement>(".offers", form)!.open = false;

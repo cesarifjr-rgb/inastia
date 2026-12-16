@@ -9,34 +9,7 @@ export function initMotion(): void {
   const fold = canTurn && find(".binding");
   let paused = reduced.matches || visit().paused === true;
   let cleanup: (() => void) | undefined;
-  const illustration = find<HTMLElement>(
-    "[data-hospitality-scene]",
-  );
-  let illustrationVisible = false;
   let suspended = false;
-  function updateIllustration(): void {
-    if (illustration) {
-      illustration.dataset.illustrationActive = String(
-        illustrationVisible && !document.hidden && !suspended,
-      );
-    }
-  }
-  const illustrationObserver = illustration
-    ? new IntersectionObserver(
-        (entries) => {
-          const entry = entries[0];
-          illustrationVisible = !!entry?.isIntersecting && entry.intersectionRatio > 0;
-          updateIllustration();
-        },
-        { threshold: 0.001 },
-      )
-    : undefined;
-  if (illustration) {
-    updateIllustration();
-    illustrationObserver?.observe(illustration);
-    document.addEventListener("visibilitychange", updateIllustration);
-  }
-
   const reveal = (element: Element): void => element.classList.add("is-visible");
   function update(): void {
     cleanup?.();
@@ -109,20 +82,14 @@ export function initMotion(): void {
     update();
   });
   update();
-  window.addEventListener("pagehide", (event) => {
+  window.addEventListener("pagehide", () => {
     suspended = true;
-    updateIllustration();
-    if (!event.persisted) {
-      illustrationObserver?.disconnect();
-      document.removeEventListener("visibilitychange", updateIllustration);
-    }
     cleanup?.();
     cleanup = undefined;
   });
   window.addEventListener("pageshow", (event) => {
     if (event.persisted) {
       suspended = false;
-      updateIllustration();
       update();
     }
   });

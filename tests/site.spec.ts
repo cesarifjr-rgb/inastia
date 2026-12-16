@@ -11,9 +11,9 @@ const screenshotDirectory = ".codex-work/screenshots";
 mkdirSync(screenshotDirectory, { recursive: true });
 
 async function loadImages(page: Page): Promise<void> {
-  // Hidden navigation or service illustrations cannot be scrolled into view. Trigger those
+  // Hidden navigation, service, night and report illustrations cannot be scrolled into view. Trigger those
   // lazy requests explicitly and verify every result alongside the page art.
-  await page.locator(".site-header .ornament img, .management-art-copy .ornament img").evaluateAll(images => {
+  await page.locator(".site-header .ornament img, .management-art-copy .ornament img, .volume img, #owner-report img").evaluateAll(images => {
     for (const image of images) (image as HTMLImageElement).loading = "eager";
   });
   for (const image of await page.locator("img").all()) {

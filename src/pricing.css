@@ -3,26 +3,13 @@
   --ink: var(--ultramarine);
   --sea:#9b2817;
   --muted: #263e61;
-  padding: clamp(62px,6.6vw,108px) 0;
+  padding: clamp(32px,5vw,86px) 0;
   background: linear-gradient(#d1842521 1px,transparent 1px) 0 1px/100% 32px,#ffe29c;
   color:var(--ink);
   scroll-margin-top:-17px;
 }
 .pricing-top { display:grid; grid-template-columns: .98fr 1.06fr; align-items:center; gap: clamp(36px,6vw,91px); }
-.pricing-rate {
-  display:flex;
-  align-items:flex-start;
-  gap:.067em;
-  margin:0 0 0 -.04em;
-  font: 475 clamp(119px,15.4vw,244px)/.86 var(--display);
-  letter-spacing:-.065em;
-}
-.pricing-rate-unit { margin-top:.038em; font:italic .45em/1 var(--display); color:var(--sea); }
-.pricing-rate-unit small { display:block; margin-top:.45em; font:585 clamp(16px,1.55vw,26px)/1.3 var(--sans); letter-spacing:.026em; }
-.pricing-tagline { margin:29px 0 18px; font:420 clamp(30px,3.43vw,54px)/1.05 var(--display); letter-spacing:-.036em; }
 .pricing-basis { max-width:44ch; font-size:clamp(17px,1.28vw,21px); line-height:1.48; font-weight:610; text-wrap:pretty; }
-.pricing-copy > p + p { max-width:45ch; margin:16px 0 0; text-wrap:pretty; }
-.pricing-copy .text-link { margin-top:20px; color:inherit; }
 .pricing-calculator { container-type:inline-size; scroll-margin-top:24px; min-width:0; background:var(--surface); position:relative; box-shadow: 6px 16px 31px -12px #753A0042; }
 .pricing-calculator::before,.pricing-calculator::after {
   content:"";
@@ -33,46 +20,34 @@
 }
 .pricing-calculator::after { inset:auto 0 -7px; rotate:180deg; }
 .pricing-calculator-body { padding:clamp(25px,3vw,46px); }
-.pricing-calculator h3 { display:flex; gap:20px; font-size:clamp(27px,2.45vw,39px); align-items:center; padding:0 0 22px; border-bottom:3px double currentColor; margin-bottom:20px; }
+.pricing-calculator h3 { display:flex; gap:12px; font-size:clamp(24px,2.39vw,39px); align-items:center; padding:0 0 14px; border-bottom:3px double currentColor; margin-bottom:14px; }
 .pricing-calculator .plate { flex:none; width:clamp(35px,3vw,52px); color:#b3311b; }
-.pricing-input-row { display:grid; grid-template-columns:minmax(0,1fr) 178px; align-items:center; gap:18px; margin-top:14px; font-weight:570; line-height:1.35; }
+.pricing-input-row { display:grid; grid-template-columns:minmax(0,1fr) 178px; align-items:center; gap:18px; margin-top:9px; font-weight:570; line-height:1.35; }
 .pricing-input { display:flex; align-items:center; gap:8px; }
-.pricing-input input { width:100%; min-width:0; min-height:45px; padding:8px; border:1px solid #597396; border-radius:3px; color:var(--ink); background:#f4f8ff; font:550 18px var(--sans); font-variant-numeric:tabular-nums; text-align:right; }
+.pricing-input input { width:100%; min-width:0; min-height:45px; padding:8px; border:1px solid #597396; border-radius:3px; color:var(--ink); background:#f4f8ff; appearance:textfield; font:550 17px var(--sans); font-variant-numeric:tabular-nums; text-align:right; }
 .pricing-input input:disabled { opacity:1; }
+.pricing-input input::-webkit-inner-spin-button { appearance:none; }
 .pricing-input input:focus-visible { outline:2px solid var(--ink); outline-offset:2px; }
 .pricing-input input[aria-invalid=true] { border-color:var(--sea); }
-.pricing-input-note,.pricing-example-note { margin:14px 0 21px; color:var(--muted); font-size:14px; line-height:1.52; }
-.pricing-results dl { margin:0; }
-.pricing-results dl > div { display:flex; justify-content:space-between; align-items:baseline; gap:18px; padding:14px 0; border-top:1px dashed #6c7892; line-height:1.4; }
+.pricing-input-note,.pricing-example-note { margin:10px 0 15px; color:var(--muted); font-size:14px; line-height:1.4; }
+.pricing-results dl { margin:15px 0 0; }
+.pricing-results dl > div { display:flex; justify-content:space-between; align-items:baseline; gap:13px; padding:11px 0; border-top:1px dashed #6c7892; line-height:1.4; }
 .pricing-results dd { margin:0; min-width:0; overflow-wrap:anywhere; text-align:right; font:530 18px/1.25 var(--sans); font-variant-numeric:tabular-nums; }
 .pricing-results .pricing-balance { border-block: 1px solid; color:var(--sea); font-weight:620; align-items:center; flex-wrap:wrap; gap:6px; }
 .pricing-balance dd { font:480 clamp(25px,2.54vw,40px)/1.2 var(--display); margin-left:auto; letter-spacing:-.024em; }
 .pricing-calculator .button { background:var(--ink); color:white; width:100%; min-height:50px; padding:12px 15px; font-size:15px; }
 .pricing-calculator .button:hover { background:var(--sea); }
 .pricing-error { margin-top:12px; color:#a73518; font-size:15px; font-weight:600; }
-.pricing-detail { margin-top: 95px; scroll-margin-top: calc(var(--header) + 30px); }
-.pricing-detail-heading { max-width: 750px; margin-bottom: 45px; }
-.pricing-detail-heading h3 { margin: 12px 0 20px; font: 400 clamp(32px, 4vw, 52px)/1.12 var(--display); letter-spacing: -.025em; }
-.pricing-detail-heading > p:last-child { max-width: 640px; font-size: 16px; }
-.pricing-columns { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 44px 7%; align-items: stretch; }
-.pricing-card { padding-top: 26px; border-top: 1px solid currentColor; }
-.pricing-card h4 { font: 400 clamp(26px,2.2vw,36px)/1.14 var(--display); margin: 0 0 18px; letter-spacing: -.025em; }
-.pricing-card > p { margin-bottom: 18px; }
-.pricing-card > p:last-child { margin: 18px 0 0; font-size: 15px; line-height: 1.65; color: var(--muted); }
-.pricing-card ul { display: grid; gap: 10px; margin: 0; padding: 0 0 0 18px; }
-.pricing-card li { padding-left: 5px; }
-.pricing-card li::marker { color: var(--sea); }
 .pricing-fold { margin-top: 46px; border-block: 1px solid currentColor; }
 .pricing-fold.terms { margin-top:0; border-top:0; }
-.terms p { max-width:67ch; }
-.terms a { margin-top:14px; }
+.pricing-fold p { max-width:64ch; line-height:1.46; margin:0 0 15px; }
 .pricing-fold summary {
   display: flex;
   list-style: none;
   align-items: center;
   justify-content: space-between;
   gap: 24px;
-  padding-block: 23px;
+  padding-block: 15px;
   cursor: pointer;
   font: 400 clamp(23px,2.2vw,34px)/1.17 var(--display);
   letter-spacing: -.028em;
@@ -93,50 +68,53 @@
 .pricing-fold[open] summary span { rotate: 45deg; }
 .pricing-fold summary:is(:hover,:focus-visible) span { color: var(--surface); background: var(--sea); }
 .pricing-fold[open] { padding-bottom: 38px; }
-.pricing-fold .pricing-detail-heading { margin-top: 30px; }
-.pricing-fold .pricing-detail-heading > :is(.eyebrow,h3) { display: none; }
 @media (max-width: 999px) {
   .pricing-top { gap:28px; }
-  .pricing-calculator-body { padding:24px 20px; }
+  .pricing-calculator-body { padding:20px; }
   .pricing-input-row { grid-template-columns: minmax(0,1fr) 172px; gap:10px; }
-  .pricing-columns { gap:32px 26px; }
   .pricing-results dl > div { font-size:15px; }
   .pricing-results dd { font-size:16px; }
   .pricing-balance dd { font-size:28px; }
 }
 @media (max-width: 760px) {
-  .pricing-section { padding-block:44px; }
-  .pricing-top { grid-template-columns:minmax(0,1fr); gap:36px; }
-  .pricing-rate { font-size:clamp(102px,30vw,162px); }
-  .pricing-tagline { margin:17px 0 15px; font-size:clamp(29px,7.7vw,38px); }
-  .pricing-copy > p:last-of-type { margin:14px 0 0; }
-  .pricing-calculator h3 { font-size:26px; gap:12px; padding-bottom:16px; }
+  .pricing-section { padding-block:30px; }
+  .pricing-top { grid-template-columns:minmax(0,1fr); gap:24px; }
+  .pricing-calculator h3 { font-size:clamp(20px,6.2vw,26px); }
   .pricing-input-row { font-size:15px; }
-  .pricing-fold { margin-top:32px; }
-  .pricing-fold summary { font-size:21px; padding-block:15px; }
-  .pricing-columns { grid-template-columns:1fr; }
-  .pricing-detail { margin-top:60px; }
-  .pricing-detail-heading { margin-bottom:30px; }
-  .pricing-fold .pricing-detail-heading { margin:12px 0 22px; }
+  .pricing-fold { margin-top:28px; }
+  .pricing-fold summary { font-size:21px; padding-block:10px; }
   .pricing-results dt { max-width:58%; }
-  .pricing-results .pricing-balance dt { max-width:none; }
+  .pricing-results .pricing-balance dt { max-width:54%; }
   .pricing-results dl > div { gap:8px; }
 }
 @media(max-width:379px) {
-  .pricing-calculator-body { padding:22px 15px; }
+  .pricing-calculator-body { padding:16px 14px; }
+  .pricing-top { gap:19px; }
+  .pricing-results dl > div { padding-block:8px; }
   .pricing-calculator .button { font-size:14px; padding:12px; }
 }
 
-@container (width < 373px) {
-  .pricing-input-row { grid-template-columns: 1fr; gap:5px; }
-  .pricing-input input { text-align:left; }
+@container (width < 355px) {
+  .pricing-input-row { grid-template-columns: minmax(0,1fr) 146px; gap:4px; }
+  .pricing-input input { font-size:16px; }
+  .pricing-results .pricing-balance dt { max-width:50%; }
+  .pricing-results .pricing-balance dd { font-size:24px; }
+  .pricing-input { gap:4px; }
   .pricing-results dl > div { flex-wrap:wrap; gap:4px; }
   .pricing-results dd { margin-left:auto; }
 }
-.pricing-copy p.start-fees { margin-top:1.35em; font-size:16px; }
 .no-storage { margin-bottom:18px; font-size:15px; }
-.start-fees strong,.share-receipt small { display:block; }
-.share-receipt:not([hidden]) { display:flex; gap:11px; margin:0 0 1.15rem; line-height:1.35; font-size:15px; font-weight:620; cursor:pointer; }
+.share-receipt small { display:block; }
+.share-receipt:not([hidden]) { display:flex; gap:9px; align-items:center; margin:14px 0; line-height:1.35; font-size:15px; font-weight:620; cursor:pointer; }
 .share-receipt small { font-size:14px; color:var(--muted); font-weight:425; margin-top:.3em; }
 .share-receipt input { margin:2px 0; width:19px; height:19px; flex:none; accent-color:var(--ink); }
 @media print { .share-receipt:not([hidden]) { display:none } }
+
+.dispatch-icon { margin-left:auto; height:auto; flex:none; width:clamp(50px,14cqi,84px); }
+.mail-back,.mail-lid { transform-origin:59px 51px; }
+.mail-lid,:checked ~ svg .mail-back { transform:scaleY(0); }
+:checked ~ svg .mail-page { transform:translateY(45px) scaleY(.71); }
+:checked ~ svg .mail-lid { transform:scaleY(1); }
+[data-motion=running] .dispatch-icon g { transition:transform .35s ease-in-out; }
+[data-motion=running] .mail-back { transition:transform .19s linear .31s; }
+[data-motion=running] :checked ~ svg .mail-lid,[data-motion=running] .share-receipt input:not(:checked) ~ svg .mail-page { transition-delay:.49s; }

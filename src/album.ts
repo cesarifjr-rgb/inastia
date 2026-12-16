@@ -1,39 +1,34 @@
 import type { Locale } from "./content/pages.ts";
-import { plan } from "./start.ts";
-import { example } from "./example.ts";
+import { choose, plan } from "./start.ts";
+import { breakdown, incident, report } from "./statement.ts";
 import { filmTitle, runningTime } from "./film.ts";
 import { arrow, contactPath, path, t } from "./lib.ts";
 
-// The same fictional home passes through five scenes. None of this is a guest review.
+// The same fictional home passes through six scenes. None of this is a guest review.
 export function album(locale: Locale): string {
   const text = (fr: string, en: string) => t(locale, fr, en);
-  const bill = example(locale);
-  const statement = `<dl class="statement">
-    <div><dt>${text("Nuitées · exemple", "Rent · example")}</dt><dd>${bill.nights}</dd></div>
-    <div><dt>${text("Plateforme · ici", "Platform · e.g.")} ${bill.rate}</dt><dd>− ${bill.platform}</dd></div>
-    <div><dt>Inastia · ${text("20 % TTC", "20% incl. VAT")}</dt><dd>− ${bill.fee}</dd></div>
-    <div><dt>${text("Avant autres charges", "Before other costs")}</dt><dd>${bill.balance}</dd></div>
-  </dl>`;
   const pages = [
     {
       prop: "pen",
-      tab: text("Contrat", "Contract"),
-      title: text("Vous signez <em>le contrat.</em>", "You sign <em>the agreement.</em>"),
+      tab: text("Devis", "Quote"),
+      title: text("Du devis <em>aux clés.</em>", "From quote <em>to keys.</em>"),
       story: `<p>${text(
-        "Après la visite, vous recevez un devis. Le contrat précise nos missions, les frais et la date de démarrage. Vous nous confiez les clés et vos consignes.",
-        "We visit your home and send you a quote. The agreement sets out our tasks, the costs and the start date. You give us the keys and your instructions.",
-      )}</p><p>${text(
-        "Nos honoraires s’élèvent à <strong>20 % TTC des nuitées</strong>, avant les frais de plateforme.",
-        "Our fee is <strong>20% of the rent, including VAT</strong>, calculated before platform fees.",
-      )}</p>${statement}`,
-      extra: `<a class="recalculate" href="#calcul">${text("Calculer avec mes chiffres", "Use my own figures")}</a>`,
-      turn: text("Préparer l’annonce", "Preparing the listing"),
+        "Après la visite, vous recevez un devis. S’il vous convient, vous signez le contrat.",
+        "After our visit, you get a quote. You only sign if it suits you.",
+      )}</p>${breakdown(locale)}`,
+      extra: `<a class="recalculate" href="#calcul">${text("Faire mon calcul", "Use my figures")}</a>`,
+      note: `<details class="agreement"><summary>${text("Les frais et la remise des clés", "Fees and key handover")}</summary>
+        <p>${text(
+          "Nos 20 % TTC se calculent sur les nuitées avant les frais de plateforme. Le contrat fixe nos missions, les frais et la date de début. Vous nous remettez les clés et vos consignes.",
+          "Our 20% fee includes VAT and is based on rent before platform fees. The agreement sets out our tasks, costs and start date. You give us your keys and instructions.",
+        )}</p><button class="print-ink" type="button" id="sign-example" hidden>${text("Rejouer la signature", "Replay the signing")}</button></details>`,
+      turn: text("L’annonce", "The listing"),
       alt: text("Sur la terrasse, le propriétaire signe le contrat de gestion en compagnie de la concierge. Une clé au ruban rouge est posée entre les deux cafés.", "On the terrace, the owner signs the management agreement with the concierge. A key on a red ribbon lies between their coffees."),
     },
     {
       prop: "coffee",
       tab: text("Annonce", "Listing"),
-      title: text("De l’annonce <em>à la réservation.</em>", "Taking <em>bookings.</em>"),
+      title: text("Votre annonce <em>prend vie.</em>", "Your listing <em>goes live.</em>"),
       story: plan(locale) + `<p>${text(
         "Nous diffusons votre annonce sur Airbnb, Booking et Abritel. Nous ajustons les prix à la demande, répondons aux voyageurs et gérons les réservations.",
         "We list your home on Airbnb, Booking.com and Abritel. We adjust rates to demand, answer enquiries and manage bookings.",
@@ -43,56 +38,70 @@ export function album(locale: Locale): string {
     },
     {
       prop: "lemon",
-      tab: text("Ménage", "Cleaning"),
-      title: text("Quatre voyageurs, <em>deux lits doubles.</em>", "Four guests, <em>two double beds.</em>"),
-      story: `<p>${text(
-        "La réservation est confirmée. Nous organisons le ménage, faisons les lits et préparons quatre jeux de serviettes. Nous vérifions les consommables et contrôlons chaque pièce, photos à l’appui.",
-        "The booking is confirmed. We arrange the clean, make up the beds and lay out four sets of towels. We check supplies and inspect each room, taking photos as we go.",
-      )}</p><p>${text(
-        "<strong>Qui paie ?</strong> Les 20 % couvrent l’organisation et les contrôles. Le voyageur règle le ménage, le linge et les consommables à part, selon le devis.",
-        "<strong>Who pays?</strong> The 20% fee covers coordination and checks. Guests pay for cleaning, linen and supplies separately, as quoted.",
+      tab: text("Linge", "Linen"),
+      title: text("On prépare <em>combien de lits ?</em>", "How many <em>beds?</em>"),
+      story: choose("guests", text("Voyageurs dans cet exemple", "Guests in this example"), [
+        ["four", text("4 voyageurs", "4 guests")], ["two", text("2 voyageurs", "2 guests")],
+      ]) + `<p id="guests-answer" role="status" aria-atomic="true">
+        <span>${text("Nous faisons les deux lits doubles et préparons quatre jeux de serviettes.", "We make up both double beds and set out four sets of towels.")}</span>
+        <span>${text("Pour ce couple, un lit double et deux jeux de serviettes suffisent.", "For this couple we prepare one double bed and two sets of towels.")}</span>
+        ${text("Après le ménage, nous vérifions chaque pièce, photos à l’appui.", "After cleaning, we check and photograph each room.")}
+      </p><p>${text(
+        "Les 20 % couvrent l’organisation et les contrôles. Le voyageur règle le ménage, le linge et les consommables à part, selon le devis.",
+        "The 20% fee covers coordination and checks. Guests pay for cleaning, linen and supplies separately, as quoted.",
       )}</p>`,
       turn: text("Accueillir les voyageurs", "Welcoming guests"),
       alt: text("Une femme passe un chiffon rouge sur la vitre de la chambre. Son autre main prend appui sur le rebord de la fenêtre.", "A woman wipes the bedroom window with a red cloth, resting her other hand on the sill."),
     },
     {
       prop: "ring",
-      tab: text("Accueil", "Check-in"),
-      title: text("« On arrive tard, <em>et les clés ? »</em>", "“We’re running late. <em>What about the keys?”</em>"),
-      story: `<p>${text(
-        "Le ferry a du retard. Nous guidons la famille jusqu’à la maison, adaptons la remise des clés à son heure d’arrivée et lui expliquons le fonctionnement des équipements.",
-        "The ferry is late. We give the family directions, rearrange the key handover around their arrival and show them how everything works.",
-      )}</p><p>${text(
-        "Pendant le séjour, les voyageurs appellent directement notre équipe à Travo. <strong>Nous leur répondons 24 h/24, 7 j/7.</strong>",
-        "During their stay, guests call our team in Travo directly. <strong>We answer their calls 24/7.</strong>",
+      tab: text("Clés", "Keys"),
+      title: text("Le ferry <em>accoste.</em>", "The ferry <em>docks.</em>"),
+      story: choose("ferry", text("Heure d’arrivée du ferry", "Ferry arrival"), [
+        ["early", text("En avance", "Early")], ["late", text("En retard", "Late")],
+      ]) + `<p id="ferry-answer" role="status" aria-atomic="true">
+        <span>${text("La famille voudrait déposer ses valises. Nous vérifions si la maison est prête avant de lui remettre les clés.", "The family wants to drop off their bags. We check that the house is ready before handing over the keys.")}</span>
+        <span>${text("La famille accoste de nuit. Nous décalons la remise des clés et guidons les voyageurs du port à la maison.", "The family arrives after dark. We rearrange the key handover and guide them from the port to the house.")}</span>
+      </p><p>${text(
+        "Nous expliquons les équipements. Pendant le séjour, notre équipe à Travo répond aux voyageurs <strong>24 h/24, 7 j/7.</strong>",
+        "We show guests how everything works. During their stay, our team in Travo answers their calls <strong>24/7.</strong>",
       )}</p>`,
       turn: text("Et en cas de panne ?", "What if something breaks?"),
       alt: text("La concierge dépose la clé dans la paume de la voyageuse. Les doigts se referment sur la clé au ruban rouge.", "The concierge places the key in the guest’s palm. The guest closes her fingers around it, leaving the red ribbon hanging free."),
     },
     {
       prop: "tools",
-      tab: text("Panne", "Repairs"),
-      title: text("Une fuite <em>dans la cuisine.</em>", "A leak <em>in the kitchen.</em>"),
+      tab: text("Panne", "Leak"),
+      title: text("Le robinet fuit. <em>Qui décide ?</em>", "A leaking tap. <em>Who decides?</em>"),
       story: `<p>${text(
-        "Les voyageurs nous signalent que le robinet fuit. Nous évaluons le problème et vous indiquons le coût prévu. <strong>Avec votre accord</strong>, nous faisons venir un plombier au plus vite. Nous procédons de même avec un électricien en cas de panne de courant.",
-        "The guests call us about a leaking tap. We assess the problem and tell you the likely cost. <strong>With your approval</strong>, we arrange for a plumber to come as soon as possible. We follow the same steps with an electrician for a power failure.",
-      )}</p><p>${text(
-        "Nous organisons l’accès, suivons la réparation et vous tenons au courant. Au départ, nous récupérons les clés et vérifions la maison.",
-        "We arrange access, follow up on the repair and keep you informed. At check-out, we collect the keys and inspect the house.",
-      )}</p>`,
+        "Nous évaluons la panne et vous indiquons le coût prévu. <strong>Avec votre accord</strong>, nous organisons au plus vite le passage du plombier, ou d’un électricien en cas de panne électrique. Nous suivons la réparation.",
+        "We assess the fault and tell you the expected cost. <strong>With your approval</strong>, we arrange the earliest possible visit from a plumber, or an electrician for a power cut. We follow up on the repair.",
+      )}</p>${incident(locale)}`,
+      turn: text("Voir le bilan", "See the statement"),
       alt: text("Un plombier resserre le raccord du robinet en laiton avec une clé à molette, puis vérifie que l’eau ne goutte plus.", "A plumber tightens the fitting on the brass tap with an adjustable wrench, then checks that the dripping has stopped."),
+    },
+    {
+      prop: "ribbon",
+      tab: text("Bilan", "Total"),
+      title: text("Le mois <em>en clair.</em>", "Your month <em>in full.</em>"),
+      story: `<p>${text(
+        "Nous reprenons les clés et vérifions la maison. La facture du mois distingue nos honoraires des frais convenus.",
+        "We collect the keys and check the house. Our monthly invoice lists fees and agreed costs separately.",
+      )}</p>${breakdown(locale, true)}`,
+      extra: `<button type="button" class="print-ink" id="see-report" aria-haspopup="dialog" hidden>${text("Déplier le relevé", "Open statement")}</button>`,
+      alt: text("De retour sur la terrasse, le propriétaire lit son relevé, abaisse la feuille puis regarde la baie au soleil couchant. La clé au ruban rouge est de nouveau chez lui.", "Back on the terrace, the owner reads his statement. He lowers the page and looks out over the bay at sunset. The key on its red ribbon is home again."),
     },
   ];
   return `<section class="album" id="histoire" data-album="/src/album-client.ts" aria-labelledby="story-title">
     <fieldset><legend class="sr-only">${text("Choisir une page du récit illustré", "Choose a page of the illustrated story")}</legend>
-      <div class="story-heading"><h2 id="story-title">${text("Du contrat au séjour.", "From contract to stay.")}</h2>
-      <a class="book-spine" href="${path(locale, "about")}#film">
+      <div class="story-heading"><h2 id="story-title">${text("Le livre des clés.", "The book of keys.")}</h2>
+      <a class="book-spine" data-cinema="/src/cinema-client.ts" href="${path(locale, "about")}#film">
         <b class="sr-only">${filmTitle(locale)}</b>
         <svg aria-hidden="true" class="motion-icon" viewBox="0 0 40 40"><path d="M16 12v16l13-8z" fill="currentColor"/></svg>
         ${t(locale, "Le film", "Film")} <small>${runningTime}</small>
       </a>
       </div>
-      ${pages.map(({ tab, title, story, extra, alt, prop, turn }, index) => {
+      ${pages.map(({ tab, title, story, extra, alt, prop, turn, note }, index) => {
         const n = index + 1;
         const name = `histoire-0${n}`;
         const srcset = (format: string) => `/images/${name}-720.${format} 720w, /images/${name}-1280.${format} 1280w`;
@@ -113,7 +122,7 @@ export function album(locale: Locale): string {
               <video aria-hidden="true" width="1280" height="960" muted playsinline preload="none" tabindex="-1" disablepictureinpicture disableremoteplayback>
                 <source media="(max-width: 760px)" src="/films/${name}-mobile-av1.mp4" type='video/mp4; codecs="av01.0.05M.08"'>
                 <source media="(max-width: 760px)" src="/films/${name}-mobile.mp4" type="video/mp4">
-                <source src="/films/${name}-av1.mp4" type='video/mp4; codecs="av01.0.08M.08"'>
+                <source src="/films/${name}-av1.mp4" type='video/mp4; codecs="av01.0.${n === 6 ? "09" : "08"}M.08"'>
                 <source src="/films/${name}.mp4" type="video/mp4">
               </video>
             </figure>
@@ -126,11 +135,12 @@ export function album(locale: Locale): string {
             <div class="turn-links">${extra ?? ""}
             ${next
               ? `<label class="text-link" for="page-${n+1}" aria-hidden="true">${turn}${arrow}</label>`
-              : `<a class="text-link" href="${contactPath(locale, "gestion")}">${text("Parlons de votre logement", "Let’s talk about your property")}${arrow}</a>`}</div>
+              : `<a class="text-link" href="${contactPath(locale, "gestion")}">${text("Parlons de votre logement", "Let’s talk about your property")}${arrow}</a>`}</div>${note ?? ""}
           </div>
           <span class="prop ${prop}" aria-hidden="true"></span>
         </article>`;
       }).join("")}
     </fieldset>
+    ${report(locale)}
   </section>`;
 }

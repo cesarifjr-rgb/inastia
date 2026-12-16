@@ -33,6 +33,7 @@ export function header(locale: Locale, slug: string): string {
       ? `<button id="motion-toggle" class="header-motion" type="button" aria-pressed="false" aria-label="${t(locale, "Mettre les animations en pause", "Pause animations")}" data-pause="${t(locale, "Mettre les animations en pause", "Pause animations")}" data-play="${t(locale, "Reprendre les animations", "Resume animations")}">${motionIcon}<span class="motion-label">${t(locale, "Animations", "Motion")}</span></button>`
       : "";
   return `<a class="skip-link" href="#main">${t(locale, "Aller au contenu", "Skip to content")}</a>
+  ${measurementConsent(locale)}
   <header class="site-header"><div class="header-inner">
     <a class="wordmark" href="${path(locale)}" aria-label="${slug ? "Inastia" : t(locale, "Inastia · Conciergerie familiale en Corse", "Inastia · Family-run property care in Corsica")}">${bookplate}<span>${slug ? lettering : t(locale, "Conciergerie familiale en Corse", "Family-run property care in Corsica")}</span></a>
     <nav class="desktop-nav" aria-label="${t(locale, "Navigation principale", "Main navigation")}">
@@ -40,12 +41,12 @@ export function header(locale: Locale, slug: string): string {
         <summary>${t(locale, "Nos services", "Services")}<svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="m3 6 5 5 5-5" stroke="currentColor" stroke-width="1.4"/></svg></summary>
         <div>
           <a href="${path(locale)}#services">${ornament("cle","38px")}${t(locale, "Gestion complète", "Full management")}</a>
-          <a href="${path(locale)}#histoire">${ornament("photo","38px")}${t(locale, "Le livre et le film", "Story and film")}</a>
+          <a href="${path(locale)}#tarifs">${ornament("courrier","38px")}${t(locale, "Honoraires", "Fees")}</a>
           <a href="${path(locale, firstRentalSlug)}">${ornament("reveil","38px")}${t(locale, "Première mise en location", "Your first rental")}</a>
           <a href="${path(locale, intendanceSlug)}" ${care ? 'aria-current="page"' : ""}>${ornament("linge","38px")}${t(locale, "Intendance", "Home care")}</a>
-          <a href="${path(locale, privateConciergeSlug)}" ${privateConcierge ? 'aria-current="page"' : ""}>${ornament("chef","38px")}${t(locale, "Conciergerie privée", "Private concierge")}</a>
           <a href="${path(locale, "audit-gratuit-potentiel-locatif")}" ${audit ? 'aria-current="page"' : ""}>${ornament("dossier","38px")}${t(locale, "Audit gratuit", "Free property review")}</a>
-          <a href="${path(locale)}#tarifs">${ornament("courrier","38px")}${t(locale, "Honoraires", "Fees")}</a>
+          <a href="${path(locale)}#histoire">${ornament("photo","38px")}${t(locale, "Le livre et le film", "Story and film")}</a>
+          <a href="${path(locale, privateConciergeSlug)}" ${privateConcierge ? 'aria-current="page"' : ""}>${ornament("chef","38px")}${t(locale, "Conciergerie privée", "Private concierge")}</a>
         </div>
       </details>
       <a href="${path(locale)}#la-cle">${t(locale, "Les coulisses", "Behind the scenes")}</a>
@@ -59,19 +60,21 @@ export function header(locale: Locale, slug: string): string {
     </div>
   </div>
   <nav id="mobile-menu" class="mobile-menu" aria-label="${t(locale, "Navigation mobile", "Mobile navigation")}" hidden>
-    <span class="eyebrow">${t(locale,"Votre projet","Your plans")}</span>
+    <span class="eyebrow">${t(locale,"Propriétaires","Owners")}</span>
     <a href="${path(locale)}#services">${ornament("cle","38px")}${t(locale, "Gestion complète", "Full management")}</a>
+    <a href="${path(locale)}#tarifs">${ornament("courrier","38px")}${t(locale, "Honoraires", "Fees")}</a>
+    <a class="button" href="${ctaHref}">${cta}${arrow}</a>
     <a href="${path(locale, firstRentalSlug)}">${ornament("reveil","38px")}${t(locale, "Première mise en location", "Your first rental")}</a>
     <a href="${path(locale, intendanceSlug)}" ${slug === intendanceSlug ? 'aria-current="page"' : ""}>${ornament("linge","38px")}${t(locale, "Intendance", "Home care")}</a>
-    <a href="${path(locale, privateConciergeSlug)}" ${privateConcierge ? 'aria-current="page"' : ""}>${ornament("chef","38px")}${t(locale, "Conciergerie privée", "Private concierge")}</a>
     <a href="${path(locale, "audit-gratuit-potentiel-locatif")}">${ornament("dossier","38px")}${t(locale, "Audit gratuit", "Free property review")}</a>
-    <a href="${path(locale)}#tarifs">${ornament("courrier","38px")}${t(locale, "Honoraires", "Fees")}</a>
+    <span class="eyebrow">${t(locale,"Le livre et l’équipe","Book and team")}</span>
     <a href="${path(locale)}#histoire">${ornament("photo","38px")}${t(locale, "Le livre et le film", "Story and film")}</a>
+    <a href="${path(locale, "about")}">${ornament("voile","38px")}${t(locale, "L’esprit Inastia", "About Inastia")}</a>
     <a href="${path(locale)}#la-cle">${ornament("appel","38px")}${t(locale, "Les coulisses", "Behind the scenes")}</a>
     <a href="${path(locale)}#zone">${ornament("boussole","38px")}${t(locale, "Le territoire", "Our region")}</a>
-    <a href="${path(locale, "about")}">${ornament("voile","38px")}${t(locale, "L’esprit Inastia", "About Inastia")}</a>
     <a href="${path(locale, partnersSlug)}" ${partnership ? 'aria-current="page"' : ""}>${ornament("bouquet","38px")}${t(locale, "Partenaires", "Partners")}</a>
-    <a class="button" href="${ctaHref}">${cta}${arrow}</a>
+    <span class="eyebrow">${t(locale,"Voyageurs","Guests")}</span>
+    <a href="${path(locale, privateConciergeSlug)}" ${privateConcierge ? 'aria-current="page"' : ""}>${ornament("chef","38px")}${t(locale, "Conciergerie privée", "Private concierge")}</a>
     <a class="menu-phone" href="tel:+33613812550">+33 6 13 81 25 50</a>
   </nav></header>`;
 }
@@ -88,7 +91,7 @@ export function footer(locale: Locale): string {
     </ul></div>
     <div><h2 class="footer-heading">${t(locale, "Notre territoire", "Our region")}</h2><ul>${zones.map(([name, slug]) => `<li><a href="${path(locale, slug)}">${name}</a></li>`).join("")}</ul></div>
     <div><h2 class="footer-heading">Inastia</h2><ul><li><a href="${path(locale, "about")}">${t(locale, "Notre histoire", "Our story")}</a></li><li><a href="${path(locale, partnersSlug)}">${t(locale, "Devenir partenaire", "Become a partner")}</a></li><li><a href="${path(locale, "contact")}">Contact</a></li><li><a href="${googleProfileUrl}" target="_blank" rel="noopener noreferrer">${t(locale, "Lire les avis Google", "Read our Google reviews")} <span class="sr-only">${t(locale, "(nouvel onglet)", "(new tab)")}</span>${external}</a></li><li><a href="https://g.page/r/CZVJJeGqvKOtEBM/review" target="_blank" rel="noopener noreferrer">${t(locale, "Donner un avis Google", "Leave a Google review")} <span class="sr-only">${t(locale, "(nouvel onglet)", "(new tab)")}</span>${external}</a></li></ul></div>
-  </div><div class="container footer-bottom"><span>© ${new Date().getFullYear()} Inastia</span><nav aria-label="${t(locale, "Informations légales", "Legal information in French")}"><a href="/mentions-legales" lang="fr">${t(locale, "Mentions légales", "Legal notice (FR)")}</a><a href="/privacy" lang="fr">${t(locale, "Confidentialité", "Privacy (FR)")}</a><a href="/cgv" lang="fr">${t(locale, "CGV", "Terms (FR)")}</a><button id="ads-consent-settings" type="button" hidden>${t(locale, "Gérer les cookies", "Cookie settings")}</button></nav><a href="#main">${bookplate}${t(locale, "Retour en haut", "Back to top")} ${upwards}</a></div></footer>${measurementConsent(locale)}`;
+  </div><div class="container footer-bottom"><span>© ${new Date().getFullYear()} Inastia</span><nav aria-label="${t(locale, "Informations légales", "Legal information in French")}"><a href="/mentions-legales" lang="fr">${t(locale, "Mentions légales", "Legal notice (FR)")}</a><a href="/privacy" lang="fr">${t(locale, "Confidentialité", "Privacy (FR)")}</a><a href="/cgv" lang="fr">${t(locale, "CGV", "Terms (FR)")}</a><button id="ads-consent-settings" type="button" hidden>${t(locale, "Gérer les cookies", "Cookie settings")}</button></nav><a href="#main">${bookplate}${t(locale, "Retour en haut", "Back to top")} ${upwards}</a></div></footer>`;
 }
 
 function measurementConsent(locale: Locale): string {
@@ -114,7 +117,10 @@ export function visitSheet(locale: Locale): string {
 export function contactCallout(locale: Locale, intent: "audit" | "gestion" = "gestion", epilogue = false): string {
   const audit = intent === "audit";
   const sizes = "(max-width: 760px) 180vw, (max-width:1440px) 97vw, 1390px";
-  const files = (format: string) => [880,1440,2400].map(w => `/images/dernier-${w}.${format} ${w}w`).join(", ");
+  const files = (format: string, light: string) => [880,1440,2400].map(w => `/images/dernier-${light}${w}.${format} ${w}w`).join(", ");
+  const plate = (light = "") => `<picture><source type="image/avif" srcset="${files("avif", light)}" sizes="${sizes}">
+            <img width="1440" height="576" src="/images/dernier-${light}1440.webp" srcset="${files("webp", light)}" sizes="${sizes}" loading="lazy" decoding="async" alt="">
+          </picture>`;
   return `<section class="contact-callout${epilogue ? " ending" : ""}" id="contact">
     <div class="container callout-inner">
       <div>
@@ -126,7 +132,7 @@ export function contactCallout(locale: Locale, intent: "audit" | "gestion" = "ge
         <p>${audit
           ? t(locale, "Indiquez vos disponibilités. Nous vous rappelons sous 24 h, à un moment qui vous convient, pour un premier échange sur votre projet.", "Let us know when you’re free. We’ll call within 24 hours at a time that suits you for an initial conversation.")
           : epilogue
-            ? t(locale, "Indiquez-nous la commune, le quartier et ce que vous louez. Nous préparons la visite et détaillons les prestations et leurs coûts avant la signature.", "Tell us about your property, the town and the neighbourhood. We’ll plan a visit and go through what’s included and what it costs before you sign.")
+            ? t(locale, "Dites-nous où se trouve votre logement. Avant la visite, faisons le point sur vos projets et vos réservations en cours.", "Tell us where your home is. Before the visit, let’s talk about your plans and any confirmed bookings.")
             : t(locale, "Indiquez sa commune et son quartier. Nous vérifions avec vous les conditions d’accueil et les coûts à prévoir avant toute décision.", "Tell us the town and neighbourhood. We’ll go over how to welcome your guests and what it would cost before you decide.")}</p>
         <a class="button button-cream" href="${contactPath(locale, intent)}">${audit ? t(locale, "Demander mon audit gratuit", "Request my free review") : t(locale, "Parlons de votre logement", "Let’s talk about your property")}${arrow}</a>
         <div class="direct-links">
@@ -137,9 +143,7 @@ export function contactCallout(locale: Locale, intent: "audit" | "gestion" = "ge
       <label class="binding">
         <input id="unfold" type="checkbox"${epilogue ? " checked" : ""} aria-describedby="epilogue">
         <span class="volume" aria-hidden="true">
-          <picture><source type="image/avif" srcset="${files("avif")}" sizes="${sizes}">
-            <img width="1440" height="576" src="/images/dernier-1440.webp" srcset="${files("webp")}" sizes="${sizes}" loading="lazy" decoding="async" alt="">
-          </picture>
+          ${plate()}${epilogue ? plate('soir-') : ''}
           <span class="leaves"></span>
         </span>
         <span class="book-action">
@@ -154,12 +158,12 @@ export function contactCallout(locale: Locale, intent: "audit" | "gestion" = "ge
 
 export function faq(
   locale: Locale,
-  items: { question: string; answer: string; id?: string }[],
+  items: { question: string; answer: string; id?: string; topic?: string; sheet?: boolean; link?: readonly [string, string] }[],
   intent?: "audit" | "gestion" | "intendance",
 ): string {
-  const question = ({ question, answer, id }: typeof items[number]) =>
-    `<details${id ? ` id="${escape(id)}"` : ""}><summary>${escape(locale === "fr" ? question.replace(/ (\?|%)/g, " $1") : question)}<span aria-hidden="true">+</span></summary><div class="faq-answer"><p>${escape(answer)}</p></div></details>`;
+  const question = ({ question, answer, id, topic, sheet, link }: typeof items[number]) =>
+    `${topic ? `<h3 class="eyebrow">${topic}</h3>` : ""}<details${id ? ` id="${escape(id)}"` : ""}><summary>${escape(locale === "fr" ? question.replace(/ (\?|%)/g, " $1") : question)}<span aria-hidden="true">+</span></summary><div class="faq-answer"><p>${escape(answer)}</p>${sheet ? visitSheet(locale) : ""}${link ? `<a class="text-link" href="${link[0]}">${link[1]}${arrow}</a>` : ""}</div></details>`;
   const front = 5;
-  const extra = items.length <= 7 ? "" : `<details class="more-faq"><summary>${t(locale, "Les autres questions", "More questions")}<span aria-hidden="true">+</span></summary>${items.slice(front).map(question).join("")}</details>`;
-  return `<section class="section faq-section" id="faq"><div class="container faq-grid"><div><h2>${t(locale, "Vos questions.", "Your questions.")}</h2><a class="text-link" href="${contactPath(locale, intent)}">${t(locale, "Une autre question ? Échangeons.", "Another question? Let’s talk.")}${arrow}</a><a class="text-link" href="/cgv" lang="fr">${t(locale, "Lire les conditions générales", "Read the terms (French)")}${arrow}</a></div><div class="faq-list">${(extra ? items.slice(0,front) : items).map(question).join("")}${extra}</div></div></section>`;
+  const extra = items.length <= 7 || items[0]?.topic ? "" : `<details class="more-faq"><summary>${t(locale, "Les autres questions", "More questions")}<span aria-hidden="true">+</span></summary>${items.slice(front).map(question).join("")}</details>`;
+  return `<section class="section faq-section" id="faq"><div class="container faq-grid"><div><h2>${t(locale, "Vos questions.", "Your questions.")}</h2><a class="text-link" href="${contactPath(locale, intent)}">${t(locale, "Une autre question ? Échangeons.", "Another question? Let’s talk.")}${arrow}</a><a class="text-link" href="/cgv" lang="fr">${t(locale, "Lire les conditions générales", "Read the terms (French)")}${arrow}</a></div><div class="faq-list${items[0]?.topic ? " subjects" : ""}">${(extra ? items.slice(0,front) : items).map(question).join("")}${extra}</div></div></section>`;
 }

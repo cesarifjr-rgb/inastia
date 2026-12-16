@@ -1,5 +1,3 @@
-import { find } from "./dom.ts";
-
 // Only the moving ink and paper folds are stored as sequences. Keep the
 // static pair on screen until the complete sheet has been decoded.
 const network = (navigator as Navigator & { connection?: { saveData?: boolean; effectiveType?: string } }).connection;
@@ -11,7 +9,8 @@ export const canTurn = !lightData &&
 export async function turnSheet(element: HTMLElement, name: string, accept: () => boolean = () => true): Promise<void> {
   // Wait for the two static faces first. The lazy picture also tells us
   // which encoding the browser can display, with no extra format probe.
-  const still = find<HTMLImageElement>("img", element)!;
+  const still = [...element.querySelectorAll("img")].find(img => img.offsetWidth);
+  if (!still) return;
   try {
     await still.decode();
     if (!accept()) return;

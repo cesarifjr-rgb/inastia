@@ -57,7 +57,7 @@ for (const locale of ["fr", "en"]) {
     await page.locator("#tarifs .button").click();
     await expect(page).toHaveURL(`${base.origin}${prefix}/contact?intent=gestion`);
     await page.locator("#firstName").fill("PrivateName");
-    expect((await events(page)).find(item => item[1] === "form_start")?.[2]).toMatchObject({ service: "gestion", contact_placement: "pricing", origin_page: "home", origin_locale: locale });
+    await expect.poll(async () => (await events(page)).find(item => item[1] === "form_start")?.[2]).toMatchObject({ service: "gestion", contact_placement: "pricing", origin_page: "home", origin_locale: locale });
     await page.locator("#lastName").fill("PrivateSurname");
     await page.locator("#email").fill("private@example.invalid");
     await page.locator("#propertyType").selectOption("Villa");
@@ -92,7 +92,7 @@ test("refusal, unproven referrers and expired origins never attribute a CTA", as
     await page.evaluate(({ k, age }) => sessionStorage.setItem(k, JSON.stringify({ consent: true, version: "journey-2026-09-21-v1", page: "home", placement: "hero", locale: "fr", at: Date.now() - age })), { k: key, age });
     await page.goto("/contact?intent=audit");
     await page.locator("#firstName").fill("PrivateName");
-    expect((await events(page)).find(item => item[1] === "form_start")?.[2]).toMatchObject({ service: "audit", contact_placement: "direct", origin_page: "contact" });
+    await expect.poll(async () => (await events(page)).find(item => item[1] === "form_start")?.[2]).toMatchObject({ service: "audit", contact_placement: "direct", origin_page: "contact" });
     expect(await page.evaluate(k => sessionStorage.getItem(k), key)).toBeNull();
   }
 });
@@ -105,10 +105,43 @@ test("changing the form language preserves the original CTA and expires its stor
   await page.locator('.site-header .language-link').click();
   await expect(page).toHaveURL(`${base.origin}/en/contact?intent=gestion`);
   await page.locator("#firstName").fill("PrivateName");
-  expect((await events(page)).find(item => item[1] === "form_start")?.[2]).toMatchObject({
+  await expect.poll(async () => (await events(page)).find(item => item[1] === "form_start")?.[2]).toMatchObject({
     service: "gestion", origin_page: "home", origin_locale: "fr", contact_placement: "pricing",
   });
   expect((await events(page)).filter(item => item[1] === "contact_click")).toHaveLength(0);
   await page.clock.fastForward(30 * 60 * 1000);
   expect(await page.evaluate(k => sessionStorage.getItem(k), key)).toBeNull();
 });
+
+for (const withdraw of [false,true]) {
+  test(`a quick first edit before measurement is ready ${withdraw ? "is dropped on withdrawal" : "counts only once"}`, async ({page}) => {
+    let release!: () => void;
+    const waiting = new Promise<void>(resolve => { release = resolve; });
+    let requested = false;
+    await page.route("**/assets/form-events-*.js", async route => {
+      requested = true;
+      await waiting;
+      await route.continue();
+    });
+    await page.goto("/contact?intent=gestion");
+    await page.locator("#firstName").fill("BeforeConsent");
+    await consent(page);
+    await expect.poll(() => requested).toBe(true);
+    await page.locator("#firstName").fill("AfterConsent");
+    await page.locator("#lastName").fill("SyntheticSurname");
+    const starts = async () => (await events(page)).filter(item=>item[1] === "form_start");
+    expect(await starts()).toHaveLength(0);
+    if (withdraw) {
+      await page.locator("#ads-consent-settings").click();
+      await page.locator("[data-ads-choice=reject]").click();
+    }
+    const response = page.waitForResponse("**/assets/form-events-*.js");
+    release();
+    await response;
+    await page.waitForLoadState("networkidle");
+    expect(await starts()).toHaveLength(withdraw ? 0 : 1);
+    await page.locator("#email").fill("protected@example.invalid");
+    expect(await starts()).toHaveLength(withdraw ? 0 : 1);
+    expect(JSON.stringify(await events(page))).not.toMatch(/BeforeConsent|AfterConsent|SyntheticSurname|protected@/);
+  });
+}

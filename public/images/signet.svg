@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 90 175">
+  <defs>
+    <linearGradient id="silk" x2="1" y2=".17">
+      <stop stop-color="#851924"/>
+      <stop offset=".18" stop-color="#be231c"/>
+      <stop offset=".57" stop-color="#ed4526"/>
+      <stop offset=".86" stop-color="#cd2a1c"/>
+      <stop offset="1" stop-color="#821e20"/>
+    </linearGradient>
+    <linearGradient id="gold" x2=".75" y2=".75">
+      <stop stop-color="#ffb138"/>
+      <stop offset=".45" stop-color="#fff6b7"/>
+      <stop offset="1" stop-color="#f2b441"/>
+    </linearGradient>
+  </defs>
+  <g transform="rotate(4 46 100)">
+    <path fill="#60121e" d="M15 4Q47 -3 77 4L76 13H10Z"/>
+    <path fill="url(#silk)" d="M20 4H77Q70 59 79 92T79 166L46 141L16 165Q25 123 15 87T20 4"/>
+    <g fill="none" stroke="#ffc656">
+      <path stroke-dasharray="3 2" d="M24 7Q13 51 22 92T23 154L46 135L75 157Q82 124 73 91T71 7"/>
+      <path opacity=".66" d="M28 7Q17 51 26 92T27 147L46 131L72 150Q78 124 69 91T67 7"/>
+    </g>
+    <g fill="none" stroke="url(#gold)" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M45 65Q35 66 35 57Q29 51 36 46C37 34 53 34 54 46Q62 49 55 57Q55 65 45 65ZM45 66L51 95M43 71L50 70M58 86L50 88L51 93L60 92M59 92L58 87"/>
+      <circle cx="45" cy="51" r="5"/>
+    </g>
+    <path fill="url(#gold)" d="M45 14L47 21L54 23L47 25L45 32L43 25L36 23L43 21ZM50 103L53 112L62 114L53 116L50 126L47 116L38 114L47 112Z"/>
+  </g>
+</svg>

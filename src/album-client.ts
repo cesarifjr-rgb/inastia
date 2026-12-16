@@ -1,3 +1,4 @@
+import { readStatement } from "./statement-client.ts";
 import { pen } from "./start-client.ts";
 // Enhance the book, key and reviews together on first approach.
 import { lightData } from "./strips.ts";
@@ -11,17 +12,32 @@ const book = find("#review-pages");
 const controls = find(".review-controls");
 if (book && controls) {
   const [first, second] = book.querySelectorAll<HTMLElement>(".review-card");
-  if (first && second) controls.hidden = false;
-  controls.querySelectorAll("button").forEach((button, index) => {
-    button.onclick = () => {
-      if (!first || !second) return;
-      const stride = second.offsetLeft - first.offsetLeft;
-      const count = book.childElementCount;
-      const current = Math.round(book.scrollLeft / stride);
-      const next = (current + (index ? 1 : -1) + count) % count;
-      book.scrollTo({ left: next * stride });
+  const position = find("[data-review-position]", controls);
+  if (first && second && position) {
+    controls.hidden = false;
+    const count = book.childElementCount;
+    const stride = () => second.offsetLeft - first.offsetLeft;
+    const current = () => Math.max(0, Math.min(count - 1, Math.round(book.scrollLeft / stride())));
+    function reflect() {
+      const rank = String(current() + 1);
+      if (position!.textContent !== rank) position!.textContent = rank;
+    }
+    const step = (delta: number) => {
+      const next = (current() + delta + count) % count;
+      book.scrollTo({ left: next * stride() });
     };
-  });
+    controls.querySelectorAll("button").forEach((button, index) => {
+      button.onclick = () => step(index ? 1 : -1);
+    });
+    book.onkeydown = event => {
+      if (event.target !== book || !controls.offsetWidth ||
+          !["ArrowLeft", "ArrowRight"].includes(event.key)) return;
+      event.preventDefault();
+      step(event.key === "ArrowRight" ? 1 : -1);
+    };
+    book.addEventListener("scroll", reflect, { passive:true });
+    new ResizeObserver(reflect).observe(book);
+  }
 }
 
 const key = find(".key-object");
@@ -30,7 +46,7 @@ if (key) {
   syncKeyArt(key);
 }
 
-pen();
+document.querySelectorAll<HTMLElement>(".start-plan").forEach(pen);
 const root = find("#histoire")!;
 // Warm the other stills only as the reader approaches the illustrations.
 root.removeAttribute("data-album");
@@ -50,13 +66,16 @@ const near = new Set<Element>();
 const paused = new Set<HTMLVideoElement>();
 const requested = new Set<HTMLVideoElement>();
 const screen = find<HTMLDialogElement>("#cinema")!;
+const ledger = find<HTMLDialogElement>("#owner-report")!;
+readStatement(ledger);
+ledger.addEventListener("toggle", sync);
 let away = false;
 let timer: number | undefined;
 function sync(): void { updatePlayback(390); }
 function updatePlayback(delay: number): void {
   clearTimeout(timer);
   const film = films[selected]!;
-  const active = !away && !screen.open && !document.hidden && !document.body.classList.contains("menu-open");
+  const active = !away && !screen.open && !ledger.open && !document.hidden && !document.body.classList.contains("menu-open");
   for (const movie of films) {
     if (!movie.paused && (movie !== film || !active || !near.has(movie))) movie.pause();
   }
@@ -119,6 +138,19 @@ films.forEach((film, i) => {
   // When a paused player resurfaces, WebKit can report zero or the last
   // timeupdate *before* pause. Ignore rounding within half a frame at 60 fps.
   let bookmark = 0;
+  if (film === signing) {
+    const sign = find<HTMLButtonElement>("#sign-example")!;
+    sign.hidden = false;
+    sign.onclick = () => {
+      clearTimeout(timer);
+      bookmark = 0;
+      paused.delete(film);
+      requested.add(film);
+      film.currentTime = 0;
+      film.scrollIntoView({ block:"center", behavior:"instant" });
+      void film.play().catch(label);
+    };
+  }
   film.onseeked = film.ontimeupdate = () => {
     if (film.paused && !film.seeking && film.readyState && film.currentTime + 1/120 < bookmark) {
       film.currentTime = bookmark;
@@ -137,6 +169,7 @@ films.forEach((film, i) => {
   film.onerror = () => {
     if (film === signing) nib.classList.remove("blank");
     film.classList.remove("exposed");
+    if (film === signing) find("#sign-example")!.hidden = true;
     button.hidden = true;
   };
   visible.observe(film);

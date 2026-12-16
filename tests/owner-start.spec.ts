@@ -97,7 +97,7 @@ for (const prefix of ["", "/en"]) {
     const pdf = "/documents/inastia-" + (en ? "first-visit" : "premiere-visite") + ".pdf";
     for (const path of ["/",management,first]) {
       await start(page,prefix + path);
-      if (path === "/") await page.locator("#services summary").click();
+      if (path === "/") await page.locator("#faq-visite summary").click();
       const sheet = page.locator("main a[download]");
       await expect(sheet).toBeVisible();
       await expect(sheet).toHaveAttribute("href",pdf);
@@ -400,9 +400,9 @@ test("the stamp and calculation are individually reversible across a translation
 test("questions on the visit, fees and the first call are close to the corresponding actions",async ({page})=>{
   await start(page,"/#services");
   await page.locator("#page-3").click();
-  await page.locator("#services summary").click();
-  await expect(page.locator("#services a[download]")).toHaveAttribute("href","/documents/inastia-premiere-visite.pdf");
-  await expect(page.locator("#services .faq-answer p")).toContainText("réservations en cours");
+  await page.locator("#faq-visite summary").click();
+  await expect(page.locator("#faq-visite a[download]")).toHaveAttribute("href","/documents/inastia-premiere-visite.pdf");
+  await expect(page.locator("#faq-visite .faq-answer p")).toContainText("réservations en cours");
   await page.locator("#tarifs .terms summary").click();
   await expect(page.locator("#tarifs .terms p")).toContainText("deux mois");
   await expect(page.locator("#tarifs .terms a")).toHaveAttribute("href","/cgv");

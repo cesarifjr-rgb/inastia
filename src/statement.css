@@ -1,0 +1,102 @@
+/* These tools only appear after the interactive spread has been opened. */
+.print-ink {
+  color:#942815;
+  background:none;
+  border:0;
+  min-height:44px;
+  padding:0;
+  text-decoration:underline;
+  text-underline-offset:5px;
+  font:580 16px/1.25 var(--sans);
+  text-align:left;
+}
+.print-ink:hover { color:var(--blue); }
+.estimate { position:relative; z-index:1; }
+.estimate label { font-weight:590; }
+.estimate > div { display:flex; align-items:center; gap:14px; margin-top:5px; flex-wrap:wrap; }
+.estimate input {
+  width:min(48%,153px);
+  min-width:min(100%,124px);
+  border:1px solid #344b72;
+  background:#fffcf2;
+  border-radius:3px;
+  min-height:46px;
+  padding:8px;
+  color:inherit;
+  font:580 16px/1.2 var(--sans);
+  appearance:textfield;
+}
+.estimate input::-webkit-inner-spin-button { appearance:none; }
+.estimate .print-ink { font-size:15px; flex:1; }
+.estimate p { font-size:15px; line-height:1.36; margin:9px 0; }
+.estimate:has([aria-invalid=true]) :is(input,p) { color:#85200e; border-color:currentColor; }
+body:has(.dispatch[open]) { overflow:hidden; }
+.dispatch {
+  width:min(94vw,690px);
+  max-width:none;
+  max-height:91dvh;
+  margin:auto;
+  border:0;
+  padding:0;
+  overscroll-behavior:contain;
+  background:var(--sand);
+  color:var(--ultramarine);
+  box-shadow:0 16px 54px #0514348c;
+}
+.dispatch::backdrop { background:#061b47dc; }
+.dispatch header {
+  position:sticky;
+  top:0;
+  background:inherit;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:5px 8px 5px 6%;
+  border-top:4px solid #ae2815;
+  border-bottom:1px solid var(--line);
+  z-index:2;
+}
+.dispatch header svg { width:130px; height:auto; display:block; }
+.dispatch header button { color:inherit; font-size:30px; background:none; border:none; width:48px; height:48px; }
+.dispatch-body { position:relative; padding:26px 6% 30px; }
+.report-stamp { position:absolute; right:5%; top:0; width:min(9%,52px); }
+.report-stamp::after { content:""; display:block; aspect-ratio:90/175; background:url(/images/signet.svg) center/contain no-repeat; }
+.dispatch-body .eyebrow { font-size:11px; max-width:80%; }
+.dispatch h2 { margin:8px 0 21px; font-size:clamp(31px,6.9vw,48px); line-height:1; width:86%; }
+.dispatch h2 em { color:#a02e18; }
+.dispatch .ledger { font-size:clamp(15px,3.9vw,19px); margin:0; line-height:1.65; }
+.dispatch h3 { font:465 clamp(24px,5vw,31px)/1.1 var(--display); letter-spacing:-.032em; margin:26px 0 13px; }
+.dispatch p { color:var(--ink); font-size:15px; line-height:1.46; margin-top:12px; }
+.report-log { margin:0; }
+.report-log div { display:grid; grid-template-columns:29% 1fr; column-gap:4%; padding:7px 0; border-top:1px solid var(--line); font-size:16px; line-height:1.44; }
+.report-log dt { font-weight:605; }
+.report-log dd { margin:0; color:var(--ink); }
+.postscript { display:flex; align-items:center; column-gap:6%; margin-top:14px; border-top:1px solid var(--line); }
+.postscript img { display:block; width:100%; height:auto; }
+.postscript picture { flex:0 0 32%; rotate:-2deg; border:4px solid var(--surface); box-shadow:1px 3px 8px #4f2a0a30; }
+.postscript p+p { display:none; }
+.dispatch footer { display:flex; gap:8px 18px; margin-top:20px; flex-wrap:wrap; align-items:center; }
+.dispatch a { display:inline-flex; align-items:center; min-height:44px; text-decoration:underline; text-underline-offset:4px; }
+@media(max-width:445px) {
+  .report-log div { display:block; }
+  .dispatch .button { padding-inline:15px; white-space:normal; }
+}
+@media print {
+  html:has(.dispatch[open]),body:has(.dispatch[open]) { background:white; }
+  .postscript { margin-top:8mm; }
+  .postscript picture { flex-basis:45%; rotate:0deg; box-shadow:none; border:none; }
+  .postscript p+p { display:block; color:var(--ultramarine); }
+  .dispatch header { padding-left:5mm; }
+  .dispatch h3 { margin:6mm 0 3mm; }
+  html:has(.dispatch[open]),body:has(.dispatch[open]) { overflow:visible; }
+  body:has(.dispatch[open]) :not(.dispatch,.dispatch *,:has(.dispatch)),.dispatch header button,.dispatch footer { display:none!important; }
+  body:has(.dispatch[open]) :is(main,.album,.dispatch) { background:white; padding:0; margin:0; max-height:none; width:100%; overflow:visible; }
+  .dispatch[open] { display:block; position:static; inset:auto; box-shadow:none; }
+  .dispatch[open]::backdrop { display:none; }
+  .dispatch header { position:static; }
+  .dispatch-body { padding:5mm; }
+  .dispatch h2 { font-size:26pt; }
+  .report-stamp { width:12mm; }
+  .dispatch .ledger,.report-log div { font-size:12pt; }
+  .dispatch p { font-size:10.5pt; }
+}

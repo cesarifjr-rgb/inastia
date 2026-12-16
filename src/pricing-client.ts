@@ -5,32 +5,33 @@ import { find } from "./dom.ts";
 export function initPricing(): void {
   const calculator = find<HTMLElement>("[data-pricing-calculator]");
   if (!calculator) return;
-  const revenue = find<HTMLInputElement>("#pricing-revenue", calculator);
-  const platformRate = find<HTMLInputElement>("#pricing-platform-rate", calculator);
-  const platformFees = find<HTMLElement>("[data-platform-fees]", calculator);
-  const managementFees = find<HTMLElement>("[data-management-fees]", calculator);
-  const balance = find<HTMLElement>("[data-pricing-balance]", calculator);
+  const [revenue, platformRate] = calculator.querySelectorAll<HTMLInputElement>(".pricing-input input");
+  const [platformFees, managementFees, balance] = calculator.querySelectorAll<HTMLElement>(".pricing-results dd");
   const error = find<HTMLElement>("[data-pricing-error]", calculator);
   if (!revenue || !platformRate || !platformFees || !managementFees || !balance || !error) return;
   const trigger = enableSheet();
   const [gross, rate] = calculator.querySelectorAll<HTMLElement>(".print-value");
   const share = find<HTMLInputElement>("#include-receipt", calculator)!;
   const fields = [revenue, platformRate];
-  const saved = visit().price;
+  const incomplete = (f: HTMLInputElement) => !f.value || !f.validity.valid;
+  const { price: saved, sharePrice } = visit();
+  share.checked = !!sharePrice && !!saved;
   if (Array.isArray(saved)) fields.forEach((f, index) => {
     if (typeof saved[index] === "string") f.value = saved[index];
   });
   const locale = calculator.dataset.locale === "en" ? "en-GB" : "fr";
   function update(): boolean {
-    const invalid = fields.find(f => !f.value || !f.validity.valid);
-    fields.forEach(f => f.setAttribute("aria-invalid", String(!f.value || !f.validity.valid)));
+    const invalid = fields.find(incomplete);
+    fields.forEach(f => f.setAttribute("aria-invalid", String(incomplete(f))));
     error!.hidden = !invalid;
     if (trigger) trigger.disabled = !!invalid;
-    share.disabled = !!invalid;
+    // A transient invalid amount must never change the owner's choice.
+    share.disabled = !!invalid && !share.checked;
     if (invalid) {
-      share.checked = false;
       const msg = invalid.dataset[invalid.validity.stepMismatch ? "step" : "limit"];
-      error!.textContent = msg || "";
+      error!.textContent = (msg || "") + (!share.checked ? "" : locale === "fr"
+        ? " Corrigez cette valeur ou décochez la reprise du calcul."
+        : " Correct this value or untick the option to include the calculation.");
       invalid.closest(".pricing-input-row")!.after(error!);
       platformFees!.textContent = managementFees!.textContent = balance!.textContent = "—";
       if (gross && rate) gross.textContent = rate.textContent = "—";
@@ -48,20 +49,36 @@ export function initPricing(): void {
   }
   for (const field of fields) {
     field.disabled = false;
-    field.addEventListener("input", () => {
-      remember({ price: update() ? [revenue.value, platformRate.value] : undefined, receipt: false });
-    });
+    field.oninput = () => save(false);
   }
   share.parentElement!.hidden = false;
-  find("a.button", calculator)?.addEventListener("click", event => {
-    if (update() && share.checked) {
-      if (!remember({ price: [revenue.value, platformRate.value], receipt: true })) {
-        event.preventDefault();
-        share.checked = false;
-        share.parentElement!.hidden = true;
-        find<HTMLParagraphElement>(".no-storage", calculator)!.hidden = false;
-      }
-    } else if (visit().receipt) remember({ receipt: false });
+  function save(send: boolean) {
+    const valid = update();
+    return remember({
+      price: valid ? [revenue!.value, platformRate!.value] : undefined,
+      sharePrice: valid && share.checked, receipt: valid && send && share.checked,
+    });
+  }
+  share.onchange = () => save(false);
+  const destination = find<HTMLAnchorElement>("a.button", calculator)!.href;
+  const links = [destination, destination.split("?")[0]];
+  document.addEventListener("click", event => {
+    if (event.defaultPrevented || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey ||
+        !(event.target instanceof Element) || !links.includes(event.target.closest("a")?.href)) return;
+    const stored = save(true);
+    if (!share.checked) return;
+    const invalid = fields.find(incomplete);
+    if (invalid) {
+      event.preventDefault();
+      invalid.focus();
+    } else if (!stored) {
+      event.preventDefault();
+      share.checked = false;
+      share.parentElement!.hidden = true;
+      const warning = find<HTMLElement>(".no-storage", calculator)!;
+      warning.hidden = false;
+      warning.focus();
+    }
   });
   // History may restore controls after module execution, even after pageshow.
   // Read the live fields, never overwrite the restored values with defaults.

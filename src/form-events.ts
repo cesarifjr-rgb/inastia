@@ -44,14 +44,8 @@ export function trackFormError(category: FormErrorCategory): void {
   try { trackAnalytics("form_error", { ...formAnalyticsParameters(), error_category: category }); } catch { /* Optional measurement. */ }
 }
 
-export function initFormEvents(form: HTMLFormElement): void {
-  let formStarted = false;
-  form.addEventListener("input", (event) => {
-    if (formStarted || !analyticsActive() || !(event.target instanceof Element)
-      || !event.target.matches("input:not([type=hidden]):not([type=checkbox]), select, textarea")) return;
-    formStarted = true;
-    trackAnalytics("form_start", formAnalyticsParameters());
-  });
+export function startForm(): void {
+  if (analyticsActive()) trackAnalytics("form_start", formAnalyticsParameters());
 }
 
 export function trackEnquiry(requestId: string, intent: "audit" | "gestion" | "intendance" = "gestion"): void {

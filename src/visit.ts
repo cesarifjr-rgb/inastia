@@ -3,6 +3,8 @@
 type Visit = {
   plan?: "first" | "transfer";
   price?: [string, string];
+  storyCopy?: { cents: number; at: number; path: string };
+  sharePrice?: boolean;
   receipt?: boolean;
   includePlan?: boolean;
   checks?: string;
@@ -55,7 +57,7 @@ export function followLanguage(): void {
   const language = document.querySelector<HTMLAnchorElement>(".language-link");
   if (!language) return;
   const inputs = document.querySelectorAll<HTMLInputElement>(
-    ".daylight input, #histoire .chapter input, .moments input, #turn-key, #unfold, [data-management-art] input",
+    ".daylight input, #histoire [type=radio], .moments input, #turn-key, #unfold, [data-management-art] input",
   );
   const copy = visit().translation;
   if (copy && copy.selected?.length === inputs.length && copy.path === location.pathname && Date.now() - copy.at < 60000) {

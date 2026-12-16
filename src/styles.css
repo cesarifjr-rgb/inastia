@@ -349,9 +349,9 @@ html[data-motion] #motion-toggle { display: flex; }
   .mobile-menu > * { flex-shrink: 0; }
   .mobile-menu > .eyebrow { margin-bottom: 14px; font-size: 11px; }
   .mobile-menu > a:not(.button) { display: flex; align-items: center; min-height: 48px; font-size: 17px; font-weight: 510; }
-  .mobile-menu > a:nth-of-type(-n+4) { font: 415 clamp(21px,6.1vw,38px)/1.1 var(--display); letter-spacing: -.04em; }
-  .mobile-menu > a:nth-of-type(5) { width: 100%; border-top: 1px solid var(--line); margin-top: 14px; padding-top: 12px; }
-  .mobile-menu > .button { margin: 18px 0 6px; }
+  .mobile-menu > a:nth-of-type(-n+2) { font: 415 clamp(22px,6.1vw,38px)/1.1 var(--display); letter-spacing: -.04em; }
+  .mobile-menu a + .eyebrow { width: 100%; border-top: 1px solid var(--line); margin: 14px 0 3px; padding-top: 16px; }
+  .mobile-menu > .button { margin: 12px 0; }
 }
 @media (max-width: 420px) {
   .header-inner .signature { width: 99px; }

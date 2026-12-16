@@ -49,10 +49,13 @@ export function arrivalNote(locale: Locale, slug: string): string {
 
 export function teamNote(locale: Locale): string {
   return `<section class="team-note container">
-    <div><h2>${t(locale,"Au bout du fil", "At the other end of the line")}</h2>
+    <div><h2>${t(locale,"Un mot de <em>Travo.</em>", "A letter from <em>Travo.</em>")}</h2>
       <a class="text-link" href="tel:+33613812550">+33 6 13 81 25 50${arrow}</a></div>
-    <div><p>${t(locale, "Au premier appel, nous vous demandons où se trouve la maison, comment vous l’utilisez et ce que vous souhaitez nous confier. Si elle est déjà louée, nous commençons par les engagements pris auprès de vos voyageurs.", "On our first call, we ask where the property is, how you use it and what you want us to look after. If you already host guests, we start with the bookings you’ve promised to honour.")}</p>
-    <p>${t(locale, "Vous gardez les décisions qui engagent des frais. Si une panne survient, nous faisons le point sur place et demandons votre accord avant d’engager une dépense.", "You decide on additional costs. If something breaks down, we assess the situation locally and ask for your approval before committing to any expense.")}</p>
+    <div><p>${t(locale, "Bonjour,", "Hello,")}</p>
+    <p>${t(locale, "Quand vous ouvrez les volets en arrivant, qu’est-ce qui vous fait dire « ça y est, on est chez nous » ?", "When you open the shutters on your first morning back, what makes you think ‘we’re home’?")}</p>
+    <p>${t(locale, "C’est ce qu’on aimerait découvrir avec vous, en faisant le tour de la maison. Montrez-nous le volet qu’il faut soulever pour le fermer, le placard que vous gardez pour vos affaires, le coin de la terrasse où l’on prend le café.", "That’s what we’d love to discover as you show us around. Tell us which shutter needs a little lift to close, which cupboard you keep for your things, where on the terrace you like to have coffee.")}</p>
+    <p>${t(locale, "Ces détails, nous en faisons des consignes pour l’équipe et les voyageurs. Et le jour où quelque chose demande votre avis, vous avez au bout du fil les personnes qui connaissent la maison.", "We turn those details into instructions for our team and your guests. And when something needs your attention, the people on the other end of the phone know your home.")}</p>
+    <p>${t(locale, "À bientôt en Corse,", "See you in Corsica,")}</p>
     <p class="team-signoff">${t(locale,"L’équipe Inastia, à Travo", "The Inastia team in Travo")}</p>
     <p class="company-note">${t(locale,"Jacques Cesari est président de la SAS Inastia.", "Jacques Cesari is the president of SAS Inastia.")} <a href="/mentions-legales" lang="fr">${t(locale,"Mentions légales", "Legal notice (French)")}</a></p></div>
   </section>`;
