@@ -8,10 +8,19 @@ import { initPricing } from "../pricing-client.ts";
 function openFragment(): void {
   const item = document.getElementById(location.hash.slice(1));
   if (item instanceof HTMLDetailsElement) item.open = true;
-  if (item instanceof HTMLInputElement && item.name === "chapter") item.click();
+  if (item?.matches("input[name=chapter]")) {
+    item.click();
+    // A sticky tab can still be attached to the bottom of the book when
+    // coming from the FAQ. Anchor to the paper, independent of tab position.
+    find("#histoire")!.scrollIntoView({behavior:"instant"});
+  }
 }
 openFragment();
 window.addEventListener("hashchange", openFragment);
+// Following the same fragment a second time does not emit hashchange.
+find("#faq-revenu a")!.onclick = () => {
+  if (location.hash === "#page-6") requestAnimationFrame(openFragment);
+};
 
 const plan = visit().plan;
 if (plan === "first" || plan === "transfer") find<HTMLInputElement>("#plan-" + plan)!.checked = true;

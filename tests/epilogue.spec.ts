@@ -295,7 +295,12 @@ test("a direct book link can be translated after a change of spread without mixi
   expect(await page.evaluate(()=>JSON.parse(sessionStorage.getItem("inastia-visit-v1") || "{}")?.values?.storyCopy)).toBeUndefined();
   await page.goto("/en/#faq-revenu");
   await page.locator("#faq-revenu a").click();
+  await expect(page.locator("#see-report")).toBeInViewport();
   await expect(page.locator("#words-6 .ledger")).toContainText("506.99");
+  await page.locator("#page-2").check();
+  await page.locator("#faq-revenu a").click();
+  await expect(page.locator("#page-6")).toBeChecked();
+  await expect(page.locator("#see-report")).toBeInViewport();
   await page.reload();
   await expect(page.locator("#see-report")).toBeInViewport();
   await expect(page.locator("#words-6 .ledger [data-expense]")).toBeHidden();

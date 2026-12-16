@@ -32,7 +32,6 @@
 .chapter:last-of-type { margin-right: clamp(20px,5.2cqi,72px); }
 .chapter:has(:checked), .chapter:hover { color: #ffe09c; }
 .chapter :checked + span { text-decoration: underline 2px; text-underline-offset: 8px; }
-.chapter input { scroll-margin-top:84px; }
 .chapter input:focus-visible { outline: 2px solid #ffe09c; outline-offset: 2px; }
 .spread {
   /* Use the same local paint origin on flat and turning faces. */
