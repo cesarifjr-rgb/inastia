@@ -27,8 +27,8 @@ try {
       img{width:100%;display:block}
       h1{position:absolute;inset:209px 0 auto;margin:0;font:425 27px/1.17 Fraunces;letter-spacing:-.02em}
       .signature{display:block;position:absolute;inset:28px 0 auto;margin:auto;width:638px;rotate:-1deg}
-      i{position:absolute;top:125px;right:216px;width:50px;height:38.41px;background:url(${bird}) 39.131% 0/2400% 100%}
-      i+i{top:69px;right:191px;rotate:-3deg;scale:.63;background-position:13.04348% 0}
+      i{position:absolute;top:125px;right:216px;width:50px;aspect-ratio:6/5;background:url(${bird}) 0 0/5500% 100%}
+      i+i{top:69px;right:191px;rotate:-3deg;scale:.63;background-position:calc(100% * 19 / 54) 0}
       p{margin:0;font:450 22px/59px Fraunces}
       b{color:#c3331f;margin:0 .55em}
     </style><body>${bookplate}<section><img src="${coast}" alt="">
