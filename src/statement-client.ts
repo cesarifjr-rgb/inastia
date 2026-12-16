@@ -21,7 +21,6 @@ export function readStatement(dialog: HTMLDialogElement): void {
   const early = find<HTMLInputElement>("#ferry-early")!;
   const late = find<HTMLInputElement>("#ferry-late")!;
   const night = find<HTMLInputElement>("#night")!;
-  const day = find<HTMLInputElement>(".daylight [value=day]")!;
   const open = find<HTMLButtonElement>("#see-report")!;
   const balanceLink = find("[data-balance-link]", book)!;
   const repairLink = find("[data-repair-link]", book)!;
@@ -36,7 +35,7 @@ export function readStatement(dialog: HTMLDialogElement): void {
   const choices = ["plan", "guests", "ferry"] as const;
   type Choice = typeof choices[number] | "repair";
   const chapters = { plan:2, guests:3, ferry:4, repair:5 };
-  let last: Choice | undefined;
+  let last: Choice | undefined = choices.find(key => key === book.dataset.last);
   let cents = 0;
 
   // The selected caption is also the log entry, in either language.
@@ -143,8 +142,7 @@ export function readStatement(dialog: HTMLDialogElement): void {
       if (!(event.target instanceof HTMLInputElement)) return;
       if (event.type === "click" && last === key) return;
       last = key;
-      if (key === "ferry" && night.checked !== late.checked) (late.checked ? night : day).click();
-      else record(key);
+      record(key);
     };
     group.addEventListener("click", choose);
     group.addEventListener("change", choose);
@@ -161,7 +159,7 @@ export function readStatement(dialog: HTMLDialogElement): void {
   if (copy) remember({ storyCopy:undefined });
   if (copy && copy.path === location.pathname && Date.now() - copy.at < 60000 &&
       Number.isInteger(copy.cents) && copy.cents >= 0 && copy.cents <= 100000000) {
-    last = copy.last === "repair" ? "repair" : choices.find(key => key === copy.last);
+    last ??= copy.last === "repair" ? "repair" : choices.find(key => key === copy.last);
     if (copy.cents) cost.value = String(copy.cents / 100).replace(".", fr ? "," : ".");
     write(copy.cents);
   } else write();

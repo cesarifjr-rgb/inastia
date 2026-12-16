@@ -137,6 +137,9 @@ test("changing language keeps the latest choice without carrying over an unappro
   await page.locator("#page-5").check();
   await page.locator("#try-cost").fill("123,47");
   await page.locator(".language-link").click();
+  await expect(page).toHaveURL(/\/en\/#histoire$/);
+  await expect(page.locator("#try-cost")).toBeVisible();
+  await expect(page.locator("#page-5")).toBeChecked();
   await expect(page.locator("#try-cost")).toHaveValue("");
   await page.locator("#page-6").check();
   await expect(page.locator(".last-choice")).toContainText("Late ferry");
@@ -170,3 +173,33 @@ for (const [width, height] of [[320,568], [360,740], [375,667], [390,844], [430,
     }
   });
 }
+
+test("native choices made while the book is downloading survive its first render", async ({page}) => {
+  let release!: () => void;
+  const downloading = new Promise<void>(resume => { release = resume; });
+  await page.route("**/assets/album-client-*.js", async route => {
+    await downloading;
+    await route.fallback();
+  });
+  try {
+    await page.goto("/");
+    await page.locator("[data-ads-choice=reject]").click();
+    await page.locator(".scroll-cue").tap();
+    await page.locator("#page-3").tap();
+    await page.locator("#guests-two").tap();
+    await page.locator("#page-4").tap();
+    await page.locator("#ferry-late").tap();
+    await expect(page.locator("#histoire")).toHaveAttribute("data-album", /album-client/);
+    await expect(page.locator("#night")).toBeChecked();
+    await expect(page.locator("#ferry-answer")).toHaveText(/de nuit/, {useInnerText:true});
+  } finally {
+    release();
+  }
+  await expect(page.locator(".arrival-page .print button")).toBeVisible();
+  await expect(page.locator("#ferry-late")).toBeChecked();
+  await page.locator("#page-6").tap();
+  await expect(page.locator(".last-choice")).toContainText("Remise des clés décalée");
+  await page.locator("#see-report").tap();
+  await expect(page.locator("[data-log=guests]")).toContainText("2 voyageurs");
+  await expect(page.locator("[data-log=ferry]")).toContainText("Ferry en retard");
+});
