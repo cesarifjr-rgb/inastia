@@ -60,7 +60,9 @@
 .theatre { height:var(--print); width:calc(var(--print)*var(--ratio)); left:50%; translate:-50%; bottom:calc(-1*var(--lift)); --iris:0; }
 .rivage,.moonlight { isolation:isolate; }
 .sea,.moonlight video { mix-blend-mode:screen; }
-.sea { position:absolute; inset:0; clip-path:url(#bay); }
+/* The wide film extends below the painting. Exclude that overhang from
+   the bounding box Firefox uses to position the shoreline. */
+.sea { position:absolute; inset:0; overflow:clip; clip-path:url(#bay); }
 .theatre video { bottom:auto; opacity:0; }
 .moonlight video { left:18%; width:65.2%; height:47.75%; top:45.5%; }
 .rivage video { top:30.8125%; height:73.2421875%; }
