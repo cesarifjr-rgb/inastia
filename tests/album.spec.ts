@@ -62,6 +62,9 @@ for (const [route, width, height] of [["/", 390, 844], ["/en/", 1440, 900]] as c
         await expect(page.locator("#histoire .leaf")).toHaveCount(0);
         expect(await stories.locator("video").evaluateAll(all => all.filter(v => !(v as HTMLVideoElement).paused).length)).toBe(1);
         expect(requests.size).toBe(i+1);
+        // The closing report was mastered at a slightly higher resolution.
+        const expectedWidth = mobile ? (i === 5 ? 720 : 704) : (i === 5 ? 1280 : 1152);
+        await expect(film).toHaveJSProperty("videoWidth", expectedWidth);
         const name = "/films/histoire-0" + (i+1) + (mobile ? "-mobile" : "");
         expect([...requests].some(x => x === name+".mp4" || x === name+"-av1.mp4")).toBe(true);
         if (i === 0) {
