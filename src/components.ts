@@ -3,7 +3,6 @@ import { bookplate, lettering } from "./brand.ts";
 import type { Locale } from "./content/pages.ts";
 import { arrow, contactPath, escape, external, motionIcon, path, t, upwards } from "./lib.ts";
 import { googleProfileUrl } from "./reviews.ts";
-import { intendanceSlug } from "./content/intendance.ts";
 import { partnerMail, partnersSlug } from "./content/partners.ts";
 import { firstRentalSlug } from "./content/first-rental.ts";
 import { privateConciergeSlug } from "./content/private-concierge.ts";
@@ -17,12 +16,11 @@ export const zones = [
 ] as const;
 
 export function header(locale: Locale, slug: string): string {
-  const care = slug === intendanceSlug;
   const privateConcierge = slug === privateConciergeSlug;
   const partnership = slug === partnersSlug;
   const audit = slug === "audit-gratuit-potentiel-locatif";
-  const cta = slug === "contact" ? t(locale, "Ma demande", "My enquiry") : privateConcierge ? t(locale, "Préparer mon séjour", "Plan my stay") : audit ? t(locale, "Demander mon audit gratuit", "Request my free review") : partnership ? t(locale, "Parlons partenariat", "Let’s work together") : care ? t(locale, "Confier l’intendance de ma maison", "Arrange care for my home") : t(locale, "Parlons de votre logement", "Let’s talk about your property");
-  const ctaHref = slug === "contact" ? "#contact-form" : privateConcierge ? "#votre-projet" : partnership ? partnerMail(locale) : contactPath(locale, audit ? "audit" : care ? "intendance" : "gestion");
+  const cta = slug === "contact" ? t(locale, "Ma demande", "My enquiry") : privateConcierge ? t(locale, "Préparer mon séjour", "Plan my stay") : audit ? t(locale, "Demander mon audit gratuit", "Request my free review") : partnership ? t(locale, "Parlons partenariat", "Let’s work together") : t(locale, "Parlons de votre logement", "Let’s talk about your property");
+  const ctaHref = slug === "contact" ? "#contact-form" : privateConcierge ? "#votre-projet" : partnership ? partnerMail(locale) : contactPath(locale, audit ? "audit" : "gestion");
   const alternate = path(
     locale === "fr" ? "en" : "fr",
     ["privacy", "cgv", "mentions-legales", "404"].includes(slug) ? "" : slug,
@@ -43,7 +41,6 @@ export function header(locale: Locale, slug: string): string {
           <a href="${path(locale)}#services">${ornament("cle","38px")}${t(locale, "Gestion complète", "Full management")}</a>
           <a href="${path(locale)}#tarifs">${ornament("courrier","38px")}${t(locale, "Honoraires", "Fees")}</a>
           <a href="${path(locale, firstRentalSlug)}">${ornament("reveil","38px")}${t(locale, "Première mise en location", "Your first rental")}</a>
-          <a href="${path(locale, intendanceSlug)}" ${care ? 'aria-current="page"' : ""}>${ornament("linge","38px")}${t(locale, "Intendance", "Home care")}</a>
           <a href="${path(locale, "audit-gratuit-potentiel-locatif")}" ${audit ? 'aria-current="page"' : ""}>${ornament("dossier","38px")}${t(locale, "Audit gratuit", "Free property review")}</a>
           <a href="${path(locale)}#histoire">${ornament("photo","38px")}${t(locale, "Le livre et le film", "Story and film")}</a>
           <a href="${path(locale, privateConciergeSlug)}" ${privateConcierge ? 'aria-current="page"' : ""}>${ornament("chef","38px")}${t(locale, "Conciergerie privée", "Private concierge")}</a>
@@ -65,7 +62,6 @@ export function header(locale: Locale, slug: string): string {
     <a href="${path(locale)}#tarifs">${ornament("courrier","38px")}${t(locale, "Honoraires", "Fees")}</a>
     <a class="button" href="${ctaHref}">${cta}${arrow}</a>
     <a href="${path(locale, firstRentalSlug)}">${ornament("reveil","38px")}${t(locale, "Première mise en location", "Your first rental")}</a>
-    <a href="${path(locale, intendanceSlug)}" ${slug === intendanceSlug ? 'aria-current="page"' : ""}>${ornament("linge","38px")}${t(locale, "Intendance", "Home care")}</a>
     <a href="${path(locale, "audit-gratuit-potentiel-locatif")}">${ornament("dossier","38px")}${t(locale, "Audit gratuit", "Free property review")}</a>
     <span class="eyebrow">${t(locale,"Le livre et l’équipe","Book and team")}</span>
     <a href="${path(locale)}#histoire">${ornament("photo","38px")}${t(locale, "Le livre et le film", "Story and film")}</a>
@@ -85,7 +81,6 @@ export function footer(locale: Locale): string {
     <div><h2 class="footer-heading">${t(locale, "Votre projet", "Your plans")}</h2><ul>
       <li><a href="${path(locale, "gestion-airbnb-corse-du-sud")}">${t(locale, "Gestion complète", "Full management")}</a></li>
       <li><a href="${path(locale, firstRentalSlug)}">${t(locale, "Première mise en location", "Your first rental")}</a></li>
-      <li><a href="${path(locale, intendanceSlug)}">${t(locale, "Intendance de résidence", "Second-home care")}</a></li>
       <li><a href="${path(locale, privateConciergeSlug)}">${t(locale, "Conciergerie privée", "Private concierge")}</a></li>
       <li><a href="${path(locale, "audit-gratuit-potentiel-locatif")}">${t(locale, "Audit gratuit", "Free property review")}</a></li>
     </ul></div>
@@ -159,7 +154,7 @@ export function contactCallout(locale: Locale, intent: "audit" | "gestion" = "ge
 export function faq(
   locale: Locale,
   items: { question: string; answer: string; id?: string; topic?: string; sheet?: boolean; link?: readonly [string, string] }[],
-  intent?: "audit" | "gestion" | "intendance",
+  intent?: "audit" | "gestion",
 ): string {
   const question = ({ question, answer, id, topic, sheet, link }: typeof items[number]) =>
     `${topic ? `<h3 class="eyebrow">${topic}</h3>` : ""}<details${id ? ` id="${escape(id)}"` : ""}><summary>${escape(locale === "fr" ? question.replace(/ (\?|%)/g, " $1") : question)}<span aria-hidden="true">+</span></summary><div class="faq-answer"><p>${escape(answer)}</p>${sheet ? visitSheet(locale) : ""}${link ? `<a class="text-link" href="${link[0]}">${link[1]}${arrow}</a>` : ""}</div></details>`;

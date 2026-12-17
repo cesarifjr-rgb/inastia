@@ -126,15 +126,13 @@ for (const prefix of ["", "/en"]) {
     const receipt=await message.inputValue();
     const own="A\nLes volets du salon\nB";
     await message.fill(own+"\n"+receipt);
-    for (const value of ["intendance","audit"]) {
-      await page.locator("#contact-intent").selectOption(value);
-      await expect(message).toHaveValue(own);
-      await expect(toggle).toBeHidden();
-      await page.locator("#contact-intent").selectOption("gestion");
-      await expect(toggle).toHaveAccessibleName(en ? "Add calculation back" : "Réinsérer le calcul");
-      await toggle.click();
-      await expect(message).toHaveValue(own+"\n"+receipt);
-    }
+    await page.locator("#contact-intent").selectOption("audit");
+    await expect(message).toHaveValue(own);
+    await expect(toggle).toBeHidden();
+    await page.locator("#contact-intent").selectOption("gestion");
+    await expect(toggle).toHaveAccessibleName(en ? "Add calculation back" : "Réinsérer le calcul");
+    await toggle.click();
+    await expect(message).toHaveValue(own+"\n"+receipt);
     await toggle.click();
     await expect(message).toHaveValue(own);
     await message.fill("a".repeat(1999));
@@ -168,10 +166,9 @@ for (const [label, selector] of [
 }
 
 test("direct question links open the right topic, with the visit sheet next to first contact", async ({page}) => {
-  await open(page, "/#faq-intendance");
-  await expect(page.locator("#faq-intendance")).toHaveAttribute("open","");
-  await expect(page.locator("#faq-intendance a")).toHaveAttribute("href","/intendance-residence-secondaire-corse");
-  await page.goto("/#faq-audit");
+  await open(page, "/#faq-audit");
+  await expect(page.locator("#faq-audit")).toHaveAttribute("open","");
+  await expect(page.locator("#faq-intendance")).toHaveCount(0);
   await expect(page.locator("#faq-audit a")).toBeInViewport();
   await expect(page.locator("#faq-audit a")).toHaveAttribute("href","/audit-gratuit-potentiel-locatif");
   await expect(page.locator("#faq .more-faq")).toHaveCount(0);

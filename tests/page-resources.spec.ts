@@ -8,7 +8,6 @@ const pages = [
   { slug: "contact", js: 32_000, css: 50_000 },
   { slug: "gestion-airbnb-corse-du-sud", js: 21_000, css: 68_000 },
   { slug: "premiere-mise-en-location-corse", js: 18_000, css: 64_000 },
-  { slug: "intendance-residence-secondaire-corse", js: 18_000, css: 63_000 },
   { slug: "partenaires", js: 18_000, css: 63_000 },
   { slug: "audit-gratuit-potentiel-locatif", js: 18_000, css: 50_000 },
 ];
@@ -18,7 +17,6 @@ const routes = [
 ];
 
 const animatedRoutes = ["/", "/en/", "/premiere-mise-en-location-corse", "/en/premiere-mise-en-location-corse",
-  "/intendance-residence-secondaire-corse", "/en/intendance-residence-secondaire-corse",
   "/audit-gratuit-potentiel-locatif", "/en/audit-gratuit-potentiel-locatif"];
 const cases = [
   ...routes.map(route => ({ ...route, reducedMotion: "reduce" as const })),

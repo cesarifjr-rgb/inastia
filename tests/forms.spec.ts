@@ -57,7 +57,7 @@ async function fillContact(page: Page): Promise<void> {
 for (const locale of ["fr", "en"] as const) {
   const path = locale === "fr" ? "/contact" : "/en/contact";
   test.describe(`Contact ${locale}`, () => {
-    for (const intent of ["gestion", "audit", "intendance"]) {
+    for (const intent of ["gestion", "audit"]) {
       test(`${intent}: confirms a durable 202 receipt without claiming email delivery`, async ({ page }) => {
         await page.route("**/api/contact", route => route.fulfill({ status: 202, json: {
           success: true, status: "registered", requestId: route.request().postDataJSON().requestId,
@@ -86,14 +86,10 @@ for (const locale of ["fr", "en"] as const) {
       await expect(project).not.toHaveAttribute("open", "");
       await expect(page.locator("#contact-project-label")).toHaveText(locale === "fr" ? "Votre projet (facultatif)" : "Your plans (optional)");
       await expect(page.locator("#contact-project-help")).toBeVisible();
-      for (const intent of ["audit", "intendance"]) {
-        await page.locator("#contact-intent").selectOption(intent);
-        await expect(project).toHaveAttribute("open", "");
-        await expect(page.locator("#decisionRole")).toHaveAttribute("required", "");
-        await expect(page.locator("#startTimeline")).toHaveAttribute("required", "");
-        if (intent === "audit") await expect(page.locator("#rentalSituation")).toHaveAttribute("required", "");
-        else await expect(page.locator("#rentalSituation")).toBeDisabled();
-      }
+      await page.locator("#contact-intent").selectOption("audit");
+      await expect(project).toHaveAttribute("open", "");
+      for (const name of ["decisionRole", "startTimeline", "rentalSituation"])
+        await expect(page.locator("#" + name)).toHaveAttribute("required", "");
       await page.locator("#contact-intent").selectOption("gestion");
       expect(await page.locator("#contact-form [required]:enabled").evaluateAll(fields => fields.map(field => field.getAttribute("name")))).toEqual(["intent", "propertyType", "location", "propertyArea", "firstName", "lastName", "email"]);
       await summary.focus();

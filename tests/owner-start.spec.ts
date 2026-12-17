@@ -328,10 +328,10 @@ test("a stale fragment does not override the visible section when translating",a
 
 test("the header button returns to the current letter without dropping edits",async ({page}) => {
   await page.setViewportSize({width:1440,height:910});
-  await start(page, "/contact?intent=intendance");
+  await start(page, "/contact?intent=audit");
   await page.locator("#message").fill("My private draft");
   await page.locator(".header-cta").click();
-  await expect(page.locator("#contact-intent")).toHaveValue("intendance");
+  await expect(page.locator("#contact-intent")).toHaveValue("audit");
   await expect(page.locator("#message")).toHaveValue("My private draft");
   await expect(page.locator("#contact-form-title")).toBeInViewport();
 });
@@ -407,5 +407,5 @@ test("questions on the visit, fees and the first call are close to the correspon
   await expect(page.locator("#tarifs .terms p")).toContainText("deux mois");
   await expect(page.locator("#tarifs .terms a")).toHaveAttribute("href","/cgv");
   await expect(page.locator("#faq #processus summary")).toBeVisible();
-  await expect(page.locator("main .faq-list details:not(.more-faq),main #tarifs .terms")).toHaveCount(12);
+  await expect(page.locator("main .faq-list details:not(.more-faq),main #tarifs .terms")).toHaveCount(11);
 });

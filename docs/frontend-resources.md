@@ -9,12 +9,15 @@ choix en français et en anglais.
 | Gestion complète | Remise de clés, sept prestations, calcul et impression | opening, article, management, management-art, pricing, takeaway, closing |
 | Contact | Lettre, calcul sur demande et validation, suivi des étapes sous réserve du consentement | opening, form |
 | Première location | Étapes et fiche de préparation imprimable | opening, first-rental, takeaway |
-| Intendance | Trois formules, choix de la surface et exemple fictif de compte rendu | opening, intendance |
 | Conciergerie privée | Services à la carte pour voyageurs | opening, private-concierge |
 | Partenaires | Propositions par courriel | opening, partners |
 | Esprit Inastia | Premier appel, film, sous-titres et description | opening, article, film, closing |
 | Villes | Passage depuis la carte, liens entre villes | opening, article, passage, closing |
 | Audit | Détail et contact pour un premier échange | opening, article, closing |
+
+Les chapitres du Livre des clés choisissent une vidéo au premier démarrage dans `src/video-quality.ts`. Sur débit réduit, la version économique de 576 × 432 conserve les 60 images par seconde. Les autres formats mesurent 704 × 528 et 1 152 × 864. Le film de 55 s conserve ses pistes de sous-titres et ses versions de 960 et 1 600 pixels. Les versions légères de la baie restent soumises aux préférences de mouvement et d’économie de données.
+
+Les transferts récents des médias du site servent à estimer le débit sans requête de mesure ni stockage. Le navigateur choisit lui-même le codec. Une lecture, une pause ou une reprise conserve sa source. Un manque de données en cours de lecture favorise une variante plus légère au prochain démarrage.
 
 Le générateur déclare les entrées statiques de chaque page. Les styles globaux restent dans `src/common.css`. La navigation, les préférences et le mouvement proviennent de `src/client.ts`. Le rappel de contact mobile ne s’active que sur le parcours propriétaire. Les ressources de formulaire ne sont requises que sur la page de contact.
 

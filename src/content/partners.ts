@@ -13,7 +13,7 @@ export function partnerMail(locale: Locale, profile: PartnerProfile = "general")
   };
   const intentions = {
     general: "",
-    immobilier: t(locale, "Proposer à mes clients un relais pour la gestion locative ou l’intendance.", "Offer my clients a local team for rental management or second-home care."),
+    immobilier: t(locale, "Proposer à mes clients une équipe locale pour la gestion locative.", "Offer my clients a local team for holiday rental management."),
     prestataire: t(locale, "Proposer mes prestations pour les maisons suivies par Inastia.", "Offer my services for the homes looked after by Inastia."),
     recommandation: t(locale, "Comprendre le cadre applicable avant de présenter un propriétaire.", "Understand the agreed terms before introducing a homeowner."),
   };
@@ -30,8 +30,8 @@ export const partnerProfiles: Record<Locale, { id: PartnerProfile; title: string
       id: "immobilier",
       title: "Un relais pour les projets de vos clients.",
       label: "Agences & professionnels de l’immobilier",
-      text: "Après une acquisition ou au fil de votre accompagnement, un propriétaire peut avoir besoin de faire gérer sa location ou de faire suivre sa résidence secondaire.",
-      next: "Vous pouvez lui présenter Inastia pour ces besoins. Avant toute mise en relation, échangeons sur les services concernés et le rôle de chacun.",
+      text: "Après une acquisition ou au fil de votre accompagnement, un propriétaire peut avoir besoin de déléguer la gestion de sa location saisonnière.",
+      next: "Vous pouvez lui présenter Inastia. Avant toute mise en relation, échangeons sur les services concernés et le rôle de chacun.",
       detail: "Inastia prend ensuite en charge les échanges commerciaux, la proposition et l’éventuelle signature. Les modalités de présentation sont à convenir ensemble.",
       action: "Échanger sur un relais pour mes clients",
       detailAnchor: "inastia-concretement",
@@ -65,8 +65,8 @@ export const partnerProfiles: Record<Locale, { id: PartnerProfile; title: string
       id: "immobilier",
       title: "A local team for your clients’ plans.",
       label: "Estate agents & property professionals",
-      text: "After a purchase or during your ongoing work, an owner may need someone to manage their rental or look after their second home.",
-      next: "You can introduce Inastia for these needs. Before making an introduction, let’s discuss the services involved and everyone’s role.",
+      text: "After a purchase or during your ongoing work, an owner may need someone to manage their holiday rental.",
+      next: "Before introducing Inastia, let’s discuss the services involved and everyone’s role.",
       detail: "Inastia then handles the commercial discussions, proposal and any eventual contract. We agree how to make the introduction together.",
       action: "Discuss support for my clients",
       detailAnchor: "inastia-concretement",
@@ -107,7 +107,7 @@ export const partnerFaq: Record<Locale, { id: string; question: string; answer: 
     {
       id: "conditions-recommandation",
       question: "Une recommandation peut-elle être rémunérée ?",
-      answer: "Une rémunération éventuelle doit être convenue par écrit avant la mise en relation. Pour un apport en gestion complète, elle dépend de la signature effective d’un contrat par le propriétaire présenté et des conditions convenues. Transmettre un contact ne crée pas, à lui seul, un droit à rémunération. Ces modalités ne sont pas automatiquement applicables à l’intendance.",
+      answer: "Une rémunération éventuelle doit être convenue par écrit avant la mise en relation. Pour un apport en gestion complète, elle dépend de la signature effective d’un contrat par le propriétaire présenté et des conditions convenues. Transmettre un contact ne crée pas, à lui seul, un droit à rémunération.",
     },
     {
       id: "conditions-prestations",
@@ -119,11 +119,6 @@ export const partnerFaq: Record<Locale, { id: string; question: string; answer: 
       question: "Toutes les maisons du secteur peuvent-elles être prises en charge ?",
       answer: "L’adresse et les accès doivent être examinés avant de confirmer l’organisation possible. Le seul nom d’une commune ne suffit pas à confirmer une prise en charge. Notre secteur s’étend de Ghisonaccia à Porto-Vecchio. Vous pouvez être installé ailleurs et nous présenter un projet dans ce secteur : indiquez les communes des projets ou de vos interventions, pas seulement l’adresse de votre entreprise.",
     },
-    {
-      id: "residence-non-louee",
-      question: "Puis-je vous contacter pour une maison qui n’est pas louée ?",
-      answer: "Oui. L’intendance s’adresse aussi aux propriétaires qui utilisent leur résidence secondaire pour leurs propres séjours. La maison n’a pas besoin d’être proposée à la location. Les visites, les prestations complémentaires et leurs conditions sont détaillées dans notre offre d’intendance.",
-    },
   ],
   en: [
     {
@@ -134,7 +129,7 @@ export const partnerFaq: Record<Locale, { id: string; question: string; answer: 
     {
       id: "conditions-recommandation",
       question: "Can a recommendation be paid?",
-      answer: "Any referral fee must be agreed in writing before the introduction. For full management referrals, it depends on the introduced owner actually signing a contract and on the agreed terms. Sharing a contact does not in itself create an entitlement to payment. These arrangements do not automatically apply to second-home care.",
+      answer: "Any referral fee must be agreed in writing before the introduction. For full management referrals, it depends on the introduced owner actually signing a contract and on the agreed terms. Sharing a contact does not in itself create an entitlement to payment.",
     },
     {
       id: "conditions-prestations",
@@ -145,11 +140,6 @@ export const partnerFaq: Record<Locale, { id: string; question: string; answer: 
       id: "secteur-partenaire",
       question: "Can you look after every property in your area?",
       answer: "We need to review the address and access before confirming possible arrangements. A town name alone does not confirm that we can take a property on. Our area runs from Ghisonaccia to Porto-Vecchio. Your own business can be based elsewhere: tell us where the projects are located or where you work, not just your business address.",
-    },
-    {
-      id: "residence-non-louee",
-      question: "Can I contact you about a home that is not rented out?",
-      answer: "Yes. Second-home care is also for owners who use their property for their own stays. The home does not have to be offered as a rental. Our home care page explains the scheduled visits, additional services and their terms.",
     },
   ],
 };

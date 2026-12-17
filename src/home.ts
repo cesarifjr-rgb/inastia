@@ -10,7 +10,6 @@ import { reviews } from "./reviews.ts";
 import { example } from "./example.ts";
 import { serviceNotes } from "./management-art.ts";
 import { pricing } from "./pricing.ts";
-import { intendanceSlug } from "./content/intendance.ts";
 import { firstRentalSlug } from "./content/first-rental.ts";
 
 export function home(locale: Locale): string {
@@ -65,21 +64,15 @@ export function home(locale: Locale): string {
     },
     {
       id: "faq-audit",
-      topic: t(locale, "Audit et intendance", "Review and home care"),
+      topic: t(locale, "Audit et gestion", "Review and management"),
       link: [path(locale, "audit-gratuit-potentiel-locatif"), t(locale,"Demander mon audit","Request my review")] as const,
       question: t(locale, "Que comprend l’audit gratuit ?", "What does the free review cover?"),
       answer: t(locale, "Vous faites le point sur votre organisation, votre annonce si elle existe et les priorités à traiter avant de déléguer. L’audit sert à identifier les prochaines étapes et les informations nécessaires à une éventuelle prise en charge. Il est gratuit et qualitatif, sans prévision de revenus. Nous vous rappelons sous 24 h, selon vos disponibilités, pour ce premier échange. Ce délai concerne le rappel uniquement.", "You review your current arrangements, any existing listing and the priorities to address before handing over management. The review identifies next steps and the information needed to consider taking over. It is free and qualitative, without an income forecast. The callback within 24 hours, at a time that suits you, starts the conversation. That time frame does not cover completion of the review."),
     },
     {
-      id: "faq-intendance",
-      link: [path(locale, intendanceSlug), t(locale,"Voir l’intendance","Explore home care")] as const,
-      question: t(locale, "L’intendance si je ne loue pas ?", "Home care without renting out?"),
-      answer: t(locale, "Oui. Notre offre d’intendance de résidence secondaire comprend une ou deux visites programmées par mois, un compte rendu photo, la garde des clés et le signalement des anomalies. Essentielle est à 89 € TTC par mois et Sérénité à 159 € TTC par mois, avec 120 € TTC de mise en place. Les conditions d’accès, les prestations et les suppléments sont détaillés sur notre page Intendance.", "Yes. Our second-home care service includes one or two scheduled visits a month, a photo report, key holding and reporting any issues found. Essential costs €89 a month and Serenity €159 a month, including VAT, with a €120 setup fee including VAT. Access conditions, services and extras are detailed on our Home care page."),
-    },
-    {
       id: "faq-prestation",
       question: t(locale, "Le ménage ou l’annonce seuls ?", "Just cleaning or listing help?"),
-      answer: t(locale, "Pour vos locations, l’annonce, les échanges voyageurs et les rotations font partie de la gestion complète. Pour une résidence secondaire à usage personnel, notre offre d’intendance prévoit des visites régulières et des prestations complémentaires sur devis. Nous ne proposons pas de ménage ou de gestion d’annonce isolés en dehors de ces offres.", "For rentals, listings, guest communication and changeovers are part of full management. For a second home used for your own stays, our home-care service provides regular visits and separately quoted extras. We do not provide standalone cleaning or listing management outside these services."),
+      answer: t(locale, "L’annonce, les échanges avec les voyageurs et le ménage entre les séjours font partie de la gestion complète. Nous ne proposons pas le ménage ou la gestion d’annonce séparément.", "Listing management, guest communication and cleaning between stays are part of full management. We do not offer cleaning or listing management separately."),
     },
   ];
   return `

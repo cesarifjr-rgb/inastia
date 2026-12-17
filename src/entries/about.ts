@@ -1,4 +1,5 @@
 import "./owners.ts";
+import { playVideo } from "../video-quality.ts";
 import { find } from "../dom.ts";
 
 // A first invitation over the still. Playback, subtitles and seeking use the
@@ -23,7 +24,7 @@ movie.onerror = showControls;
 ticket.onclick = () => {
   showControls();
   movie.focus({ preventScroll:true });
-  void movie.play().catch(showControls);
+  void playVideo(movie, "film").catch(showControls);
 };
 document.addEventListener("visibilitychange", () => { if (document.hidden) movie.pause(); });
 window.addEventListener("pagehide", () => movie.pause());

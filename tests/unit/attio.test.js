@@ -118,6 +118,8 @@ describe('website to Attio (all network requests mocked)', () => {
         expect(journeyPage('/en/')).toBe('home');
         expect(journeyPage('/en/gestion-airbnb-corse-du-sud')).toBe('gestion-airbnb-corse-du-sud');
         expect(journeyPage('/private@example.invalid')).toBeUndefined();
+        expect(journeyPage('/en/intendance-residence-secondaire-corse')).toBeUndefined();
+        expect(journeyAttribution({ ...journey, page: 'intendance-residence-secondaire-corse' }, now)).toBeUndefined();
     });
 
     it('keeps the initial CTA origin on a linked opportunity without resetting its commercial stage', async () => {
@@ -213,7 +215,7 @@ describe('website to Attio (all network requests mocked)', () => {
         expect(deal.values.signature_verifiee).toBeUndefined();
     });
 
-    it('keeps home-care intent, plan and surface on the contact and linked opportunity', async () => {
+    it('retains the original terms when delivering a historical home-care request', async () => {
         const qualification = [['Formule d’intendance', 'Sérénité — 2 visites par mois']];
         await syncEnquiry({ ...input, intent: 'intendance', surface: '125.5' }, { ...context, qualification });
         const person = store.data.people[0];

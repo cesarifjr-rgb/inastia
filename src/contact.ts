@@ -88,66 +88,68 @@ export function initContact(): void {
   const marketingPhone = form.querySelector<HTMLInputElement>("#marketingPhone");
   const intentField = form.querySelector<HTMLSelectElement>("#contact-intent");
   const project = form.querySelector<HTMLDetailsElement>("#contact-project");
-  const planField = form.querySelector<HTMLSelectElement>("#intendancePlan");
-  const params = new URL(location.href).searchParams;
-  const requestedIntent = params.get("intent");
-  if (intentField) intentField.value = requestedIntent === "audit" || requestedIntent === "intendance" ? requestedIntent : "gestion";
-  const requestedPlan = params.get("formule") ?? "";
-  if (planField && ["essentielle", "serenite", "surmesure"].includes(requestedPlan)) planField.value = requestedPlan;
+  const url = new URL(location.href);
+  const requestedIntent = url.searchParams.get("intent");
+  // A retired offer must never be submitted as a management enquiry by default.
+  const retired = requestedIntent === "intendance";
+  if (intentField) intentField.value = retired ? "" : requestedIntent === "audit" ? "audit" : "gestion";
+  const notice = retired ? document.createElement("span") : null;
+  if (notice) {
+    url.searchParams.delete("intent");
+    url.searchParams.delete("formule");
+    history.replaceState(history.state, "", url);
+    notice.textContent = locale === "fr"
+      ? "Le service indiqué dans votre ancien lien n’est plus proposé. Choisissez une autre prestation. "
+      : "The service in your original link is no longer available. Please choose another option. ";
+    form.querySelector(".form-note")?.prepend(notice);
+  }
 
   function updateIntent(resetProject = false): void {
-    const care = intentField?.value === "intendance";
     const audit = intentField?.value === "audit";
+    if (notice) notice.hidden = !!intentField?.value;
     const text = (fr: string, en: string): string => locale === "fr" ? fr : en;
-    const label = audit ? text("Demander mon audit gratuit", "Request my free review") : care ? text("Demander une proposition d’intendance", "Request a home-care proposal") : text("Parlons de votre logement", "Let’s talk about your property");
+    const label = audit ? text("Demander mon audit gratuit", "Request my free review") : text("Parlons de votre logement", "Let’s talk about your property");
     const formTitle = document.getElementById("contact-form-title");
-    if (formTitle) formTitle.textContent = audit || care ? label : text("Présentez-nous votre logement", "Tell us about your property");
+    if (formTitle) formTitle.textContent = audit ? label : text("Présentez-nous votre logement", "Tell us about your property");
     const submitLabel = document.getElementById("submit-contact-label");
-    if (submitLabel) submitLabel.textContent = audit || care ? label : text("Envoyer ma demande", "Send my enquiry");
+    if (submitLabel) submitLabel.textContent = audit ? label : text("Envoyer ma demande", "Send my enquiry");
     for (const link of document.querySelectorAll<HTMLAnchorElement>(".header-cta, #mobile-menu .button")) {
       if (link.firstChild?.nodeType === Node.TEXT_NODE) link.firstChild.textContent = label;
       link.setAttribute("href", "#contact-form");
       if (link.hasAttribute("aria-label")) link.setAttribute("aria-label", label);
     }
     const title = document.getElementById("contact-title");
-    if (title) title.textContent = audit ? text("Faisons le point sur votre projet locatif", "Let’s review your rental plans") : care ? text("Prenons soin de votre maison en Corse", "Let’s care for your home in Corsica") : text("Parlons de votre projet de gestion", "Let’s talk about managing your property");
+    if (title) title.textContent = audit ? text("Faisons le point sur votre projet locatif", "Let’s review your rental plans") : text("Parlons de votre projet de gestion", "Let’s talk about managing your property");
     const lead = document.getElementById("contact-lead");
-    if (lead) lead.textContent = audit ? text("Un premier audit gratuit, sans vous engager dans une gestion complète. Nous vous rappelons sous 24 h, selon vos disponibilités, pour commencer l’échange. L’analyse se poursuit ensuite.", "A free initial review without committing to full management. We call you back within 24 hours, taking your availability into account, to start the conversation. The review continues afterwards.") : care ? text("Depuis Travo, notre équipe familiale vous répond. La commune et le quartier nous aident à vérifier si nous pouvons prendre soin de votre maison.", "Our family team in Travo will get back to you. The town and neighbourhood help us check whether we can look after your home.") : text("Notre équipe à Travo vérifie que nous pouvons intervenir à votre adresse. Nous voyons ensuite avec vous ce que couvrent les 20 % TTC et les frais propres à votre logement.", "Our team in Travo checks whether we can look after your property. We’ll then go over what our 20% fee including VAT covers and which other costs apply to your home.");
+    if (lead) lead.textContent = audit ? text("Un premier audit gratuit, sans vous engager dans une gestion complète. Nous vous rappelons sous 24 h, selon vos disponibilités, pour commencer l’échange. L’analyse se poursuit ensuite.", "A free initial review without committing to full management. We call you back within 24 hours, taking your availability into account, to start the conversation. The review continues afterwards.") : text("Notre équipe à Travo vérifie que nous pouvons intervenir à votre adresse. Nous voyons ensuite avec vous ce que couvrent les 20 % TTC et les frais propres à votre logement.", "Our team in Travo checks whether we can look after your property. We’ll then go over what our 20% fee including VAT covers and which other costs apply to your home.");
     const messageHelp = document.getElementById("message-help");
-    if (messageHelp) messageHelp.textContent = audit ? text("Vous pouvez préciser vos questions et vos disponibilités pour le rappel. Aucune décision de déléguer n’est nécessaire.", "You can add your questions and availability for the callback. You do not need to have decided to hand over management.") : care ? text("Précisez vos périodes de présence, les dépendances, les accès et le suivi souhaité.", "Tell us when you stay, about any outbuildings and access, and the care you need.") : text("Une question sur la mise en location, les frais ou une réservation à reprendre ?", "Any questions about getting started, costs or an existing booking?");
+    if (messageHelp) messageHelp.textContent = audit ? text("Vous pouvez préciser vos questions et vos disponibilités pour le rappel. Aucune décision de déléguer n’est nécessaire.", "You can add your questions and availability for the callback. You do not need to have decided to hand over management.") : text("Une question sur la mise en location, les frais ou une réservation à reprendre ?", "Any questions about getting started, costs or an existing booking?");
     const nextStep = find(".contact-next-steps li:nth-child(2)");
-    if (nextStep) nextStep.textContent = audit ? text("Nous vous rappelons sous 24 h, selon vos disponibilités, pour préparer l’audit gratuit.", "We call you back within 24 hours, taking your availability into account, to prepare the free review.") : care ? text("Nous échangeons sur vos habitudes et le rythme de visite adapté.", "We discuss your routines and the right visit schedule.") : text("Nous préparons avec vous la visite et faisons le point sur les réservations en cours.", "We plan a visit with you and review any existing bookings.");
+    if (nextStep) nextStep.textContent = audit ? text("Nous vous rappelons sous 24 h, selon vos disponibilités, pour préparer l’audit gratuit.", "We call you back within 24 hours, taking your availability into account, to prepare the free review.") : text("Nous préparons avec vous la visite et faisons le point sur les réservations en cours.", "We plan a visit with you and review any existing bookings.");
     const finalStep = find(".contact-next-steps li:nth-child(3)");
-    if (finalStep) finalStep.textContent = audit ? text("Vous décidez ensuite si vous souhaitez poursuivre. Une éventuelle gestion fait l’objet d’une proposition distincte.", "You then decide whether to continue. Any management service is covered by a separate proposal.") : care ? text("Nous définissons ensemble les prestations et le devis adaptés à votre logement.", "Together, we define the services and quote suited to your property.") : text("Vous recevez un devis détaillé. Si vous nous confiez la gestion, nous signons le contrat et fixons la date de démarrage.", "You receive an itemised quote. If you choose us, we sign the management agreement and set a start date.");
+    if (finalStep) finalStep.textContent = audit ? text("Vous décidez ensuite si vous souhaitez poursuivre. Une éventuelle gestion fait l’objet d’une proposition distincte.", "You then decide whether to continue. Any management service is covered by a separate proposal.") : text("Vous recevez un devis détaillé. Si vous nous confiez la gestion, nous signons le contrat et fixons la date de démarrage.", "You receive an itemised quote. If you choose us, we sign the management agreement and set a start date.");
     const preferenceGroup = document.getElementById("contact-preference-field");
     if (preferenceGroup) preferenceGroup.hidden = audit;
     if (contactPreference) contactPreference.disabled = audit;
-    for (const group of form!.querySelectorAll<HTMLElement>("[data-intendance-fields], [data-rental-field]")) {
-      const visible = group.hasAttribute("data-intendance-fields") ? care : !care;
-      group.hidden = !visible;
-      group.querySelectorAll<HTMLInputElement | HTMLSelectElement>("input, select").forEach(field => { field.disabled = !visible; });
-    }
     for (const [name, fr, en] of [
       ["decisionRole", "Votre rôle dans le projet", "Your role in the project"],
       ["rentalSituation", "Situation locative", "Rental situation"],
       ["startTimeline", "Échéance envisagée", "Expected timing"],
     ]) {
       const field = form!.querySelector<HTMLSelectElement>('#' + name);
-      const required = (audit || care) && !field?.disabled;
-      if (field) field.required = required;
+      if (field) field.required = audit;
       const fieldLabel = form!.querySelector('label[for="' + name + '"]');
-      if (fieldLabel) fieldLabel.textContent = text(fr!, en!) + (required ? " *" : text(" (facultatif)", " (optional)"));
+      if (fieldLabel) fieldLabel.textContent = text(fr!, en!) + (audit ? " *" : text(" (facultatif)", " (optional)"));
     }
-    if (project && resetProject) project.open = audit || care;
+    if (project && resetProject) project.open = audit;
     const projectSummary = document.getElementById("contact-project-label");
-    if (projectSummary) projectSummary.textContent = audit || care ? text("Votre projet", "Your plans") : text("Votre projet (facultatif)", "Your plans (optional)");
+    if (projectSummary) projectSummary.textContent = audit ? text("Votre projet", "Your plans") : text("Votre projet (facultatif)", "Your plans (optional)");
     const projectHelp = document.getElementById("contact-project-help");
-    if (projectHelp) projectHelp.hidden = audit || care;
+    if (projectHelp) projectHelp.hidden = audit;
     document.querySelectorAll<HTMLAnchorElement>(".language-link").forEach((link) => {
       const url = new URL(link.href);
-      url.searchParams.set("intent", audit ? "audit" : care ? "intendance" : "gestion");
-      if (care && planField?.value) url.searchParams.set("formule", planField.value);
-      else url.searchParams.delete("formule");
+      if (intentField?.value) url.searchParams.set("intent", intentField.value);
+      else url.searchParams.delete("intent");
       link.href = url.href;
     });
     updatePhoneRequirement();
@@ -167,7 +169,6 @@ export function initContact(): void {
       : phoneRequired ? "Phone *" : "Phone (optional)";
   }
   intentField?.addEventListener("change", () => updateIntent(true));
-  planField?.addEventListener("change", () => updateIntent());
   updateIntent(true);
   prepareLetter(form, locale);
   contactPreference?.addEventListener("change", updatePhoneRequirement);
@@ -321,7 +322,6 @@ export function initContact(): void {
     const payload: Record<string, string | boolean> = {};
     for (const name of [
       "intent",
-      "intendancePlan",
       "firstName",
       "lastName",
       "email",
@@ -335,7 +335,6 @@ export function initContact(): void {
       "phone",
       "bedrooms",
       "capacity",
-      "surface",
       "bathrooms",
       "message",
     ]) {
@@ -390,10 +389,9 @@ export function initContact(): void {
         throw new Error("Request failed");
       }
       completed = true;
-      events?.trackEnquiry(enquiry.id, payload.intent === "audit" ? "audit" : payload.intent === "intendance" ? "intendance" : "gestion");
+      events?.trackEnquiry(enquiry.id, payload.intent === "audit" ? "audit" : "gestion");
       form.reset();
       if (intentField) intentField.value = String(payload.intent);
-      if (planField) planField.value = String(payload.intendancePlan);
       if (contactPreference) contactPreference.value = String(payload.contactPreference);
       updatePhoneRequirement();
       if (reset) reset.hidden = false;

@@ -42,7 +42,8 @@ test("mobile navigation loads the painted icons only when opened", async ({ page
   await page.goto("/");
   const menu = page.locator("#mobile-menu");
   const icons = menu.locator(".ornament img");
-  await expect(icons).toHaveCount(11);
+  await expect(icons).toHaveCount(10);
+  await expect(menu.locator('a[href*="intendance"]')).toHaveCount(0);
   await expect(menu).toBeHidden();
   expect(await page.evaluate(() => performance.getEntriesByType("resource").some(r =>
     r.name.includes("/images/objet-bouquet-")

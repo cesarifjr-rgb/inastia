@@ -1,6 +1,6 @@
 import { ACQUISITION_LIFETIME, ACQUISITION_VERSION, acquisitionAttribution, hasCampaign, isGbpCampaign, organicSearchSource } from "../lib/acquisition.js";
 import type { Acquisition } from "../lib/acquisition.js";
-import { journeyPage } from "../lib/journey.js";
+import { journeyPage } from "../lib/journey-page.js";
 
 import { ACQUISITION_KEY as KEY } from "./measurement-keys.ts";
 const landingAt = Date.now();

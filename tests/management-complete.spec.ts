@@ -1,7 +1,7 @@
 import { test, expect } from "@playwright/test";
 import { readFileSync } from "node:fs";
 
-const historicalOffers = ["pack-lancement-airbnb", "menage-airbnb-corse-du-sud"];
+const historicalOffers = ["pack-lancement-airbnb", "menage-airbnb-corse-du-sud", "intendance-residence-secondaire-corse"];
 
 test("historical standalone offers have permanent redirects to full management", () => {
   const config = JSON.parse(readFileSync("vercel.json", "utf8"));

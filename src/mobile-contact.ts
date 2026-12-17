@@ -2,11 +2,11 @@ import { find } from "./dom.ts";
 export function initMobileContact(): void {
   const main = find("main");
   const primary = main?.querySelector<HTMLAnchorElement>(
-    ':is(.home-hero,.page-hero,.intendance-hero,.first-hero) .button[href*="/contact?"]',
+    ':is(.home-hero,.page-hero,.first-hero) .button[href*="/contact?"]',
   );
   if (!main || !primary || !("IntersectionObserver" in window)) return;
 
-  // Reuse the page's actual wording and intention, including audit and home care.
+  // Reuse the page's actual wording and intention.
   const reminder = document.createElement("div");
   reminder.className = "mobile-contact";
   reminder.hidden = true;

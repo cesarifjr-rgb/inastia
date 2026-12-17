@@ -60,16 +60,3 @@ export function teamNote(locale: Locale): string {
     <p class="company-note">${t(locale,"Jacques Cesari est président de la SAS Inastia.", "Jacques Cesari is the president of SAS Inastia.")} <a href="/mentions-legales" lang="fr">${t(locale,"Mentions légales", "Legal notice (French)")}</a></p></div>
   </section>`;
 }
-
-export function exampleReport(locale: Locale): string {
-  const examples = [
-    [t(locale, "Dans la maison", "Inside"), t(locale, "Pièces aérées selon vos consignes. Courrier relevé et posé sur la table.", "Rooms aired as agreed. Mail collected and left on the table.")],
-    [t(locale, "Point à surveiller", "Worth a look"), t(locale,"Une trace d’humidité apparaît sous l’évier de la cuisine.", "A damp patch has appeared under the kitchen sink.")],
-    [t(locale, "Votre décision", "Your decision"), t(locale,"Souhaitez-vous un devis pour une vérification ? Aucune dépense engagée.", "Would you like a quote for an inspection? No cost has been incurred.")],
-  ];
-  return `<aside class="inspection-paper">
-    <div class="inspection-title"><h3>${t(locale,"Après notre passage", "After our visit")}</h3>
-    <p>${t(locale,"Exemple fictif de compte rendu. Lors d’une visite, notre équipe vous adresse aussi des photos.", "Illustrative visit report. After an actual visit, our team also sends you photographs.")}</p></div>
-    <dl>${examples.map(([title,text])=>`<div><dt>${title}</dt><dd>${text}</dd></div>`).join("")}</dl>
-  </aside>`;
-}

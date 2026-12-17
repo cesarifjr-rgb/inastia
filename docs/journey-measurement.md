@@ -17,7 +17,7 @@ Après accord Analytics, quatre événements utilisent les mêmes catégories d'
 | `form_error` | Validation refusée, anti-spam indisponible ou envoi non confirmé | Catégorie technique fixe uniquement ; aucune valeur de champ, référence de demande ou erreur brute. Une validation native compte une tentative, pas chaque champ invalide. |
 | `generate_lead` | Réponse positive de l'API après enregistrement durable de la demande (`202 registered`) ; acceptation Resend dans le mode historique | Ne prouve ni livraison en boîte, ni copie CRM, ni qualification. |
 
-Paramètres communs : `service` (gestion, audit, intendance ; partenariat pour les clics partenaires), `origin_page`, `origin_locale` et `contact_placement`. `contact_method` distingue form/phone/email pour les clics. Les débuts et envois portent aussi `form_id=contact-form`.
+Paramètres communs : `service` (gestion ou audit pour une demande, partenariat pour les clics partenaires), `origin_page`, `origin_locale` et `contact_placement`. `contact_method` distingue form/phone/email pour les clics. Les débuts et envois portent aussi `form_id=contact-form`.
 
 Les erreurs utilisent également `form_id` et `error_category` : `validation`,
 `spam_unavailable`, `spam_expired`, `spam_required`, `timeout`, `unconfirmed`,
