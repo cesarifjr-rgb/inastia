@@ -128,7 +128,7 @@ export const pages: Record<Locale, PageContent[]> = {
           question:
             "Puis-je vous confier uniquement le ménage, l’accueil ou l’annonce ?",
           answer:
-            "Pour vos locations, l’annonce, l’accueil et les rotations font partie de la gestion complète. Pour une résidence secondaire à usage personnel, Inastia propose aussi une offre d’intendance avec visites régulières et prestations complémentaires. Nous ne proposons pas de ménage ou de gestion d’annonce isolés en dehors de ces offres. Les prestations et leurs coûts sont précisés dans la proposition.",
+            "La gestion complète comprend l’annonce, l’accueil des voyageurs et l’organisation du ménage entre les séjours. Nous ne proposons pas le ménage ou la gestion d’annonce séparément. Votre devis détaille les prestations et leurs coûts.",
         },
       ],
     },
@@ -188,7 +188,7 @@ export const pages: Record<Locale, PageContent[]> = {
           question:
             "Puis-je vous confier uniquement le ménage, l’accueil ou l’annonce ?",
           answer:
-            "Pour vos locations, l’annonce, l’accueil et les rotations font partie de la gestion complète. Pour une résidence secondaire à usage personnel, Inastia propose aussi une offre d’intendance avec visites régulières et prestations complémentaires. Nous ne proposons pas de ménage ou de gestion d’annonce isolés en dehors de ces offres. Les prestations et leurs coûts sont précisés dans la proposition.",
+            "La gestion complète comprend l’annonce, l’accueil des voyageurs et l’organisation du ménage entre les séjours. Nous ne proposons pas le ménage ou la gestion d’annonce séparément. Votre devis détaille les prestations et leurs coûts.",
         },
       ],
     },
@@ -251,7 +251,7 @@ export const pages: Record<Locale, PageContent[]> = {
           question:
             "Puis-je vous confier uniquement le ménage, l’accueil ou l’annonce ?",
           answer:
-            "Pour vos locations, l’annonce, l’accueil et les rotations font partie de la gestion complète. Pour une résidence secondaire à usage personnel, Inastia propose aussi une offre d’intendance avec visites régulières et prestations complémentaires. Nous ne proposons pas de ménage ou de gestion d’annonce isolés en dehors de ces offres. Les prestations et leurs coûts sont précisés dans la proposition.",
+            "La gestion complète comprend l’annonce, l’accueil des voyageurs et l’organisation du ménage entre les séjours. Nous ne proposons pas le ménage ou la gestion d’annonce séparément. Votre devis détaille les prestations et leurs coûts.",
         },
       ],
     },
@@ -324,7 +324,7 @@ export const pages: Record<Locale, PageContent[]> = {
           question:
             "Puis-je vous confier uniquement le ménage, l’accueil ou l’annonce ?",
           answer:
-            "Pour vos locations, l’annonce, l’accueil et les rotations font partie de la gestion complète. Pour une résidence secondaire à usage personnel, Inastia propose aussi une offre d’intendance avec visites régulières et prestations complémentaires. Nous ne proposons pas de ménage ou de gestion d’annonce isolés en dehors de ces offres. Les prestations et leurs coûts sont précisés dans la proposition.",
+            "La gestion complète comprend l’annonce, l’accueil des voyageurs et l’organisation du ménage entre les séjours. Nous ne proposons pas le ménage ou la gestion d’annonce séparément. Votre devis détaille les prestations et leurs coûts.",
         },
       ],
     },
@@ -378,7 +378,7 @@ export const pages: Record<Locale, PageContent[]> = {
           question:
             "Puis-je vous confier uniquement le ménage, l’accueil ou l’annonce ?",
           answer:
-            "Pour vos locations, l’annonce, l’accueil et les rotations font partie de la gestion complète. Pour une résidence secondaire à usage personnel, Inastia propose aussi une offre d’intendance avec visites régulières et prestations complémentaires. Nous ne proposons pas de ménage ou de gestion d’annonce isolés en dehors de ces offres. Les prestations et leurs coûts sont précisés dans la proposition.",
+            "La gestion complète comprend l’annonce, l’accueil des voyageurs et l’organisation du ménage entre les séjours. Nous ne proposons pas le ménage ou la gestion d’annonce séparément. Votre devis détaille les prestations et leurs coûts.",
         },
       ],
     },
@@ -515,7 +515,7 @@ export const pages: Record<Locale, PageContent[]> = {
           question:
             "Puis-je vous confier uniquement le ménage, l’accueil ou l’annonce ?",
           answer:
-            "Pour vos locations, l’annonce, l’accueil et les rotations font partie de la gestion complète. Pour une résidence secondaire à usage personnel, Inastia propose aussi une offre d’intendance avec visites régulières et prestations complémentaires. Nous ne proposons pas de ménage ou de gestion d’annonce isolés en dehors de ces offres. Les prestations et leurs coûts sont précisés dans la proposition.",
+            "La gestion complète comprend l’annonce, l’accueil des voyageurs et l’organisation du ménage entre les séjours. Nous ne proposons pas le ménage ou la gestion d’annonce séparément. Votre devis détaille les prestations et leurs coûts.",
         },
       ],
     },
@@ -564,7 +564,7 @@ export const pages: Record<Locale, PageContent[]> = {
           question:
             "Puis-je vous confier uniquement le ménage, l’accueil ou l’annonce ?",
           answer:
-            "Pour vos locations, l’annonce, l’accueil et les rotations font partie de la gestion complète. Pour une résidence secondaire à usage personnel, Inastia propose aussi une offre d’intendance avec visites régulières et prestations complémentaires. Nous ne proposons pas de ménage ou de gestion d’annonce isolés en dehors de ces offres. Les prestations et leurs coûts sont précisés dans la proposition.",
+            "La gestion complète comprend l’annonce, l’accueil des voyageurs et l’organisation du ménage entre les séjours. Nous ne proposons pas le ménage ou la gestion d’annonce séparément. Votre devis détaille les prestations et leurs coûts.",
         },
       ],
     },
@@ -629,7 +629,7 @@ export const pages: Record<Locale, PageContent[]> = {
           question:
             "Puis-je vous confier uniquement le ménage, l’accueil ou l’annonce ?",
           answer:
-            "Pour vos locations, l’annonce, l’accueil et les rotations font partie de la gestion complète. Pour une résidence secondaire à usage personnel, Inastia propose aussi une offre d’intendance avec visites régulières et prestations complémentaires. Nous ne proposons pas de ménage ou de gestion d’annonce isolés en dehors de ces offres. Les prestations et leurs coûts sont précisés dans la proposition.",
+            "La gestion complète comprend l’annonce, l’accueil des voyageurs et l’organisation du ménage entre les séjours. Nous ne proposons pas le ménage ou la gestion d’annonce séparément. Votre devis détaille les prestations et leurs coûts.",
         },
       ],
     },
@@ -704,7 +704,7 @@ export const pages: Record<Locale, PageContent[]> = {
           question:
             "Can I book cleaning, guest arrivals or listing support on their own?",
           answer:
-            "For rentals, listing support, guest arrivals and changeovers are part of full management. For a second home used for your own stays, Inastia also offers regular home-care visits and additional services. We do not provide standalone cleaning or listing management outside these services. Services and costs are set out in the proposal.",
+            "Full management covers the listing, guest arrivals and cleaning arrangements between stays. We do not offer cleaning or listing management separately. Your quote sets out the services and their costs.",
         },
       ],
     },
@@ -763,7 +763,7 @@ export const pages: Record<Locale, PageContent[]> = {
           question:
             "Can I book cleaning, guest arrivals or listing support on their own?",
           answer:
-            "For rentals, listing support, guest arrivals and changeovers are part of full management. For a second home used for your own stays, Inastia also offers regular home-care visits and additional services. We do not provide standalone cleaning or listing management outside these services. Services and costs are set out in the proposal.",
+            "Full management covers the listing, guest arrivals and cleaning arrangements between stays. We do not offer cleaning or listing management separately. Your quote sets out the services and their costs.",
         },
       ],
     },
@@ -826,7 +826,7 @@ export const pages: Record<Locale, PageContent[]> = {
           question:
             "Can I book cleaning, guest arrivals or listing support on their own?",
           answer:
-            "For rentals, listing support, guest arrivals and changeovers are part of full management. For a second home used for your own stays, Inastia also offers regular home-care visits and additional services. We do not provide standalone cleaning or listing management outside these services. Services and costs are set out in the proposal.",
+            "Full management covers the listing, guest arrivals and cleaning arrangements between stays. We do not offer cleaning or listing management separately. Your quote sets out the services and their costs.",
         },
       ],
     },
@@ -899,7 +899,7 @@ export const pages: Record<Locale, PageContent[]> = {
           question:
             "Can I book cleaning, guest arrivals or listing support on their own?",
           answer:
-            "For rentals, listing support, guest arrivals and changeovers are part of full management. For a second home used for your own stays, Inastia also offers regular home-care visits and additional services. We do not provide standalone cleaning or listing management outside these services. Services and costs are set out in the proposal.",
+            "Full management covers the listing, guest arrivals and cleaning arrangements between stays. We do not offer cleaning or listing management separately. Your quote sets out the services and their costs.",
         },
       ],
     },
@@ -953,7 +953,7 @@ export const pages: Record<Locale, PageContent[]> = {
           question:
             "Can I book cleaning, guest arrivals or listing support on their own?",
           answer:
-            "For rentals, listing support, guest arrivals and changeovers are part of full management. For a second home used for your own stays, Inastia also offers regular home-care visits and additional services. We do not provide standalone cleaning or listing management outside these services. Services and costs are set out in the proposal.",
+            "Full management covers the listing, guest arrivals and cleaning arrangements between stays. We do not offer cleaning or listing management separately. Your quote sets out the services and their costs.",
         },
       ],
     },
@@ -1090,7 +1090,7 @@ export const pages: Record<Locale, PageContent[]> = {
           question:
             "Can I book cleaning, guest arrivals or listing support on their own?",
           answer:
-            "For rentals, listing support, guest arrivals and changeovers are part of full management. For a second home used for your own stays, Inastia also offers regular home-care visits and additional services. We do not provide standalone cleaning or listing management outside these services. Services and costs are set out in the proposal.",
+            "Full management covers the listing, guest arrivals and cleaning arrangements between stays. We do not offer cleaning or listing management separately. Your quote sets out the services and their costs.",
         },
       ],
     },
@@ -1139,7 +1139,7 @@ export const pages: Record<Locale, PageContent[]> = {
           question:
             "Can I book cleaning, guest arrivals or listing support on their own?",
           answer:
-            "For rentals, listing support, guest arrivals and changeovers are part of full management. For a second home used for your own stays, Inastia also offers regular home-care visits and additional services. We do not provide standalone cleaning or listing management outside these services. Services and costs are set out in the proposal.",
+            "Full management covers the listing, guest arrivals and cleaning arrangements between stays. We do not offer cleaning or listing management separately. Your quote sets out the services and their costs.",
         },
       ],
     },
@@ -1203,7 +1203,7 @@ export const pages: Record<Locale, PageContent[]> = {
           question:
             "Can I book cleaning, guest arrivals or listing support on their own?",
           answer:
-            "For rentals, listing support, guest arrivals and changeovers are part of full management. For a second home used for your own stays, Inastia also offers regular home-care visits and additional services. We do not provide standalone cleaning or listing management outside these services. Services and costs are set out in the proposal.",
+            "Full management covers the listing, guest arrivals and cleaning arrangements between stays. We do not offer cleaning or listing management separately. Your quote sets out the services and their costs.",
         },
       ],
     },

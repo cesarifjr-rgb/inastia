@@ -72,13 +72,13 @@ for (const [prefix, width, height] of [["",1440,900], ["/en",390,844]] as const)
     await expect.poll(() => stage.evaluate(el=>getComputedStyle(el).getPropertyValue("--frames"))).toContain(src(""));
   });
 
-  test(`${prefix || "fr"}: the home-care FAQ opens the matching form`, async ({page}) => {
-    await page.goto(prefix + "/intendance-residence-secondaire-corse");
+  test(`${prefix || "fr"}: the audit FAQ leads to a free review in the same language`, async ({page}) => {
+    await page.goto(prefix + "/#faq-audit");
     await page.locator("[data-ads-choice=reject]").click();
-    const link=page.locator(".faq-grid a").first();
-    await expect(link).toHaveAttribute("href",prefix + "/contact?intent=intendance");
-    await link.click();
-    await expect(page.locator("#contact-intent")).toHaveValue("intendance");
+    await page.locator("#faq-audit a").click();
+    await expect(page.locator(".header-cta")).toHaveAttribute("href",prefix + "/contact?intent=audit");
+    await page.locator(".header-cta").click();
+    await expect(page.locator("#contact-intent")).toHaveValue("audit");
   });
 
   test(`${prefix || "fr"}: print the chosen calculation and checklist locally`, async ({page}) => {

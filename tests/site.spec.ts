@@ -54,10 +54,11 @@ async function noOverflow(page: Page): Promise<void> {
   );
 }
 
-test("sitemap has 31 distinct published routes and excludes redirected offers", () => {
-  expect(routes).toHaveLength(31);
-  expect(new Set(routes).size).toBe(31);
+test("sitemap has 29 distinct published routes and excludes redirected offers", () => {
+  expect(routes).toHaveLength(29);
+  expect(new Set(routes).size).toBe(29);
   for (const prefix of ["", "/en"]) {
+    expect(routes).not.toContain(`${prefix}/intendance-residence-secondaire-corse`);
     expect(routes).not.toContain(`${prefix}/pack-lancement-airbnb`);
     expect(routes).not.toContain(`${prefix}/menage-airbnb-corse-du-sud`);
   }
@@ -101,6 +102,8 @@ for (const route of routes) {
     });
     expect(punctuation).toEqual([]);
     expect(await page.content()).not.toMatch(/villa_amichi|villa_lova|casa_verde|Villa d.Amichi|Casa Verde|Cala Lova/i);
+    await expect(page.locator('a[href*="intendance"], option[value="intendance"], #intendancePlan')).toHaveCount(0);
+    if (route !== "/cgv") expect(await page.content()).not.toMatch(/intendance|second[ -]home care|home[ -]care visits|serenite|Sérénité/i);
     const title = await page.title();
     expect(title.length).toBeGreaterThan(15);
     await expect(page.locator('meta[name="description"]')).toHaveAttribute(

@@ -6,7 +6,6 @@ import { TAG_ID, enquiryConsent } from "./ads.ts";
 import { find } from "./dom.ts";
 
 const CONVERSION = `${TAG_ID}/16GeCNTTh_IcEM-E69hE`;
-const INTENDANCE_CONVERSION = `${TAG_ID}/nZIzCL6Ih_UcEM-E69hE`;
 const recorded = new Set<string>();
 
 export function enquiryJourney(): { journey?: Journey } {
@@ -33,7 +32,7 @@ function originParameters(journey?: Journey): Record<string, string> {
 
 function formAnalyticsParameters(service?: string): Record<string, string> {
   const selected = service ?? find<HTMLSelectElement>("#contact-intent")?.value;
-  return { form_id: "contact-form", service: selected === "audit" || selected === "intendance" ? selected : "gestion",
+  return { form_id: "contact-form", service: selected === "audit" ? "audit" : "gestion",
     ...originParameters(enquiryJourney().journey) };
 }
 
@@ -48,7 +47,7 @@ export function startForm(): void {
   if (analyticsActive()) trackAnalytics("form_start", formAnalyticsParameters());
 }
 
-export function trackEnquiry(requestId: string, intent: "audit" | "gestion" | "intendance" = "gestion"): void {
+export function trackEnquiry(requestId: string, intent: "audit" | "gestion" = "gestion"): void {
   // Tracking must never affect delivery or the success message of the enquiry.
   try {
     if (recorded.has(requestId)) return;
@@ -56,7 +55,7 @@ export function trackEnquiry(requestId: string, intent: "audit" | "gestion" | "i
     if (!consent) return;
     recorded.add(requestId);
     // An exploratory audit must not count as a full-management Ads request.
-    if (consent.ads && intent !== "audit") window.gtag?.("event", "conversion", { send_to: intent === "intendance" ? INTENDANCE_CONVERSION : CONVERSION, transaction_id: requestId });
+    if (consent.ads && intent === "gestion") window.gtag?.("event", "conversion", { send_to: CONVERSION, transaction_id: requestId });
     trackAnalytics("generate_lead", formAnalyticsParameters(intent));
   } catch { /* Ad blockers or a tag failure must not break the contact form. */ }
 }

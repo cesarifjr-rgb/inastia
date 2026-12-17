@@ -1,6 +1,6 @@
 import { visit, remember } from "../visit.ts";
 import "./owners.ts";
-import { lightData } from "../strips.ts";
+import { lightData } from "../media.ts";
 import { initManagementArt } from "../management-art-client.ts";
 import { find } from "../dom.ts";
 import { initPricing } from "../pricing-client.ts";

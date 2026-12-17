@@ -77,7 +77,7 @@ scripts/render-share.ts    Carte sociale, favicon et icône mobile
 public/                    Images, polices locales, licences et PDF légal
 ```
 
-Les templates TypeScript produisent du HTML statique. Vite 8 compile 32 documents dans `dist/`, dont 31 pages indexables (14 FR, 14 EN et trois documents légaux FR) et une page 404. Les anciennes routes `/pack-lancement-airbnb` et `/menage-airbnb-corse-du-sud`, ainsi que leurs équivalents `/en/`, sont redirigées de façon permanente vers la page de gestion complète dans la même langue. Elles ne sont plus générées ni listées dans le sitemap ; `scripts/generate.ts` retire uniquement leurs anciens HTML intermédiaires. `vercel.json` fait autorité pour les redirections ; Vite dev/preview les reproduit localement. Leur contrôle final reste à effectuer sur l’hébergement. Les trois pages légales restent en français ; les liens anglais le précisent. Les URL sans extension reposent sur `cleanUrls` dans `vercel.json`.
+Les templates TypeScript produisent du HTML statique. Vite 8 compile 30 documents dans `dist/`, dont 29 pages indexables (13 FR, 13 EN et trois documents légaux FR) et une page 404. Les anciennes routes `/pack-lancement-airbnb`, `/menage-airbnb-corse-du-sud` et `/intendance-residence-secondaire-corse`, ainsi que leurs équivalents `/en/`, sont redirigées de façon permanente vers la page de gestion complète dans la même langue. Elles ne sont plus générées ni listées dans le sitemap ; `scripts/generate.ts` retire uniquement leurs anciens HTML intermédiaires. `vercel.json` fait autorité pour les redirections ; Vite dev/preview les reproduit localement. Leur contrôle final reste à effectuer sur l’hébergement. Les trois pages légales restent en français ; les liens anglais le précisent. Les URL sans extension reposent sur `cleanUrls` dans `vercel.json`.
 
 Ne pas modifier `.generated/` ou `dist/` directement. Les sources de contenu, les templates et les scripts de génération font autorité.
 
@@ -123,7 +123,7 @@ Avec Chrome et les fontes locales, ce script génère les cartes de partage fran
 
 ## Formulaire et configuration
 
-`contactPath(locale, intent)` conserve le motif dans le lien de contact. Les trois intentions sont `gestion`, `audit` et `intendance`. Le bouton principal « Parlons de votre logement » ouvre la gestion. Le formulaire conserve les anciens liens annonce et rotation. La conciergerie privée adresse les voyageurs à l’équipe par courriel.
+`contactPath(locale, intent)` conserve le motif dans le lien de contact. Les deux choix sont `gestion` et `audit`. Un ancien lien d’intendance demande un nouveau choix explicite. L’API refuse les nouvelles demandes de cette prestation. Les conditions des contrats antérieurs restent accessibles à l’article 13 des CGV. Le bouton principal « Parlons de votre logement » ouvre la gestion. Le formulaire conserve les anciens liens annonce et rotation. La conciergerie privée adresse les voyageurs à l’équipe par courriel.
 
 La [matrice des responsabilités](docs/responsibility-matrix.md) rapproche le périmètre annoncé et les frais de la gestion complète. Le [suivi des demandes qualifiées](docs/copywriting-measurement.md) fournit une grille privée à remplir et une méthode de bilan manuel, sans connexion au Hub ni mesure d’audience automatique.
 

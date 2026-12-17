@@ -1,6 +1,6 @@
 import { find } from "./dom.ts";
 
-import { lightData } from "./strips.ts";
+import { constrained, lightData, preferSmall } from "./media.ts";
 
 export function initManagementArt(): void {
   const cue = find("[data-hospitality-scene]");
@@ -19,11 +19,18 @@ export function initManagementArt(): void {
   let coverVisible = false;
   let drawingVisible = false;
   let suspended = false;
+  const started = new WeakSet<HTMLVideoElement>();
   let playTimer: number | undefined;
   const play = (): void => {
     playTimer = undefined;
+    if (!film) return;
+    // load() can start a transfer even with preload="none". Only select the visible loop.
+    if (!started.has(film)) {
+      started.add(film);
+      if (constrained()) preferSmall(film, "source[media]");
+    }
     // Low Power Mode can reject playback. The matching still remains available.
-    void film?.play().catch(() => {});
+    void film.play().catch(() => {});
   };
   const update = (event?: Event): void => {
     const away = suspended || document.hidden;

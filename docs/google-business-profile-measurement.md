@@ -25,7 +25,7 @@ Relever les chiffres sur le même mois civil, heure de Paris, et dater le relev�
 | Consultations de la fiche | Rapport Performances Google Business Profile. |
 | Clics vers le site et clics d’appel | Rapport GBP, en colonnes distinctes. Un clic d’appel n’est pas un appel abouti. |
 | Visites consenties du lien GBP | GA4, acquisition de trafic, campagne de la session = `google_business_profile`, source/support = `google / organic`. |
-| Formulaires enregistrés | Événement `generate_lead` dans ce même segment ; séparer gestion, audit et intendance. Il ne prouve pas la qualification ou la copie CRM. |
+| Formulaires enregistrés | Événement `generate_lead` dans ce même segment ; séparer les demandes de gestion et d’audit. Il ne prouve pas la qualification ou la copie CRM. |
 | Nouveaux projets propriétaires | Attio, source initiale exacte **Google Business Profile — inastia.fr**, première demande dans le mois, dossier relié au contact et au bien. Exclure tests, indésirables et doublons confirmés. |
 | Projets qualifiés | Parmi cette même cohorte de dossiers, qualification humaine documentée avec sa première date ; un formulaire ne qualifie pas un propriétaire. |
 | Rendez-vous | Première rencontre ou premier appel de découverte effectivement tenu, daté et documenté dans chaque dossier. Une tâche ou une invitation future ne compte pas. |

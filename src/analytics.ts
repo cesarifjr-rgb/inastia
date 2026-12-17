@@ -33,8 +33,8 @@ function contactPlacement(link: HTMLAnchorElement): string {
   if (link.closest(".site-header")) return "header";
   if (link.closest(".site-footer")) return "footer";
   if (link.dataset.contactPlacement) return CONTACT_PLACEMENTS.includes(link.dataset.contactPlacement) ? link.dataset.contactPlacement : "direct";
-  if (link.closest("#tarifs, .intendance-plans-section")) return "pricing";
-  if (link.closest(".home-hero, .page-hero, .intendance-hero, .first-hero")) return "hero";
+  if (link.closest("#tarifs")) return "pricing";
+  if (link.closest(".home-hero, .page-hero, .first-hero")) return "hero";
   if (link.closest(".contact-callout, .first-final")) return "callout";
   if (link.closest(".faq-section")) return "faq";
   return link.closest("main") ? "content" : "direct";
@@ -107,9 +107,7 @@ export function initAnalyticsInteractions(): void {
     const page = journeyPage(location.pathname);
     const locale = location.pathname.startsWith("/en/") ? "en" : "fr";
     const requested = method === "form" ? url.searchParams.get("intent") : find<HTMLSelectElement>("#contact-intent")?.value;
-    const service = requested === "audit" || requested === "intendance" ? requested
-      : page === "audit-gratuit-potentiel-locatif" && method !== "form" ? "audit"
-      : page === "intendance-residence-secondaire-corse" && method !== "form" ? "intendance" : "gestion";
+    const service = requested === "audit" || (page === "audit-gratuit-potentiel-locatif" && method !== "form") ? "audit" : "gestion";
     const parameters: Record<string, string> = { contact_method: method, service,
       origin_page: page ?? "other", origin_locale: locale, contact_placement: placement };
     if (/^\/(en\/)?partenaires$/.test(location.pathname)) {

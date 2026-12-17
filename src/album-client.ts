@@ -1,7 +1,8 @@
 import { readStatement } from "./statement-client.ts";
 import { pen } from "./start-client.ts";
 // Enhance the book, key and reviews together on first approach.
-import { lightData } from "./strips.ts";
+import { playVideo } from "./video-quality.ts";
+import { lightData } from "./media.ts";
 import { find } from "./dom.ts";
 import { enableDrag, syncKeyArt } from "./key-client.ts";
 import { settleBook, turn } from "./page-turn.ts";
@@ -87,7 +88,7 @@ function updatePlayback(delay: number): void {
     && (requested.has(film) || motion() && !lightData && ready)) {
     // A quick scroll past the book must not trigger a download.
     timer = window.setTimeout(() => {
-      void film.play().catch(error => {
+      void playVideo(film, "chapter").catch(error => {
         if (film === signing && error?.name !== "AbortError") nib.classList.remove("blank");
       });
     }, film.readyState ? 80 : delay);
@@ -133,7 +134,7 @@ films.forEach((film, i) => {
     } else {
       paused.delete(film);
       requested.add(film);
-      void film.play().catch(label);
+      void playVideo(film, "chapter").catch(label);
     }
   };
   // When a paused player resurfaces, WebKit can report zero or the last
@@ -149,7 +150,7 @@ films.forEach((film, i) => {
       requested.add(film);
       film.currentTime = 0;
       film.scrollIntoView({ block:"center", behavior:"instant" });
-      void film.play().catch(label);
+      void playVideo(film, "chapter").catch(label);
     };
   }
   film.onseeked = film.ontimeupdate = () => {

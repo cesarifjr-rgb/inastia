@@ -1,5 +1,6 @@
 import { find } from "./dom.ts";
-import { lightData } from "./strips.ts";
+import { playVideo } from "./video-quality.ts";
+import { lightData } from "./media.ts";
 import design from "./cinema.css?inline";
 
 const rules = document.createElement("style");
@@ -45,7 +46,7 @@ function project(): void {
   leader.hidden = reel.readyState >= 2;
   const time = reel.currentTime;
   if (reel.readyState >= 3 && time && !reel.ended && !reel.seeking) reel.currentTime = time;
-  void reel.play().catch(clearTitle);
+  void playVideo(reel, "film").catch(clearTitle);
 }
 reel.onplaying = reel.onerror = reel.onpause = clearTitle;
 export function showFilm(): void {

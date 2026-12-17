@@ -26,21 +26,21 @@ qualification commerciale ou signature n’est déduite. Une demande sur un doss
 existant conserve son étape et son nom ; le texte de la dernière demande indique
 son intention réelle.
 
-Pour les intentions actuelles audit, gestion et intendance, l’API exige le secteur
+Pour les demandes d’audit et de gestion, l’API exige le secteur
 précis. Depuis le 20 septembre 2026, le rôle, l’échéance et la situation locative
 sont facultatifs pour la gestion : une demande minimale peut être reçue et copiée
 dans le CRM sans inventer ces précisions ni qualifier automatiquement le projet.
-Le rôle et l’échéance restent requis pour audit et intendance, la situation locative
-pour audit ; cette dernière reste masquée pour l’intendance. « Projet encore en réflexion » et
+Le rôle, l’échéance et la situation locative restent requis pour l’audit. « Projet encore en réflexion » et
 « À définir ensemble » sont des réponses explicites valides. Les liens historiques
 annonce et rotation restent compatibles. Le rappel d’audit requiert un téléphone,
 indépendamment des choix de prospection ; le choix redondant du canal est masqué.
 
 Après réception confirmée et consentement Analytics, l’audit est compté comme
-`generate_lead` avec `service=audit`. Aucune conversion Google Ads de gestion ou
-d’intendance n’est émise pour un audit. Une éventuelle action Ads propre à l’audit
+`generate_lead` avec `service=audit`. Aucune conversion Google Ads de gestion n’est émise pour un audit. Une éventuelle action Ads propre à l’audit
 doit être configurée séparément avant d’être utilisée. L’attribution consentie du
 clic et le suivi commercial manuel restent conservés.
+
+Depuis le 17 décembre 2026, le formulaire et le suivi des conversions ne proposent plus l’intendance. L’API refuse les anciennes demandes et formules avant tout appel aux prestataires. Les livraisons de demandes enregistrées avant le retrait conservent leur motif et leur historique. La gestion des campagnes se fait séparément dans Google Ads.
 
 Le même identifiant de demande ne crée pas de doublon. Pour une même personne,
 un identifiant d’annonce Airbnb ou Booking reconnu rapproche les demandes du même

@@ -137,8 +137,8 @@ describe("contact API (all external requests mocked)", () => {
     expect(JSON.parse(fetch.mock.calls[1][1].body).subject).toContain("demande d’audit gratuit");
   });
 
-  for (const intent of ['audit', 'gestion', 'intendance']) {
-    it.each(['propertyArea', ...(intent === 'gestion' ? [] : ['decisionRole', 'startTimeline']), ...(intent === 'audit' ? ['rentalSituation'] : [])])(`requires qualification for ${intent}: %s`, async field => {
+  for (const intent of ['audit', 'gestion']) {
+    it.each(['propertyArea', ...(intent === 'audit' ? ['decisionRole', 'startTimeline', 'rentalSituation'] : [])])(`requires qualification for ${intent}: %s`, async field => {
       for (const missing of [undefined, '', '   ']) {
         const res = await request({ ...valid, intent, phone: '+33600000000', [field]: missing });
         expect(res.status).toHaveBeenCalledWith(400);
@@ -261,24 +261,18 @@ describe("contact API (all external requests mocked)", () => {
     expect(fetch).not.toHaveBeenCalled();
   });
 
-  it.each([
-    { intendancePlan: "constructor" }, { intendancePlan: "invalid" },
-    { surface: "-1" }, { surface: "0" }, { surface: "10001" }, { surface: "12.55" },
-    { surface: "NaN" }, { lastName: " " },
-  ])("rejects invalid intendance qualification %j before providers", async (fields) => {
-    const res = await request({ ...valid, intent: "intendance", ...fields });
+  it.each(["essentielle", "serenite", "surmesure", "", undefined])("rejects retired enquiries with plan %s before contacting providers", async (intendancePlan) => {
+    const sync = vi.spyOn(attio, "syncEnquiry").mockResolvedValue({ status: "synced" });
+    const res = await request({ ...valid, intent: "intendance", intendancePlan, surface: "125.5" });
     expect(res.status).toHaveBeenCalledWith(400);
     expect(fetch).not.toHaveBeenCalled();
+    expect(sync).not.toHaveBeenCalled();
   });
 
-  it.each(["essentielle", "serenite", "surmesure", ""])("accepts intendance plan %s without forcing a phone", async (intendancePlan) => {
-    fetch.mockResolvedValueOnce({ ok: true, json: async () => ({ success: true, hostname: "inastia.fr" }) });
-    fetch.mockResolvedValueOnce({ ok: true, json: async () => ({ id: "fa64e6ef-875e-4e75-b9a1-593bdedb2629" }) });
-    const res = await request({ ...valid, intent: "intendance", intendancePlan, surface: "125.5" });
-    expect(res.status).toHaveBeenCalledWith(200);
-    const mail = JSON.parse(fetch.mock.calls[1][1].body);
-    expect(mail.subject).toContain("demande d’intendance");
-    expect(mail.html).toContain("125.5");
+  it.each(["audit", "gestion", ""])("rejects a stale plan under a different intent (%s)", async (intent) => {
+    const res = await request({ ...valid, intent, phone: "+33600000000", intendancePlan: "serenite" });
+    expect(res.status).toHaveBeenCalledWith(400);
+    expect(fetch).not.toHaveBeenCalled();
   });
 
   it.each([undefined, "", "   "])("requires audit callback phone before providers (%s)", async (phone) => {

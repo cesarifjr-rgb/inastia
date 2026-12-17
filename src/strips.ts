@@ -1,8 +1,7 @@
+import { lightData } from "./media.ts";
+
 // Only the moving ink and paper folds are stored as sequences. Keep the
 // static pair on screen until the complete sheet has been decoded.
-const network = (navigator as Navigator & { connection?: { saveData?: boolean; effectiveType?: string } }).connection;
-export const lightData = network?.saveData || network?.effectiveType?.endsWith("2g")
-  || matchMedia("(prefers-reduced-data: reduce)").matches;
 export const canTurn = !lightData &&
   CSS.supports("background-position", "calc(mod(1,6) * 20%) calc(round(down,1,6) * 1%)");
 

@@ -4,8 +4,7 @@ const base = new URL(process.env.BASE_URL || "http://127.0.0.1:4100");
 test.skip(!["localhost", "127.0.0.1", "[::1]"].includes(base.hostname), "Integration submits only to a local intercepted route.");
 
 for (const locale of ["fr", "en"]) {
-for (const intent of ["audit", "gestion", "intendance"]) {
-const care = intent === "intendance";
+for (const intent of ["audit", "gestion"]) {
 const audit = intent === "audit";
 for (const lostResponse of [false, true]) {
 const minimal = intent === "gestion" && !lostResponse;
@@ -88,7 +87,7 @@ const minimal = intent === "gestion" && !lostResponse;
       }
     });
 
-    await page.goto(`${locale === "fr" ? "" : "/en"}/contact?intent=${intent}${care ? "&formule=serenite" : ""}`);
+    await page.goto(`${locale === "fr" ? "" : "/en"}/contact?intent=${intent}`);
     await page.locator("#propertyType").selectOption("Villa");
     await page.locator("#location").fill("Ville de test");
     await page.locator("#propertyArea").fill('Quartier <test> & voisinage');
@@ -101,10 +100,9 @@ const minimal = intent === "gestion" && !lostResponse;
         await page.locator("#contact-project-summary").click();
       await page.locator("#decisionRole").selectOption("mandataire");
     }
-    if (care) await page.locator("#surface").fill("125");
-    else if (!minimal) await page.locator("#rentalSituation").selectOption("changement");
+    if (!minimal) await page.locator("#rentalSituation").selectOption("changement");
     if (!minimal) await page.locator("#startTimeline").selectOption("prochainesaison");
-    if (!care && !minimal) await page.locator("#listingUrl").fill("https://example.com/listing?a=1&b=2");
+    if (!minimal) await page.locator("#listingUrl").fill("https://example.com/listing?a=1&b=2");
     await page.locator("#firstName").fill("Exemple");
     await expect(page.locator("#lastName")).toHaveAttribute("required", "");
     await page.locator("#lastName").fill("Test");
@@ -142,14 +140,11 @@ const minimal = intent === "gestion" && !lostResponse;
     expect(emails[0]?.key).toBe("contact/" + clientPayloads[0]?.requestId);
     expect(JSON.parse(emails[0]?.body || "{}")).toMatchObject({ reply_to: "integration@example.com", to: "contact@inastia.fr" });
     const mail = JSON.parse(emails[0]?.body || "{}");
-    expect(clientPayloads[0]).toMatchObject({ propertyArea: 'Quartier <test> & voisinage', decisionRole: minimal ? "" : "mandataire", rentalSituation: care || minimal ? "" : "changement", startTimeline: minimal ? "" : "prochainesaison", listingUrl: care || minimal ? "" : "https://example.com/listing?a=1&b=2" });
+    expect(clientPayloads[0]).toMatchObject({ propertyArea: 'Quartier <test> & voisinage', decisionRole: minimal ? "" : "mandataire", rentalSituation: minimal ? "" : "changement", startTimeline: minimal ? "" : "prochainesaison", listingUrl: minimal ? "" : "https://example.com/listing?a=1&b=2" });
     for (const value of ["Quartier &lt;test&gt; &amp; voisinage", ...(minimal ? [] : ["Mandataire autorisé", "Pour la prochaine saison"])]) expect(mail.html).toContain(value);
-    if (care) {
-      expect(clientPayloads[0]).toMatchObject({ intendancePlan: "serenite", surface: "125" });
-      expect(mail.subject).toContain("demande d’intendance");
-      expect(mail.html).toContain("Sérénité — 2 visites par mois");
-      expect(mail.html).toContain("125");
-    } else if (!minimal) {
+    expect(clientPayloads[0]).not.toHaveProperty("intendancePlan");
+    expect(clientPayloads[0]).not.toHaveProperty("surface");
+    if (!minimal) {
       expect(mail.html).toContain("Changement de conciergerie");
       expect(mail.html).toContain("https://example.com/listing?a=1&amp;b=2");
     }

@@ -132,6 +132,8 @@
   border-top:1px solid var(--line);
   margin: 36px 0 15px;
 }
+.legal-content details { border-top:1px solid var(--line); margin-top:36px; }
+.legal-content summary { cursor:pointer; padding:20px 0; font-weight:600; }
 .legal-content h3 {
   font-size: 22px;
   margin: 25px 0 12px;

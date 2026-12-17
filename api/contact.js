@@ -115,19 +115,12 @@ export default async function handler(req, res) {
         ['', 'Demande générale'],
         ['audit', 'Audit gratuit'],
         ['gestion', 'Gestion complète'],
-        ['intendance', 'Intendance de résidence secondaire'],
         ['annonce', 'Lancement et gestion d’annonce'],
         ['rotation', 'Accueil et rotation'],
     ]);
-    if (!intentLabels.has(intent)) {
+    // Refuse stale forms before Turnstile, storage, mail or CRM delivery.
+    if (!intentLabels.has(intent) || intendancePlan) {
         return respond(400, { success: false, error: 'Motif de demande invalide.' }, 'validation');
-    }
-    const intendancePlanLabels = { essentielle: 'Essentielle — 1 visite par mois', serenite: 'Sérénité — 2 visites par mois', surmesure: 'Intendance sur mesure' };
-    if (intendancePlan && (intent !== 'intendance' || !Object.hasOwn(intendancePlanLabels, intendancePlan))) {
-        return respond(400, { success: false, error: 'Formule d’intendance invalide.' }, 'validation');
-    }
-    if (intent === 'intendance' && surface && (!/^\d+(?:\.\d)?$/.test(surface) || Number(surface) < 1 || Number(surface) > 10000)) {
-        return respond(400, { success: false, error: 'Surface invalide.' }, 'validation');
     }
 
     if (req.body.contactPreference !== undefined && !['email', 'phone'].includes(input.contactPreference)) {
@@ -158,11 +151,10 @@ export default async function handler(req, res) {
     if (!firstName || !lastName || !email || !location || !propertyType) {
         return respond(400, { success: false, error: 'Champs obligatoires manquants.' }, 'validation');
     }
-    if (['audit', 'gestion', 'intendance'].includes(intent) && !propertyArea) {
+    if (['audit', 'gestion'].includes(intent) && !propertyArea) {
         return respond(400, { success: false, error: 'Précisez le secteur du logement.' }, 'validation');
     }
-    if (['audit', 'intendance'].includes(intent)
-        && (!decisionRole || !startTimeline || (intent === 'audit' && !rentalSituation))) {
+    if (intent === 'audit' && (!decisionRole || !startTimeline || !rentalSituation)) {
         return respond(400, { success: false, error: 'Précisez le secteur du bien, votre rôle, l’échéance et la situation locative si elle s’applique.' }, 'validation');
     }
     if ((contactPreference === 'phone' || marketingPhone) && !phone) {
@@ -228,7 +220,6 @@ export default async function handler(req, res) {
     const safePropertyType = escapeHtml(truncate(propertyType, 50));
     const safeLocation = escapeHtml(truncate(location, 100));
     const qualificationHtml = [
-        ['Formule d’intendance', intendancePlanLabels[intendancePlan]],
         ['Lieu-dit ou quartier', propertyArea],
         ['Rôle du demandeur', qualificationLabels.decisionRole[decisionRole]],
         ['Situation locative', qualificationLabels.rentalSituation[rentalSituation]],
@@ -250,7 +241,7 @@ export default async function handler(req, res) {
         ${marketingPhone ? '<p style="font-size:12px">Limiter les appels commerciaux à un an à compter de la première date fiable de réception serveur ou d’acceptation fournisseur, à retrouver avec cette référence. Aucun renouvellement automatique ; tout retrait met fin aux appels avant cette échéance. Ne pas calculer cette échéance depuis l’horloge du navigateur.</p>' : ''}
         <p style="font-size:12px">La réponse à la demande reste indépendante de ces choix. Référence de demande : ${requestId}. L’horodatage de réception serveur est corrélé à cette référence dans l’événement d’acceptation fournisseur.</p>`;
 
-    const enquiryTitle = intent === 'audit' ? 'Nouvelle demande d’audit gratuit Inastia' : intent === 'intendance' ? 'Nouvelle demande d’intendance Inastia' : 'Nouveau lead Inastia';
+    const enquiryTitle = intent === 'audit' ? 'Nouvelle demande d’audit gratuit Inastia' : 'Nouveau lead Inastia';
     const subject = `${enquiryTitle} — ${propertyType || 'Non précisé'} à ${location || 'Non précisé'}`.replace(/[\r\n]/g, ' ');
 
     const htmlBody = `
@@ -292,7 +283,6 @@ export default async function handler(req, res) {
 
     const context = { requestId, receivedAt: startedAt, contactPreference,
         qualification: [
-            ['Formule d’intendance', intendancePlanLabels[intendancePlan]],
             ['Lieu-dit ou quartier', propertyArea],
             ['Rôle du demandeur', qualificationLabels.decisionRole[decisionRole]],
             ['Situation locative', qualificationLabels.rentalSituation[rentalSituation]],

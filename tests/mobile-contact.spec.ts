@@ -13,7 +13,6 @@ for (const prefix of ["", "/en"]) {
   for (const [slug, section, intent] of [
     ["", ".presence-section", "gestion"],
     ["audit-gratuit-potentiel-locatif", ".page-sections", "audit"],
-    ["intendance-residence-secondaire-corse", ".intendance-ritual", "intendance"],
     ["premiere-mise-en-location-corse", "#le-parcours", "audit"],
   ]) {
     test(`${prefix || "fr"}/${slug}: mobile reminder respects cookies and opens the right enquiry`, async ({ page }) => {

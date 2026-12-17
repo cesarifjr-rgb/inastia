@@ -1,0 +1,153 @@
+import { expect, test, type Page } from "@playwright/test";
+
+function connection(page: Page, effectiveType = "3g", downlink = .85, saveData = false) {
+  return page.addInitScript(value => {
+    Object.defineProperty(navigator, "connection", { value, configurable: true });
+  }, { effectiveType, downlink, saveData });
+}
+
+function media(page: Page) {
+  const requests = new Set<string>();
+  page.on("request", r => {
+    const path = new URL(r.url()).pathname;
+    if (path.startsWith("/films/")) requests.add(path);
+  });
+  return requests;
+}
+
+const spread = (page: Page, n: number) => page.locator("#histoire fieldset > article.spread").nth(n - 1);
+
+async function manual(page: Page, width: number, home = "/") {
+  await page.setViewportSize({ width, height: 850 });
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto(home);
+  await page.locator("[data-ads-choice=reject]").click();
+  await page.locator("#histoire").scrollIntoViewIfNeeded();
+  await spread(page, 1).locator(".print button").waitFor();
+}
+
+for (const width of [390, 1440]) {
+  test(`constrained connection at ${width}px plays a single small chapter and keeps it on resume`, async ({page}) => {
+    await connection(page, "4g", .8);
+    const requests = media(page);
+    await manual(page, width, width < 760 ? "/" : "/en/");
+    await page.locator("#page-4").check();
+    const film = spread(page, 4).locator("video");
+    const button = spread(page, 4).locator(".print button");
+    expect(requests.size).toBe(0);
+    await button.click();
+    await expect(film).toHaveJSProperty("videoWidth", 576);
+    await expect.poll(() => film.evaluate((v: HTMLVideoElement) => v.currentTime)).toBeGreaterThan(.15);
+    await button.click();
+    const paused = await film.evaluate((v: HTMLVideoElement) => v.currentTime);
+    await page.evaluate(() => Object.assign(Reflect.get(navigator, "connection"), { downlink: 12 }));
+    await button.click();
+    await expect.poll(() => film.evaluate((v: HTMLVideoElement) => v.currentTime)).toBeGreaterThan(paused);
+    expect([...requests]).toEqual([expect.stringMatching(/^\/films\/histoire-04-eco(-av1)?\.mp4$/)]);
+    await page.locator("#page-5").check();
+    await spread(page, 5).locator(".print button").click();
+    await expect(spread(page, 5).locator("video")).toHaveJSProperty("videoWidth", width < 761 ? 704 : 1152);
+    expect(requests.size).toBe(2);
+  });
+}
+
+test("Save-Data keeps animations offline until a requested chapter and supports the H.264 fallback", async ({page}) => {
+  await connection(page, "4g", 10, true);
+  const requests = media(page);
+  await page.goto("/");
+  await page.locator("[data-ads-choice=reject]").click();
+  await page.locator(".scroll-cue").click();
+  const scene = spread(page, 1);
+  await scene.locator(".print button").waitFor();
+  await scene.locator("video").evaluate((v: HTMLVideoElement) => {
+    v.querySelectorAll('source[type*="av01"]').forEach(s => s.remove());
+  });
+  expect(requests.size).toBe(0);
+  await scene.locator(".agreement summary").click();
+  await scene.locator("#sign-example").click();
+  await expect(scene.locator("video")).toHaveJSProperty("videoWidth",576);
+  await expect(scene.locator("video")).toHaveJSProperty("paused",false);
+  expect([...requests]).toEqual(["/films/histoire-01-eco.mp4"]);
+});
+
+test("3G picks the smaller coast and does not load the hidden night scene", async ({page}) => {
+  await connection(page);
+  const requests = media(page);
+  await page.setViewportSize({width:1440,height:900});
+  await page.goto("/");
+  await expect(page.locator(".rivage video")).toHaveJSProperty("videoWidth", 768);
+  expect([...requests]).toEqual([expect.stringMatching(/^\/films\/cap-jour-mobile(-av1)?\.mp4$/)]);
+});
+
+for (const inline of [true,false]) {
+  test(`the ${inline ? "inline" : "modal"} screening uses a lighter file on slow desktop connections and preserves captions`, async ({page}) => {
+    await connection(page);
+    const requests = media(page);
+    await page.setViewportSize({width:1440,height:900});
+    await page.emulateMedia({reducedMotion:"reduce"});
+    await page.goto(inline ? "/en/about#film" : "/");
+    await page.locator("[data-ads-choice=reject]").click();
+    const movie = page.locator(inline ? "#film video" : "#cinema video");
+    await movie.evaluate((v: HTMLVideoElement) => { v.muted = true; });
+    expect(requests.size).toBe(0);
+    await page.locator(inline ? ".screening button" : ".book-spine").click();
+    await expect(movie).toHaveJSProperty("videoWidth",960);
+    await expect(movie).toHaveJSProperty("duration",55);
+    await expect.poll(() => movie.evaluate((v:HTMLVideoElement) => v.textTracks[0]?.cues?.length)).toBe(18);
+    expect([...requests]).toEqual([expect.stringMatching(inline ? /le-livre-en-mobile(-av1)?\.mp4$/ : /le-livre-mobile(-av1)?\.mp4$/)]);
+  });
+}
+
+// The fallback reads completed same-origin transfers, even without the Network Information API.
+for (const [speed, expected] of [[.7,576],[1.7,704],[8,1152]] as const) {
+  test(`a measured ${speed} Mbps connection uses the ${expected}px rendition without a probe`, async ({ page }) => {
+    await page.addInitScript(speed => {
+      Object.defineProperty(navigator, "connection", { value:undefined });
+      const original = performance.getEntriesByType.bind(performance);
+      performance.getEntriesByType = name => {
+        if (name !== "resource") return original(name);
+        const end = performance.now();
+        const transfer = { name: location.origin + "/films/cap-jour.mp4", encodedBodySize: 100000,
+          responseStart: end - 800 / speed, responseEnd: end, transferSize: 100300 };
+        return [
+          transfer,
+          { ...transfer, name: "https://other.invalid/films/cap.mp4", responseStart: end - 5 },
+          { ...transfer, transferSize: 0, responseStart: end - 1 },
+          { ...transfer, responseEnd: end - 60000, responseStart: end - 60001 },
+        ] as unknown as PerformanceEntry[];
+      };
+    },speed);
+    const requests = media(page);
+    await manual(page, 1440);
+    const scene = spread(page, 1);
+    await scene.locator(".print button").click();
+    await expect(scene.locator("video")).toHaveJSProperty("videoWidth",expected);
+    expect(requests.size).toBe(1);
+  });
+}
+
+for (const buffering of [false, true]) {
+  test(`only a genuine underflow changes the next chapter (loading=${buffering})`, async ({page}) => {
+    await connection(page, "4g", 10);
+    await manual(page, 1440);
+    const first = spread(page, 1);
+    await first.locator(".print button").click();
+    const film = first.locator("video");
+    await expect(film).toHaveJSProperty("videoWidth",1152);
+    await expect.poll(() => film.evaluate((v: HTMLVideoElement) => v.currentTime)).toBeGreaterThan(.2);
+    await film.evaluate((v: HTMLVideoElement, loading) => {
+      // Model the two native waiting events observed in Chrome, including a spurious one on a fully cached video.
+      Object.defineProperties(v, {
+        networkState: {configurable:true, value:loading ? v.NETWORK_LOADING : v.NETWORK_IDLE},
+        readyState: {configurable:true, value:loading ? v.HAVE_CURRENT_DATA : v.HAVE_ENOUGH_DATA},
+      });
+      v.dispatchEvent(new Event("waiting"));
+      Reflect.deleteProperty(v, "networkState");
+      Reflect.deleteProperty(v, "readyState");
+    },buffering);
+    await expect(film).toHaveJSProperty("videoWidth",1152);
+    await page.locator("#page-2").check();
+    await spread(page, 2).locator(".print button").click();
+    await expect(spread(page, 2).locator("video")).toHaveJSProperty("videoWidth",buffering ? 576 : 1152);
+  });
+}

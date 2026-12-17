@@ -9,5 +9,5 @@ export interface Journey {
 export const JOURNEY_VERSION: string;
 export const JOURNEY_LIFETIME: number;
 export const CONTACT_PLACEMENTS: string[];
-export function journeyPage(pathname: string): string | undefined;
+export { journeyPage } from "./journey-page.js";
 export function journeyAttribution(value: unknown, now?: number): Journey | undefined;

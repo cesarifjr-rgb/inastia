@@ -4,8 +4,6 @@ import { pages } from "../src/content/pages.ts";
 import type { Locale } from "../src/content/pages.ts";
 import { document, secondary, legal, contact } from "../src/templates.ts";
 import { home } from "../src/home.ts";
-import { intendance } from "../src/intendance.ts";
-import { intendanceSlug } from "../src/content/intendance.ts";
 import { partners } from "../src/partners.ts";
 import { partnersSlug } from "../src/content/partners.ts";
 import { firstRental } from "../src/first-rental.ts";
@@ -16,7 +14,7 @@ import { path, t } from "../src/lib.ts";
 
 // Remove only obsolete generated offer files; Vercel preserves their URLs as redirects.
 for (const prefix of ["", "/en"]) {
-  for (const slug of ["pack-lancement-airbnb", "menage-airbnb-corse-du-sud"]) {
+  for (const slug of ["pack-lancement-airbnb", "menage-airbnb-corse-du-sud", "intendance-residence-secondaire-corse"]) {
     await rm(`.generated${prefix}/${slug}.html`, { force: true });
   }
 }
@@ -72,16 +70,9 @@ for (const locale of ["fr", "en"] as const) {
     );
   await output(
     locale,
-    intendanceSlug,
-    t(locale, "Intendance de résidence secondaire en Corse | Inastia", "Second-home care in Corsica | Inastia"),
-    t(locale, "Intendance de votre résidence secondaire en Corse : visites régulières, photos et suivi local. Forfaits dès 89 € TTC/mois, mise en place 120 € TTC.", "Local care for your second home in Corsica: regular visits, property checks and photo reports. Plans from €89/month, plus €120 setup, including VAT."),
-    intendance(locale),
-  );
-  await output(
-    locale,
     partnersSlug,
     t(locale, "Partenaires en Corse : recommandation et prestations | Inastia", "Partners in Corsica: referrals and home services | Inastia"),
-    t(locale, "Recommander Inastia ou proposer vos prestations : échangeons sur la gestion locative et l’intendance, de Ghisonaccia à Porto-Vecchio. Présentez votre activité.", "Recommend Inastia or offer your services for rental management and second-home care, from Ghisonaccia to Porto-Vecchio. Tell us about your business."),
+    t(locale, "Vous souhaitez recommander Inastia ou proposer vos prestations pour la gestion de locations de Ghisonaccia à Porto-Vecchio ? Présentez-nous votre activité.", "Recommend Inastia or offer your services for holiday rental management from Ghisonaccia to Porto-Vecchio. Tell us about your business."),
     partners(locale),
   );
   await output(
@@ -96,13 +87,13 @@ for (const locale of ["fr", "en"] as const) {
     "contact",
     t(
       locale,
-      "Gestion locative et intendance — Contact | Inastia",
-      "Rental management and home care — Contact | Inastia",
+      "Gestion locative en Corse — Contact | Inastia",
+      "Rental management in Corsica — Contact | Inastia",
     ),
     t(
       locale,
-      "Parlons de votre maison en Corse : gestion locative complète ou intendance de résidence secondaire. Présentez votre bien pour préparer une proposition détaillée.",
-      "Discuss your home in Corsica: full rental management or second-home care. Tell us about your property to prepare a detailed proposal.",
+      "Vous souhaitez un audit gratuit ou une gestion locative complète en Corse ? Présentez-nous votre logement et votre projet.",
+      "Tell us about your property in Corsica and your rental plans. Request a free review or discuss full holiday rental management.",
     ),
     contact(locale),
   );

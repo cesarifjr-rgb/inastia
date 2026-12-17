@@ -11,7 +11,8 @@ for (const prefix of ["", "/en"]) {
     await page.keyboard.press("Tab");
     await expect(menu.locator("a").first()).toBeFocused();
     const icons = menu.locator(".ornament img");
-    await expect(icons).toHaveCount(7);
+    await expect(icons).toHaveCount(6);
+    await expect(menu.locator('a[href*="intendance"]')).toHaveCount(0);
     await expect.poll(() => icons.evaluateAll(images => images.every(image =>
       image instanceof HTMLImageElement && image.naturalWidth && image.getBoundingClientRect().width >= 36
     ))).toBe(true);

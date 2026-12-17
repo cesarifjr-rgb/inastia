@@ -6,7 +6,6 @@
 }
 [data-page=about] { --tint: #ffe4ad; --spot: #96341f; }
 [data-page=audit-gratuit-potentiel-locatif] { --tint:#cfebde; --pigment:#0a4150; --spot:#185c51; }
-[data-page=intendance-residence-secondaire-corse] { --tint:#cee8eb; --pigment:#123757; --spot:#9a381d; }
 [data-page=premiere-mise-en-location-corse] { --tint:#fae4be; --pigment:#122e73; }
 [data-page=partenaires] { --tint:#dfe4fc; }
 [data-page=conciergerie-privee-corse] { --tint:#ffe0ca; --pigment:#184245; --spot:#8c391c; }
@@ -72,7 +71,7 @@ body:not(.menu-open) .site-header { background: var(--tint); color:var(--pigment
 .opening h1 em { color:var(--spot); font-style:italic; font-weight:400; letter-spacing: -.05em; }
 .page-hero h1 em { display:block; }
 .opening:has(.stamp) h1 { font-size:clamp(49px,5.66vw,114px); }
-.opening :is(.lead,.intendance-lead,.first-hero-lead,.private-lead,.partners-lead) {
+.opening :is(.lead,.first-hero-lead,.private-lead,.partners-lead) {
   max-width:47ch;
   margin:26px 0 28px;
   font-size:clamp(16px,1.25vw,20px);
@@ -88,7 +87,7 @@ body:not(.menu-open) .site-header { background: var(--tint); color:var(--pigment
 }
 .opening .button:hover { background:var(--spot); }
 .opening .button svg { rotate:-45deg; }
-.opening :is(.summary-note,.private-season,.partners-hero-help,.intendance-hero-note) {
+.opening :is(.summary-note,.private-season,.partners-hero-help) {
   display:block;
   line-height:1.52;
   margin-top:20px;
@@ -110,7 +109,7 @@ body:not(.menu-open) .site-header { background: var(--tint); color:var(--pigment
   gap:9px;
 }
 .first-discover { margin-left:20px; }
-.intendance-hero-actions, .partners-hero-actions { display:flex; flex-wrap:wrap; gap:6px 22px; align-items:center; }
+.partners-hero-actions { display:flex; flex-wrap:wrap; gap:6px 22px; align-items:center; }
 .vignette { margin:0; width:100%; }
 .opening .vignette {
   position:relative;
@@ -177,7 +176,7 @@ body:not(.menu-open) .site-header { background: var(--tint); color:var(--pigment
   }
   .opening .postcard {width:min(71vw,36svh,370px);}
   .opening .stamp figcaption { font-size:clamp(13px,3.8vw,20px); }
-  .opening :is(.lead,.intendance-lead,.first-hero-lead,.private-lead,.partners-lead) {
+  .opening :is(.lead,.first-hero-lead,.private-lead,.partners-lead) {
     margin: 16px 0 21px;
     font-size: 16px;
     line-height: 1.48;

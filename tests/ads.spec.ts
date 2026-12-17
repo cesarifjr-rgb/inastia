@@ -69,7 +69,7 @@ test("expired clicks are removed without renewing their attribution window", asy
   expect(await page.evaluate(() => localStorage.getItem('inastia-ads-click-v1'))).toBeNull();
 });
 
-for (const intent of ["audit", "gestion", "intendance"]) for (const consent of [false, true]) {
+for (const intent of ["audit", "gestion"]) for (const consent of [false, true]) {
   test(`confirmed ${intent} enquiry only, consent=${consent}, with retry and duplicate protection`, async ({ page }) => {
     await page.addInitScript(() => {
       Object.assign(window, { turnstile: {
@@ -110,7 +110,7 @@ for (const intent of ["audit", "gestion", "intendance"]) for (const consent of [
     expect(payloads[1]?.googleAdsGclid).toBe(consent ? 'synthetic_click_12345' : undefined);
     expect(payloads[1]?.googleAdsConsent).toBe(consent ? true : undefined);
     const conversions = (await queue(page)).filter((item) => item[0] === "event" && item[1] === "conversion");
-    const sendTo = intent === "intendance" ? "AW-18439914063/nZIzCL6Ih_UcEM-E69hE" : "AW-18439914063/16GeCNTTh_IcEM-E69hE";
+    const sendTo = "AW-18439914063/16GeCNTTh_IcEM-E69hE";
     expect(conversions).toEqual(consent && intent !== "audit" ? [["event", "conversion", { send_to: sendTo, transaction_id: payloads[0]?.requestId }]] : []);
     const leads = (await queue(page)).filter(item => item[0] === "event" && item[1] === "generate_lead");
     expect(leads).toHaveLength(consent ? 1 : 0);
