@@ -32,7 +32,7 @@ Sur écran court, les deux derniers chapitres placent l’illustration à côté
 
 Les six chapitres sont muets et défilent à 60 images par seconde. « Devis », « Clés » et « Bilan » durent 6,25 secondes. « Annonce », « Linge » et « Panne » durent 5 secondes. Le film de 55 secondes propose un autre montage des cinq premiers chapitres. « Bilan » reste propre au livre.
 
-Sur mobile, `tests/book-portraits.spec.ts` vérifie le contraste entre l’iris et le blanc de l’œil sur l’affiche puis en lecture, en dehors des clignements. Il suit le propriétaire et la concierge dans « Devis », le gros plan de « Linge », le plombier et le propriétaire lorsqu’il lève les yeux du relevé. Le personnage d’« Annonce » est vu de dos. La remise des clés a son propre contrôle dans `tests/book-gestures.spec.ts`.
+Sur mobile, `tests/book-portraits.spec.ts` vérifie le contraste entre l’iris et le blanc de l’œil sur l’affiche puis en lecture, en dehors des clignements. Il suit le propriétaire et la concierge dans « Devis », le gros plan de « Linge », le plombier et le propriétaire lorsqu’il lève les yeux du relevé. Le personnage d’« Annonce » est vu de dos. Dans « Clés », le heurtoir du panneau central reste derrière la concierge. `tests/book-gestures.spec.ts` vérifie que le bleu de la porte dégage son profil au moment de la remise.
 
 Pour chaque chapitre modifié, conserver le même cadrage au départ dans les quatre affiches AVIF et WebP et les quatre vidéos H.264 et AV1. Dans « Devis », le contrat porte la signature sur l’affiche. Au début de la lecture, il est vierge et l’encre suit le stylo. L’affiche du film `projection.webp` partage ce dessin. Lors d’un nouveau montage, vérifier aussi les versions française et anglaise, leur piste sonore et les repères des sous-titres.
 
