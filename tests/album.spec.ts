@@ -246,6 +246,8 @@ test("the signature waits until the cookie notice leaves the pen in view", async
 });
 
 test("the owner writes the signature only after the foot of the contract is visible", async ({ page }) => {
+  // The original dark-blue pixel counts below are calibrated to the 704 px film.
+  await connection(page, "4g", 10);
   await page.setViewportSize({ width:390, height:844 });
   await page.emulateMedia({ reducedMotion:"no-preference" });
   const requests = clips(page);
@@ -298,6 +300,7 @@ test("the owner writes the signature only after the foot of the contract is visi
   });
   await show(page);
   await expect(film).toHaveAttribute("data-strokes","paper loop reach signed",{ timeout:12000 });
+  await expect(film).toHaveJSProperty("videoWidth", 704);
   await expect(button).toHaveAccessibleName("Revoir");
   await button.click();
   await scene(film,6.25);

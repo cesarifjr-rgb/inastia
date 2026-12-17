@@ -21,6 +21,52 @@ async function manual(page: Page, width: number, home = "/") {
   await spread(page, 1).locator(".print button").waitFor();
 }
 
+for (const [rate, width] of [[.35,448],[.8,576]] as const) {
+  for (const codec of ["av1", "h264"]) {
+    test(`the signature grows from a blank page to a full stroke at ${width}px in ${codec}`, async ({ page }) => {
+      await connection(page, "3g", rate);
+      await manual(page, 390);
+      const first = spread(page, 1);
+      const film = first.locator("video");
+      if (codec === "h264") {
+        await film.evaluate(v => v.querySelectorAll('source[type*="av01"]').forEach(s => s.remove()));
+      }
+      await first.locator(".print button").click();
+      await expect(film).toHaveJSProperty("videoWidth", width);
+      const levels = await film.evaluate(async (v: HTMLVideoElement) => {
+        // Resampling blends narrow strokes with the paper. Measure total blue
+        // contrast in the signature strip instead of counting only dark pixels.
+        const canvas = document.createElement("canvas");
+        canvas.width = 150;
+        canvas.height = 38;
+        const g = canvas.getContext("2d", { willReadFrequently:true })!;
+        const scores: number[] = [];
+        for (const time of [.9, 2.57, 4.8]) {
+          await new Promise<void>(resolve => {
+            const frame: VideoFrameRequestCallback = (_, info) => {
+              if (info.mediaTime >= time) resolve();
+              else v.requestVideoFrameCallback(frame);
+            };
+            v.requestVideoFrameCallback(frame);
+          });
+          g.drawImage(v, -350, -340, 704, 528);
+          const {data} = g.getImageData(0, 0, canvas.width, canvas.height);
+          let blue = 0;
+          for (let i=0; i<data.length; i+=4) blue += Math.max(0, data[i+2]! - Math.max(data[i]!, data[i+1]!));
+          scores.push(blue);
+        }
+        return {scores, av1:v.currentSrc.endsWith("-av1.mp4")};
+      });
+      expect(levels.av1).toBe(codec === "av1");
+      const [blank, loop, signed] = levels.scores;
+      expect(blank).toBeLessThan(400);
+      expect(loop).toBeGreaterThan(1000);
+      expect(loop).toBeLessThan(16_000);
+      expect(signed).toBeGreaterThan(19_000);
+    });
+  }
+}
+
 for (const action of ["continue", "pause", "leave", "already small"] as const) {
   test(`a delayed first frame only triggers an eligible retry (${action})`, async ({ page }) => {
     await connection(page, "4g", action === "already small" ? .35 : 10);
