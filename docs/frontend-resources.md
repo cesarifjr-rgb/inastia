@@ -26,6 +26,8 @@ Les chapitres du Livre des clés choisissent une vidéo au premier démarrage da
 
 Le lecteur retient la plus prudente des deux estimations disponibles, celle du navigateur et celle des transferts récents de médias du site. La mesure ne déclenche aucune requête supplémentaire et ne laisse aucune donnée en mémoire persistante. L’économie de données, les réseaux 2G et 3G et les 30 secondes qui suivent une interruption de chargement limitent la largeur au plus à 576 px. Le navigateur choisit lui-même le codec. Une pause, une reprise et une relecture conservent la même source.
 
+Si un chapitre attend toujours sa première image après 2,4 secondes de chargement, le lecteur peut abandonner le transfert et demander une seule fois la version la plus légère. L’affiche reste en place pendant ce délai. Les octets déjà reçus pour le premier fichier peuvent être perdus. Cette reprise ne concerne ni les chapitres déjà visibles, en pause ou en recherche, ni les fichiers déjà au format le plus léger, ni les films de la baie et de présentation.
+
 Le générateur déclare les entrées statiques de chaque page. Les styles globaux restent dans `src/common.css`. La navigation, les préférences et le mouvement proviennent de `src/client.ts`. Le rappel de contact mobile ne s’active que sur le parcours propriétaire. Les ressources de formulaire ne sont requises que sur la page de contact.
 
 ## Le signet du propriétaire, 16 décembre 2026

@@ -31,8 +31,32 @@ function throughput(): number {
   return Math.min(limit, measured, network?.downlink ?? Infinity);
 }
 
-// Decide only at the first play, keeping the original decoder, range and time
-// on pause, replay, seek and page turns.
+// The previous transfer can overestimate the speed of the next one. Allow
+// one smaller request while the poster is still visible, never during playback.
+async function startChapter(video: HTMLVideoElement): Promise<void> {
+  let retry: Promise<void> | undefined;
+  const timer = window.setTimeout(() => {
+    // WebKit reports NETWORK_IDLE while it waits for the first byte range.
+    if (document.hidden || !video.isConnected || video.paused || video.seeking || video.currentTime !== 0
+      || !video.currentSrc || video.error || video.readyState >= video.HAVE_CURRENT_DATA) return;
+    if (preferSmall(video, "source[data-low]")) {
+      lastWait = performance.now();
+      retry = video.play();
+    }
+  }, 2400);
+  try {
+    await video.play();
+  } catch (error) {
+    // Replacing src aborts the original play promise. Keep the caller
+    // attached to the replacement, including any real playback error.
+    if (!retry) throw error;
+    return retry;
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
+// Keep the chosen decoder, range and time on pause, replay, seek and page turns.
 export function playVideo(video: HTMLVideoElement, kind: "chapter" | "film"): Promise<void> {
   if (!selected.has(video)) {
     selected.add(video);
@@ -49,6 +73,7 @@ export function playVideo(video: HTMLVideoElement, kind: "chapter" | "film"): Pr
       if (video.networkState === video.NETWORK_LOADING && video.readyState < video.HAVE_FUTURE_DATA
         && !video.seeking && !video.paused && video.currentTime > .1) lastWait = performance.now();
     });
+    if (chapter && rate >= verySlow) return startChapter(video);
   }
   return video.play();
 }

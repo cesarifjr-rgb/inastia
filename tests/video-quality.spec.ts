@@ -21,6 +21,98 @@ async function manual(page: Page, width: number, home = "/") {
   await spread(page, 1).locator(".print button").waitFor();
 }
 
+for (const [rate, width] of [[.35,448],[.8,576]] as const) {
+  for (const codec of ["av1", "h264"]) {
+    test(`the signature grows from a blank page to a full stroke at ${width}px in ${codec}`, async ({ page }) => {
+      await connection(page, "3g", rate);
+      await manual(page, 390);
+      const first = spread(page, 1);
+      const film = first.locator("video");
+      if (codec === "h264") {
+        await film.evaluate(v => v.querySelectorAll('source[type*="av01"]').forEach(s => s.remove()));
+      }
+      await first.locator(".print button").click();
+      await expect(film).toHaveJSProperty("videoWidth", width);
+      const levels = await film.evaluate(async (v: HTMLVideoElement) => {
+        // Resampling blends narrow strokes with the paper. Measure total blue
+        // contrast in the signature strip instead of counting only dark pixels.
+        const canvas = document.createElement("canvas");
+        canvas.width = 150;
+        canvas.height = 38;
+        const g = canvas.getContext("2d", { willReadFrequently:true })!;
+        const scores: number[] = [];
+        for (const time of [.9, 2.57, 4.8]) {
+          await new Promise<void>(resolve => {
+            const frame: VideoFrameRequestCallback = (_, info) => {
+              if (info.mediaTime >= time) resolve();
+              else v.requestVideoFrameCallback(frame);
+            };
+            v.requestVideoFrameCallback(frame);
+          });
+          g.drawImage(v, -350, -340, 704, 528);
+          const {data} = g.getImageData(0, 0, canvas.width, canvas.height);
+          let blue = 0;
+          for (let i=0; i<data.length; i+=4) blue += Math.max(0, data[i+2]! - Math.max(data[i]!, data[i+1]!));
+          scores.push(blue);
+        }
+        return {scores, av1:v.currentSrc.endsWith("-av1.mp4")};
+      });
+      expect(levels.av1).toBe(codec === "av1");
+      const [blank, loop, signed] = levels.scores;
+      expect(blank).toBeLessThan(400);
+      expect(loop).toBeGreaterThan(1000);
+      expect(loop).toBeLessThan(16_000);
+      expect(signed).toBeGreaterThan(19_000);
+    });
+  }
+}
+
+for (const action of ["continue", "pause", "leave", "already small"] as const) {
+  test(`a delayed first frame only triggers an eligible retry (${action})`, async ({ page }) => {
+    await connection(page, "4g", action === "already small" ? .35 : 10);
+    const requests = media(page);
+    const path = /\/films\/histoire-02[^/]*\.mp4$/;
+    let release!: () => void;
+    const hold = new Promise<void>(resolve => { release = resolve; });
+    await page.route(path, async route => {
+      await hold;
+      await route.continue();
+    }, { times: 1 });
+    await manual(page, 1440);
+    await page.locator("#page-2").check();
+    const scene = spread(page, 2);
+    const clip = scene.locator("video");
+    const toggle = scene.locator(".print button");
+    const first = page.waitForRequest(path);
+    try {
+      await toggle.click();
+      const url = new URL((await first).url()).pathname;
+      expect(url.includes("-mini")).toBe(action === "already small");
+      await expect(clip).toHaveJSProperty("readyState", 0);
+      await expect(clip).not.toHaveClass(/exposed/);
+      if (action === "continue") {
+        await expect(clip).toHaveJSProperty("videoWidth", 384);
+        await expect(clip).toHaveClass(/exposed/);
+        await expect(clip).toHaveJSProperty("paused", false);
+        expect(requests.size).toBe(2);
+        expect([...requests].at(-1)).toMatch(/histoire-02-mini(-av1)?\.mp4$/);
+        await toggle.click();
+        await toggle.click();
+        await expect.poll(() => clip.evaluate((v: HTMLVideoElement) => v.currentTime)).toBeGreaterThan(.15);
+        expect(requests.size).toBe(2);
+      } else {
+        if (action === "pause") await toggle.click();
+        if (action === "leave") await page.locator("#page-3").check();
+        // Keep the initial transfer pending past the 2.4 s fallback threshold.
+        await page.waitForTimeout(2700);
+        expect(requests.size).toBe(1);
+        await expect(clip).toHaveJSProperty("paused", action !== "already small");
+        await expect(clip).not.toHaveClass(/exposed/);
+      }
+    } finally { release(); }
+  });
+}
+
 for (const width of [390, 1440]) {
   test(`constrained connection at ${width}px plays a single small chapter and keeps it on resume`, async ({page}) => {
     await connection(page, "4g", .8);
