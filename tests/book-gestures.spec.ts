@@ -99,6 +99,8 @@ async function sample(player: Locator, chapter: number, frame: number) {
       guestWhite: area(303,40,311,51,white).count,
       guestIris: area(298,42,304,50,dark).count,
       bridge: area(287,44,295,52,dark).count,
+      // Only the blue door should be visible beside the host's nose.
+      door: area(68,51,85,82,(r,g,b) => b - r > 55 && b > g).count,
     } : null;
     return { skin, object, elbow, cursor, accepted, profile, eye };
   }, { chapter, frame });
@@ -161,6 +163,7 @@ for (const [chapter, subject, start, end] of [
         expect(shot.eye!.guestWhite).toBeGreaterThan(10);
         expect(shot.eye!.guestIris).toBeGreaterThan(8);
         expect(shot.eye!.bridge).toBeLessThan(2);
+        expect(shot.eye!.door).toBeGreaterThan(475);
       }
       // Measure the descent and pivot in the original illustration.
       // The close-up spans 624 source pixels in our 264 px reference.
