@@ -21,8 +21,10 @@ Les chapitres du Livre des clés choisissent une vidéo au premier démarrage da
 | --- | --- |
 | Moins de 0,6 Mbit/s | 384 px pour les chapitres 2 et 3, 416 px pour le chapitre 5, 448 px pour le chapitre 1 et 512 px pour conserver le détail des visages aux chapitres 4 et 6 |
 | De 0,6 à moins de 1,6 Mbit/s | 576 px |
-| De 1,6 à moins de 3 Mbit/s | 704 px |
-| À partir de 3 Mbit/s ou sans indication | 704 px sur petit écran et 1 152 px sur grand écran |
+| De 1,6 à moins de 3 Mbit/s | Format mobile |
+| À partir de 3 Mbit/s ou sans indication | Format mobile jusqu’à 760 px de largeur d’écran, format ordinateur au-delà |
+
+Pour les chapitres 1 à 5, le format mobile mesure 704 × 528 pixels et le format ordinateur 1 152 × 864 pixels. Le chapitre 6, « Bilan », utilise respectivement 720 × 540 et 1 280 × 960 pixels.
 
 Le lecteur retient la plus prudente des deux estimations disponibles, celle du navigateur et celle des transferts récents de médias du site. La mesure ne déclenche aucune requête supplémentaire et ne laisse aucune donnée en mémoire persistante. L’économie de données, les réseaux 2G et 3G et les 30 secondes qui suivent une interruption de chargement limitent la largeur au plus à 576 px. Le navigateur choisit lui-même le codec. Une pause, une reprise et une relecture conservent la même source.
 
@@ -46,13 +48,13 @@ Les six chapitres sont muets et défilent à 60 images par seconde. « Devis »,
 
 Sur mobile, `tests/book-portraits.spec.ts` vérifie le contraste entre l’iris et le blanc de l’œil sur l’affiche puis en lecture, en dehors des clignements. Il suit le propriétaire et la concierge dans « Devis », le gros plan de « Linge », le plombier et le propriétaire lorsqu’il lève les yeux du relevé. Le personnage d’« Annonce » est vu de dos. Dans « Clés », le heurtoir du panneau central reste derrière la concierge. `tests/book-gestures.spec.ts` vérifie que le bleu de la porte dégage son profil au moment de la remise.
 
-Pour chaque chapitre modifié, conserver le même cadrage au départ dans les quatre affiches AVIF et WebP et les quatre vidéos H.264 et AV1. Dans « Devis », le contrat porte la signature sur l’affiche. Au début de la lecture, il est vierge et l’encre suit le stylo. L’affiche du film `projection.webp` partage ce dessin. Lors d’un nouveau montage, vérifier aussi les versions française et anglaise, leur piste sonore et les repères des sous-titres.
+Pour chaque chapitre modifié, conserver le même cadrage au départ dans les quatre affiches AVIF et WebP et les huit vidéos H.264 et AV1. Dans « Devis », le contrat porte la signature sur l’affiche. Au début de la lecture, il est vierge et l’encre suit le stylo. L’affiche du film `projection.webp` partage ce dessin. Lors d’un nouveau montage, vérifier aussi les versions française et anglaise, leur piste sonore et les repères des sous-titres.
 
 ## La remise de la clé, 17 décembre 2026
 
 Au chapitre 4, la concierge et la voyageuse suivent la clé des yeux puis se regardent de nouveau. Chacune cligne deux fois des yeux en plan large. Le gros plan du livre, des images 107 à 263 incluses en comptant depuis zéro, laisse de la place au-dessus du sourcil de la concierge et sous les deux pans du ruban. Le test de la remise de la clé dans `tests/book-gestures.spec.ts` vérifie que les deux iris et le blanc des yeux restent visibles avant et après le contact avec la paume. Il contrôle aussi que le profil de la voyageuse masque son second œil.
 
-Pour republier la scène, mettre à jour ensemble les quatre affiches `histoire-04`, les quatre vidéos de ce chapitre et les huit versions du film `le-livre` en français et en anglais. Le film montre la remise entre 34 et 38,75 secondes, avec un cadrage distinct. L’affiche du livre reprend la première image de son animation.
+Pour republier la scène, mettre à jour ensemble les quatre affiches `histoire-04`, les huit vidéos de ce chapitre et les huit versions du film `le-livre` en français et en anglais. Le film montre la remise entre 34 et 38,75 secondes, avec un cadrage distinct. L’affiche du livre reprend la première image de son animation.
 
 ## Du contrat au séjour, 15 décembre 2026
 
