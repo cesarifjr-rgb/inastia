@@ -28,6 +28,12 @@ Dans « Panne », un montant de 0,01 à 1 000 000 € s’écrit avec un poi
 
 Sur écran court, les deux derniers chapitres placent l’illustration à côté du titre. `tests/bookmark.spec.ts` vérifie le solde et l’annulation en français et en anglais, le signet, les retours au clavier et au toucher ainsi que la position du résultat sur cinq formats mobiles.
 
+## La remise de la clé, 17 décembre 2026
+
+Au chapitre 4, la voyageuse suit la clé des yeux puis regarde à nouveau la concierge. Les deux clignements se font en plan large. Pendant le gros plan, des images 107 à 263 incluses en comptant depuis zéro, le blanc de l’œil reste visible à côté de l’iris. Le profil masque le second œil. Le test de la remise de la clé dans `tests/book-gestures.spec.ts` contrôle ces détails avant et après le contact avec la paume.
+
+Pour republier la scène, mettre à jour ensemble les quatre affiches `histoire-04`, les quatre vidéos de ce chapitre et les huit versions du film `le-livre` en français et en anglais. Le film montre la remise entre 34 et 38,75 secondes, avec un cadrage distinct. L’affiche du livre reprend la première image de son animation.
+
 ## Du contrat au séjour, 15 décembre 2026
 
 Le livre et la FAQ utilisent le même exemple que le premier affichage du calculateur. Les montants proviennent de `src/example.ts` et de `src/amounts.ts`. Les quatre lignes du livre restent fixes, même après modification des champs. Les 17 % de frais de plateforme portent uniquement sur les nuitées dans ce calcul simplifié. La commission de 20 % TTC est calculée avant ces frais. Les montants réels sont à vérifier avec le devis, le contrat et le relevé de la plateforme.
