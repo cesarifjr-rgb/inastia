@@ -37,8 +37,11 @@ async function sample(player: Locator, chapter: number, frame: number) {
       video.requestVideoFrameCallback(shown);
     });
     const canvas = document.createElement("canvas");
-    canvas.width = 352;
-    canvas.height = 264;
+    // Use the full mobile resolution for the fine lines of both eyes.
+    // Keep areas and distances in the same 352 × 264 reference space.
+    const density = chapter === 4 ? 2 : 1;
+    canvas.width = 352 * density;
+    canvas.height = 264 * density;
     const g = canvas.getContext("2d")!;
     g.drawImage(video, 0, 0, canvas.width, canvas.height);
     const { data } = g.getImageData(0, 0, canvas.width, canvas.height);
@@ -47,7 +50,7 @@ async function sample(player: Locator, chapter: number, frame: number) {
     const red: Pigment = (r, g, b) => r > 122 && g < 71 && b < 82 && r - g > 85;
     function area(x0: number, y0: number, x1: number, y1: number, match: Pigment) {
       let count = 0, sumX = 0, sumY = 0;
-      for (let y = y0; y < y1; y++) for (let x = x0; x < x1; x++) {
+      for (let y = y0 * density; y < y1 * density; y++) for (let x = x0 * density; x < x1 * density; x++) {
         const i = (y * canvas.width + x) * 4;
         if (match(data[i]!, data[i + 1]!, data[i + 2]!)) {
           sumX += x;
@@ -55,7 +58,7 @@ async function sample(player: Locator, chapter: number, frame: number) {
           count++;
         }
       }
-      return { x: sumX / count, y: sumY / count, count };
+      return { x: sumX / count / density, y: sumY / count / density, count: count / density ** 2 };
     }
     const [skin, object] = chapter === 2 ? [
       area(108,150,265,215,hand),
@@ -63,7 +66,7 @@ async function sample(player: Locator, chapter: number, frame: number) {
     ] : chapter === 3 ? [
       area(49,20,199,196,hand), area(49,18,205,196,red), // cloth
     ] : chapter === 4 ? [
-      area(124,15,185,170,hand), area(62,55,220,254,red), // ribbon
+      area(129,39,185,178,hand), area(74,75,216,253,red), // ribbon
     ] : chapter === 6 ? [
       area(148,135,199,191,hand),
       area(175,88,264,200,(r,g,b) => r > 209 && g > 173 && b > 111 && r - b > 26), // paper
@@ -86,11 +89,16 @@ async function sample(player: Locator, chapter: number, frame: number) {
         }
       }
     }
-    // In the handover close-up the guest looks down. The white of her
-    // eye stays visible beside the iris, with no second lash on the nose.
+    // Each profile needs a visible iris and a sliver of white on the
+    // outside as both women look down. Keep the guest's nose clear.
+    const white: Pigment = (_,g,b) => g > 162 && b > 95;
+    const dark: Pigment = r => r < 100;
     const eye = chapter === 4 ? {
-      white: area(320,16,328,26,(_,g,b) => g > 162 && b > 95).count,
-      bridge: area(299,21,306,29,r => r < 100).count,
+      hostWhite: area(39,22,47,33,white).count,
+      hostIris: area(45,25,51,32,dark).count,
+      guestWhite: area(303,40,311,51,white).count,
+      guestIris: area(298,42,304,50,dark).count,
+      bridge: area(287,44,295,52,dark).count,
     } : null;
     return { skin, object, elbow, cursor, accepted, profile, eye };
   }, { chapter, frame });
@@ -148,13 +156,18 @@ for (const [chapter, subject, start, end] of [
       expect(after.elbow.y - before.elbow.y).toBeGreaterThan(26);
     } else if (chapter === 4) {
       for (const shot of [a, b]) {
-        expect(shot.eye!.white).toBeGreaterThan(10);
+        expect(shot.eye!.hostWhite).toBeGreaterThan(10);
+        expect(shot.eye!.hostIris).toBeGreaterThan(8);
+        expect(shot.eye!.guestWhite).toBeGreaterThan(10);
+        expect(shot.eye!.guestIris).toBeGreaterThan(8);
         expect(shot.eye!.bridge).toBeLessThan(2);
       }
-      // The ribbon descends and pivots to the left as the key lies flat.
-      expect(b.skin.y - a.skin.y).toBeGreaterThan(54);
-      expect(b.object.y - a.object.y).toBeGreaterThan(70);
-      expect(a.object.x - b.object.x).toBeGreaterThan(26);
+      // Measure the descent and pivot in the original illustration.
+      // The close-up spans 624 source pixels in our 264 px reference.
+      const scale = 624 / 264;
+      expect((b.skin.y - a.skin.y) * scale).toBeGreaterThan(114);
+      expect((b.object.y - a.object.y) * scale).toBeGreaterThan(148);
+      expect((a.object.x - b.object.x) * scale).toBeGreaterThan(55);
       expect(before.elbow.x - after.elbow.x).toBeGreaterThan(8);
     } else {
       expect(b.skin.y - a.skin.y).toBeGreaterThan(43);

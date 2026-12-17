@@ -30,7 +30,7 @@ Sur écran court, les deux derniers chapitres placent l’illustration à côté
 
 ## La remise de la clé, 17 décembre 2026
 
-Au chapitre 4, la voyageuse suit la clé des yeux puis regarde à nouveau la concierge. Les deux clignements se font en plan large. Pendant le gros plan, des images 107 à 263 incluses en comptant depuis zéro, le blanc de l’œil reste visible à côté de l’iris. Le profil masque le second œil. Le test de la remise de la clé dans `tests/book-gestures.spec.ts` contrôle ces détails avant et après le contact avec la paume.
+Au chapitre 4, la concierge et la voyageuse suivent la clé des yeux puis se regardent de nouveau. Chacune cligne deux fois des yeux en plan large. Le gros plan du livre, des images 107 à 263 incluses en comptant depuis zéro, laisse de la place au-dessus du sourcil de la concierge et sous les deux pans du ruban. Le test de la remise de la clé dans `tests/book-gestures.spec.ts` vérifie que les deux iris et le blanc des yeux restent visibles avant et après le contact avec la paume. Il contrôle aussi que le profil de la voyageuse masque son second œil.
 
 Pour republier la scène, mettre à jour ensemble les quatre affiches `histoire-04`, les quatre vidéos de ce chapitre et les huit versions du film `le-livre` en français et en anglais. Le film montre la remise entre 34 et 38,75 secondes, avec un cadrage distinct. L’affiche du livre reprend la première image de son animation.
 
