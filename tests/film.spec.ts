@@ -1,10 +1,12 @@
 import { test, expect } from "@playwright/test";
+import { connection } from "./helpers/connection.ts";
 
 for (const prefix of ["", "/en"]) {
   const lang = prefix ? "en" : "fr";
   const home = prefix + "/";
   const about = home + "about";
   test(`${lang}: the sound film is opt-in, captioned and dismissible by keyboard`, async ({ page }) => {
+    await connection(page, "4g", 10);
     await page.setViewportSize(prefix ? { width: 375, height: 667 } : { width: 1366, height: 768 });
     await page.emulateMedia({ reducedMotion: "no-preference" });
     const requests = new Set<string>();
@@ -177,6 +179,7 @@ test("the two captions are ready before play, closing stops transfers and reopen
 });
 
 test("the printed title and the full transcript are available before the first frame", async ({ page, browserName }) => {
+  await connection(page);
   await page.setViewportSize({ width:375, height:667 });
   await page.emulateMedia({ reducedMotion:"no-preference" });
   let release!: () => void;
@@ -309,6 +312,7 @@ test("an open transcript keeps a complete film playable at the right frame even 
 });
 
 test("closing a screening while its first bytes are still in flight disconnects it", async ({ page }) => {
+  await connection(page);
   await page.emulateMedia({ reducedMotion: "reduce" });
   const film = /\/films\/le-livre.*\.mp4$/;
   let release!: () => void;
@@ -323,7 +327,8 @@ test("closing a screening while its first bytes are still in flight disconnects 
   const open = page.locator(".book-spine");
   await video.evaluate((v: HTMLVideoElement) => { v.muted = true; });
   try {
-    await Promise.all([page.waitForRequest(film), open.click()]);
+    const [request] = await Promise.all([page.waitForRequest(film), open.click()]);
+    expect(new URL(request.url()).pathname).toMatch(/-mobile(-av1)?\.mp4$/);
     // WebKit reports NETWORK_IDLE even while its initial byte range is pending.
     await expect(video).toHaveJSProperty("readyState", 0);
     await expect(video.locator("source")).toHaveCount(4);
@@ -332,6 +337,7 @@ test("closing a screening while its first bytes are still in flight disconnects 
     await expect(open).toBeFocused();
     await expect(video).toHaveJSProperty("paused", true);
     await expect(video).toHaveJSProperty("networkState", 0);
+    await expect(video).not.toHaveAttribute("src");
     await expect(video).toHaveJSProperty("readyState", 0);
     await expect(video.locator("source")).toHaveCount(0);
   } finally { release(); }

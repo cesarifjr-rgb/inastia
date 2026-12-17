@@ -1,5 +1,6 @@
 import { expect, test, type Locator, type Page } from "@playwright/test";
 import { statSync } from "node:fs";
+import { connection } from "./helpers/connection.ts";
 
 function filmRequests(page: Page): Set<string> {
   const requests = new Set<string>();
@@ -50,6 +51,7 @@ const paintings = [
 
 for (const { route, width, height, filmHeight, top, waterline } of paintings) {
   test(`silent hero film is responsive, defers to the still and pauses in place at ${width}px`, async ({ page }) => {
+    await connection(page, "4g", 10);
     await page.setViewportSize({ width, height });
     await page.emulateMedia({ reducedMotion: "no-preference" });
     const requests = filmRequests(page);

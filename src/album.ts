@@ -125,6 +125,8 @@ export function album(locale: Locale): string {
               </picture>
               <span class="${n === 1 ? "signature-line" : `action-line action-${n}`}" aria-hidden="true"></span>
               <video aria-hidden="true" width="1280" height="960" muted playsinline preload="none" tabindex="-1" disablepictureinpicture disableremoteplayback>
+                <source data-low media="not all" src="/films/${name}-mini-av1.mp4" type='video/mp4; codecs="av01.0.${[2,3,5].includes(n) ? "01" : "04"}M.08"'>
+                <source data-low media="not all" src="/films/${name}-mini.mp4" type="video/mp4">
                 <source data-eco media="(prefers-reduced-data: reduce)" src="/films/${name}-eco-av1.mp4" type='video/mp4; codecs="av01.0.04M.08"'>
                 <source data-eco media="(prefers-reduced-data: reduce)" src="/films/${name}-eco.mp4" type="video/mp4">
                 <source media="(max-width: 760px)" src="/films/${name}-mobile-av1.mp4" type='video/mp4; codecs="av01.0.05M.08"'>

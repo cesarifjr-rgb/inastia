@@ -11,12 +11,16 @@ document.head.append(rules);
 // Keep finished buffers. For a partial file, pause() alone still consumes data.
 function shelve(video: HTMLVideoElement): () => void {
   const time = video.ended ? 0 : video.currentTime;
+  // A low-bandwidth rendition uses src, which takes precedence over the source list.
+  const selected = video.getAttribute("src");
   const sources = [...video.querySelectorAll("source")];
   video.pause();
   video.classList.remove("has-frame");
+  video.removeAttribute("src");
   sources.forEach(node => node.remove());
   video.load();
   return () => {
+    if (selected) video.src = selected;
     video.prepend(...sources);
     if (time) video.currentTime = time;
   };

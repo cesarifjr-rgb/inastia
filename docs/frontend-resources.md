@@ -15,9 +15,16 @@ choix en français et en anglais.
 | Villes | Passage depuis la carte, liens entre villes | opening, article, passage, closing |
 | Audit | Détail et contact pour un premier échange | opening, article, closing |
 
-Les chapitres du Livre des clés choisissent une vidéo au premier démarrage dans `src/video-quality.ts`. Sur débit réduit, la version économique de 576 × 432 conserve les 60 images par seconde. Les autres formats mesurent 704 × 528 et 1 152 × 864. Le film de 55 s conserve ses pistes de sous-titres et ses versions de 960 et 1 600 pixels. Les versions légères de la baie restent soumises aux préférences de mouvement et d’économie de données.
+Les chapitres du Livre des clés choisissent une vidéo au premier démarrage dans `src/video-quality.ts`. Toutes les variantes conservent les 60 images par seconde. Le film de 55 s conserve ses pistes de sous-titres et ses versions de 960 et 1 600 pixels. Les versions légères de la baie restent soumises aux préférences de mouvement et d’économie de données.
 
-Les transferts récents des médias du site servent à estimer le débit sans requête de mesure ni stockage. Le navigateur choisit lui-même le codec. Une lecture, une pause ou une reprise conserve sa source. Un manque de données en cours de lecture favorise une variante plus légère au prochain démarrage.
+| Débit estimé pour le chapitre | Largeur retenue |
+| --- | --- |
+| Moins de 0,6 Mbit/s | 384 px pour les chapitres 2 et 3, 416 px pour le chapitre 5, 448 px pour le chapitre 1 et 512 px pour conserver le détail des visages aux chapitres 4 et 6 |
+| De 0,6 à moins de 1,6 Mbit/s | 576 px |
+| De 1,6 à moins de 3 Mbit/s | 704 px |
+| À partir de 3 Mbit/s ou sans indication | 704 px sur petit écran et 1 152 px sur grand écran |
+
+Le lecteur retient la plus prudente des deux estimations disponibles, celle du navigateur et celle des transferts récents de médias du site. La mesure ne déclenche aucune requête supplémentaire et ne laisse aucune donnée en mémoire persistante. L’économie de données, les réseaux 2G et 3G et les 30 secondes qui suivent une interruption de chargement limitent la largeur au plus à 576 px. Le navigateur choisit lui-même le codec. Une pause, une reprise et une relecture conservent la même source.
 
 Le générateur déclare les entrées statiques de chaque page. Les styles globaux restent dans `src/common.css`. La navigation, les préférences et le mouvement proviennent de `src/client.ts`. Le rappel de contact mobile ne s’active que sur le parcours propriétaire. Les ressources de formulaire ne sont requises que sur la page de contact.
 

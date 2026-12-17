@@ -24,7 +24,7 @@ export function initManagementArt(): void {
   const play = (): void => {
     playTimer = undefined;
     if (!film) return;
-    // load() can start a transfer even with preload="none". Only select the visible loop.
+    // Select a rendition only when this loop becomes visible.
     if (!started.has(film)) {
       started.add(film);
       if (constrained()) preferSmall(film, "source[media]");
