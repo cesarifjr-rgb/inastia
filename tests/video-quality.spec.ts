@@ -1,10 +1,5 @@
 import { expect, test, type Page } from "@playwright/test";
-
-function connection(page: Page, effectiveType = "3g", downlink = .85, saveData = false) {
-  return page.addInitScript(value => {
-    Object.defineProperty(navigator, "connection", { value, configurable: true });
-  }, { effectiveType, downlink, saveData });
-}
+import { connection } from "./helpers/connection.ts";
 
 function media(page: Page) {
   const requests = new Set<string>();
@@ -99,7 +94,7 @@ for (const inline of [true,false]) {
 }
 
 // The fallback reads completed same-origin transfers, even without the Network Information API.
-for (const [speed, expected] of [[.7,576],[1.7,704],[8,1152]] as const) {
+for (const [speed, expected] of [[.35,448],[.7,576],[1.35,576],[1.7,704],[2.9,704],[8,1152]] as const) {
   test(`a measured ${speed} Mbps connection uses the ${expected}px rendition without a probe`, async ({ page }) => {
     await page.addInitScript(speed => {
       Object.defineProperty(navigator, "connection", { value:undefined });
@@ -125,6 +120,56 @@ for (const [speed, expected] of [[.7,576],[1.7,704],[8,1152]] as const) {
     expect(requests.size).toBe(1);
   });
 }
+
+test("a very slow link keeps extra detail on the handover, then recovers on the next chapter", async ({ page }) => {
+  await connection(page, "3g", .35);
+  const requests = media(page);
+  await manual(page, 390);
+  await page.locator("#page-4").check();
+  const handover = spread(page, 4);
+  const clip = handover.locator("video");
+  await clip.evaluate(v => v.querySelectorAll('source[type*="av01"]').forEach(s => s.remove()));
+  expect(requests.size).toBe(0);
+  await handover.locator(".print button").click();
+  await expect(clip).toHaveJSProperty("videoWidth", 512);
+  await expect.poll(() => clip.evaluate((v: HTMLVideoElement) => v.currentTime)).toBeGreaterThan(.15);
+  await page.evaluate(() => Object.assign(Reflect.get(navigator, "connection"), { downlink: 10, effectiveType: "4g" }));
+  expect([...requests]).toEqual(["/films/histoire-04-mini.mp4"]);
+  await page.locator("#page-5").check();
+  await spread(page, 5).locator(".print button").click();
+  await expect(spread(page, 5).locator("video")).toHaveJSProperty("videoWidth", 704);
+  expect(requests.size).toBe(2);
+});
+
+test("an optimistic network hint never overrides a slow transfer after an underflow", async ({ page }) => {
+  await connection(page, "4g", 10);
+  const requests = media(page);
+  await manual(page, 1440, "/en/");
+  const start = spread(page, 1);
+  await start.locator(".print button").click();
+  const clip = start.locator("video");
+  await expect.poll(() => clip.evaluate((v: HTMLVideoElement) => v.currentTime)).toBeGreaterThan(.15);
+  await clip.evaluate(v => {
+    const resources = performance.getEntriesByType.bind(performance);
+    performance.getEntriesByType = name => {
+      if (name !== "resource") return resources(name);
+      const end = performance.now();
+      return [{ name: (v as HTMLVideoElement).currentSrc, encodedBodySize: 250000,
+        responseStart: end - 4000, responseEnd: end, transferSize: 250300 }] as unknown as PerformanceEntry[];
+    };
+    Object.defineProperties(v, {
+      networkState: { configurable: true, value: HTMLMediaElement.NETWORK_LOADING },
+      readyState: { configurable: true, value: HTMLMediaElement.HAVE_CURRENT_DATA },
+    });
+    v.dispatchEvent(new Event("waiting"));
+    Reflect.deleteProperty(v, "networkState");
+    Reflect.deleteProperty(v, "readyState");
+  });
+  await page.locator("#page-2").check();
+  await spread(page, 2).locator(".print button").click();
+  await expect(spread(page, 2).locator("video")).toHaveJSProperty("videoWidth", 384);
+  expect(requests.size).toBe(2);
+});
 
 for (const buffering of [false, true]) {
   test(`only a genuine underflow changes the next chapter (loading=${buffering})`, async ({page}) => {

@@ -1,10 +1,12 @@
 import { test, expect } from "@playwright/test";
+import { connection } from "./helpers/connection.ts";
 
 for (const prefix of ["", "/en"]) {
   const lang = prefix ? "en" : "fr";
   const home = prefix + "/";
   const about = home + "about";
   test(`${lang}: the sound film is opt-in, captioned and dismissible by keyboard`, async ({ page }) => {
+    await connection(page, "4g", 10);
     await page.setViewportSize(prefix ? { width: 375, height: 667 } : { width: 1366, height: 768 });
     await page.emulateMedia({ reducedMotion: "no-preference" });
     const requests = new Set<string>();

@@ -3,10 +3,13 @@ import { compactThreshold, constrained, lightData, network, preferSmall } from "
 // All choices are local to this page. Reuse existing transfers, never a speed probe.
 const selected = new WeakSet<HTMLVideoElement>();
 let lastWait = -Infinity;
+const verySlow = .6;
 
 function throughput(): number {
   const now = performance.now();
-  if (lightData || constrained() || now - lastWait < 30_000) return 0;
+  // Even after an underflow, keep measuring. Some links are too slow
+  // for the regular low-data clips (up to 0.55 Mbps before bursts).
+  const limit = lightData || constrained() || now - lastWait < 30_000 ? verySlow : Infinity;
 
   // Prefer a completed clip over stills (which often load in parallel). Cached
   // responses and the paced 55 s screening don't measure network throughput.
@@ -24,21 +27,22 @@ function throughput(): number {
     }
     sample = r;
   }
-  if (sample) return .008 * sample.encodedBodySize / Math.max(1, sample.responseEnd - sample.responseStart);
-  return network?.downlink ?? Infinity;
+  const measured = sample ? .008 * sample.encodedBodySize / Math.max(1, sample.responseEnd - sample.responseStart) : Infinity;
+  return Math.min(limit, measured, network?.downlink ?? Infinity);
 }
 
 // Decide only at the first play, keeping the original decoder, range and time
-// on pause, replay, seek and page turns. Native <source> selection handles codecs.
+// on pause, replay, seek and page turns.
 export function playVideo(video: HTMLVideoElement, kind: "chapter" | "film"): Promise<void> {
   if (!selected.has(video)) {
     selected.add(video);
     const rate = throughput();
     // The largest desktop chapters average 1.73 Mbps. Leave room for bursts in the first seconds.
     const chapter = kind === "chapter";
-    if (chapter && rate < compactThreshold) preferSmall(video, "source[data-eco]");
-    else if (rate < (chapter ? 2.4 : 1.6) && !matchMedia("(max-width: 760px)").matches) {
-      preferSmall(video, "source[media]:not([data-eco])");
+    if (chapter && rate < compactThreshold) {
+      preferSmall(video, rate < verySlow ? "source[data-low]" : "source[data-eco]");
+    } else if (rate < (chapter ? 3 : compactThreshold) && !matchMedia("(max-width: 760px)").matches) {
+      preferSmall(video, "source[media]:not([data-eco], [data-low])");
     }
     video.addEventListener("waiting", () => {
       // A decoder may emit waiting on a fully cached seek or replay.

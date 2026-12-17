@@ -1,4 +1,5 @@
 import { expect, test, type Locator, type Page } from "@playwright/test";
+import { connection } from "./helpers/connection.ts";
 
 function clips(page: Page): Set<string> {
   const requests = new Set<string>();
@@ -39,6 +40,7 @@ for (const [route, width, height] of [["/", 390, 844], ["/en/", 1440, 900]] as c
     test.use({ viewport: { width, height }, reducedMotion: "no-preference" });
 
     test("each page has one silent film, a local pause and an accessible path to management", async ({ page, browserName }) => {
+      await connection(page, "4g", 10);
       const requests = clips(page);
       await page.goto(route);
       await page.locator("[data-ads-choice=reject]").click();
@@ -305,6 +307,7 @@ test("the owner writes the signature only after the foot of the contract is visi
 for (const mode of ["saved data", "autoplay denied"]) {
   test(`the signed print replaces the opening pose with ${mode}`, async ({page}) => {
     await page.emulateMedia({reducedMotion:"no-preference"});
+    if (mode === "autoplay denied") await connection(page, "3g", .35);
     await page.addInitScript(reason => {
       if (reason === "saved data") Object.defineProperty(navigator,"connection",{value:{saveData:true}});
       else HTMLMediaElement.prototype.play = async function () {

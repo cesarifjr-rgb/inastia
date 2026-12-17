@@ -1,4 +1,5 @@
 import { expect, test, type Locator } from "@playwright/test";
+import { connection } from "./helpers/connection.ts";
 
 // Pupil centres on a 704 × 528 canvas. Sample the exposed white towards
 // the temple, away from the nose and the owner's glasses.
@@ -50,19 +51,30 @@ const shots: { chapter: number; still: Eye[]; frame: number; moving: Eye[] }[] =
   { chapter:6, still:[{ x:222, y:165, side:-1, white:3 }], frame:310, moving:[{ x:219, y:151, side:-1, white:3 }] },
 ];
 
-for (const { chapter, still, frame, moving } of shots) {
-  test(`chapter ${chapter} keeps the eyes legible on the print and during playback`, async ({ page }) => {
-    await page.setViewportSize({ width:390, height:844 });
-    await page.emulateMedia({ reducedMotion:"reduce" });
-    await page.goto("/");
-    await page.locator("[data-ads-choice=reject]").click();
-    await page.locator("#histoire").scrollIntoViewIfNeeded();
-    if (chapter !== 1) await page.locator("#page-" + chapter).check();
-    const scene = page.locator("#histoire .spread").nth(chapter - 1);
-    const play = scene.locator(".print button");
-    await expect(play).toBeVisible();
-    await checkEye(scene.locator("figure img"), still);
-    await play.click();
-    await checkEye(scene.locator("video"), moving, frame);
-  });
+for (const mode of ["auto", "av1", "h264"]) {
+  for (const { chapter, still, frame, moving } of shots) {
+    test(`chapter ${chapter} keeps the eyes legible on the print and during playback (${mode})`, async ({ page }) => {
+      await page.setViewportSize({ width:390, height:844 });
+      await page.emulateMedia({ reducedMotion:"reduce" });
+      if (mode !== "auto") await connection(page, "3g", .35);
+      await page.goto("/");
+      await page.locator("[data-ads-choice=reject]").click();
+      await page.locator("#histoire").scrollIntoViewIfNeeded();
+      if (chapter !== 1) await page.locator("#page-" + chapter).check();
+      const scene = page.locator("#histoire .spread").nth(chapter - 1);
+      const play = scene.locator(".print button");
+      const video = scene.locator("video");
+      await expect(play).toBeVisible();
+      if (mode === "auto") await checkEye(scene.locator("figure img"), still);
+      if (mode === "h264") {
+        await video.evaluate(v => v.querySelectorAll('source[type*="av01"]').forEach(s => s.remove()));
+      }
+      await play.click();
+      await checkEye(video, moving, frame);
+      if (mode !== "auto") {
+        const file = await video.evaluate((v: HTMLVideoElement) => new URL(v.currentSrc).pathname);
+        expect(file).toBe(`/films/histoire-0${chapter}-mini${mode === "av1" ? "-av1" : ""}.mp4`);
+      }
+    });
+  }
 }
