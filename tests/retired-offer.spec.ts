@@ -1,4 +1,7 @@
 import { expect, test } from "@playwright/test";
+import { readFileSync } from "node:fs";
+
+const { redirects } = JSON.parse(readFileSync("vercel.json", "utf8"));
 
 for (const prefix of ["", "/en"]) {
   test(`${prefix || "fr"}: an obsolete enquiry link cannot turn into a management lead`, async ({ page }) => {
@@ -23,12 +26,17 @@ for (const prefix of ["", "/en"]) {
   });
 
   test(`${prefix || "fr"}: the offer has a permanent localised redirect with query parameters`, async ({ request }) => {
-    const url = prefix + "/intendance-residence-secondaire-corse?utm_source=archive";
-    const res = await request.get(url, { maxRedirects: 0 });
-    expect(res.status()).toBe(308);
-    const target = new URL(res.headers().location!, res.url());
-    expect(target.pathname).toBe(prefix + "/gestion-airbnb-corse-du-sud");
-    expect(target.searchParams.get("utm_source")).toBe("archive");
+    const destination = prefix + "/gestion-airbnb-corse-du-sud";
+    for (const suffix of ["", "/"]) {
+      const source = prefix + "/intendance-residence-secondaire-corse" + suffix;
+      // Vite normalises the trailing slash, while the deployed edge matches the exact path.
+      expect(redirects).toContainEqual({ source, destination, permanent: true });
+      const res = await request.get(source + "?utm_source=archive", { maxRedirects: 0 });
+      expect(res.status()).toBe(308);
+      const target = new URL(res.headers().location!, res.url());
+      expect(target.pathname).toBe(destination);
+      expect(target.searchParams.get("utm_source")).toBe("archive");
+    }
   });
 
   test(`${prefix || "fr"}: partner referrals only promote active services`, async ({ page }) => {
