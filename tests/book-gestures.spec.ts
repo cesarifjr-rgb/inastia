@@ -86,7 +86,13 @@ async function sample(player: Locator, chapter: number, frame: number) {
         }
       }
     }
-    return { skin, object, elbow, cursor, accepted, profile };
+    // In the handover close-up the guest looks down. The white of her
+    // eye stays visible beside the iris, with no second lash on the nose.
+    const eye = chapter === 4 ? {
+      white: area(320,16,328,26,(_,g,b) => g > 162 && b > 95).count,
+      bridge: area(299,21,306,29,r => r < 100).count,
+    } : null;
+    return { skin, object, elbow, cursor, accepted, profile, eye };
   }, { chapter, frame });
 }
 
@@ -141,6 +147,10 @@ for (const [chapter, subject, start, end] of [
       expect(a.object.x - b.object.x).toBeGreaterThan(55);
       expect(after.elbow.y - before.elbow.y).toBeGreaterThan(26);
     } else if (chapter === 4) {
+      for (const shot of [a, b]) {
+        expect(shot.eye!.white).toBeGreaterThan(10);
+        expect(shot.eye!.bridge).toBeLessThan(2);
+      }
       // The ribbon descends and pivots to the left as the key lies flat.
       expect(b.skin.y - a.skin.y).toBeGreaterThan(54);
       expect(b.object.y - a.object.y).toBeGreaterThan(70);
